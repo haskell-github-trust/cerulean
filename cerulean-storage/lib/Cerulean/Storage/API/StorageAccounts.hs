@@ -57,6 +57,35 @@ import qualified Prelude as P
 
 -- ** StorageAccounts
 
+-- *** storageAccountsGetProperties
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Storage\/storageAccounts\/{accountName}@
+-- 
+-- Returns the properties for the specified storage account including but not limited to name, SKU name, location, and account status. The ListKeys operation should be used to retrieve storage keys.
+-- 
+-- AuthMethod: 'AuthOAuthAzureAuth'
+-- 
+storageAccountsGetProperties
+  :: ApiVersion -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> AccountName -- ^ "accountName" -  The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
+  -> AzureRequest StorageAccountsGetProperties MimeNoContent StorageAccount MimeJSON
+storageAccountsGetProperties (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (AccountName accountName) =
+  _mkRequest "GET" ["/subscriptions/",toPath subscriptionId,"/resourceGroups/",toPath resourceGroupName,"/providers/Microsoft.Storage/storageAccounts/",toPath accountName]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data StorageAccountsGetProperties  
+
+-- | /Optional Param/ "$expand" - May be used to expand the properties within account's properties. By default, data is not included when fetching properties. Currently we only support geoReplicationStats and blobRestoreStatus.
+instance HasOptionalParam StorageAccountsGetProperties Expand where
+  applyOptionalParam req (Expand xs) =
+    req `addQuery` toQuery ("$expand", Just xs)
+-- | @application/json@
+instance Produces StorageAccountsGetProperties MimeJSON
+
+
 -- *** storageAccountsList
 
 -- | @GET \/subscriptions\/{subscriptionId}\/providers\/Microsoft.Storage\/storageAccounts@
@@ -77,4 +106,56 @@ storageAccountsList (ApiVersion apiVersion) (SubscriptionId subscriptionId) =
 data StorageAccountsList  
 -- | @application/json@
 instance Produces StorageAccountsList MimeJSON
+
+
+-- *** storageAccountsListByResourceGroup
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Storage\/storageAccounts@
+-- 
+-- Lists all the storage accounts available under the given resource group. Note that storage keys are not returned; use the ListKeys operation for this.
+-- 
+-- AuthMethod: 'AuthOAuthAzureAuth'
+-- 
+storageAccountsListByResourceGroup
+  :: ApiVersion -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> AzureRequest StorageAccountsListByResourceGroup MimeNoContent StorageAccountListResult MimeJSON
+storageAccountsListByResourceGroup (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) =
+  _mkRequest "GET" ["/subscriptions/",toPath subscriptionId,"/resourceGroups/",toPath resourceGroupName,"/providers/Microsoft.Storage/storageAccounts"]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data StorageAccountsListByResourceGroup  
+-- | @application/json@
+instance Produces StorageAccountsListByResourceGroup MimeJSON
+
+
+-- *** storageAccountsListKeys
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Storage\/storageAccounts\/{accountName}\/listKeys@
+-- 
+-- Lists the access keys or Kerberos keys (if active directory enabled) for the specified storage account.
+-- 
+-- AuthMethod: 'AuthOAuthAzureAuth'
+-- 
+storageAccountsListKeys
+  :: ApiVersion -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> AccountName -- ^ "accountName" -  The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
+  -> AzureRequest StorageAccountsListKeys MimeNoContent StorageAccountListKeysResult MimeJSON
+storageAccountsListKeys (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (AccountName accountName) =
+  _mkRequest "POST" ["/subscriptions/",toPath subscriptionId,"/resourceGroups/",toPath resourceGroupName,"/providers/Microsoft.Storage/storageAccounts/",toPath accountName,"/listKeys"]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data StorageAccountsListKeys  
+
+-- | /Optional Param/ "$expand" - Specifies type of the key to be listed. Possible value is kerb.
+instance HasOptionalParam StorageAccountsListKeys Expand2 where
+  applyOptionalParam req (Expand2 xs) =
+    req `addQuery` toQuery ("$expand", Just xs)
+-- | @application/json@
+instance Produces StorageAccountsListKeys MimeJSON
 

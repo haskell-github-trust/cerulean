@@ -57,6 +57,30 @@ import qualified Prelude as P
 
 -- ** Namespaces
 
+-- *** namespacesGet
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ServiceBus\/namespaces\/{namespaceName}@
+-- 
+-- Gets a description for the specified namespace.
+-- 
+-- AuthMethod: 'AuthOAuthAzureAuth'
+-- 
+namespacesGet
+  :: ApiVersion -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> NamespaceName -- ^ "namespaceName" -  The namespace name
+  -> AzureRequest NamespacesGet MimeNoContent SBNamespace MimeJSON
+namespacesGet (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (NamespaceName namespaceName) =
+  _mkRequest "GET" ["/subscriptions/",toPath subscriptionId,"/resourceGroups/",toPath resourceGroupName,"/providers/Microsoft.ServiceBus/namespaces/",toPath namespaceName]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data NamespacesGet  
+-- | @application/json@
+instance Produces NamespacesGet MimeJSON
+
+
 -- *** namespacesList
 
 -- | @GET \/subscriptions\/{subscriptionId}\/providers\/Microsoft.ServiceBus\/namespaces@
@@ -77,4 +101,27 @@ namespacesList (ApiVersion apiVersion) (SubscriptionId subscriptionId) =
 data NamespacesList  
 -- | @application/json@
 instance Produces NamespacesList MimeJSON
+
+
+-- *** namespacesListByResourceGroup
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ServiceBus\/namespaces@
+-- 
+-- Gets the available namespaces within a resource group.
+-- 
+-- AuthMethod: 'AuthOAuthAzureAuth'
+-- 
+namespacesListByResourceGroup
+  :: ApiVersion -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> AzureRequest NamespacesListByResourceGroup MimeNoContent SBNamespaceListResult MimeJSON
+namespacesListByResourceGroup (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) =
+  _mkRequest "GET" ["/subscriptions/",toPath subscriptionId,"/resourceGroups/",toPath resourceGroupName,"/providers/Microsoft.ServiceBus/namespaces"]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data NamespacesListByResourceGroup  
+-- | @application/json@
+instance Produces NamespacesListByResourceGroup MimeJSON
 

@@ -71,6 +71,12 @@ import qualified Prelude as P
 -- ** ApiVersion
 newtype ApiVersion = ApiVersion { unApiVersion :: Text } deriving (P.Eq, P.Show)
 
+-- ** ContainerAppName
+newtype ContainerAppName = ContainerAppName { unContainerAppName :: Text } deriving (P.Eq, P.Show)
+
+-- ** ResourceGroupName
+newtype ResourceGroupName = ResourceGroupName { unResourceGroupName :: Text } deriving (P.Eq, P.Show)
+
 -- ** SubscriptionId
 newtype SubscriptionId = SubscriptionId { unSubscriptionId :: Text } deriving (P.Eq, P.Show)
 

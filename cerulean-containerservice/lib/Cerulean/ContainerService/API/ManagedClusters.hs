@@ -57,6 +57,30 @@ import qualified Prelude as P
 
 -- ** ManagedClusters
 
+-- *** managedClustersGet
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ContainerService\/managedClusters\/{resourceName}@
+-- 
+-- Gets a managed cluster.
+-- 
+-- AuthMethod: 'AuthOAuthAzureAuth'
+-- 
+managedClustersGet
+  :: ApiVersion -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ResourceName -- ^ "resourceName" -  The name of the managed cluster resource.
+  -> AzureRequest ManagedClustersGet MimeNoContent ManagedCluster MimeJSON
+managedClustersGet (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ResourceName resourceName) =
+  _mkRequest "GET" ["/subscriptions/",toPath subscriptionId,"/resourceGroups/",toPath resourceGroupName,"/providers/Microsoft.ContainerService/managedClusters/",toPath resourceName]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedClustersGet  
+-- | @application/json@
+instance Produces ManagedClustersGet MimeJSON
+
+
 -- *** managedClustersList
 
 -- | @GET \/subscriptions\/{subscriptionId}\/providers\/Microsoft.ContainerService\/managedClusters@
@@ -77,4 +101,27 @@ managedClustersList (ApiVersion apiVersion) (SubscriptionId subscriptionId) =
 data ManagedClustersList  
 -- | @application/json@
 instance Produces ManagedClustersList MimeJSON
+
+
+-- *** managedClustersListByResourceGroup
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ContainerService\/managedClusters@
+-- 
+-- Lists managed clusters in the specified subscription and resource group.
+-- 
+-- AuthMethod: 'AuthOAuthAzureAuth'
+-- 
+managedClustersListByResourceGroup
+  :: ApiVersion -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> AzureRequest ManagedClustersListByResourceGroup MimeNoContent ManagedClusterListResult MimeJSON
+managedClustersListByResourceGroup (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) =
+  _mkRequest "GET" ["/subscriptions/",toPath subscriptionId,"/resourceGroups/",toPath resourceGroupName,"/providers/Microsoft.ContainerService/managedClusters"]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedClustersListByResourceGroup  
+-- | @application/json@
+instance Produces ManagedClustersListByResourceGroup MimeJSON
 

@@ -57,6 +57,92 @@ import qualified Prelude as P
 
 -- ** VirtualMachines
 
+-- *** virtualMachinesGet
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}@
+-- 
+-- Retrieves information about the model view or the instance view of a virtual machine.
+-- 
+-- AuthMethod: 'AuthOAuthAzureAuth'
+-- 
+virtualMachinesGet
+  :: ApiVersion -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> ResourceGroupName -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VmName -- ^ "vmName" -  The name of the virtual machine.
+  -> AzureRequest VirtualMachinesGet MimeNoContent VirtualMachine MimeJSON
+virtualMachinesGet (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VmName vmName) =
+  _mkRequest "GET" ["/subscriptions/",toPath subscriptionId,"/resourceGroups/",toPath resourceGroupName,"/providers/Microsoft.Compute/virtualMachines/",toPath vmName]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesGet  
+
+-- | /Optional Param/ "$expand" - The expand expression to apply on the operation. 'InstanceView' retrieves a snapshot of the runtime properties of the virtual machine that is managed by the platform and can change outside of control plane operations. 'UserData' retrieves the UserData property as part of the VM model view that was provided by the user during the VM Create/Update operation.
+instance HasOptionalParam VirtualMachinesGet Expand2 where
+  applyOptionalParam req (Expand2 xs) =
+    req `addQuery` toQuery ("$expand", Just xs)
+-- | @application/json@
+instance Produces VirtualMachinesGet MimeJSON
+
+
+-- *** virtualMachinesInstanceView
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}\/instanceView@
+-- 
+-- Retrieves information about the run-time state of a virtual machine.
+-- 
+-- AuthMethod: 'AuthOAuthAzureAuth'
+-- 
+virtualMachinesInstanceView
+  :: ApiVersion -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> ResourceGroupName -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VmName -- ^ "vmName" -  The name of the virtual machine.
+  -> AzureRequest VirtualMachinesInstanceView MimeNoContent VirtualMachineInstanceView MimeJSON
+virtualMachinesInstanceView (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VmName vmName) =
+  _mkRequest "GET" ["/subscriptions/",toPath subscriptionId,"/resourceGroups/",toPath resourceGroupName,"/providers/Microsoft.Compute/virtualMachines/",toPath vmName,"/instanceView"]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesInstanceView  
+-- | @application/json@
+instance Produces VirtualMachinesInstanceView MimeJSON
+
+
+-- *** virtualMachinesList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines@
+-- 
+-- Lists all of the virtual machines in the specified resource group. Use the nextLink property in the response to get the next page of virtual machines.
+-- 
+-- AuthMethod: 'AuthOAuthAzureAuth'
+-- 
+virtualMachinesList
+  :: ApiVersion -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> ResourceGroupName -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> AzureRequest VirtualMachinesList MimeNoContent VirtualMachineListResult MimeJSON
+virtualMachinesList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) =
+  _mkRequest "GET" ["/subscriptions/",toPath subscriptionId,"/resourceGroups/",toPath resourceGroupName,"/providers/Microsoft.Compute/virtualMachines"]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesList  
+
+-- | /Optional Param/ "$filter" - The system query option to filter VMs returned in the response. Allowed value is 'virtualMachineScaleSet/id' eq /subscriptions/{subId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{vmssName}'
+instance HasOptionalParam VirtualMachinesList Filter where
+  applyOptionalParam req (Filter xs) =
+    req `addQuery` toQuery ("$filter", Just xs)
+
+-- | /Optional Param/ "$expand" - The expand expression to apply on operation. 'instanceView' enables fetching run time status of all Virtual Machines, this can only be specified if a valid $filter option is specified
+instance HasOptionalParam VirtualMachinesList Expand where
+  applyOptionalParam req (Expand xs) =
+    req `addQuery` toQuery ("$expand", Just xs)
+-- | @application/json@
+instance Produces VirtualMachinesList MimeJSON
+
+
 -- *** virtualMachinesListAll
 
 -- | @GET \/subscriptions\/{subscriptionId}\/providers\/Microsoft.Compute\/virtualMachines@

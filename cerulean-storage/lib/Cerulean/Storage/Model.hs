@@ -68,8 +68,20 @@ import qualified Prelude as P
 -- * Parameter newtypes
 
 
+-- ** AccountName
+newtype AccountName = AccountName { unAccountName :: Text } deriving (P.Eq, P.Show)
+
 -- ** ApiVersion
 newtype ApiVersion = ApiVersion { unApiVersion :: Text } deriving (P.Eq, P.Show)
+
+-- ** Expand
+newtype Expand = Expand { unExpand :: E'Expand } deriving (P.Eq, P.Show)
+
+-- ** Expand2
+newtype Expand2 = Expand2 { unExpand2 :: E'Expand2 } deriving (P.Eq, P.Show)
+
+-- ** ResourceGroupName
+newtype ResourceGroupName = ResourceGroupName { unResourceGroupName :: Text } deriving (P.Eq, P.Show)
 
 -- ** SubscriptionId
 newtype SubscriptionId = SubscriptionId { unSubscriptionId :: Text } deriving (P.Eq, P.Show)
@@ -1691,6 +1703,76 @@ mkStorageAccountIpv6Endpoints =
   , storageAccountIpv6EndpointsInternetEndpoints = Nothing
   }
 
+-- ** StorageAccountKey
+-- | StorageAccountKey
+-- An access key for the storage account.
+data StorageAccountKey = StorageAccountKey
+  { storageAccountKeyKeyName :: !(Maybe Text) -- ^ /ReadOnly/ "keyName" - Name of the key.
+  , storageAccountKeyValue :: !(Maybe Text) -- ^ /ReadOnly/ "value" - Base 64-encoded value of the key.
+  , storageAccountKeyPermissions :: !(Maybe KeyPermission) -- ^ "permissions"
+  , storageAccountKeyCreationTime :: !(Maybe DateTime) -- ^ /ReadOnly/ "creationTime" - Creation time of the key, in round trip date format.
+  } deriving (P.Show, P.Eq, G.Generic)
+
+-- | FromJSON StorageAccountKey
+instance A.FromJSON StorageAccountKey where
+  parseJSON = A.withObject "StorageAccountKey" $ \o ->
+    StorageAccountKey
+      <$> (o .:? "keyName")
+      <*> (o .:? "value")
+      <*> (o .:? "permissions")
+      <*> (o .:? "creationTime")
+
+-- | ToJSON StorageAccountKey
+instance A.ToJSON StorageAccountKey where
+  toJSON StorageAccountKey {..} =
+   _omitNulls
+      [ "keyName" .= storageAccountKeyKeyName
+      , "value" .= storageAccountKeyValue
+      , "permissions" .= storageAccountKeyPermissions
+      , "creationTime" .= storageAccountKeyCreationTime
+      ]
+
+
+-- | Construct a value of type 'StorageAccountKey' (by applying it's required fields, if any)
+mkStorageAccountKey
+  :: StorageAccountKey
+mkStorageAccountKey =
+  StorageAccountKey
+  { storageAccountKeyKeyName = Nothing
+  , storageAccountKeyValue = Nothing
+  , storageAccountKeyPermissions = Nothing
+  , storageAccountKeyCreationTime = Nothing
+  }
+
+-- ** StorageAccountListKeysResult
+-- | StorageAccountListKeysResult
+-- The response from the ListKeys operation.
+data StorageAccountListKeysResult = StorageAccountListKeysResult
+  { storageAccountListKeysResultKeys :: !(Maybe [StorageAccountKey]) -- ^ /ReadOnly/ "keys" - Gets the list of storage account keys and their properties for the specified storage account.
+  } deriving (P.Show, P.Eq, G.Generic)
+
+-- | FromJSON StorageAccountListKeysResult
+instance A.FromJSON StorageAccountListKeysResult where
+  parseJSON = A.withObject "StorageAccountListKeysResult" $ \o ->
+    StorageAccountListKeysResult
+      <$> (o .:? "keys")
+
+-- | ToJSON StorageAccountListKeysResult
+instance A.ToJSON StorageAccountListKeysResult where
+  toJSON StorageAccountListKeysResult {..} =
+   _omitNulls
+      [ "keys" .= storageAccountListKeysResultKeys
+      ]
+
+
+-- | Construct a value of type 'StorageAccountListKeysResult' (by applying it's required fields, if any)
+mkStorageAccountListKeysResult
+  :: StorageAccountListKeysResult
+mkStorageAccountListKeysResult =
+  StorageAccountListKeysResult
+  { storageAccountListKeysResultKeys = Nothing
+  }
+
 -- ** StorageAccountListResult
 -- | StorageAccountListResult
 -- The response of a StorageAccount list operation.
@@ -2732,6 +2814,59 @@ toE'DefaultAction = \case
   s -> P.Left $ "toE'DefaultAction: enum parse failure: " P.++ P.show s
 
 
+-- ** E'Expand
+
+-- | Enum of 'Text'
+data E'Expand
+  = E'Expand'GeoReplicationStats -- ^ @"geoReplicationStats"@
+  | E'Expand'BlobRestoreStatus -- ^ @"blobRestoreStatus"@
+  deriving (P.Show, P.Eq, P.Ord, P.Bounded, P.Enum, G.Generic)
+
+instance A.ToJSON E'Expand where toJSON = A.toJSON . fromE'Expand
+instance A.FromJSON E'Expand where parseJSON o = P.either P.fail (pure . P.id) . toE'Expand =<< A.parseJSON o
+instance WH.ToHttpApiData E'Expand where toQueryParam = WH.toQueryParam . fromE'Expand
+instance WH.FromHttpApiData E'Expand where parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'Expand
+instance MimeRender MimeMultipartFormData E'Expand where mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'Expand' enum
+fromE'Expand :: E'Expand -> Text
+fromE'Expand = \case
+  E'Expand'GeoReplicationStats -> "geoReplicationStats"
+  E'Expand'BlobRestoreStatus -> "blobRestoreStatus"
+
+-- | parse 'E'Expand' enum
+toE'Expand :: Text -> P.Either String E'Expand
+toE'Expand = \case
+  "geoReplicationStats" -> P.Right E'Expand'GeoReplicationStats
+  "blobRestoreStatus" -> P.Right E'Expand'BlobRestoreStatus
+  s -> P.Left $ "toE'Expand: enum parse failure: " P.++ P.show s
+
+
+-- ** E'Expand2
+
+-- | Enum of 'Text'
+data E'Expand2
+  = E'Expand2'Kerb -- ^ @"kerb"@
+  deriving (P.Show, P.Eq, P.Ord, P.Bounded, P.Enum, G.Generic)
+
+instance A.ToJSON E'Expand2 where toJSON = A.toJSON . fromE'Expand2
+instance A.FromJSON E'Expand2 where parseJSON o = P.either P.fail (pure . P.id) . toE'Expand2 =<< A.parseJSON o
+instance WH.ToHttpApiData E'Expand2 where toQueryParam = WH.toQueryParam . fromE'Expand2
+instance WH.FromHttpApiData E'Expand2 where parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'Expand2
+instance MimeRender MimeMultipartFormData E'Expand2 where mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'Expand2' enum
+fromE'Expand2 :: E'Expand2 -> Text
+fromE'Expand2 = \case
+  E'Expand2'Kerb -> "kerb"
+
+-- | parse 'E'Expand2' enum
+toE'Expand2 :: Text -> P.Either String E'Expand2
+toE'Expand2 = \case
+  "kerb" -> P.Right E'Expand2'Kerb
+  s -> P.Left $ "toE'Expand2: enum parse failure: " P.++ P.show s
+
+
 -- ** E'ExpirationAction
 
 -- | Enum of 'Text' .
@@ -2881,6 +3016,35 @@ toIdentityType = \case
   "UserAssigned" -> P.Right IdentityType'UserAssigned
   "SystemAssigned,UserAssigned" -> P.Right IdentityType'SystemAssignedUserAssigned
   s -> P.Left $ "toIdentityType: enum parse failure: " P.++ P.show s
+
+
+-- ** KeyPermission
+
+-- | Enum of 'Text' .
+-- Permissions for the key -- read-only or full permissions.
+data KeyPermission
+  = KeyPermission'Read -- ^ @"Read"@
+  | KeyPermission'Full -- ^ @"Full"@
+  deriving (P.Show, P.Eq, P.Ord, P.Bounded, P.Enum, G.Generic)
+
+instance A.ToJSON KeyPermission where toJSON = A.toJSON . fromKeyPermission
+instance A.FromJSON KeyPermission where parseJSON o = P.either P.fail (pure . P.id) . toKeyPermission =<< A.parseJSON o
+instance WH.ToHttpApiData KeyPermission where toQueryParam = WH.toQueryParam . fromKeyPermission
+instance WH.FromHttpApiData KeyPermission where parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toKeyPermission
+instance MimeRender MimeMultipartFormData KeyPermission where mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'KeyPermission' enum
+fromKeyPermission :: KeyPermission -> Text
+fromKeyPermission = \case
+  KeyPermission'Read -> "Read"
+  KeyPermission'Full -> "Full"
+
+-- | parse 'KeyPermission' enum
+toKeyPermission :: Text -> P.Either String KeyPermission
+toKeyPermission = \case
+  "Read" -> P.Right KeyPermission'Read
+  "Full" -> P.Right KeyPermission'Full
+  s -> P.Left $ "toKeyPermission: enum parse failure: " P.++ P.show s
 
 
 -- ** KeyType
