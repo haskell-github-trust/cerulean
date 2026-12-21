@@ -10,6 +10,37 @@ permissions:
   contents: read
 
 jobs:
+  lint:
+    name: Format and lint
+    runs-on: ubuntu-latest
+    env:
+      FOURMOLU_VERSION: 0.21.1.0
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.fourmolu
+          key: fourmolu-${{ env.FOURMOLU_VERSION }}-linux-x86_64
+
+      # run-fourmolu@v11 fetches a bare binary; 0.21.1.0 only ships zips
+      - name: Fetch fourmolu
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL -o /tmp/fourmolu.zip "https://github.com/fourmolu/fourmolu/releases/download/v$FOURMOLU_VERSION/fourmolu-$FOURMOLU_VERSION-linux-x86_64.zip"
+          unzip -j -o /tmp/fourmolu.zip -d ~/.fourmolu
+
+      - name: Check format
+        run: ~/.fourmolu/fourmolu --check-idempotence --mode check cerulean-*/
+
+      - uses: haskell-actions/hlint-setup@v2
+
+      - uses: haskell-actions/hlint-run@v2
+        with:
+          path: .
+          fail-on: warning
+
   generate:
     name: Generate matrix
     runs-on: ubuntu-latest
