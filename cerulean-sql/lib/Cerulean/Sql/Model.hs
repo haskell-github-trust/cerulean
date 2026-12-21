@@ -109,6 +109,92 @@ newtype SubscriptionId = SubscriptionId {unSubscriptionId :: Text}
 
 -- * Models
 
+-- ** CheckNameAvailabilityRequest
+
+-- | CheckNameAvailabilityRequest
+-- A request to check whether the specified name for a resource is available.
+data CheckNameAvailabilityRequest = CheckNameAvailabilityRequest
+  { checkNameAvailabilityRequestName :: !(Text)
+  -- ^ /Required/ "name"
+  , checkNameAvailabilityRequestType :: !(CheckNameAvailabilityResourceType)
+  -- ^ /Required/ "type"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CheckNameAvailabilityRequest
+instance A.FromJSON CheckNameAvailabilityRequest where
+  parseJSON = A.withObject "CheckNameAvailabilityRequest" $ \o ->
+    CheckNameAvailabilityRequest
+      <$> (o .: "name")
+      <*> (o .: "type")
+
+-- | ToJSON CheckNameAvailabilityRequest
+instance A.ToJSON CheckNameAvailabilityRequest where
+  toJSON CheckNameAvailabilityRequest{..} =
+    _omitNulls
+      [ "name" .= checkNameAvailabilityRequestName
+      , "type" .= checkNameAvailabilityRequestType
+      ]
+
+-- | Construct a value of type 'CheckNameAvailabilityRequest' (by applying it's required fields, if any)
+mkCheckNameAvailabilityRequest
+  :: Text
+  -- ^ 'checkNameAvailabilityRequestName'
+  -> CheckNameAvailabilityResourceType
+  -- ^ 'checkNameAvailabilityRequestType'
+  -> CheckNameAvailabilityRequest
+mkCheckNameAvailabilityRequest checkNameAvailabilityRequestName checkNameAvailabilityRequestType =
+  CheckNameAvailabilityRequest
+    { checkNameAvailabilityRequestName
+    , checkNameAvailabilityRequestType
+    }
+
+-- ** CheckNameAvailabilityResponse
+
+-- | CheckNameAvailabilityResponse
+-- The result of a name availability check.
+data CheckNameAvailabilityResponse = CheckNameAvailabilityResponse
+  { checkNameAvailabilityResponseName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name whose availability was checked.
+  , checkNameAvailabilityResponseAvailable :: !(Maybe Bool)
+  -- ^ /ReadOnly/ "available" - True if the name is available, otherwise false.
+  , checkNameAvailabilityResponseReason :: !(Maybe CheckNameAvailabilityReason)
+  -- ^ "reason"
+  , checkNameAvailabilityResponseMessage :: !(Maybe Text)
+  -- ^ /ReadOnly/ "message" - A message explaining why the name is unavailable. Will be undefined if the name is available.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CheckNameAvailabilityResponse
+instance A.FromJSON CheckNameAvailabilityResponse where
+  parseJSON = A.withObject "CheckNameAvailabilityResponse" $ \o ->
+    CheckNameAvailabilityResponse
+      <$> (o .:? "name")
+      <*> (o .:? "available")
+      <*> (o .:? "reason")
+      <*> (o .:? "message")
+
+-- | ToJSON CheckNameAvailabilityResponse
+instance A.ToJSON CheckNameAvailabilityResponse where
+  toJSON CheckNameAvailabilityResponse{..} =
+    _omitNulls
+      [ "name" .= checkNameAvailabilityResponseName
+      , "available" .= checkNameAvailabilityResponseAvailable
+      , "reason" .= checkNameAvailabilityResponseReason
+      , "message" .= checkNameAvailabilityResponseMessage
+      ]
+
+-- | Construct a value of type 'CheckNameAvailabilityResponse' (by applying it's required fields, if any)
+mkCheckNameAvailabilityResponse
+  :: CheckNameAvailabilityResponse
+mkCheckNameAvailabilityResponse =
+  CheckNameAvailabilityResponse
+    { checkNameAvailabilityResponseName = Nothing
+    , checkNameAvailabilityResponseAvailable = Nothing
+    , checkNameAvailabilityResponseReason = Nothing
+    , checkNameAvailabilityResponseMessage = Nothing
+    }
+
 -- ** ErrorAdditionalInfo
 
 -- | ErrorAdditionalInfo
@@ -229,6 +315,259 @@ mkErrorResponse =
     { errorResponseError = Nothing
     }
 
+-- ** ImportExportOperationResult
+
+-- | ImportExportOperationResult
+data ImportExportOperationResult = ImportExportOperationResult
+  { importExportOperationResultId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , importExportOperationResultName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , importExportOperationResultType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , importExportOperationResultSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , importExportOperationResultProperties :: !(Maybe ImportExportOperationResultProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ImportExportOperationResult
+instance A.FromJSON ImportExportOperationResult where
+  parseJSON = A.withObject "ImportExportOperationResult" $ \o ->
+    ImportExportOperationResult
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "properties")
+
+-- | ToJSON ImportExportOperationResult
+instance A.ToJSON ImportExportOperationResult where
+  toJSON ImportExportOperationResult{..} =
+    _omitNulls
+      [ "id" .= importExportOperationResultId
+      , "name" .= importExportOperationResultName
+      , "type" .= importExportOperationResultType
+      , "systemData" .= importExportOperationResultSystemData
+      , "properties" .= importExportOperationResultProperties
+      ]
+
+-- | Construct a value of type 'ImportExportOperationResult' (by applying it's required fields, if any)
+mkImportExportOperationResult
+  :: ImportExportOperationResult
+mkImportExportOperationResult =
+  ImportExportOperationResult
+    { importExportOperationResultId = Nothing
+    , importExportOperationResultName = Nothing
+    , importExportOperationResultType = Nothing
+    , importExportOperationResultSystemData = Nothing
+    , importExportOperationResultProperties = Nothing
+    }
+
+-- ** ImportExportOperationResultProperties
+
+-- | ImportExportOperationResultProperties
+-- Contains the operation result properties for import/export operation.
+data ImportExportOperationResultProperties = ImportExportOperationResultProperties
+  { importExportOperationResultPropertiesRequestId :: !(Maybe Text)
+  -- ^ "requestId" - Universally Unique Identifier
+  , importExportOperationResultPropertiesRequestType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "requestType" - Request type.
+  , importExportOperationResultPropertiesQueuedTime :: !(Maybe Text)
+  -- ^ /ReadOnly/ "queuedTime" - Queued time.
+  , importExportOperationResultPropertiesLastModifiedTime :: !(Maybe Text)
+  -- ^ /ReadOnly/ "lastModifiedTime" - Last modified time.
+  , importExportOperationResultPropertiesBlobUri :: !(Maybe Text)
+  -- ^ /ReadOnly/ "blobUri" - Blob Uri.
+  , importExportOperationResultPropertiesServerName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "serverName" - Server name.
+  , importExportOperationResultPropertiesDatabaseName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "databaseName" - Database name.
+  , importExportOperationResultPropertiesStatus :: !(Maybe Text)
+  -- ^ /ReadOnly/ "status" - Operation status.
+  , importExportOperationResultPropertiesErrorMessage :: !(Maybe Text)
+  -- ^ /ReadOnly/ "errorMessage" - Error message.
+  , importExportOperationResultPropertiesPrivateEndpointConnections
+      :: !(Maybe [PrivateEndpointConnectionRequestStatus])
+  -- ^ /ReadOnly/ "privateEndpointConnections" - Gets the status of private endpoints associated with this request.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ImportExportOperationResultProperties
+instance A.FromJSON ImportExportOperationResultProperties where
+  parseJSON = A.withObject "ImportExportOperationResultProperties" $ \o ->
+    ImportExportOperationResultProperties
+      <$> (o .:? "requestId")
+      <*> (o .:? "requestType")
+      <*> (o .:? "queuedTime")
+      <*> (o .:? "lastModifiedTime")
+      <*> (o .:? "blobUri")
+      <*> (o .:? "serverName")
+      <*> (o .:? "databaseName")
+      <*> (o .:? "status")
+      <*> (o .:? "errorMessage")
+      <*> (o .:? "privateEndpointConnections")
+
+-- | ToJSON ImportExportOperationResultProperties
+instance A.ToJSON ImportExportOperationResultProperties where
+  toJSON ImportExportOperationResultProperties{..} =
+    _omitNulls
+      [ "requestId" .= importExportOperationResultPropertiesRequestId
+      , "requestType" .= importExportOperationResultPropertiesRequestType
+      , "queuedTime" .= importExportOperationResultPropertiesQueuedTime
+      , "lastModifiedTime" .= importExportOperationResultPropertiesLastModifiedTime
+      , "blobUri" .= importExportOperationResultPropertiesBlobUri
+      , "serverName" .= importExportOperationResultPropertiesServerName
+      , "databaseName" .= importExportOperationResultPropertiesDatabaseName
+      , "status" .= importExportOperationResultPropertiesStatus
+      , "errorMessage" .= importExportOperationResultPropertiesErrorMessage
+      , "privateEndpointConnections"
+          .= importExportOperationResultPropertiesPrivateEndpointConnections
+      ]
+
+-- | Construct a value of type 'ImportExportOperationResultProperties' (by applying it's required fields, if any)
+mkImportExportOperationResultProperties
+  :: ImportExportOperationResultProperties
+mkImportExportOperationResultProperties =
+  ImportExportOperationResultProperties
+    { importExportOperationResultPropertiesRequestId = Nothing
+    , importExportOperationResultPropertiesRequestType = Nothing
+    , importExportOperationResultPropertiesQueuedTime = Nothing
+    , importExportOperationResultPropertiesLastModifiedTime = Nothing
+    , importExportOperationResultPropertiesBlobUri = Nothing
+    , importExportOperationResultPropertiesServerName = Nothing
+    , importExportOperationResultPropertiesDatabaseName = Nothing
+    , importExportOperationResultPropertiesStatus = Nothing
+    , importExportOperationResultPropertiesErrorMessage = Nothing
+    , importExportOperationResultPropertiesPrivateEndpointConnections = Nothing
+    }
+
+-- ** ImportNewDatabaseDefinition
+
+-- | ImportNewDatabaseDefinition
+-- Contains the information necessary to perform import operation for new database.
+data ImportNewDatabaseDefinition = ImportNewDatabaseDefinition
+  { importNewDatabaseDefinitionDatabaseName :: !(Maybe Text)
+  -- ^ "databaseName" - Name of the import database.
+  , importNewDatabaseDefinitionEdition :: !(Maybe Text)
+  -- ^ "edition" - Edition of the import database.
+  , importNewDatabaseDefinitionServiceObjectiveName :: !(Maybe Text)
+  -- ^ "serviceObjectiveName" - Service level objective name of the import database.
+  , importNewDatabaseDefinitionMaxSizeBytes :: !(Maybe Text)
+  -- ^ "maxSizeBytes" - Max size in bytes for the import database.
+  , importNewDatabaseDefinitionStorageKeyType :: !(StorageKeyType)
+  -- ^ /Required/ "storageKeyType"
+  , importNewDatabaseDefinitionStorageKey :: !(Text)
+  -- ^ /Required/ "storageKey" - Storage key for the storage account. If StorageKeyType is ManagedIdentity, this field should specify the Managed Identity&#39;s resource ID.
+  , importNewDatabaseDefinitionStorageUri :: !(Text)
+  -- ^ /Required/ "storageUri" - Storage Uri.
+  , importNewDatabaseDefinitionAdministratorLogin :: !(Text)
+  -- ^ /Required/ "administratorLogin" - Administrator login name. If AuthenticationType is ManagedIdentity, this field should specify the Managed Identity&#39;s resource ID.
+  , importNewDatabaseDefinitionAdministratorLoginPassword :: !(Maybe Text)
+  -- ^ "administratorLoginPassword" - Administrator login password. If AuthenticationType is ManagedIdentity, this field should not be specified.
+  , importNewDatabaseDefinitionAuthenticationType :: !(Maybe Text)
+  -- ^ "authenticationType" - Type of credentials provided for access to the target SQL server: SQL, ADPassword or ManagedIdentity.
+  , importNewDatabaseDefinitionNetworkIsolation :: !(Maybe NetworkIsolationSettings)
+  -- ^ "networkIsolation"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ImportNewDatabaseDefinition
+instance A.FromJSON ImportNewDatabaseDefinition where
+  parseJSON = A.withObject "ImportNewDatabaseDefinition" $ \o ->
+    ImportNewDatabaseDefinition
+      <$> (o .:? "databaseName")
+      <*> (o .:? "edition")
+      <*> (o .:? "serviceObjectiveName")
+      <*> (o .:? "maxSizeBytes")
+      <*> (o .: "storageKeyType")
+      <*> (o .: "storageKey")
+      <*> (o .: "storageUri")
+      <*> (o .: "administratorLogin")
+      <*> (o .:? "administratorLoginPassword")
+      <*> (o .:? "authenticationType")
+      <*> (o .:? "networkIsolation")
+
+-- | ToJSON ImportNewDatabaseDefinition
+instance A.ToJSON ImportNewDatabaseDefinition where
+  toJSON ImportNewDatabaseDefinition{..} =
+    _omitNulls
+      [ "databaseName" .= importNewDatabaseDefinitionDatabaseName
+      , "edition" .= importNewDatabaseDefinitionEdition
+      , "serviceObjectiveName" .= importNewDatabaseDefinitionServiceObjectiveName
+      , "maxSizeBytes" .= importNewDatabaseDefinitionMaxSizeBytes
+      , "storageKeyType" .= importNewDatabaseDefinitionStorageKeyType
+      , "storageKey" .= importNewDatabaseDefinitionStorageKey
+      , "storageUri" .= importNewDatabaseDefinitionStorageUri
+      , "administratorLogin" .= importNewDatabaseDefinitionAdministratorLogin
+      , "administratorLoginPassword" .= importNewDatabaseDefinitionAdministratorLoginPassword
+      , "authenticationType" .= importNewDatabaseDefinitionAuthenticationType
+      , "networkIsolation" .= importNewDatabaseDefinitionNetworkIsolation
+      ]
+
+-- | Construct a value of type 'ImportNewDatabaseDefinition' (by applying it's required fields, if any)
+mkImportNewDatabaseDefinition
+  :: StorageKeyType
+  -- ^ 'importNewDatabaseDefinitionStorageKeyType'
+  -> Text
+  -- ^ 'importNewDatabaseDefinitionStorageKey': Storage key for the storage account. If StorageKeyType is ManagedIdentity, this field should specify the Managed Identity's resource ID.
+  -> Text
+  -- ^ 'importNewDatabaseDefinitionStorageUri': Storage Uri.
+  -> Text
+  -- ^ 'importNewDatabaseDefinitionAdministratorLogin': Administrator login name. If AuthenticationType is ManagedIdentity, this field should specify the Managed Identity's resource ID.
+  -> ImportNewDatabaseDefinition
+mkImportNewDatabaseDefinition importNewDatabaseDefinitionStorageKeyType importNewDatabaseDefinitionStorageKey importNewDatabaseDefinitionStorageUri importNewDatabaseDefinitionAdministratorLogin =
+  ImportNewDatabaseDefinition
+    { importNewDatabaseDefinitionDatabaseName = Nothing
+    , importNewDatabaseDefinitionEdition = Nothing
+    , importNewDatabaseDefinitionServiceObjectiveName = Nothing
+    , importNewDatabaseDefinitionMaxSizeBytes = Nothing
+    , importNewDatabaseDefinitionStorageKeyType
+    , importNewDatabaseDefinitionStorageKey
+    , importNewDatabaseDefinitionStorageUri
+    , importNewDatabaseDefinitionAdministratorLogin
+    , importNewDatabaseDefinitionAdministratorLoginPassword = Nothing
+    , importNewDatabaseDefinitionAuthenticationType = Nothing
+    , importNewDatabaseDefinitionNetworkIsolation = Nothing
+    }
+
+-- ** NetworkIsolationSettings
+
+-- | NetworkIsolationSettings
+-- Contains the ARM resources for which to create private endpoint connection.
+data NetworkIsolationSettings = NetworkIsolationSettings
+  { networkIsolationSettingsStorageAccountResourceId :: !(Maybe Text)
+  -- ^ "storageAccountResourceId" - The resource id for the storage account used to store BACPAC file. If set, private endpoint connection will be created for the storage account. Must match storage account used for StorageUri parameter.
+  , networkIsolationSettingsSqlServerResourceId :: !(Maybe Text)
+  -- ^ "sqlServerResourceId" - The resource id for the SQL server which is the target of this request. If set, private endpoint connection will be created for the SQL server. Must match server which is target of the operation.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkIsolationSettings
+instance A.FromJSON NetworkIsolationSettings where
+  parseJSON = A.withObject "NetworkIsolationSettings" $ \o ->
+    NetworkIsolationSettings
+      <$> (o .:? "storageAccountResourceId")
+      <*> (o .:? "sqlServerResourceId")
+
+-- | ToJSON NetworkIsolationSettings
+instance A.ToJSON NetworkIsolationSettings where
+  toJSON NetworkIsolationSettings{..} =
+    _omitNulls
+      [ "storageAccountResourceId" .= networkIsolationSettingsStorageAccountResourceId
+      , "sqlServerResourceId" .= networkIsolationSettingsSqlServerResourceId
+      ]
+
+-- | Construct a value of type 'NetworkIsolationSettings' (by applying it's required fields, if any)
+mkNetworkIsolationSettings
+  :: NetworkIsolationSettings
+mkNetworkIsolationSettings =
+  NetworkIsolationSettings
+    { networkIsolationSettingsStorageAccountResourceId = Nothing
+    , networkIsolationSettingsSqlServerResourceId = Nothing
+    }
+
 -- ** PrivateEndpointConnectionProperties
 
 -- | PrivateEndpointConnectionProperties
@@ -276,6 +615,48 @@ mkPrivateEndpointConnectionProperties =
     , privateEndpointConnectionPropertiesGroupIds = Nothing
     , privateEndpointConnectionPropertiesPrivateLinkServiceConnectionState = Nothing
     , privateEndpointConnectionPropertiesProvisioningState = Nothing
+    }
+
+-- ** PrivateEndpointConnectionRequestStatus
+
+-- | PrivateEndpointConnectionRequestStatus
+-- Contains the private endpoint connection requests status.
+data PrivateEndpointConnectionRequestStatus = PrivateEndpointConnectionRequestStatus
+  { privateEndpointConnectionRequestStatusPrivateLinkServiceId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "privateLinkServiceId" - Resource id for which the private endpoint is created.
+  , privateEndpointConnectionRequestStatusPrivateEndpointConnectionName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "privateEndpointConnectionName" - The connection name for the private endpoint.
+  , privateEndpointConnectionRequestStatusStatus :: !(Maybe Text)
+  -- ^ /ReadOnly/ "status" - Status of this private endpoint connection.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateEndpointConnectionRequestStatus
+instance A.FromJSON PrivateEndpointConnectionRequestStatus where
+  parseJSON = A.withObject "PrivateEndpointConnectionRequestStatus" $ \o ->
+    PrivateEndpointConnectionRequestStatus
+      <$> (o .:? "privateLinkServiceId")
+      <*> (o .:? "privateEndpointConnectionName")
+      <*> (o .:? "status")
+
+-- | ToJSON PrivateEndpointConnectionRequestStatus
+instance A.ToJSON PrivateEndpointConnectionRequestStatus where
+  toJSON PrivateEndpointConnectionRequestStatus{..} =
+    _omitNulls
+      [ "privateLinkServiceId" .= privateEndpointConnectionRequestStatusPrivateLinkServiceId
+      , "privateEndpointConnectionName"
+          .= privateEndpointConnectionRequestStatusPrivateEndpointConnectionName
+      , "status" .= privateEndpointConnectionRequestStatusStatus
+      ]
+
+-- | Construct a value of type 'PrivateEndpointConnectionRequestStatus' (by applying it's required fields, if any)
+mkPrivateEndpointConnectionRequestStatus
+  :: PrivateEndpointConnectionRequestStatus
+mkPrivateEndpointConnectionRequestStatus =
+  PrivateEndpointConnectionRequestStatus
+    { privateEndpointConnectionRequestStatusPrivateLinkServiceId = Nothing
+    , privateEndpointConnectionRequestStatusPrivateEndpointConnectionName = Nothing
+    , privateEndpointConnectionRequestStatusStatus = Nothing
     }
 
 -- ** PrivateEndpointProperty
@@ -352,6 +733,161 @@ mkPrivateLinkServiceConnectionStateProperty privateLinkServiceConnectionStatePro
     { privateLinkServiceConnectionStatePropertyStatus
     , privateLinkServiceConnectionStatePropertyDescription
     , privateLinkServiceConnectionStatePropertyActionsRequired = Nothing
+    }
+
+-- ** ProxyResource
+
+-- | ProxyResource
+-- Proxy Resource
+--
+-- The resource model definition for a Azure Resource Manager proxy resource. It will not have tags and a location
+data ProxyResource = ProxyResource
+  { proxyResourceId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , proxyResourceName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , proxyResourceType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , proxyResourceSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ProxyResource
+instance A.FromJSON ProxyResource where
+  parseJSON = A.withObject "ProxyResource" $ \o ->
+    ProxyResource
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+
+-- | ToJSON ProxyResource
+instance A.ToJSON ProxyResource where
+  toJSON ProxyResource{..} =
+    _omitNulls
+      [ "id" .= proxyResourceId
+      , "name" .= proxyResourceName
+      , "type" .= proxyResourceType
+      , "systemData" .= proxyResourceSystemData
+      ]
+
+-- | Construct a value of type 'ProxyResource' (by applying it's required fields, if any)
+mkProxyResource
+  :: ProxyResource
+mkProxyResource =
+  ProxyResource
+    { proxyResourceId = Nothing
+    , proxyResourceName = Nothing
+    , proxyResourceType = Nothing
+    , proxyResourceSystemData = Nothing
+    }
+
+-- ** RefreshExternalGovernanceStatusOperationResult
+
+-- | RefreshExternalGovernanceStatusOperationResult
+data RefreshExternalGovernanceStatusOperationResult = RefreshExternalGovernanceStatusOperationResult
+  { refreshExternalGovernanceStatusOperationResultId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , refreshExternalGovernanceStatusOperationResultName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , refreshExternalGovernanceStatusOperationResultType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , refreshExternalGovernanceStatusOperationResultSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , refreshExternalGovernanceStatusOperationResultProperties
+      :: !(Maybe RefreshExternalGovernanceStatusOperationResultProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RefreshExternalGovernanceStatusOperationResult
+instance A.FromJSON RefreshExternalGovernanceStatusOperationResult where
+  parseJSON = A.withObject "RefreshExternalGovernanceStatusOperationResult" $ \o ->
+    RefreshExternalGovernanceStatusOperationResult
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "properties")
+
+-- | ToJSON RefreshExternalGovernanceStatusOperationResult
+instance A.ToJSON RefreshExternalGovernanceStatusOperationResult where
+  toJSON RefreshExternalGovernanceStatusOperationResult{..} =
+    _omitNulls
+      [ "id" .= refreshExternalGovernanceStatusOperationResultId
+      , "name" .= refreshExternalGovernanceStatusOperationResultName
+      , "type" .= refreshExternalGovernanceStatusOperationResultType
+      , "systemData" .= refreshExternalGovernanceStatusOperationResultSystemData
+      , "properties" .= refreshExternalGovernanceStatusOperationResultProperties
+      ]
+
+-- | Construct a value of type 'RefreshExternalGovernanceStatusOperationResult' (by applying it's required fields, if any)
+mkRefreshExternalGovernanceStatusOperationResult
+  :: RefreshExternalGovernanceStatusOperationResult
+mkRefreshExternalGovernanceStatusOperationResult =
+  RefreshExternalGovernanceStatusOperationResult
+    { refreshExternalGovernanceStatusOperationResultId = Nothing
+    , refreshExternalGovernanceStatusOperationResultName = Nothing
+    , refreshExternalGovernanceStatusOperationResultType = Nothing
+    , refreshExternalGovernanceStatusOperationResultSystemData = Nothing
+    , refreshExternalGovernanceStatusOperationResultProperties = Nothing
+    }
+
+-- ** RefreshExternalGovernanceStatusOperationResultProperties
+
+-- | RefreshExternalGovernanceStatusOperationResultProperties
+-- Contains the operation result properties for refresh external governance status operation.
+data RefreshExternalGovernanceStatusOperationResultProperties = RefreshExternalGovernanceStatusOperationResultProperties
+  { refreshExternalGovernanceStatusOperationResultPropertiesRequestId :: !(Maybe Text)
+  -- ^ "requestId" - Universally Unique Identifier
+  , refreshExternalGovernanceStatusOperationResultPropertiesRequestType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "requestType" - Request type.
+  , refreshExternalGovernanceStatusOperationResultPropertiesQueuedTime :: !(Maybe Text)
+  -- ^ /ReadOnly/ "queuedTime" - Queued time.
+  , refreshExternalGovernanceStatusOperationResultPropertiesServerName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "serverName" - Server name.
+  , refreshExternalGovernanceStatusOperationResultPropertiesStatus :: !(Maybe Text)
+  -- ^ /ReadOnly/ "status" - Operation status.
+  , refreshExternalGovernanceStatusOperationResultPropertiesErrorMessage :: !(Maybe Text)
+  -- ^ /ReadOnly/ "errorMessage" - Error message.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RefreshExternalGovernanceStatusOperationResultProperties
+instance A.FromJSON RefreshExternalGovernanceStatusOperationResultProperties where
+  parseJSON = A.withObject "RefreshExternalGovernanceStatusOperationResultProperties" $ \o ->
+    RefreshExternalGovernanceStatusOperationResultProperties
+      <$> (o .:? "requestId")
+      <*> (o .:? "requestType")
+      <*> (o .:? "queuedTime")
+      <*> (o .:? "serverName")
+      <*> (o .:? "status")
+      <*> (o .:? "errorMessage")
+
+-- | ToJSON RefreshExternalGovernanceStatusOperationResultProperties
+instance A.ToJSON RefreshExternalGovernanceStatusOperationResultProperties where
+  toJSON RefreshExternalGovernanceStatusOperationResultProperties{..} =
+    _omitNulls
+      [ "requestId" .= refreshExternalGovernanceStatusOperationResultPropertiesRequestId
+      , "requestType" .= refreshExternalGovernanceStatusOperationResultPropertiesRequestType
+      , "queuedTime" .= refreshExternalGovernanceStatusOperationResultPropertiesQueuedTime
+      , "serverName" .= refreshExternalGovernanceStatusOperationResultPropertiesServerName
+      , "status" .= refreshExternalGovernanceStatusOperationResultPropertiesStatus
+      , "errorMessage" .= refreshExternalGovernanceStatusOperationResultPropertiesErrorMessage
+      ]
+
+-- | Construct a value of type 'RefreshExternalGovernanceStatusOperationResultProperties' (by applying it's required fields, if any)
+mkRefreshExternalGovernanceStatusOperationResultProperties
+  :: RefreshExternalGovernanceStatusOperationResultProperties
+mkRefreshExternalGovernanceStatusOperationResultProperties =
+  RefreshExternalGovernanceStatusOperationResultProperties
+    { refreshExternalGovernanceStatusOperationResultPropertiesRequestId = Nothing
+    , refreshExternalGovernanceStatusOperationResultPropertiesRequestType = Nothing
+    , refreshExternalGovernanceStatusOperationResultPropertiesQueuedTime = Nothing
+    , refreshExternalGovernanceStatusOperationResultPropertiesServerName = Nothing
+    , refreshExternalGovernanceStatusOperationResultPropertiesStatus = Nothing
+    , refreshExternalGovernanceStatusOperationResultPropertiesErrorMessage = Nothing
     }
 
 -- ** Resource
@@ -992,6 +1528,80 @@ toAdministratorType = \case
   "ActiveDirectory" -> P.Right AdministratorType'ActiveDirectory
   s -> P.Left $ "toAdministratorType: enum parse failure: " P.++ P.show s
 
+-- ** CheckNameAvailabilityReason
+
+-- | Enum of 'Text' .
+-- The reason code explaining why the name is unavailable. Will be undefined if the name is available.
+data CheckNameAvailabilityReason
+  = -- | @"Invalid"@
+    CheckNameAvailabilityReason'Invalid
+  | -- | @"AlreadyExists"@
+    CheckNameAvailabilityReason'AlreadyExists
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON CheckNameAvailabilityReason where
+  toJSON = A.toJSON . fromCheckNameAvailabilityReason
+
+instance A.FromJSON CheckNameAvailabilityReason where
+  parseJSON o = P.either P.fail (pure . P.id) . toCheckNameAvailabilityReason =<< A.parseJSON o
+
+instance WH.ToHttpApiData CheckNameAvailabilityReason where
+  toQueryParam = WH.toQueryParam . fromCheckNameAvailabilityReason
+
+instance WH.FromHttpApiData CheckNameAvailabilityReason where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toCheckNameAvailabilityReason
+
+instance MimeRender MimeMultipartFormData CheckNameAvailabilityReason where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'CheckNameAvailabilityReason' enum
+fromCheckNameAvailabilityReason :: CheckNameAvailabilityReason -> Text
+fromCheckNameAvailabilityReason = \case
+  CheckNameAvailabilityReason'Invalid -> "Invalid"
+  CheckNameAvailabilityReason'AlreadyExists -> "AlreadyExists"
+
+-- | parse 'CheckNameAvailabilityReason' enum
+toCheckNameAvailabilityReason :: Text -> P.Either String CheckNameAvailabilityReason
+toCheckNameAvailabilityReason = \case
+  "Invalid" -> P.Right CheckNameAvailabilityReason'Invalid
+  "AlreadyExists" -> P.Right CheckNameAvailabilityReason'AlreadyExists
+  s -> P.Left $ "toCheckNameAvailabilityReason: enum parse failure: " P.++ P.show s
+
+-- ** CheckNameAvailabilityResourceType
+
+-- | Enum of 'Text'
+data CheckNameAvailabilityResourceType
+  = -- | @"Microsoft.Sql/servers"@
+    CheckNameAvailabilityResourceType'Microsoft_Sql_servers
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON CheckNameAvailabilityResourceType where
+  toJSON = A.toJSON . fromCheckNameAvailabilityResourceType
+
+instance A.FromJSON CheckNameAvailabilityResourceType where
+  parseJSON o = P.either P.fail (pure . P.id) . toCheckNameAvailabilityResourceType =<< A.parseJSON o
+
+instance WH.ToHttpApiData CheckNameAvailabilityResourceType where
+  toQueryParam = WH.toQueryParam . fromCheckNameAvailabilityResourceType
+
+instance WH.FromHttpApiData CheckNameAvailabilityResourceType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toCheckNameAvailabilityResourceType
+
+instance MimeRender MimeMultipartFormData CheckNameAvailabilityResourceType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'CheckNameAvailabilityResourceType' enum
+fromCheckNameAvailabilityResourceType :: CheckNameAvailabilityResourceType -> Text
+fromCheckNameAvailabilityResourceType = \case
+  CheckNameAvailabilityResourceType'Microsoft_Sql_servers -> "Microsoft.Sql/servers"
+
+-- | parse 'CheckNameAvailabilityResourceType' enum
+toCheckNameAvailabilityResourceType
+  :: Text -> P.Either String CheckNameAvailabilityResourceType
+toCheckNameAvailabilityResourceType = \case
+  "Microsoft.Sql/servers" -> P.Right CheckNameAvailabilityResourceType'Microsoft_Sql_servers
+  s -> P.Left $ "toCheckNameAvailabilityResourceType: enum parse failure: " P.++ P.show s
+
 -- ** E'CreatedByType
 
 -- | Enum of 'Text' .
@@ -1523,6 +2133,48 @@ toServerWorkspaceFeature = \case
   "Connected" -> P.Right ServerWorkspaceFeature'Connected
   "Disconnected" -> P.Right ServerWorkspaceFeature'Disconnected
   s -> P.Left $ "toServerWorkspaceFeature: enum parse failure: " P.++ P.show s
+
+-- ** StorageKeyType
+
+-- | Enum of 'Text' .
+-- Storage key type: StorageAccessKey, SharedAccessKey or ManagedIdentity.
+data StorageKeyType
+  = -- | @"SharedAccessKey"@
+    StorageKeyType'SharedAccessKey
+  | -- | @"StorageAccessKey"@
+    StorageKeyType'StorageAccessKey
+  | -- | @"ManagedIdentity"@
+    StorageKeyType'ManagedIdentity
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON StorageKeyType where toJSON = A.toJSON . fromStorageKeyType
+
+instance A.FromJSON StorageKeyType where
+  parseJSON o = P.either P.fail (pure . P.id) . toStorageKeyType =<< A.parseJSON o
+
+instance WH.ToHttpApiData StorageKeyType where
+  toQueryParam = WH.toQueryParam . fromStorageKeyType
+
+instance WH.FromHttpApiData StorageKeyType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toStorageKeyType
+
+instance MimeRender MimeMultipartFormData StorageKeyType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'StorageKeyType' enum
+fromStorageKeyType :: StorageKeyType -> Text
+fromStorageKeyType = \case
+  StorageKeyType'SharedAccessKey -> "SharedAccessKey"
+  StorageKeyType'StorageAccessKey -> "StorageAccessKey"
+  StorageKeyType'ManagedIdentity -> "ManagedIdentity"
+
+-- | parse 'StorageKeyType' enum
+toStorageKeyType :: Text -> P.Either String StorageKeyType
+toStorageKeyType = \case
+  "SharedAccessKey" -> P.Right StorageKeyType'SharedAccessKey
+  "StorageAccessKey" -> P.Right StorageKeyType'StorageAccessKey
+  "ManagedIdentity" -> P.Right StorageKeyType'ManagedIdentity
+  s -> P.Left $ "toStorageKeyType: enum parse failure: " P.++ P.show s
 
 -- * Auth Methods
 

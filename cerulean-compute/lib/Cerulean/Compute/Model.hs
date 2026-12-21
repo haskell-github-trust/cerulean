@@ -101,9 +101,18 @@ newtype Expand2 = Expand2 {unExpand2 :: E'Expand2} deriving (P.Eq, P.Show)
 
 newtype Filter = Filter {unFilter :: Text} deriving (P.Eq, P.Show)
 
+-- ** ForceDeallocate
+
+newtype ForceDeallocate = ForceDeallocate {unForceDeallocate :: Bool}
+  deriving (P.Eq, P.Show)
+
 -- ** ForceDeletion
 
 newtype ForceDeletion = ForceDeletion {unForceDeletion :: Bool} deriving (P.Eq, P.Show)
+
+-- ** Hibernate
+
+newtype Hibernate = Hibernate {unHibernate :: Bool} deriving (P.Eq, P.Show)
 
 -- ** IfMatch
 
@@ -113,10 +122,23 @@ newtype IfMatch = IfMatch {unIfMatch :: Text} deriving (P.Eq, P.Show)
 
 newtype IfNoneMatch = IfNoneMatch {unIfNoneMatch :: Text} deriving (P.Eq, P.Show)
 
+-- ** Location
+
+newtype Location = Location {unLocation :: Text} deriving (P.Eq, P.Show)
+
 -- ** ResourceGroupName
 
 newtype ResourceGroupName = ResourceGroupName {unResourceGroupName :: Text}
   deriving (P.Eq, P.Show)
+
+-- ** SasUriExpirationTimeInMinutes
+
+newtype SasUriExpirationTimeInMinutes = SasUriExpirationTimeInMinutes {unSasUriExpirationTimeInMinutes :: Int}
+  deriving (P.Eq, P.Show)
+
+-- ** SkipShutdown
+
+newtype SkipShutdown = SkipShutdown {unSkipShutdown :: Bool} deriving (P.Eq, P.Show)
 
 -- ** StatusOnly
 
@@ -434,6 +456,42 @@ mkApplicationProfile
 mkApplicationProfile =
   ApplicationProfile
     { applicationProfileGalleryApplications = Nothing
+    }
+
+-- ** AttachDetachDataDisksRequest
+
+-- | AttachDetachDataDisksRequest
+-- Specifies the input for attaching and detaching a list of managed data disks.
+data AttachDetachDataDisksRequest = AttachDetachDataDisksRequest
+  { attachDetachDataDisksRequestDataDisksToAttach :: !(Maybe [DataDisksToAttach])
+  -- ^ "dataDisksToAttach" - The list of managed data disks to be attached.
+  , attachDetachDataDisksRequestDataDisksToDetach :: !(Maybe [DataDisksToDetach])
+  -- ^ "dataDisksToDetach" - The list of managed data disks to be detached.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AttachDetachDataDisksRequest
+instance A.FromJSON AttachDetachDataDisksRequest where
+  parseJSON = A.withObject "AttachDetachDataDisksRequest" $ \o ->
+    AttachDetachDataDisksRequest
+      <$> (o .:? "dataDisksToAttach")
+      <*> (o .:? "dataDisksToDetach")
+
+-- | ToJSON AttachDetachDataDisksRequest
+instance A.ToJSON AttachDetachDataDisksRequest where
+  toJSON AttachDetachDataDisksRequest{..} =
+    _omitNulls
+      [ "dataDisksToAttach" .= attachDetachDataDisksRequestDataDisksToAttach
+      , "dataDisksToDetach" .= attachDetachDataDisksRequestDataDisksToDetach
+      ]
+
+-- | Construct a value of type 'AttachDetachDataDisksRequest' (by applying it's required fields, if any)
+mkAttachDetachDataDisksRequest
+  :: AttachDetachDataDisksRequest
+mkAttachDetachDataDisksRequest =
+  AttachDetachDataDisksRequest
+    { attachDetachDataDisksRequestDataDisksToAttach = Nothing
+    , attachDetachDataDisksRequestDataDisksToDetach = Nothing
     }
 
 -- ** AvailablePatchSummary
@@ -821,6 +879,102 @@ mkDataDisk dataDiskLun dataDiskCreateOption =
     , dataDiskDiskMBpsReadWrite = Nothing
     , dataDiskDetachOption = Nothing
     , dataDiskDeleteOption = Nothing
+    }
+
+-- ** DataDisksToAttach
+
+-- | DataDisksToAttach
+-- Describes the data disk to be attached.
+data DataDisksToAttach = DataDisksToAttach
+  { dataDisksToAttachDiskId :: !(Text)
+  -- ^ /Required/ "diskId" - ID of the managed data disk.
+  , dataDisksToAttachLun :: !(Maybe Int)
+  -- ^ "lun" - The logical unit number of the data disk. This value is used to identify data disks within the VM and therefore must be unique for each data disk attached to a VM. If not specified, lun would be auto assigned.
+  , dataDisksToAttachCaching :: !(Maybe CachingTypes)
+  -- ^ "caching"
+  , dataDisksToAttachDeleteOption :: !(Maybe DiskDeleteOptionTypes)
+  -- ^ "deleteOption"
+  , dataDisksToAttachDiskEncryptionSet :: !(Maybe DiskEncryptionSetParameters)
+  -- ^ "diskEncryptionSet"
+  , dataDisksToAttachWriteAcceleratorEnabled :: !(Maybe Bool)
+  -- ^ "writeAcceleratorEnabled" - Specifies whether writeAccelerator should be enabled or disabled on the disk.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DataDisksToAttach
+instance A.FromJSON DataDisksToAttach where
+  parseJSON = A.withObject "DataDisksToAttach" $ \o ->
+    DataDisksToAttach
+      <$> (o .: "diskId")
+      <*> (o .:? "lun")
+      <*> (o .:? "caching")
+      <*> (o .:? "deleteOption")
+      <*> (o .:? "diskEncryptionSet")
+      <*> (o .:? "writeAcceleratorEnabled")
+
+-- | ToJSON DataDisksToAttach
+instance A.ToJSON DataDisksToAttach where
+  toJSON DataDisksToAttach{..} =
+    _omitNulls
+      [ "diskId" .= dataDisksToAttachDiskId
+      , "lun" .= dataDisksToAttachLun
+      , "caching" .= dataDisksToAttachCaching
+      , "deleteOption" .= dataDisksToAttachDeleteOption
+      , "diskEncryptionSet" .= dataDisksToAttachDiskEncryptionSet
+      , "writeAcceleratorEnabled" .= dataDisksToAttachWriteAcceleratorEnabled
+      ]
+
+-- | Construct a value of type 'DataDisksToAttach' (by applying it's required fields, if any)
+mkDataDisksToAttach
+  :: Text
+  -- ^ 'dataDisksToAttachDiskId': ID of the managed data disk.
+  -> DataDisksToAttach
+mkDataDisksToAttach dataDisksToAttachDiskId =
+  DataDisksToAttach
+    { dataDisksToAttachDiskId
+    , dataDisksToAttachLun = Nothing
+    , dataDisksToAttachCaching = Nothing
+    , dataDisksToAttachDeleteOption = Nothing
+    , dataDisksToAttachDiskEncryptionSet = Nothing
+    , dataDisksToAttachWriteAcceleratorEnabled = Nothing
+    }
+
+-- ** DataDisksToDetach
+
+-- | DataDisksToDetach
+-- Describes the data disk to be detached.
+data DataDisksToDetach = DataDisksToDetach
+  { dataDisksToDetachDiskId :: !(Text)
+  -- ^ /Required/ "diskId" - ID of the managed data disk.
+  , dataDisksToDetachDetachOption :: !(Maybe DiskDetachOptionTypes)
+  -- ^ "detachOption"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DataDisksToDetach
+instance A.FromJSON DataDisksToDetach where
+  parseJSON = A.withObject "DataDisksToDetach" $ \o ->
+    DataDisksToDetach
+      <$> (o .: "diskId")
+      <*> (o .:? "detachOption")
+
+-- | ToJSON DataDisksToDetach
+instance A.ToJSON DataDisksToDetach where
+  toJSON DataDisksToDetach{..} =
+    _omitNulls
+      [ "diskId" .= dataDisksToDetachDiskId
+      , "detachOption" .= dataDisksToDetachDetachOption
+      ]
+
+-- | Construct a value of type 'DataDisksToDetach' (by applying it's required fields, if any)
+mkDataDisksToDetach
+  :: Text
+  -- ^ 'dataDisksToDetachDiskId': ID of the managed data disk.
+  -> DataDisksToDetach
+mkDataDisksToDetach dataDisksToDetachDiskId =
+  DataDisksToDetach
+    { dataDisksToDetachDiskId
+    , dataDisksToDetachDetachOption = Nothing
     }
 
 -- ** DiagnosticsProfile
@@ -1725,6 +1879,52 @@ mkLinuxConfiguration =
     , linuxConfigurationEnableVmAgentPlatformUpdates = Nothing
     }
 
+-- ** LinuxParameters
+
+-- | LinuxParameters
+-- Input for InstallPatches on a Linux VM, as directly received by the API
+data LinuxParameters = LinuxParameters
+  { linuxParametersClassificationsToInclude :: !(Maybe [VMGuestPatchClassificationLinux])
+  -- ^ "classificationsToInclude" - The update classifications to select when installing patches for Linux.
+  , linuxParametersPackageNameMasksToInclude :: !(Maybe [Text])
+  -- ^ "packageNameMasksToInclude" - packages to include in the patch operation. Format: packageName_packageVersion
+  , linuxParametersPackageNameMasksToExclude :: !(Maybe [Text])
+  -- ^ "packageNameMasksToExclude" - packages to exclude in the patch operation. Format: packageName_packageVersion
+  , linuxParametersMaintenanceRunId :: !(Maybe Text)
+  -- ^ "maintenanceRunId" - This is used as a maintenance run identifier for Auto VM Guest Patching in Linux.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON LinuxParameters
+instance A.FromJSON LinuxParameters where
+  parseJSON = A.withObject "LinuxParameters" $ \o ->
+    LinuxParameters
+      <$> (o .:? "classificationsToInclude")
+      <*> (o .:? "packageNameMasksToInclude")
+      <*> (o .:? "packageNameMasksToExclude")
+      <*> (o .:? "maintenanceRunId")
+
+-- | ToJSON LinuxParameters
+instance A.ToJSON LinuxParameters where
+  toJSON LinuxParameters{..} =
+    _omitNulls
+      [ "classificationsToInclude" .= linuxParametersClassificationsToInclude
+      , "packageNameMasksToInclude" .= linuxParametersPackageNameMasksToInclude
+      , "packageNameMasksToExclude" .= linuxParametersPackageNameMasksToExclude
+      , "maintenanceRunId" .= linuxParametersMaintenanceRunId
+      ]
+
+-- | Construct a value of type 'LinuxParameters' (by applying it's required fields, if any)
+mkLinuxParameters
+  :: LinuxParameters
+mkLinuxParameters =
+  LinuxParameters
+    { linuxParametersClassificationsToInclude = Nothing
+    , linuxParametersPackageNameMasksToInclude = Nothing
+    , linuxParametersPackageNameMasksToExclude = Nothing
+    , linuxParametersMaintenanceRunId = Nothing
+    }
+
 -- ** LinuxPatchSettings
 
 -- | LinuxPatchSettings
@@ -1999,6 +2199,47 @@ mkManagedDiskProperties =
     , managedDiskPropertiesDiskIopsReadOnly = Nothing
     , managedDiskPropertiesDiskMBpsReadOnly = Nothing
     , managedDiskPropertiesLogicalSectorSize = Nothing
+    }
+
+-- ** MigrateVMToVirtualMachineScaleSetInput
+
+-- | MigrateVMToVirtualMachineScaleSetInput
+-- The input of virtual machine migration from Availability Set to Flexible Virtual Machine Scale Set.
+data MigrateVMToVirtualMachineScaleSetInput = MigrateVMToVirtualMachineScaleSetInput
+  { migrateVMToVirtualMachineScaleSetInputTargetZone :: !(Maybe Text)
+  -- ^ "targetZone" - The target zone of VM migration to Flexible Virtual Machine Scale Set.
+  , migrateVMToVirtualMachineScaleSetInputTargetFaultDomain :: !(Maybe Int)
+  -- ^ "targetFaultDomain" - The target compute fault domain of VM migration to Flexible Virtual Machine Scale Set.
+  , migrateVMToVirtualMachineScaleSetInputTargetVmSize :: !(Maybe Text)
+  -- ^ "targetVMSize" - The target Virtual Machine size of VM migration to Flexible Virtual Machine Scale Set.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON MigrateVMToVirtualMachineScaleSetInput
+instance A.FromJSON MigrateVMToVirtualMachineScaleSetInput where
+  parseJSON = A.withObject "MigrateVMToVirtualMachineScaleSetInput" $ \o ->
+    MigrateVMToVirtualMachineScaleSetInput
+      <$> (o .:? "targetZone")
+      <*> (o .:? "targetFaultDomain")
+      <*> (o .:? "targetVMSize")
+
+-- | ToJSON MigrateVMToVirtualMachineScaleSetInput
+instance A.ToJSON MigrateVMToVirtualMachineScaleSetInput where
+  toJSON MigrateVMToVirtualMachineScaleSetInput{..} =
+    _omitNulls
+      [ "targetZone" .= migrateVMToVirtualMachineScaleSetInputTargetZone
+      , "targetFaultDomain" .= migrateVMToVirtualMachineScaleSetInputTargetFaultDomain
+      , "targetVMSize" .= migrateVMToVirtualMachineScaleSetInputTargetVmSize
+      ]
+
+-- | Construct a value of type 'MigrateVMToVirtualMachineScaleSetInput' (by applying it's required fields, if any)
+mkMigrateVMToVirtualMachineScaleSetInput
+  :: MigrateVMToVirtualMachineScaleSetInput
+mkMigrateVMToVirtualMachineScaleSetInput =
+  MigrateVMToVirtualMachineScaleSetInput
+    { migrateVMToVirtualMachineScaleSetInputTargetZone = Nothing
+    , migrateVMToVirtualMachineScaleSetInputTargetFaultDomain = Nothing
+    , migrateVMToVirtualMachineScaleSetInputTargetVmSize = Nothing
     }
 
 -- ** NetworkInterfaceReference
@@ -2318,6 +2559,98 @@ mkOSProfile =
     , oSProfileRequireGuestProvisionSignal = Nothing
     }
 
+-- ** OSProfileProvisioningData
+
+-- | OSProfileProvisioningData
+-- Additional parameters for Reimaging Non-Ephemeral Virtual Machine.
+data OSProfileProvisioningData = OSProfileProvisioningData
+  { oSProfileProvisioningDataAdminPassword :: !(Maybe Text)
+  -- ^ "adminPassword" - Specifies the password of the administrator account. &lt;br&gt;&lt;br&gt; **Minimum-length (Windows):** 8 characters &lt;br&gt;&lt;br&gt; **Minimum-length (Linux):** 6 characters &lt;br&gt;&lt;br&gt; **Max-length (Windows):** 123 characters &lt;br&gt;&lt;br&gt; **Max-length (Linux):** 72 characters &lt;br&gt;&lt;br&gt; **Complexity requirements:** 3 out of 4 conditions below need to be fulfilled &lt;br&gt; Has lower characters &lt;br&gt;Has upper characters &lt;br&gt; Has a digit &lt;br&gt; Has a special character (Regex match [\\W_]) &lt;br&gt;&lt;br&gt; **Disallowed values:** \&quot;abc@123\&quot;, \&quot;P@$$w0rd\&quot;, \&quot;P@ssw0rd\&quot;, \&quot;P@ssword123\&quot;, \&quot;Pa$$word\&quot;, \&quot;pass@word1\&quot;, \&quot;Password!\&quot;, \&quot;Password1\&quot;, \&quot;Password22\&quot;, \&quot;iloveyou!\&quot; &lt;br&gt;&lt;br&gt; For resetting the password, see [How to reset the Remote Desktop service or its login password in a Windows VM](https://docs.microsoft.com/troubleshoot/azure/virtual-machines/reset-rdp) &lt;br&gt;&lt;br&gt; For resetting root password, see [Manage users, SSH, and check or repair disks on Azure Linux VMs using the VMAccess Extension](https://docs.microsoft.com/troubleshoot/azure/virtual-machines/troubleshoot-ssh-connection)
+  , oSProfileProvisioningDataCustomData :: !(Maybe Text)
+  -- ^ "customData" - Specifies a base-64 encoded string of custom data. The base-64 encoded string is decoded to a binary array that is saved as a file on the Virtual Machine. The maximum length of the binary array is 65535 bytes. **Note: Do not pass any secrets or passwords in customData property.** This property cannot be updated after the VM is created. The property customData is passed to the VM to be saved as a file, for more information see [Custom Data on Azure VMs](https://azure.microsoft.com/blog/custom-data-and-cloud-init-on-windows-azure/). If using cloud-init for your Linux VM, see [Using cloud-init to customize a Linux VM during creation](https://docs.microsoft.com/azure/virtual-machines/linux/using-cloud-init).
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON OSProfileProvisioningData
+instance A.FromJSON OSProfileProvisioningData where
+  parseJSON = A.withObject "OSProfileProvisioningData" $ \o ->
+    OSProfileProvisioningData
+      <$> (o .:? "adminPassword")
+      <*> (o .:? "customData")
+
+-- | ToJSON OSProfileProvisioningData
+instance A.ToJSON OSProfileProvisioningData where
+  toJSON OSProfileProvisioningData{..} =
+    _omitNulls
+      [ "adminPassword" .= oSProfileProvisioningDataAdminPassword
+      , "customData" .= oSProfileProvisioningDataCustomData
+      ]
+
+-- | Construct a value of type 'OSProfileProvisioningData' (by applying it's required fields, if any)
+mkOSProfileProvisioningData
+  :: OSProfileProvisioningData
+mkOSProfileProvisioningData =
+  OSProfileProvisioningData
+    { oSProfileProvisioningDataAdminPassword = Nothing
+    , oSProfileProvisioningDataCustomData = Nothing
+    }
+
+-- ** PatchInstallationDetail
+
+-- | PatchInstallationDetail
+-- Information about a specific patch that was encountered during an installation action.
+data PatchInstallationDetail = PatchInstallationDetail
+  { patchInstallationDetailPatchId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "patchId" - A unique identifier for the patch.
+  , patchInstallationDetailName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The friendly name of the patch.
+  , patchInstallationDetailVersion :: !(Maybe Text)
+  -- ^ /ReadOnly/ "version" - The version string of the package. It may conform to Semantic Versioning. Only applies to Linux.
+  , patchInstallationDetailKbId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "kbId" - The KBID of the patch. Only applies to Windows patches.
+  , patchInstallationDetailClassifications :: !(Maybe [Text])
+  -- ^ /ReadOnly/ "classifications" - The classification(s) of the patch as provided by the patch publisher.
+  , patchInstallationDetailInstallationState :: !(Maybe PatchInstallationState)
+  -- ^ "installationState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PatchInstallationDetail
+instance A.FromJSON PatchInstallationDetail where
+  parseJSON = A.withObject "PatchInstallationDetail" $ \o ->
+    PatchInstallationDetail
+      <$> (o .:? "patchId")
+      <*> (o .:? "name")
+      <*> (o .:? "version")
+      <*> (o .:? "kbId")
+      <*> (o .:? "classifications")
+      <*> (o .:? "installationState")
+
+-- | ToJSON PatchInstallationDetail
+instance A.ToJSON PatchInstallationDetail where
+  toJSON PatchInstallationDetail{..} =
+    _omitNulls
+      [ "patchId" .= patchInstallationDetailPatchId
+      , "name" .= patchInstallationDetailName
+      , "version" .= patchInstallationDetailVersion
+      , "kbId" .= patchInstallationDetailKbId
+      , "classifications" .= patchInstallationDetailClassifications
+      , "installationState" .= patchInstallationDetailInstallationState
+      ]
+
+-- | Construct a value of type 'PatchInstallationDetail' (by applying it's required fields, if any)
+mkPatchInstallationDetail
+  :: PatchInstallationDetail
+mkPatchInstallationDetail =
+  PatchInstallationDetail
+    { patchInstallationDetailPatchId = Nothing
+    , patchInstallationDetailName = Nothing
+    , patchInstallationDetailVersion = Nothing
+    , patchInstallationDetailKbId = Nothing
+    , patchInstallationDetailClassifications = Nothing
+    , patchInstallationDetailInstallationState = Nothing
+    }
+
 -- ** PatchSettings
 
 -- | PatchSettings
@@ -2626,6 +2959,155 @@ mkResource resourceLocation =
     , resourceType = Nothing
     , resourceLocation
     , resourceTags = Nothing
+    }
+
+-- ** RetrieveBootDiagnosticsDataResult
+
+-- | RetrieveBootDiagnosticsDataResult
+-- The SAS URIs of the console screenshot and serial log blobs.
+data RetrieveBootDiagnosticsDataResult = RetrieveBootDiagnosticsDataResult
+  { retrieveBootDiagnosticsDataResultConsoleScreenshotBlobUri :: !(Maybe Text)
+  -- ^ /ReadOnly/ "consoleScreenshotBlobUri" - The console screenshot blob URI
+  , retrieveBootDiagnosticsDataResultSerialConsoleLogBlobUri :: !(Maybe Text)
+  -- ^ /ReadOnly/ "serialConsoleLogBlobUri" - The serial console log blob URI.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RetrieveBootDiagnosticsDataResult
+instance A.FromJSON RetrieveBootDiagnosticsDataResult where
+  parseJSON = A.withObject "RetrieveBootDiagnosticsDataResult" $ \o ->
+    RetrieveBootDiagnosticsDataResult
+      <$> (o .:? "consoleScreenshotBlobUri")
+      <*> (o .:? "serialConsoleLogBlobUri")
+
+-- | ToJSON RetrieveBootDiagnosticsDataResult
+instance A.ToJSON RetrieveBootDiagnosticsDataResult where
+  toJSON RetrieveBootDiagnosticsDataResult{..} =
+    _omitNulls
+      [ "consoleScreenshotBlobUri" .= retrieveBootDiagnosticsDataResultConsoleScreenshotBlobUri
+      , "serialConsoleLogBlobUri" .= retrieveBootDiagnosticsDataResultSerialConsoleLogBlobUri
+      ]
+
+-- | Construct a value of type 'RetrieveBootDiagnosticsDataResult' (by applying it's required fields, if any)
+mkRetrieveBootDiagnosticsDataResult
+  :: RetrieveBootDiagnosticsDataResult
+mkRetrieveBootDiagnosticsDataResult =
+  RetrieveBootDiagnosticsDataResult
+    { retrieveBootDiagnosticsDataResultConsoleScreenshotBlobUri = Nothing
+    , retrieveBootDiagnosticsDataResultSerialConsoleLogBlobUri = Nothing
+    }
+
+-- ** RunCommandInput
+
+-- | RunCommandInput
+-- Capture Virtual Machine parameters.
+data RunCommandInput = RunCommandInput
+  { runCommandInputCommandId :: !(Text)
+  -- ^ /Required/ "commandId" - Specifies a commandId of predefined built-in script. Command IDs available for Linux are listed at https://aka.ms/RunCommandManagedLinux#available-commands, Windows at https://aka.ms/RunCommandManagedWindows#available-commands.
+  , runCommandInputScript :: !(Maybe [Text])
+  -- ^ "script" - Optional. The script to be executed.  When this value is given, the given script will override the default script of the command.
+  , runCommandInputParameters :: !(Maybe [RunCommandInputParameter])
+  -- ^ "parameters" - The run command parameters.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RunCommandInput
+instance A.FromJSON RunCommandInput where
+  parseJSON = A.withObject "RunCommandInput" $ \o ->
+    RunCommandInput
+      <$> (o .: "commandId")
+      <*> (o .:? "script")
+      <*> (o .:? "parameters")
+
+-- | ToJSON RunCommandInput
+instance A.ToJSON RunCommandInput where
+  toJSON RunCommandInput{..} =
+    _omitNulls
+      [ "commandId" .= runCommandInputCommandId
+      , "script" .= runCommandInputScript
+      , "parameters" .= runCommandInputParameters
+      ]
+
+-- | Construct a value of type 'RunCommandInput' (by applying it's required fields, if any)
+mkRunCommandInput
+  :: Text
+  -- ^ 'runCommandInputCommandId': Specifies a commandId of predefined built-in script. Command IDs available for Linux are listed at https://aka.ms/RunCommandManagedLinux#available-commands, Windows at https://aka.ms/RunCommandManagedWindows#available-commands.
+  -> RunCommandInput
+mkRunCommandInput runCommandInputCommandId =
+  RunCommandInput
+    { runCommandInputCommandId
+    , runCommandInputScript = Nothing
+    , runCommandInputParameters = Nothing
+    }
+
+-- ** RunCommandInputParameter
+
+-- | RunCommandInputParameter
+-- Describes the properties of a run command parameter.
+data RunCommandInputParameter = RunCommandInputParameter
+  { runCommandInputParameterName :: !(Text)
+  -- ^ /Required/ "name" - The run command parameter name.
+  , runCommandInputParameterValue :: !(Text)
+  -- ^ /Required/ "value" - The run command parameter value.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RunCommandInputParameter
+instance A.FromJSON RunCommandInputParameter where
+  parseJSON = A.withObject "RunCommandInputParameter" $ \o ->
+    RunCommandInputParameter
+      <$> (o .: "name")
+      <*> (o .: "value")
+
+-- | ToJSON RunCommandInputParameter
+instance A.ToJSON RunCommandInputParameter where
+  toJSON RunCommandInputParameter{..} =
+    _omitNulls
+      [ "name" .= runCommandInputParameterName
+      , "value" .= runCommandInputParameterValue
+      ]
+
+-- | Construct a value of type 'RunCommandInputParameter' (by applying it's required fields, if any)
+mkRunCommandInputParameter
+  :: Text
+  -- ^ 'runCommandInputParameterName': The run command parameter name.
+  -> Text
+  -- ^ 'runCommandInputParameterValue': The run command parameter value.
+  -> RunCommandInputParameter
+mkRunCommandInputParameter runCommandInputParameterName runCommandInputParameterValue =
+  RunCommandInputParameter
+    { runCommandInputParameterName
+    , runCommandInputParameterValue
+    }
+
+-- ** RunCommandResult
+
+-- | RunCommandResult
+data RunCommandResult = RunCommandResult
+  { runCommandResultValue :: !(Maybe [InstanceViewStatus])
+  -- ^ "value" - Run command operation response.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RunCommandResult
+instance A.FromJSON RunCommandResult where
+  parseJSON = A.withObject "RunCommandResult" $ \o ->
+    RunCommandResult
+      <$> (o .:? "value")
+
+-- | ToJSON RunCommandResult
+instance A.ToJSON RunCommandResult where
+  toJSON RunCommandResult{..} =
+    _omitNulls
+      [ "value" .= runCommandResultValue
+      ]
+
+-- | Construct a value of type 'RunCommandResult' (by applying it's required fields, if any)
+mkRunCommandResult
+  :: RunCommandResult
+mkRunCommandResult =
+  RunCommandResult
+    { runCommandResultValue = Nothing
     }
 
 -- ** ScheduledEventsAdditionalPublishingTargets
@@ -3536,6 +4018,171 @@ mkVirtualMachineAgentInstanceView =
     , virtualMachineAgentInstanceViewStatuses = Nothing
     }
 
+-- ** VirtualMachineAssessPatchesResult
+
+-- | VirtualMachineAssessPatchesResult
+-- Describes the properties of an AssessPatches result.
+data VirtualMachineAssessPatchesResult = VirtualMachineAssessPatchesResult
+  { virtualMachineAssessPatchesResultStatus :: !(Maybe PatchOperationStatus)
+  -- ^ "status"
+  , virtualMachineAssessPatchesResultAssessmentActivityId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "assessmentActivityId" - The activity ID of the operation that produced this result. It is used to correlate across CRP and extension logs.
+  , virtualMachineAssessPatchesResultRebootPending :: !(Maybe Bool)
+  -- ^ /ReadOnly/ "rebootPending" - The overall reboot status of the VM. It will be true when partially installed patches require a reboot to complete installation but the reboot has not yet occurred.
+  , virtualMachineAssessPatchesResultCriticalAndSecurityPatchCount :: !(Maybe Int)
+  -- ^ /ReadOnly/ "criticalAndSecurityPatchCount" - The number of critical or security patches that have been detected as available and not yet installed.
+  , virtualMachineAssessPatchesResultOtherPatchCount :: !(Maybe Int)
+  -- ^ /ReadOnly/ "otherPatchCount" - The number of all available patches excluding critical and security.
+  , virtualMachineAssessPatchesResultStartDateTime :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "startDateTime" - The UTC timestamp when the operation began.
+  , virtualMachineAssessPatchesResultAvailablePatches
+      :: !(Maybe [VirtualMachineSoftwarePatchProperties])
+  -- ^ /ReadOnly/ "availablePatches" - The list of patches that have been detected as available for installation.
+  , virtualMachineAssessPatchesResultError :: !(Maybe ApiError)
+  -- ^ "error"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineAssessPatchesResult
+instance A.FromJSON VirtualMachineAssessPatchesResult where
+  parseJSON = A.withObject "VirtualMachineAssessPatchesResult" $ \o ->
+    VirtualMachineAssessPatchesResult
+      <$> (o .:? "status")
+      <*> (o .:? "assessmentActivityId")
+      <*> (o .:? "rebootPending")
+      <*> (o .:? "criticalAndSecurityPatchCount")
+      <*> (o .:? "otherPatchCount")
+      <*> (o .:? "startDateTime")
+      <*> (o .:? "availablePatches")
+      <*> (o .:? "error")
+
+-- | ToJSON VirtualMachineAssessPatchesResult
+instance A.ToJSON VirtualMachineAssessPatchesResult where
+  toJSON VirtualMachineAssessPatchesResult{..} =
+    _omitNulls
+      [ "status" .= virtualMachineAssessPatchesResultStatus
+      , "assessmentActivityId" .= virtualMachineAssessPatchesResultAssessmentActivityId
+      , "rebootPending" .= virtualMachineAssessPatchesResultRebootPending
+      , "criticalAndSecurityPatchCount"
+          .= virtualMachineAssessPatchesResultCriticalAndSecurityPatchCount
+      , "otherPatchCount" .= virtualMachineAssessPatchesResultOtherPatchCount
+      , "startDateTime" .= virtualMachineAssessPatchesResultStartDateTime
+      , "availablePatches" .= virtualMachineAssessPatchesResultAvailablePatches
+      , "error" .= virtualMachineAssessPatchesResultError
+      ]
+
+-- | Construct a value of type 'VirtualMachineAssessPatchesResult' (by applying it's required fields, if any)
+mkVirtualMachineAssessPatchesResult
+  :: VirtualMachineAssessPatchesResult
+mkVirtualMachineAssessPatchesResult =
+  VirtualMachineAssessPatchesResult
+    { virtualMachineAssessPatchesResultStatus = Nothing
+    , virtualMachineAssessPatchesResultAssessmentActivityId = Nothing
+    , virtualMachineAssessPatchesResultRebootPending = Nothing
+    , virtualMachineAssessPatchesResultCriticalAndSecurityPatchCount = Nothing
+    , virtualMachineAssessPatchesResultOtherPatchCount = Nothing
+    , virtualMachineAssessPatchesResultStartDateTime = Nothing
+    , virtualMachineAssessPatchesResultAvailablePatches = Nothing
+    , virtualMachineAssessPatchesResultError = Nothing
+    }
+
+-- ** VirtualMachineCaptureParameters
+
+-- | VirtualMachineCaptureParameters
+-- Capture Virtual Machine parameters.
+data VirtualMachineCaptureParameters = VirtualMachineCaptureParameters
+  { virtualMachineCaptureParametersVhdPrefix :: !(Text)
+  -- ^ /Required/ "vhdPrefix" - The captured virtual hard disk&#39;s name prefix.
+  , virtualMachineCaptureParametersDestinationContainerName :: !(Text)
+  -- ^ /Required/ "destinationContainerName" - The destination container name.
+  , virtualMachineCaptureParametersOverwriteVhds :: !(Bool)
+  -- ^ /Required/ "overwriteVhds" - Specifies whether to overwrite the destination virtual hard disk, in case of conflict.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineCaptureParameters
+instance A.FromJSON VirtualMachineCaptureParameters where
+  parseJSON = A.withObject "VirtualMachineCaptureParameters" $ \o ->
+    VirtualMachineCaptureParameters
+      <$> (o .: "vhdPrefix")
+      <*> (o .: "destinationContainerName")
+      <*> (o .: "overwriteVhds")
+
+-- | ToJSON VirtualMachineCaptureParameters
+instance A.ToJSON VirtualMachineCaptureParameters where
+  toJSON VirtualMachineCaptureParameters{..} =
+    _omitNulls
+      [ "vhdPrefix" .= virtualMachineCaptureParametersVhdPrefix
+      , "destinationContainerName" .= virtualMachineCaptureParametersDestinationContainerName
+      , "overwriteVhds" .= virtualMachineCaptureParametersOverwriteVhds
+      ]
+
+-- | Construct a value of type 'VirtualMachineCaptureParameters' (by applying it's required fields, if any)
+mkVirtualMachineCaptureParameters
+  :: Text
+  -- ^ 'virtualMachineCaptureParametersVhdPrefix': The captured virtual hard disk's name prefix.
+  -> Text
+  -- ^ 'virtualMachineCaptureParametersDestinationContainerName': The destination container name.
+  -> Bool
+  -- ^ 'virtualMachineCaptureParametersOverwriteVhds': Specifies whether to overwrite the destination virtual hard disk, in case of conflict.
+  -> VirtualMachineCaptureParameters
+mkVirtualMachineCaptureParameters virtualMachineCaptureParametersVhdPrefix virtualMachineCaptureParametersDestinationContainerName virtualMachineCaptureParametersOverwriteVhds =
+  VirtualMachineCaptureParameters
+    { virtualMachineCaptureParametersVhdPrefix
+    , virtualMachineCaptureParametersDestinationContainerName
+    , virtualMachineCaptureParametersOverwriteVhds
+    }
+
+-- ** VirtualMachineCaptureResult
+
+-- | VirtualMachineCaptureResult
+data VirtualMachineCaptureResult = VirtualMachineCaptureResult
+  { virtualMachineCaptureResultId :: !(Maybe Text)
+  -- ^ "id" - Resource Id
+  , virtualMachineCaptureResultSchema :: !(Maybe Text)
+  -- ^ /ReadOnly/ "$schema" - the schema of the captured virtual machine
+  , virtualMachineCaptureResultContentVersion :: !(Maybe Text)
+  -- ^ /ReadOnly/ "contentVersion" - the version of the content
+  , virtualMachineCaptureResultParameters :: !(Maybe A.Value)
+  -- ^ /ReadOnly/ "parameters" - parameters of the captured virtual machine
+  , virtualMachineCaptureResultResources :: !(Maybe [A.Value])
+  -- ^ /ReadOnly/ "resources" - a list of resource items of the captured virtual machine
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineCaptureResult
+instance A.FromJSON VirtualMachineCaptureResult where
+  parseJSON = A.withObject "VirtualMachineCaptureResult" $ \o ->
+    VirtualMachineCaptureResult
+      <$> (o .:? "id")
+      <*> (o .:? "$schema")
+      <*> (o .:? "contentVersion")
+      <*> (o .:? "parameters")
+      <*> (o .:? "resources")
+
+-- | ToJSON VirtualMachineCaptureResult
+instance A.ToJSON VirtualMachineCaptureResult where
+  toJSON VirtualMachineCaptureResult{..} =
+    _omitNulls
+      [ "id" .= virtualMachineCaptureResultId
+      , "$schema" .= virtualMachineCaptureResultSchema
+      , "contentVersion" .= virtualMachineCaptureResultContentVersion
+      , "parameters" .= virtualMachineCaptureResultParameters
+      , "resources" .= virtualMachineCaptureResultResources
+      ]
+
+-- | Construct a value of type 'VirtualMachineCaptureResult' (by applying it's required fields, if any)
+mkVirtualMachineCaptureResult
+  :: VirtualMachineCaptureResult
+mkVirtualMachineCaptureResult =
+  VirtualMachineCaptureResult
+    { virtualMachineCaptureResultId = Nothing
+    , virtualMachineCaptureResultSchema = Nothing
+    , virtualMachineCaptureResultContentVersion = Nothing
+    , virtualMachineCaptureResultParameters = Nothing
+    , virtualMachineCaptureResultResources = Nothing
+    }
+
 -- ** VirtualMachineExtension
 
 -- | VirtualMachineExtension
@@ -3855,6 +4502,140 @@ mkVirtualMachineIdentity =
     , virtualMachineIdentityTenantId = Nothing
     , virtualMachineIdentityType = Nothing
     , virtualMachineIdentityUserAssignedIdentities = Nothing
+    }
+
+-- ** VirtualMachineInstallPatchesParameters
+
+-- | VirtualMachineInstallPatchesParameters
+-- Input for InstallPatches as directly received by the API
+data VirtualMachineInstallPatchesParameters = VirtualMachineInstallPatchesParameters
+  { virtualMachineInstallPatchesParametersMaximumDuration :: !(Maybe Text)
+  -- ^ "maximumDuration" - Specifies the maximum amount of time that the operation will run. It must be an ISO 8601-compliant duration string such as PT4H (4 hours)
+  , virtualMachineInstallPatchesParametersRebootSetting :: !(VMGuestPatchRebootSetting)
+  -- ^ /Required/ "rebootSetting"
+  , virtualMachineInstallPatchesParametersWindowsParameters :: !(Maybe WindowsParameters)
+  -- ^ "windowsParameters"
+  , virtualMachineInstallPatchesParametersLinuxParameters :: !(Maybe LinuxParameters)
+  -- ^ "linuxParameters"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineInstallPatchesParameters
+instance A.FromJSON VirtualMachineInstallPatchesParameters where
+  parseJSON = A.withObject "VirtualMachineInstallPatchesParameters" $ \o ->
+    VirtualMachineInstallPatchesParameters
+      <$> (o .:? "maximumDuration")
+      <*> (o .: "rebootSetting")
+      <*> (o .:? "windowsParameters")
+      <*> (o .:? "linuxParameters")
+
+-- | ToJSON VirtualMachineInstallPatchesParameters
+instance A.ToJSON VirtualMachineInstallPatchesParameters where
+  toJSON VirtualMachineInstallPatchesParameters{..} =
+    _omitNulls
+      [ "maximumDuration" .= virtualMachineInstallPatchesParametersMaximumDuration
+      , "rebootSetting" .= virtualMachineInstallPatchesParametersRebootSetting
+      , "windowsParameters" .= virtualMachineInstallPatchesParametersWindowsParameters
+      , "linuxParameters" .= virtualMachineInstallPatchesParametersLinuxParameters
+      ]
+
+-- | Construct a value of type 'VirtualMachineInstallPatchesParameters' (by applying it's required fields, if any)
+mkVirtualMachineInstallPatchesParameters
+  :: VMGuestPatchRebootSetting
+  -- ^ 'virtualMachineInstallPatchesParametersRebootSetting'
+  -> VirtualMachineInstallPatchesParameters
+mkVirtualMachineInstallPatchesParameters virtualMachineInstallPatchesParametersRebootSetting =
+  VirtualMachineInstallPatchesParameters
+    { virtualMachineInstallPatchesParametersMaximumDuration = Nothing
+    , virtualMachineInstallPatchesParametersRebootSetting
+    , virtualMachineInstallPatchesParametersWindowsParameters = Nothing
+    , virtualMachineInstallPatchesParametersLinuxParameters = Nothing
+    }
+
+-- ** VirtualMachineInstallPatchesResult
+
+-- | VirtualMachineInstallPatchesResult
+-- The result summary of an installation operation.
+data VirtualMachineInstallPatchesResult = VirtualMachineInstallPatchesResult
+  { virtualMachineInstallPatchesResultStatus :: !(Maybe PatchOperationStatus)
+  -- ^ "status"
+  , virtualMachineInstallPatchesResultInstallationActivityId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "installationActivityId" - The activity ID of the operation that produced this result. It is used to correlate across CRP and extension logs.
+  , virtualMachineInstallPatchesResultRebootStatus :: !(Maybe VMGuestPatchRebootStatus)
+  -- ^ "rebootStatus"
+  , virtualMachineInstallPatchesResultMaintenanceWindowExceeded :: !(Maybe Bool)
+  -- ^ /ReadOnly/ "maintenanceWindowExceeded" - Whether the operation ran out of time before it completed all its intended actions.
+  , virtualMachineInstallPatchesResultExcludedPatchCount :: !(Maybe Int)
+  -- ^ /ReadOnly/ "excludedPatchCount" - The number of patches that were not installed due to the user blocking their installation.
+  , virtualMachineInstallPatchesResultNotSelectedPatchCount :: !(Maybe Int)
+  -- ^ /ReadOnly/ "notSelectedPatchCount" - The number of patches that were detected as available for install, but did not meet the operation&#39;s criteria.
+  , virtualMachineInstallPatchesResultPendingPatchCount :: !(Maybe Int)
+  -- ^ /ReadOnly/ "pendingPatchCount" - The number of patches that were identified as meeting the installation criteria, but were not able to be installed. Typically this happens when maintenanceWindowExceeded &#x3D;&#x3D; true.
+  , virtualMachineInstallPatchesResultInstalledPatchCount :: !(Maybe Int)
+  -- ^ /ReadOnly/ "installedPatchCount" - The number of patches successfully installed.
+  , virtualMachineInstallPatchesResultFailedPatchCount :: !(Maybe Int)
+  -- ^ /ReadOnly/ "failedPatchCount" - The number of patches that could not be installed due to some issue. See errors for details.
+  , virtualMachineInstallPatchesResultPatches :: !(Maybe [PatchInstallationDetail])
+  -- ^ /ReadOnly/ "patches" - The patches that were installed during the operation.
+  , virtualMachineInstallPatchesResultStartDateTime :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "startDateTime" - The UTC timestamp when the operation began.
+  , virtualMachineInstallPatchesResultError :: !(Maybe ApiError)
+  -- ^ "error"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineInstallPatchesResult
+instance A.FromJSON VirtualMachineInstallPatchesResult where
+  parseJSON = A.withObject "VirtualMachineInstallPatchesResult" $ \o ->
+    VirtualMachineInstallPatchesResult
+      <$> (o .:? "status")
+      <*> (o .:? "installationActivityId")
+      <*> (o .:? "rebootStatus")
+      <*> (o .:? "maintenanceWindowExceeded")
+      <*> (o .:? "excludedPatchCount")
+      <*> (o .:? "notSelectedPatchCount")
+      <*> (o .:? "pendingPatchCount")
+      <*> (o .:? "installedPatchCount")
+      <*> (o .:? "failedPatchCount")
+      <*> (o .:? "patches")
+      <*> (o .:? "startDateTime")
+      <*> (o .:? "error")
+
+-- | ToJSON VirtualMachineInstallPatchesResult
+instance A.ToJSON VirtualMachineInstallPatchesResult where
+  toJSON VirtualMachineInstallPatchesResult{..} =
+    _omitNulls
+      [ "status" .= virtualMachineInstallPatchesResultStatus
+      , "installationActivityId" .= virtualMachineInstallPatchesResultInstallationActivityId
+      , "rebootStatus" .= virtualMachineInstallPatchesResultRebootStatus
+      , "maintenanceWindowExceeded" .= virtualMachineInstallPatchesResultMaintenanceWindowExceeded
+      , "excludedPatchCount" .= virtualMachineInstallPatchesResultExcludedPatchCount
+      , "notSelectedPatchCount" .= virtualMachineInstallPatchesResultNotSelectedPatchCount
+      , "pendingPatchCount" .= virtualMachineInstallPatchesResultPendingPatchCount
+      , "installedPatchCount" .= virtualMachineInstallPatchesResultInstalledPatchCount
+      , "failedPatchCount" .= virtualMachineInstallPatchesResultFailedPatchCount
+      , "patches" .= virtualMachineInstallPatchesResultPatches
+      , "startDateTime" .= virtualMachineInstallPatchesResultStartDateTime
+      , "error" .= virtualMachineInstallPatchesResultError
+      ]
+
+-- | Construct a value of type 'VirtualMachineInstallPatchesResult' (by applying it's required fields, if any)
+mkVirtualMachineInstallPatchesResult
+  :: VirtualMachineInstallPatchesResult
+mkVirtualMachineInstallPatchesResult =
+  VirtualMachineInstallPatchesResult
+    { virtualMachineInstallPatchesResultStatus = Nothing
+    , virtualMachineInstallPatchesResultInstallationActivityId = Nothing
+    , virtualMachineInstallPatchesResultRebootStatus = Nothing
+    , virtualMachineInstallPatchesResultMaintenanceWindowExceeded = Nothing
+    , virtualMachineInstallPatchesResultExcludedPatchCount = Nothing
+    , virtualMachineInstallPatchesResultNotSelectedPatchCount = Nothing
+    , virtualMachineInstallPatchesResultPendingPatchCount = Nothing
+    , virtualMachineInstallPatchesResultInstalledPatchCount = Nothing
+    , virtualMachineInstallPatchesResultFailedPatchCount = Nothing
+    , virtualMachineInstallPatchesResultPatches = Nothing
+    , virtualMachineInstallPatchesResultStartDateTime = Nothing
+    , virtualMachineInstallPatchesResultError = Nothing
     }
 
 -- ** VirtualMachineInstanceView
@@ -4731,6 +5512,215 @@ mkVirtualMachinePublicIPAddressDnsSettingsConfiguration virtualMachinePublicIPAd
     , virtualMachinePublicIPAddressDnsSettingsConfigurationDomainNameLabelScope = Nothing
     }
 
+-- ** VirtualMachineReimageParameters
+
+-- | VirtualMachineReimageParameters
+-- Parameters for Reimaging Virtual Machine. NOTE: Virtual Machine OS disk will always be reimaged
+data VirtualMachineReimageParameters = VirtualMachineReimageParameters
+  { virtualMachineReimageParametersTempDisk :: !(Maybe Bool)
+  -- ^ "tempDisk" - Specifies whether to reimage temp disk. Default value: false. Note: This temp disk reimage parameter is only supported for VM/VMSS with Ephemeral OS disk.
+  , virtualMachineReimageParametersExactVersion :: !(Maybe Text)
+  -- ^ "exactVersion" - Specifies in decimal number, the version the OS disk should be reimaged to. If exact version is not provided, the OS disk is reimaged to the existing version of OS Disk.
+  , virtualMachineReimageParametersOsProfile :: !(Maybe OSProfileProvisioningData)
+  -- ^ "osProfile"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineReimageParameters
+instance A.FromJSON VirtualMachineReimageParameters where
+  parseJSON = A.withObject "VirtualMachineReimageParameters" $ \o ->
+    VirtualMachineReimageParameters
+      <$> (o .:? "tempDisk")
+      <*> (o .:? "exactVersion")
+      <*> (o .:? "osProfile")
+
+-- | ToJSON VirtualMachineReimageParameters
+instance A.ToJSON VirtualMachineReimageParameters where
+  toJSON VirtualMachineReimageParameters{..} =
+    _omitNulls
+      [ "tempDisk" .= virtualMachineReimageParametersTempDisk
+      , "exactVersion" .= virtualMachineReimageParametersExactVersion
+      , "osProfile" .= virtualMachineReimageParametersOsProfile
+      ]
+
+-- | Construct a value of type 'VirtualMachineReimageParameters' (by applying it's required fields, if any)
+mkVirtualMachineReimageParameters
+  :: VirtualMachineReimageParameters
+mkVirtualMachineReimageParameters =
+  VirtualMachineReimageParameters
+    { virtualMachineReimageParametersTempDisk = Nothing
+    , virtualMachineReimageParametersExactVersion = Nothing
+    , virtualMachineReimageParametersOsProfile = Nothing
+    }
+
+-- ** VirtualMachineSize
+
+-- | VirtualMachineSize
+-- Describes the properties of a VM size.
+data VirtualMachineSize = VirtualMachineSize
+  { virtualMachineSizeName :: !(Maybe Text)
+  -- ^ "name" - The name of the virtual machine size.
+  , virtualMachineSizeNumberOfCores :: !(Maybe Int)
+  -- ^ "numberOfCores" - The number of cores supported by the virtual machine size. For Constrained vCPU capable VM sizes, this number represents the total vCPUs of quota that the VM uses. For accurate vCPU count, please refer to https://docs.microsoft.com/azure/virtual-machines/constrained-vcpu or https://docs.microsoft.com/rest/api/compute/resourceskus/list
+  , virtualMachineSizeOsDiskSizeInMb :: !(Maybe Int)
+  -- ^ "osDiskSizeInMB" - The OS disk size, in MB, allowed by the virtual machine size.
+  , virtualMachineSizeResourceDiskSizeInMb :: !(Maybe Int)
+  -- ^ "resourceDiskSizeInMB" - The resource disk size, in MB, allowed by the virtual machine size.
+  , virtualMachineSizeMemoryInMb :: !(Maybe Int)
+  -- ^ "memoryInMB" - The amount of memory, in MB, supported by the virtual machine size.
+  , virtualMachineSizeMaxDataDiskCount :: !(Maybe Int)
+  -- ^ "maxDataDiskCount" - The maximum number of data disks that can be attached to the virtual machine size.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineSize
+instance A.FromJSON VirtualMachineSize where
+  parseJSON = A.withObject "VirtualMachineSize" $ \o ->
+    VirtualMachineSize
+      <$> (o .:? "name")
+      <*> (o .:? "numberOfCores")
+      <*> (o .:? "osDiskSizeInMB")
+      <*> (o .:? "resourceDiskSizeInMB")
+      <*> (o .:? "memoryInMB")
+      <*> (o .:? "maxDataDiskCount")
+
+-- | ToJSON VirtualMachineSize
+instance A.ToJSON VirtualMachineSize where
+  toJSON VirtualMachineSize{..} =
+    _omitNulls
+      [ "name" .= virtualMachineSizeName
+      , "numberOfCores" .= virtualMachineSizeNumberOfCores
+      , "osDiskSizeInMB" .= virtualMachineSizeOsDiskSizeInMb
+      , "resourceDiskSizeInMB" .= virtualMachineSizeResourceDiskSizeInMb
+      , "memoryInMB" .= virtualMachineSizeMemoryInMb
+      , "maxDataDiskCount" .= virtualMachineSizeMaxDataDiskCount
+      ]
+
+-- | Construct a value of type 'VirtualMachineSize' (by applying it's required fields, if any)
+mkVirtualMachineSize
+  :: VirtualMachineSize
+mkVirtualMachineSize =
+  VirtualMachineSize
+    { virtualMachineSizeName = Nothing
+    , virtualMachineSizeNumberOfCores = Nothing
+    , virtualMachineSizeOsDiskSizeInMb = Nothing
+    , virtualMachineSizeResourceDiskSizeInMb = Nothing
+    , virtualMachineSizeMemoryInMb = Nothing
+    , virtualMachineSizeMaxDataDiskCount = Nothing
+    }
+
+-- ** VirtualMachineSizeListResult
+
+-- | VirtualMachineSizeListResult
+-- The List Virtual Machine operation response.
+data VirtualMachineSizeListResult = VirtualMachineSizeListResult
+  { virtualMachineSizeListResultValue :: !(Maybe [VirtualMachineSize])
+  -- ^ "value" - The list of virtual machine sizes.
+  , virtualMachineSizeListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineSizeListResult
+instance A.FromJSON VirtualMachineSizeListResult where
+  parseJSON = A.withObject "VirtualMachineSizeListResult" $ \o ->
+    VirtualMachineSizeListResult
+      <$> (o .:? "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON VirtualMachineSizeListResult
+instance A.ToJSON VirtualMachineSizeListResult where
+  toJSON VirtualMachineSizeListResult{..} =
+    _omitNulls
+      [ "value" .= virtualMachineSizeListResultValue
+      , "nextLink" .= virtualMachineSizeListResultNextLink
+      ]
+
+-- | Construct a value of type 'VirtualMachineSizeListResult' (by applying it's required fields, if any)
+mkVirtualMachineSizeListResult
+  :: VirtualMachineSizeListResult
+mkVirtualMachineSizeListResult =
+  VirtualMachineSizeListResult
+    { virtualMachineSizeListResultValue = Nothing
+    , virtualMachineSizeListResultNextLink = Nothing
+    }
+
+-- ** VirtualMachineSoftwarePatchProperties
+
+-- | VirtualMachineSoftwarePatchProperties
+-- Describes the properties of a Virtual Machine software patch.
+data VirtualMachineSoftwarePatchProperties = VirtualMachineSoftwarePatchProperties
+  { virtualMachineSoftwarePatchPropertiesPatchId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "patchId" - A unique identifier for the patch.
+  , virtualMachineSoftwarePatchPropertiesName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The friendly name of the patch.
+  , virtualMachineSoftwarePatchPropertiesVersion :: !(Maybe Text)
+  -- ^ /ReadOnly/ "version" - The version number of the patch. This property applies only to Linux patches.
+  , virtualMachineSoftwarePatchPropertiesKbId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "kbId" - The KBID of the patch. Only applies to Windows patches.
+  , virtualMachineSoftwarePatchPropertiesClassifications :: !(Maybe [Text])
+  -- ^ /ReadOnly/ "classifications" - The classification(s) of the patch as provided by the patch publisher.
+  , virtualMachineSoftwarePatchPropertiesRebootBehavior :: !(Maybe VMGuestPatchRebootBehavior)
+  -- ^ "rebootBehavior"
+  , virtualMachineSoftwarePatchPropertiesActivityId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "activityId" - The activity ID of the operation that produced this result. It is used to correlate across CRP and extension logs.
+  , virtualMachineSoftwarePatchPropertiesPublishedDate :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "publishedDate" - The UTC timestamp when the repository published this patch.
+  , virtualMachineSoftwarePatchPropertiesLastModifiedDateTime :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "lastModifiedDateTime" - The UTC timestamp of the last update to this patch record.
+  , virtualMachineSoftwarePatchPropertiesAssessmentState :: !(Maybe PatchAssessmentState)
+  -- ^ "assessmentState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineSoftwarePatchProperties
+instance A.FromJSON VirtualMachineSoftwarePatchProperties where
+  parseJSON = A.withObject "VirtualMachineSoftwarePatchProperties" $ \o ->
+    VirtualMachineSoftwarePatchProperties
+      <$> (o .:? "patchId")
+      <*> (o .:? "name")
+      <*> (o .:? "version")
+      <*> (o .:? "kbId")
+      <*> (o .:? "classifications")
+      <*> (o .:? "rebootBehavior")
+      <*> (o .:? "activityId")
+      <*> (o .:? "publishedDate")
+      <*> (o .:? "lastModifiedDateTime")
+      <*> (o .:? "assessmentState")
+
+-- | ToJSON VirtualMachineSoftwarePatchProperties
+instance A.ToJSON VirtualMachineSoftwarePatchProperties where
+  toJSON VirtualMachineSoftwarePatchProperties{..} =
+    _omitNulls
+      [ "patchId" .= virtualMachineSoftwarePatchPropertiesPatchId
+      , "name" .= virtualMachineSoftwarePatchPropertiesName
+      , "version" .= virtualMachineSoftwarePatchPropertiesVersion
+      , "kbId" .= virtualMachineSoftwarePatchPropertiesKbId
+      , "classifications" .= virtualMachineSoftwarePatchPropertiesClassifications
+      , "rebootBehavior" .= virtualMachineSoftwarePatchPropertiesRebootBehavior
+      , "activityId" .= virtualMachineSoftwarePatchPropertiesActivityId
+      , "publishedDate" .= virtualMachineSoftwarePatchPropertiesPublishedDate
+      , "lastModifiedDateTime" .= virtualMachineSoftwarePatchPropertiesLastModifiedDateTime
+      , "assessmentState" .= virtualMachineSoftwarePatchPropertiesAssessmentState
+      ]
+
+-- | Construct a value of type 'VirtualMachineSoftwarePatchProperties' (by applying it's required fields, if any)
+mkVirtualMachineSoftwarePatchProperties
+  :: VirtualMachineSoftwarePatchProperties
+mkVirtualMachineSoftwarePatchProperties =
+  VirtualMachineSoftwarePatchProperties
+    { virtualMachineSoftwarePatchPropertiesPatchId = Nothing
+    , virtualMachineSoftwarePatchPropertiesName = Nothing
+    , virtualMachineSoftwarePatchPropertiesVersion = Nothing
+    , virtualMachineSoftwarePatchPropertiesKbId = Nothing
+    , virtualMachineSoftwarePatchPropertiesClassifications = Nothing
+    , virtualMachineSoftwarePatchPropertiesRebootBehavior = Nothing
+    , virtualMachineSoftwarePatchPropertiesActivityId = Nothing
+    , virtualMachineSoftwarePatchPropertiesPublishedDate = Nothing
+    , virtualMachineSoftwarePatchPropertiesLastModifiedDateTime = Nothing
+    , virtualMachineSoftwarePatchPropertiesAssessmentState = Nothing
+    }
+
 -- ** VirtualMachineUpdate
 
 -- | VirtualMachineUpdate
@@ -4907,6 +5897,67 @@ mkWindowsConfiguration =
     , windowsConfigurationPatchSettings = Nothing
     , windowsConfigurationWinRm = Nothing
     , windowsConfigurationEnableVmAgentPlatformUpdates = Nothing
+    }
+
+-- ** WindowsParameters
+
+-- | WindowsParameters
+-- Input for InstallPatches on a Windows VM, as directly received by the API
+data WindowsParameters = WindowsParameters
+  { windowsParametersClassificationsToInclude :: !(Maybe [VMGuestPatchClassificationWindows])
+  -- ^ "classificationsToInclude" - The update classifications to select when installing patches for Windows.
+  , windowsParametersKbNumbersToInclude :: !(Maybe [Text])
+  -- ^ "kbNumbersToInclude" - Kbs to include in the patch operation
+  , windowsParametersKbNumbersToExclude :: !(Maybe [Text])
+  -- ^ "kbNumbersToExclude" - Kbs to exclude in the patch operation
+  , windowsParametersExcludeKbsRequiringReboot :: !(Maybe Bool)
+  -- ^ "excludeKbsRequiringReboot" - Filters out Kbs that don&#39;t have an InstallationRebootBehavior of &#39;NeverReboots&#39; when this is set to true.
+  , windowsParametersMaxPatchPublishDate :: !(Maybe DateTime)
+  -- ^ "maxPatchPublishDate" - This is used to install patches that were published on or before this given max published date.
+  , windowsParametersPatchNameMasksToInclude :: !(Maybe [Text])
+  -- ^ "patchNameMasksToInclude" - This is used to include patches that match the given patch name masks. Alphanumeric strings and wildcard expressions consisting of * and ? are only supported as input values in the list. Null, empty and only whitespaces strings as inputs values are not supported.
+  , windowsParametersPatchNameMasksToExclude :: !(Maybe [Text])
+  -- ^ "patchNameMasksToExclude" - This is used to exclude patches that match the given patch name masks. Alphanumeric strings and wildcard expressions consisting of * and ? are only supported as input values in the list. Null, empty and only whitespaces strings as inputs values are not supported.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON WindowsParameters
+instance A.FromJSON WindowsParameters where
+  parseJSON = A.withObject "WindowsParameters" $ \o ->
+    WindowsParameters
+      <$> (o .:? "classificationsToInclude")
+      <*> (o .:? "kbNumbersToInclude")
+      <*> (o .:? "kbNumbersToExclude")
+      <*> (o .:? "excludeKbsRequiringReboot")
+      <*> (o .:? "maxPatchPublishDate")
+      <*> (o .:? "patchNameMasksToInclude")
+      <*> (o .:? "patchNameMasksToExclude")
+
+-- | ToJSON WindowsParameters
+instance A.ToJSON WindowsParameters where
+  toJSON WindowsParameters{..} =
+    _omitNulls
+      [ "classificationsToInclude" .= windowsParametersClassificationsToInclude
+      , "kbNumbersToInclude" .= windowsParametersKbNumbersToInclude
+      , "kbNumbersToExclude" .= windowsParametersKbNumbersToExclude
+      , "excludeKbsRequiringReboot" .= windowsParametersExcludeKbsRequiringReboot
+      , "maxPatchPublishDate" .= windowsParametersMaxPatchPublishDate
+      , "patchNameMasksToInclude" .= windowsParametersPatchNameMasksToInclude
+      , "patchNameMasksToExclude" .= windowsParametersPatchNameMasksToExclude
+      ]
+
+-- | Construct a value of type 'WindowsParameters' (by applying it's required fields, if any)
+mkWindowsParameters
+  :: WindowsParameters
+mkWindowsParameters =
+  WindowsParameters
+    { windowsParametersClassificationsToInclude = Nothing
+    , windowsParametersKbNumbersToInclude = Nothing
+    , windowsParametersKbNumbersToExclude = Nothing
+    , windowsParametersExcludeKbsRequiringReboot = Nothing
+    , windowsParametersMaxPatchPublishDate = Nothing
+    , windowsParametersPatchNameMasksToInclude = Nothing
+    , windowsParametersPatchNameMasksToExclude = Nothing
     }
 
 -- ** WindowsVMGuestPatchAutomaticByPlatformSettings
@@ -6241,6 +7292,99 @@ toPassNames = \case
   "OobeSystem" -> P.Right PassNames'OobeSystem
   s -> P.Left $ "toPassNames: enum parse failure: " P.++ P.show s
 
+-- ** PatchAssessmentState
+
+-- | Enum of 'Text' .
+-- Describes the availability of a given patch.
+data PatchAssessmentState
+  = -- | @"Unknown"@
+    PatchAssessmentState'Unknown
+  | -- | @"Available"@
+    PatchAssessmentState'Available
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON PatchAssessmentState where toJSON = A.toJSON . fromPatchAssessmentState
+
+instance A.FromJSON PatchAssessmentState where
+  parseJSON o = P.either P.fail (pure . P.id) . toPatchAssessmentState =<< A.parseJSON o
+
+instance WH.ToHttpApiData PatchAssessmentState where
+  toQueryParam = WH.toQueryParam . fromPatchAssessmentState
+
+instance WH.FromHttpApiData PatchAssessmentState where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toPatchAssessmentState
+
+instance MimeRender MimeMultipartFormData PatchAssessmentState where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'PatchAssessmentState' enum
+fromPatchAssessmentState :: PatchAssessmentState -> Text
+fromPatchAssessmentState = \case
+  PatchAssessmentState'Unknown -> "Unknown"
+  PatchAssessmentState'Available -> "Available"
+
+-- | parse 'PatchAssessmentState' enum
+toPatchAssessmentState :: Text -> P.Either String PatchAssessmentState
+toPatchAssessmentState = \case
+  "Unknown" -> P.Right PatchAssessmentState'Unknown
+  "Available" -> P.Right PatchAssessmentState'Available
+  s -> P.Left $ "toPatchAssessmentState: enum parse failure: " P.++ P.show s
+
+-- ** PatchInstallationState
+
+-- | Enum of 'Text' .
+-- The state of the patch after the installation operation completed.
+data PatchInstallationState
+  = -- | @"Unknown"@
+    PatchInstallationState'Unknown
+  | -- | @"Installed"@
+    PatchInstallationState'Installed
+  | -- | @"Failed"@
+    PatchInstallationState'Failed
+  | -- | @"Excluded"@
+    PatchInstallationState'Excluded
+  | -- | @"NotSelected"@
+    PatchInstallationState'NotSelected
+  | -- | @"Pending"@
+    PatchInstallationState'Pending
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON PatchInstallationState where
+  toJSON = A.toJSON . fromPatchInstallationState
+
+instance A.FromJSON PatchInstallationState where
+  parseJSON o = P.either P.fail (pure . P.id) . toPatchInstallationState =<< A.parseJSON o
+
+instance WH.ToHttpApiData PatchInstallationState where
+  toQueryParam = WH.toQueryParam . fromPatchInstallationState
+
+instance WH.FromHttpApiData PatchInstallationState where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toPatchInstallationState
+
+instance MimeRender MimeMultipartFormData PatchInstallationState where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'PatchInstallationState' enum
+fromPatchInstallationState :: PatchInstallationState -> Text
+fromPatchInstallationState = \case
+  PatchInstallationState'Unknown -> "Unknown"
+  PatchInstallationState'Installed -> "Installed"
+  PatchInstallationState'Failed -> "Failed"
+  PatchInstallationState'Excluded -> "Excluded"
+  PatchInstallationState'NotSelected -> "NotSelected"
+  PatchInstallationState'Pending -> "Pending"
+
+-- | parse 'PatchInstallationState' enum
+toPatchInstallationState :: Text -> P.Either String PatchInstallationState
+toPatchInstallationState = \case
+  "Unknown" -> P.Right PatchInstallationState'Unknown
+  "Installed" -> P.Right PatchInstallationState'Installed
+  "Failed" -> P.Right PatchInstallationState'Failed
+  "Excluded" -> P.Right PatchInstallationState'Excluded
+  "NotSelected" -> P.Right PatchInstallationState'NotSelected
+  "Pending" -> P.Right PatchInstallationState'Pending
+  s -> P.Left $ "toPatchInstallationState: enum parse failure: " P.++ P.show s
+
 -- ** PatchOperationStatus
 
 -- | Enum of 'Text' .
@@ -6785,6 +7929,257 @@ toStorageFaultDomainAlignmentType = \case
   "Aligned" -> P.Right StorageFaultDomainAlignmentType'Aligned
   "BestEffortAligned" -> P.Right StorageFaultDomainAlignmentType'BestEffortAligned
   s -> P.Left $ "toStorageFaultDomainAlignmentType: enum parse failure: " P.++ P.show s
+
+-- ** VMGuestPatchClassificationLinux
+
+-- | Enum of 'Text'
+data VMGuestPatchClassificationLinux
+  = -- | @"Critical"@
+    VMGuestPatchClassificationLinux'Critical
+  | -- | @"Security"@
+    VMGuestPatchClassificationLinux'Security
+  | -- | @"Other"@
+    VMGuestPatchClassificationLinux'Other
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON VMGuestPatchClassificationLinux where
+  toJSON = A.toJSON . fromVMGuestPatchClassificationLinux
+
+instance A.FromJSON VMGuestPatchClassificationLinux where
+  parseJSON o = P.either P.fail (pure . P.id) . toVMGuestPatchClassificationLinux =<< A.parseJSON o
+
+instance WH.ToHttpApiData VMGuestPatchClassificationLinux where
+  toQueryParam = WH.toQueryParam . fromVMGuestPatchClassificationLinux
+
+instance WH.FromHttpApiData VMGuestPatchClassificationLinux where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toVMGuestPatchClassificationLinux
+
+instance MimeRender MimeMultipartFormData VMGuestPatchClassificationLinux where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'VMGuestPatchClassificationLinux' enum
+fromVMGuestPatchClassificationLinux :: VMGuestPatchClassificationLinux -> Text
+fromVMGuestPatchClassificationLinux = \case
+  VMGuestPatchClassificationLinux'Critical -> "Critical"
+  VMGuestPatchClassificationLinux'Security -> "Security"
+  VMGuestPatchClassificationLinux'Other -> "Other"
+
+-- | parse 'VMGuestPatchClassificationLinux' enum
+toVMGuestPatchClassificationLinux
+  :: Text -> P.Either String VMGuestPatchClassificationLinux
+toVMGuestPatchClassificationLinux = \case
+  "Critical" -> P.Right VMGuestPatchClassificationLinux'Critical
+  "Security" -> P.Right VMGuestPatchClassificationLinux'Security
+  "Other" -> P.Right VMGuestPatchClassificationLinux'Other
+  s -> P.Left $ "toVMGuestPatchClassificationLinux: enum parse failure: " P.++ P.show s
+
+-- ** VMGuestPatchClassificationWindows
+
+-- | Enum of 'Text'
+data VMGuestPatchClassificationWindows
+  = -- | @"Critical"@
+    VMGuestPatchClassificationWindows'Critical
+  | -- | @"Security"@
+    VMGuestPatchClassificationWindows'Security
+  | -- | @"UpdateRollUp"@
+    VMGuestPatchClassificationWindows'UpdateRollUp
+  | -- | @"FeaturePack"@
+    VMGuestPatchClassificationWindows'FeaturePack
+  | -- | @"ServicePack"@
+    VMGuestPatchClassificationWindows'ServicePack
+  | -- | @"Definition"@
+    VMGuestPatchClassificationWindows'Definition
+  | -- | @"Tools"@
+    VMGuestPatchClassificationWindows'Tools
+  | -- | @"Updates"@
+    VMGuestPatchClassificationWindows'Updates
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON VMGuestPatchClassificationWindows where
+  toJSON = A.toJSON . fromVMGuestPatchClassificationWindows
+
+instance A.FromJSON VMGuestPatchClassificationWindows where
+  parseJSON o = P.either P.fail (pure . P.id) . toVMGuestPatchClassificationWindows =<< A.parseJSON o
+
+instance WH.ToHttpApiData VMGuestPatchClassificationWindows where
+  toQueryParam = WH.toQueryParam . fromVMGuestPatchClassificationWindows
+
+instance WH.FromHttpApiData VMGuestPatchClassificationWindows where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toVMGuestPatchClassificationWindows
+
+instance MimeRender MimeMultipartFormData VMGuestPatchClassificationWindows where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'VMGuestPatchClassificationWindows' enum
+fromVMGuestPatchClassificationWindows :: VMGuestPatchClassificationWindows -> Text
+fromVMGuestPatchClassificationWindows = \case
+  VMGuestPatchClassificationWindows'Critical -> "Critical"
+  VMGuestPatchClassificationWindows'Security -> "Security"
+  VMGuestPatchClassificationWindows'UpdateRollUp -> "UpdateRollUp"
+  VMGuestPatchClassificationWindows'FeaturePack -> "FeaturePack"
+  VMGuestPatchClassificationWindows'ServicePack -> "ServicePack"
+  VMGuestPatchClassificationWindows'Definition -> "Definition"
+  VMGuestPatchClassificationWindows'Tools -> "Tools"
+  VMGuestPatchClassificationWindows'Updates -> "Updates"
+
+-- | parse 'VMGuestPatchClassificationWindows' enum
+toVMGuestPatchClassificationWindows
+  :: Text -> P.Either String VMGuestPatchClassificationWindows
+toVMGuestPatchClassificationWindows = \case
+  "Critical" -> P.Right VMGuestPatchClassificationWindows'Critical
+  "Security" -> P.Right VMGuestPatchClassificationWindows'Security
+  "UpdateRollUp" -> P.Right VMGuestPatchClassificationWindows'UpdateRollUp
+  "FeaturePack" -> P.Right VMGuestPatchClassificationWindows'FeaturePack
+  "ServicePack" -> P.Right VMGuestPatchClassificationWindows'ServicePack
+  "Definition" -> P.Right VMGuestPatchClassificationWindows'Definition
+  "Tools" -> P.Right VMGuestPatchClassificationWindows'Tools
+  "Updates" -> P.Right VMGuestPatchClassificationWindows'Updates
+  s -> P.Left $ "toVMGuestPatchClassificationWindows: enum parse failure: " P.++ P.show s
+
+-- ** VMGuestPatchRebootBehavior
+
+-- | Enum of 'Text' .
+-- Describes the reboot requirements of the patch.
+data VMGuestPatchRebootBehavior
+  = -- | @"Unknown"@
+    VMGuestPatchRebootBehavior'Unknown
+  | -- | @"NeverReboots"@
+    VMGuestPatchRebootBehavior'NeverReboots
+  | -- | @"AlwaysRequiresReboot"@
+    VMGuestPatchRebootBehavior'AlwaysRequiresReboot
+  | -- | @"CanRequestReboot"@
+    VMGuestPatchRebootBehavior'CanRequestReboot
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON VMGuestPatchRebootBehavior where
+  toJSON = A.toJSON . fromVMGuestPatchRebootBehavior
+
+instance A.FromJSON VMGuestPatchRebootBehavior where
+  parseJSON o = P.either P.fail (pure . P.id) . toVMGuestPatchRebootBehavior =<< A.parseJSON o
+
+instance WH.ToHttpApiData VMGuestPatchRebootBehavior where
+  toQueryParam = WH.toQueryParam . fromVMGuestPatchRebootBehavior
+
+instance WH.FromHttpApiData VMGuestPatchRebootBehavior where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toVMGuestPatchRebootBehavior
+
+instance MimeRender MimeMultipartFormData VMGuestPatchRebootBehavior where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'VMGuestPatchRebootBehavior' enum
+fromVMGuestPatchRebootBehavior :: VMGuestPatchRebootBehavior -> Text
+fromVMGuestPatchRebootBehavior = \case
+  VMGuestPatchRebootBehavior'Unknown -> "Unknown"
+  VMGuestPatchRebootBehavior'NeverReboots -> "NeverReboots"
+  VMGuestPatchRebootBehavior'AlwaysRequiresReboot -> "AlwaysRequiresReboot"
+  VMGuestPatchRebootBehavior'CanRequestReboot -> "CanRequestReboot"
+
+-- | parse 'VMGuestPatchRebootBehavior' enum
+toVMGuestPatchRebootBehavior :: Text -> P.Either String VMGuestPatchRebootBehavior
+toVMGuestPatchRebootBehavior = \case
+  "Unknown" -> P.Right VMGuestPatchRebootBehavior'Unknown
+  "NeverReboots" -> P.Right VMGuestPatchRebootBehavior'NeverReboots
+  "AlwaysRequiresReboot" -> P.Right VMGuestPatchRebootBehavior'AlwaysRequiresReboot
+  "CanRequestReboot" -> P.Right VMGuestPatchRebootBehavior'CanRequestReboot
+  s -> P.Left $ "toVMGuestPatchRebootBehavior: enum parse failure: " P.++ P.show s
+
+-- ** VMGuestPatchRebootSetting
+
+-- | Enum of 'Text' .
+-- Defines when it is acceptable to reboot a VM during a software update operation.
+data VMGuestPatchRebootSetting
+  = -- | @"IfRequired"@
+    VMGuestPatchRebootSetting'IfRequired
+  | -- | @"Never"@
+    VMGuestPatchRebootSetting'Never
+  | -- | @"Always"@
+    VMGuestPatchRebootSetting'Always
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON VMGuestPatchRebootSetting where
+  toJSON = A.toJSON . fromVMGuestPatchRebootSetting
+
+instance A.FromJSON VMGuestPatchRebootSetting where
+  parseJSON o = P.either P.fail (pure . P.id) . toVMGuestPatchRebootSetting =<< A.parseJSON o
+
+instance WH.ToHttpApiData VMGuestPatchRebootSetting where
+  toQueryParam = WH.toQueryParam . fromVMGuestPatchRebootSetting
+
+instance WH.FromHttpApiData VMGuestPatchRebootSetting where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toVMGuestPatchRebootSetting
+
+instance MimeRender MimeMultipartFormData VMGuestPatchRebootSetting where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'VMGuestPatchRebootSetting' enum
+fromVMGuestPatchRebootSetting :: VMGuestPatchRebootSetting -> Text
+fromVMGuestPatchRebootSetting = \case
+  VMGuestPatchRebootSetting'IfRequired -> "IfRequired"
+  VMGuestPatchRebootSetting'Never -> "Never"
+  VMGuestPatchRebootSetting'Always -> "Always"
+
+-- | parse 'VMGuestPatchRebootSetting' enum
+toVMGuestPatchRebootSetting :: Text -> P.Either String VMGuestPatchRebootSetting
+toVMGuestPatchRebootSetting = \case
+  "IfRequired" -> P.Right VMGuestPatchRebootSetting'IfRequired
+  "Never" -> P.Right VMGuestPatchRebootSetting'Never
+  "Always" -> P.Right VMGuestPatchRebootSetting'Always
+  s -> P.Left $ "toVMGuestPatchRebootSetting: enum parse failure: " P.++ P.show s
+
+-- ** VMGuestPatchRebootStatus
+
+-- | Enum of 'Text' .
+-- The reboot state of the VM following completion of the operation.
+data VMGuestPatchRebootStatus
+  = -- | @"Unknown"@
+    VMGuestPatchRebootStatus'Unknown
+  | -- | @"NotNeeded"@
+    VMGuestPatchRebootStatus'NotNeeded
+  | -- | @"Required"@
+    VMGuestPatchRebootStatus'Required
+  | -- | @"Started"@
+    VMGuestPatchRebootStatus'Started
+  | -- | @"Failed"@
+    VMGuestPatchRebootStatus'Failed
+  | -- | @"Completed"@
+    VMGuestPatchRebootStatus'Completed
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON VMGuestPatchRebootStatus where
+  toJSON = A.toJSON . fromVMGuestPatchRebootStatus
+
+instance A.FromJSON VMGuestPatchRebootStatus where
+  parseJSON o = P.either P.fail (pure . P.id) . toVMGuestPatchRebootStatus =<< A.parseJSON o
+
+instance WH.ToHttpApiData VMGuestPatchRebootStatus where
+  toQueryParam = WH.toQueryParam . fromVMGuestPatchRebootStatus
+
+instance WH.FromHttpApiData VMGuestPatchRebootStatus where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toVMGuestPatchRebootStatus
+
+instance MimeRender MimeMultipartFormData VMGuestPatchRebootStatus where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'VMGuestPatchRebootStatus' enum
+fromVMGuestPatchRebootStatus :: VMGuestPatchRebootStatus -> Text
+fromVMGuestPatchRebootStatus = \case
+  VMGuestPatchRebootStatus'Unknown -> "Unknown"
+  VMGuestPatchRebootStatus'NotNeeded -> "NotNeeded"
+  VMGuestPatchRebootStatus'Required -> "Required"
+  VMGuestPatchRebootStatus'Started -> "Started"
+  VMGuestPatchRebootStatus'Failed -> "Failed"
+  VMGuestPatchRebootStatus'Completed -> "Completed"
+
+-- | parse 'VMGuestPatchRebootStatus' enum
+toVMGuestPatchRebootStatus :: Text -> P.Either String VMGuestPatchRebootStatus
+toVMGuestPatchRebootStatus = \case
+  "Unknown" -> P.Right VMGuestPatchRebootStatus'Unknown
+  "NotNeeded" -> P.Right VMGuestPatchRebootStatus'NotNeeded
+  "Required" -> P.Right VMGuestPatchRebootStatus'Required
+  "Started" -> P.Right VMGuestPatchRebootStatus'Started
+  "Failed" -> P.Right VMGuestPatchRebootStatus'Failed
+  "Completed" -> P.Right VMGuestPatchRebootStatus'Completed
+  s -> P.Left $ "toVMGuestPatchRebootStatus: enum parse failure: " P.++ P.show s
 
 -- ** VirtualMachineEvictionPolicyTypes
 

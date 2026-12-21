@@ -89,6 +89,11 @@ import qualified Prelude as P
 
 newtype ApiVersion = ApiVersion {unApiVersion :: Text} deriving (P.Eq, P.Show)
 
+-- ** AuthorizationRuleName
+
+newtype AuthorizationRuleName = AuthorizationRuleName {unAuthorizationRuleName :: Text}
+  deriving (P.Eq, P.Show)
+
 -- ** NamespaceName
 
 newtype NamespaceName = NamespaceName {unNamespaceName :: Text} deriving (P.Eq, P.Show)
@@ -104,6 +109,141 @@ newtype SubscriptionId = SubscriptionId {unSubscriptionId :: Text}
   deriving (P.Eq, P.Show)
 
 -- * Models
+
+-- ** AccessKeys
+
+-- | AccessKeys
+-- Namespace/ServiceBus Connection String
+data AccessKeys = AccessKeys
+  { accessKeysPrimaryConnectionString :: !(Maybe Text)
+  -- ^ /ReadOnly/ "primaryConnectionString" - Primary connection string of the created namespace authorization rule.
+  , accessKeysSecondaryConnectionString :: !(Maybe Text)
+  -- ^ /ReadOnly/ "secondaryConnectionString" - Secondary connection string of the created namespace authorization rule.
+  , accessKeysAliasPrimaryConnectionString :: !(Maybe Text)
+  -- ^ /ReadOnly/ "aliasPrimaryConnectionString" - Primary connection string of the alias if GEO DR is enabled
+  , accessKeysAliasSecondaryConnectionString :: !(Maybe Text)
+  -- ^ /ReadOnly/ "aliasSecondaryConnectionString" - Secondary  connection string of the alias if GEO DR is enabled
+  , accessKeysPrimaryKey :: !(Maybe Text)
+  -- ^ /ReadOnly/ "primaryKey" - A base64-encoded 256-bit primary key for signing and validating the SAS token.
+  , accessKeysSecondaryKey :: !(Maybe Text)
+  -- ^ /ReadOnly/ "secondaryKey" - A base64-encoded 256-bit primary key for signing and validating the SAS token.
+  , accessKeysKeyName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "keyName" - A string that describes the authorization rule.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AccessKeys
+instance A.FromJSON AccessKeys where
+  parseJSON = A.withObject "AccessKeys" $ \o ->
+    AccessKeys
+      <$> (o .:? "primaryConnectionString")
+      <*> (o .:? "secondaryConnectionString")
+      <*> (o .:? "aliasPrimaryConnectionString")
+      <*> (o .:? "aliasSecondaryConnectionString")
+      <*> (o .:? "primaryKey")
+      <*> (o .:? "secondaryKey")
+      <*> (o .:? "keyName")
+
+-- | ToJSON AccessKeys
+instance A.ToJSON AccessKeys where
+  toJSON AccessKeys{..} =
+    _omitNulls
+      [ "primaryConnectionString" .= accessKeysPrimaryConnectionString
+      , "secondaryConnectionString" .= accessKeysSecondaryConnectionString
+      , "aliasPrimaryConnectionString" .= accessKeysAliasPrimaryConnectionString
+      , "aliasSecondaryConnectionString" .= accessKeysAliasSecondaryConnectionString
+      , "primaryKey" .= accessKeysPrimaryKey
+      , "secondaryKey" .= accessKeysSecondaryKey
+      , "keyName" .= accessKeysKeyName
+      ]
+
+-- | Construct a value of type 'AccessKeys' (by applying it's required fields, if any)
+mkAccessKeys
+  :: AccessKeys
+mkAccessKeys =
+  AccessKeys
+    { accessKeysPrimaryConnectionString = Nothing
+    , accessKeysSecondaryConnectionString = Nothing
+    , accessKeysAliasPrimaryConnectionString = Nothing
+    , accessKeysAliasSecondaryConnectionString = Nothing
+    , accessKeysPrimaryKey = Nothing
+    , accessKeysSecondaryKey = Nothing
+    , accessKeysKeyName = Nothing
+    }
+
+-- ** CheckNameAvailability
+
+-- | CheckNameAvailability
+-- Description of a Check Name availability request properties.
+data CheckNameAvailability = CheckNameAvailability
+  { checkNameAvailabilityName :: !(Text)
+  -- ^ /Required/ "name" - The Name to check the namespace name availability and The namespace name can contain only letters, numbers, and hyphens. The namespace must start with a letter, and it must end with a letter or number.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CheckNameAvailability
+instance A.FromJSON CheckNameAvailability where
+  parseJSON = A.withObject "CheckNameAvailability" $ \o ->
+    CheckNameAvailability
+      <$> (o .: "name")
+
+-- | ToJSON CheckNameAvailability
+instance A.ToJSON CheckNameAvailability where
+  toJSON CheckNameAvailability{..} =
+    _omitNulls
+      [ "name" .= checkNameAvailabilityName
+      ]
+
+-- | Construct a value of type 'CheckNameAvailability' (by applying it's required fields, if any)
+mkCheckNameAvailability
+  :: Text
+  -- ^ 'checkNameAvailabilityName': The Name to check the namespace name availability and The namespace name can contain only letters, numbers, and hyphens. The namespace must start with a letter, and it must end with a letter or number.
+  -> CheckNameAvailability
+mkCheckNameAvailability checkNameAvailabilityName =
+  CheckNameAvailability
+    { checkNameAvailabilityName
+    }
+
+-- ** CheckNameAvailabilityResult
+
+-- | CheckNameAvailabilityResult
+-- Description of a Check Name availability request properties.
+data CheckNameAvailabilityResult = CheckNameAvailabilityResult
+  { checkNameAvailabilityResultMessage :: !(Maybe Text)
+  -- ^ /ReadOnly/ "message" - The detailed info regarding the reason associated with the namespace.
+  , checkNameAvailabilityResultNameAvailable :: !(Maybe Bool)
+  -- ^ "nameAvailable" - Value indicating namespace is availability, true if the namespace is available; otherwise, false.
+  , checkNameAvailabilityResultReason :: !(Maybe UnavailableReason)
+  -- ^ "reason"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CheckNameAvailabilityResult
+instance A.FromJSON CheckNameAvailabilityResult where
+  parseJSON = A.withObject "CheckNameAvailabilityResult" $ \o ->
+    CheckNameAvailabilityResult
+      <$> (o .:? "message")
+      <*> (o .:? "nameAvailable")
+      <*> (o .:? "reason")
+
+-- | ToJSON CheckNameAvailabilityResult
+instance A.ToJSON CheckNameAvailabilityResult where
+  toJSON CheckNameAvailabilityResult{..} =
+    _omitNulls
+      [ "message" .= checkNameAvailabilityResultMessage
+      , "nameAvailable" .= checkNameAvailabilityResultNameAvailable
+      , "reason" .= checkNameAvailabilityResultReason
+      ]
+
+-- | Construct a value of type 'CheckNameAvailabilityResult' (by applying it's required fields, if any)
+mkCheckNameAvailabilityResult
+  :: CheckNameAvailabilityResult
+mkCheckNameAvailabilityResult =
+  CheckNameAvailabilityResult
+    { checkNameAvailabilityResultMessage = Nothing
+    , checkNameAvailabilityResultNameAvailable = Nothing
+    , checkNameAvailabilityResultReason = Nothing
+    }
 
 -- ** ConfidentialCompute
 
@@ -330,6 +470,71 @@ mkErrorResponseError =
     , errorResponseErrorAdditionalInfo = Nothing
     }
 
+-- ** FailOver
+
+-- | FailOver
+data FailOver = FailOver
+  { failOverProperties :: !(Maybe FailOverProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON FailOver
+instance A.FromJSON FailOver where
+  parseJSON = A.withObject "FailOver" $ \o ->
+    FailOver
+      <$> (o .:? "properties")
+
+-- | ToJSON FailOver
+instance A.ToJSON FailOver where
+  toJSON FailOver{..} =
+    _omitNulls
+      [ "properties" .= failOverProperties
+      ]
+
+-- | Construct a value of type 'FailOver' (by applying it's required fields, if any)
+mkFailOver
+  :: FailOver
+mkFailOver =
+  FailOver
+    { failOverProperties = Nothing
+    }
+
+-- ** FailOverProperties
+
+-- | FailOverProperties
+data FailOverProperties = FailOverProperties
+  { failOverPropertiesPrimaryLocation :: !(Maybe Text)
+  -- ^ "primaryLocation" - Query parameter for the new primary location after failover.
+  , failOverPropertiesForce :: !(Maybe Bool)
+  -- ^ "force" - If Force is false then graceful failover is attempted after ensuring no data loss. If Force flag is set to true, Forced failover is attempted with possible data loss.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON FailOverProperties
+instance A.FromJSON FailOverProperties where
+  parseJSON = A.withObject "FailOverProperties" $ \o ->
+    FailOverProperties
+      <$> (o .:? "primaryLocation")
+      <*> (o .:? "force")
+
+-- | ToJSON FailOverProperties
+instance A.ToJSON FailOverProperties where
+  toJSON FailOverProperties{..} =
+    _omitNulls
+      [ "primaryLocation" .= failOverPropertiesPrimaryLocation
+      , "force" .= failOverPropertiesForce
+      ]
+
+-- | Construct a value of type 'FailOverProperties' (by applying it's required fields, if any)
+mkFailOverProperties
+  :: FailOverProperties
+mkFailOverProperties =
+  FailOverProperties
+    { failOverPropertiesPrimaryLocation = Nothing
+    , failOverPropertiesForce = Nothing
+    }
+
 -- ** GeoDataReplicationProperties
 
 -- | GeoDataReplicationProperties
@@ -459,6 +664,79 @@ mkKeyVaultProperties =
     , keyVaultPropertiesIdentity = Nothing
     }
 
+-- ** NWRuleSetIpRules
+
+-- | NWRuleSetIpRules
+-- Description of NetWorkRuleSet - IpRules resource.
+data NWRuleSetIpRules = NWRuleSetIpRules
+  { nWRuleSetIpRulesIpMask :: !(Maybe Text)
+  -- ^ "ipMask" - IP Mask
+  , nWRuleSetIpRulesAction :: !(Maybe E'Action)
+  -- ^ "action" - The IP Filter Action
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NWRuleSetIpRules
+instance A.FromJSON NWRuleSetIpRules where
+  parseJSON = A.withObject "NWRuleSetIpRules" $ \o ->
+    NWRuleSetIpRules
+      <$> (o .:? "ipMask")
+      <*> (o .:? "action")
+
+-- | ToJSON NWRuleSetIpRules
+instance A.ToJSON NWRuleSetIpRules where
+  toJSON NWRuleSetIpRules{..} =
+    _omitNulls
+      [ "ipMask" .= nWRuleSetIpRulesIpMask
+      , "action" .= nWRuleSetIpRulesAction
+      ]
+
+-- | Construct a value of type 'NWRuleSetIpRules' (by applying it's required fields, if any)
+mkNWRuleSetIpRules
+  :: NWRuleSetIpRules
+mkNWRuleSetIpRules =
+  NWRuleSetIpRules
+    { nWRuleSetIpRulesIpMask = Nothing
+    , nWRuleSetIpRulesAction = Nothing
+    }
+
+-- ** NWRuleSetVirtualNetworkRules
+
+-- | NWRuleSetVirtualNetworkRules
+-- Description of VirtualNetworkRules - NetworkRules resource.
+data NWRuleSetVirtualNetworkRules = NWRuleSetVirtualNetworkRules
+  { nWRuleSetVirtualNetworkRulesSubnet :: !(Maybe Subnet)
+  -- ^ "subnet"
+  , nWRuleSetVirtualNetworkRulesIgnoreMissingVnetServiceEndpoint :: !(Maybe Bool)
+  -- ^ "ignoreMissingVnetServiceEndpoint" - Value that indicates whether to ignore missing VNet Service Endpoint
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NWRuleSetVirtualNetworkRules
+instance A.FromJSON NWRuleSetVirtualNetworkRules where
+  parseJSON = A.withObject "NWRuleSetVirtualNetworkRules" $ \o ->
+    NWRuleSetVirtualNetworkRules
+      <$> (o .:? "subnet")
+      <*> (o .:? "ignoreMissingVnetServiceEndpoint")
+
+-- | ToJSON NWRuleSetVirtualNetworkRules
+instance A.ToJSON NWRuleSetVirtualNetworkRules where
+  toJSON NWRuleSetVirtualNetworkRules{..} =
+    _omitNulls
+      [ "subnet" .= nWRuleSetVirtualNetworkRulesSubnet
+      , "ignoreMissingVnetServiceEndpoint"
+          .= nWRuleSetVirtualNetworkRulesIgnoreMissingVnetServiceEndpoint
+      ]
+
+-- | Construct a value of type 'NWRuleSetVirtualNetworkRules' (by applying it's required fields, if any)
+mkNWRuleSetVirtualNetworkRules
+  :: NWRuleSetVirtualNetworkRules
+mkNWRuleSetVirtualNetworkRules =
+  NWRuleSetVirtualNetworkRules
+    { nWRuleSetVirtualNetworkRulesSubnet = Nothing
+    , nWRuleSetVirtualNetworkRulesIgnoreMissingVnetServiceEndpoint = Nothing
+    }
+
 -- ** NamespaceReplicaLocation
 
 -- | NamespaceReplicaLocation
@@ -493,6 +771,150 @@ mkNamespaceReplicaLocation =
   NamespaceReplicaLocation
     { namespaceReplicaLocationLocationName = Nothing
     , namespaceReplicaLocationRoleType = Nothing
+    }
+
+-- ** NetworkRuleSet
+
+-- | NetworkRuleSet
+data NetworkRuleSet = NetworkRuleSet
+  { networkRuleSetId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , networkRuleSetName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , networkRuleSetType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , networkRuleSetSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , networkRuleSetProperties :: !(Maybe NetworkRuleSetProperties)
+  -- ^ "properties"
+  , networkRuleSetLocation :: !(Maybe Text)
+  -- ^ /ReadOnly/ "location" - The geo-location where the resource lives
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkRuleSet
+instance A.FromJSON NetworkRuleSet where
+  parseJSON = A.withObject "NetworkRuleSet" $ \o ->
+    NetworkRuleSet
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "properties")
+      <*> (o .:? "location")
+
+-- | ToJSON NetworkRuleSet
+instance A.ToJSON NetworkRuleSet where
+  toJSON NetworkRuleSet{..} =
+    _omitNulls
+      [ "id" .= networkRuleSetId
+      , "name" .= networkRuleSetName
+      , "type" .= networkRuleSetType
+      , "systemData" .= networkRuleSetSystemData
+      , "properties" .= networkRuleSetProperties
+      , "location" .= networkRuleSetLocation
+      ]
+
+-- | Construct a value of type 'NetworkRuleSet' (by applying it's required fields, if any)
+mkNetworkRuleSet
+  :: NetworkRuleSet
+mkNetworkRuleSet =
+  NetworkRuleSet
+    { networkRuleSetId = Nothing
+    , networkRuleSetName = Nothing
+    , networkRuleSetType = Nothing
+    , networkRuleSetSystemData = Nothing
+    , networkRuleSetProperties = Nothing
+    , networkRuleSetLocation = Nothing
+    }
+
+-- ** NetworkRuleSetListResult
+
+-- | NetworkRuleSetListResult
+-- The response of a NetworkRuleSet list operation.
+data NetworkRuleSetListResult = NetworkRuleSetListResult
+  { networkRuleSetListResultValue :: !([NetworkRuleSet])
+  -- ^ /Required/ "value" - The NetworkRuleSet items on this page
+  , networkRuleSetListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkRuleSetListResult
+instance A.FromJSON NetworkRuleSetListResult where
+  parseJSON = A.withObject "NetworkRuleSetListResult" $ \o ->
+    NetworkRuleSetListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON NetworkRuleSetListResult
+instance A.ToJSON NetworkRuleSetListResult where
+  toJSON NetworkRuleSetListResult{..} =
+    _omitNulls
+      [ "value" .= networkRuleSetListResultValue
+      , "nextLink" .= networkRuleSetListResultNextLink
+      ]
+
+-- | Construct a value of type 'NetworkRuleSetListResult' (by applying it's required fields, if any)
+mkNetworkRuleSetListResult
+  :: [NetworkRuleSet]
+  -- ^ 'networkRuleSetListResultValue': The NetworkRuleSet items on this page
+  -> NetworkRuleSetListResult
+mkNetworkRuleSetListResult networkRuleSetListResultValue =
+  NetworkRuleSetListResult
+    { networkRuleSetListResultValue
+    , networkRuleSetListResultNextLink = Nothing
+    }
+
+-- ** NetworkRuleSetProperties
+
+-- | NetworkRuleSetProperties
+-- NetworkRuleSet properties
+data NetworkRuleSetProperties = NetworkRuleSetProperties
+  { networkRuleSetPropertiesTrustedServiceAccessEnabled :: !(Maybe Bool)
+  -- ^ "trustedServiceAccessEnabled" - Value that indicates whether Trusted Service Access is Enabled or not.
+  , networkRuleSetPropertiesDefaultAction :: !(Maybe DefaultAction)
+  -- ^ "defaultAction"
+  , networkRuleSetPropertiesVirtualNetworkRules :: !(Maybe [NWRuleSetVirtualNetworkRules])
+  -- ^ "virtualNetworkRules" - List VirtualNetwork Rules
+  , networkRuleSetPropertiesIpRules :: !(Maybe [NWRuleSetIpRules])
+  -- ^ "ipRules" - List of IpRules
+  , networkRuleSetPropertiesPublicNetworkAccess :: !(Maybe E'PublicNetworkAccess)
+  -- ^ "publicNetworkAccess" - This determines if traffic is allowed over public network. By default it is enabled.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkRuleSetProperties
+instance A.FromJSON NetworkRuleSetProperties where
+  parseJSON = A.withObject "NetworkRuleSetProperties" $ \o ->
+    NetworkRuleSetProperties
+      <$> (o .:? "trustedServiceAccessEnabled")
+      <*> (o .:? "defaultAction")
+      <*> (o .:? "virtualNetworkRules")
+      <*> (o .:? "ipRules")
+      <*> (o .:? "publicNetworkAccess")
+
+-- | ToJSON NetworkRuleSetProperties
+instance A.ToJSON NetworkRuleSetProperties where
+  toJSON NetworkRuleSetProperties{..} =
+    _omitNulls
+      [ "trustedServiceAccessEnabled" .= networkRuleSetPropertiesTrustedServiceAccessEnabled
+      , "defaultAction" .= networkRuleSetPropertiesDefaultAction
+      , "virtualNetworkRules" .= networkRuleSetPropertiesVirtualNetworkRules
+      , "ipRules" .= networkRuleSetPropertiesIpRules
+      , "publicNetworkAccess" .= networkRuleSetPropertiesPublicNetworkAccess
+      ]
+
+-- | Construct a value of type 'NetworkRuleSetProperties' (by applying it's required fields, if any)
+mkNetworkRuleSetProperties
+  :: NetworkRuleSetProperties
+mkNetworkRuleSetProperties =
+  NetworkRuleSetProperties
+    { networkRuleSetPropertiesTrustedServiceAccessEnabled = Nothing
+    , networkRuleSetPropertiesDefaultAction = Nothing
+    , networkRuleSetPropertiesVirtualNetworkRules = Nothing
+    , networkRuleSetPropertiesIpRules = Nothing
+    , networkRuleSetPropertiesPublicNetworkAccess = Nothing
     }
 
 -- ** PlatformCapabilities
@@ -702,6 +1124,44 @@ mkProxyResource =
     , proxyResourceSystemData = Nothing
     }
 
+-- ** RegenerateAccessKeyParameters
+
+-- | RegenerateAccessKeyParameters
+-- Parameters supplied to the Regenerate Authorization Rule operation, specifies which key needs to be reset.
+data RegenerateAccessKeyParameters = RegenerateAccessKeyParameters
+  { regenerateAccessKeyParametersKeyType :: !(KeyType)
+  -- ^ /Required/ "keyType"
+  , regenerateAccessKeyParametersKey :: !(Maybe Text)
+  -- ^ "key" - Optional, if the key value provided, is reset for KeyType value or autogenerate Key value set for keyType
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RegenerateAccessKeyParameters
+instance A.FromJSON RegenerateAccessKeyParameters where
+  parseJSON = A.withObject "RegenerateAccessKeyParameters" $ \o ->
+    RegenerateAccessKeyParameters
+      <$> (o .: "keyType")
+      <*> (o .:? "key")
+
+-- | ToJSON RegenerateAccessKeyParameters
+instance A.ToJSON RegenerateAccessKeyParameters where
+  toJSON RegenerateAccessKeyParameters{..} =
+    _omitNulls
+      [ "keyType" .= regenerateAccessKeyParametersKeyType
+      , "key" .= regenerateAccessKeyParametersKey
+      ]
+
+-- | Construct a value of type 'RegenerateAccessKeyParameters' (by applying it's required fields, if any)
+mkRegenerateAccessKeyParameters
+  :: KeyType
+  -- ^ 'regenerateAccessKeyParametersKeyType'
+  -> RegenerateAccessKeyParameters
+mkRegenerateAccessKeyParameters regenerateAccessKeyParametersKeyType =
+  RegenerateAccessKeyParameters
+    { regenerateAccessKeyParametersKeyType
+    , regenerateAccessKeyParametersKey = Nothing
+    }
+
 -- ** Resource
 
 -- | Resource
@@ -803,6 +1263,132 @@ mkResourceNamespacePatch =
     , resourceNamespacePatchSystemData = Nothing
     , resourceNamespacePatchLocation = Nothing
     , resourceNamespacePatchTags = Nothing
+    }
+
+-- ** SBAuthorizationRule
+
+-- | SBAuthorizationRule
+data SBAuthorizationRule = SBAuthorizationRule
+  { sBAuthorizationRuleId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , sBAuthorizationRuleName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , sBAuthorizationRuleType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , sBAuthorizationRuleSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , sBAuthorizationRuleProperties :: !(Maybe SBAuthorizationRuleProperties)
+  -- ^ "properties"
+  , sBAuthorizationRuleLocation :: !(Maybe Text)
+  -- ^ /ReadOnly/ "location" - The geo-location where the resource lives
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SBAuthorizationRule
+instance A.FromJSON SBAuthorizationRule where
+  parseJSON = A.withObject "SBAuthorizationRule" $ \o ->
+    SBAuthorizationRule
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "properties")
+      <*> (o .:? "location")
+
+-- | ToJSON SBAuthorizationRule
+instance A.ToJSON SBAuthorizationRule where
+  toJSON SBAuthorizationRule{..} =
+    _omitNulls
+      [ "id" .= sBAuthorizationRuleId
+      , "name" .= sBAuthorizationRuleName
+      , "type" .= sBAuthorizationRuleType
+      , "systemData" .= sBAuthorizationRuleSystemData
+      , "properties" .= sBAuthorizationRuleProperties
+      , "location" .= sBAuthorizationRuleLocation
+      ]
+
+-- | Construct a value of type 'SBAuthorizationRule' (by applying it's required fields, if any)
+mkSBAuthorizationRule
+  :: SBAuthorizationRule
+mkSBAuthorizationRule =
+  SBAuthorizationRule
+    { sBAuthorizationRuleId = Nothing
+    , sBAuthorizationRuleName = Nothing
+    , sBAuthorizationRuleType = Nothing
+    , sBAuthorizationRuleSystemData = Nothing
+    , sBAuthorizationRuleProperties = Nothing
+    , sBAuthorizationRuleLocation = Nothing
+    }
+
+-- ** SBAuthorizationRuleListResult
+
+-- | SBAuthorizationRuleListResult
+-- The response of a SBAuthorizationRule list operation.
+data SBAuthorizationRuleListResult = SBAuthorizationRuleListResult
+  { sBAuthorizationRuleListResultValue :: !([SBAuthorizationRule])
+  -- ^ /Required/ "value" - The SBAuthorizationRule items on this page
+  , sBAuthorizationRuleListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SBAuthorizationRuleListResult
+instance A.FromJSON SBAuthorizationRuleListResult where
+  parseJSON = A.withObject "SBAuthorizationRuleListResult" $ \o ->
+    SBAuthorizationRuleListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON SBAuthorizationRuleListResult
+instance A.ToJSON SBAuthorizationRuleListResult where
+  toJSON SBAuthorizationRuleListResult{..} =
+    _omitNulls
+      [ "value" .= sBAuthorizationRuleListResultValue
+      , "nextLink" .= sBAuthorizationRuleListResultNextLink
+      ]
+
+-- | Construct a value of type 'SBAuthorizationRuleListResult' (by applying it's required fields, if any)
+mkSBAuthorizationRuleListResult
+  :: [SBAuthorizationRule]
+  -- ^ 'sBAuthorizationRuleListResultValue': The SBAuthorizationRule items on this page
+  -> SBAuthorizationRuleListResult
+mkSBAuthorizationRuleListResult sBAuthorizationRuleListResultValue =
+  SBAuthorizationRuleListResult
+    { sBAuthorizationRuleListResultValue
+    , sBAuthorizationRuleListResultNextLink = Nothing
+    }
+
+-- ** SBAuthorizationRuleProperties
+
+-- | SBAuthorizationRuleProperties
+-- AuthorizationRule properties.
+data SBAuthorizationRuleProperties = SBAuthorizationRuleProperties
+  { sBAuthorizationRulePropertiesRights :: !([AccessRights])
+  -- ^ /Required/ "rights" - The rights associated with the rule.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SBAuthorizationRuleProperties
+instance A.FromJSON SBAuthorizationRuleProperties where
+  parseJSON = A.withObject "SBAuthorizationRuleProperties" $ \o ->
+    SBAuthorizationRuleProperties
+      <$> (o .: "rights")
+
+-- | ToJSON SBAuthorizationRuleProperties
+instance A.ToJSON SBAuthorizationRuleProperties where
+  toJSON SBAuthorizationRuleProperties{..} =
+    _omitNulls
+      [ "rights" .= sBAuthorizationRulePropertiesRights
+      ]
+
+-- | Construct a value of type 'SBAuthorizationRuleProperties' (by applying it's required fields, if any)
+mkSBAuthorizationRuleProperties
+  :: [AccessRights]
+  -- ^ 'sBAuthorizationRulePropertiesRights': The rights associated with the rule.
+  -> SBAuthorizationRuleProperties
+mkSBAuthorizationRuleProperties sBAuthorizationRulePropertiesRights =
+  SBAuthorizationRuleProperties
+    { sBAuthorizationRulePropertiesRights
     }
 
 -- ** SBNamespace
@@ -944,7 +1530,7 @@ data SBNamespaceProperties = SBNamespaceProperties
   -- ^ "disableLocalAuth" - This property disables SAS authentication for the Service Bus namespace.
   , sBNamespacePropertiesAlternateName :: !(Maybe Text)
   -- ^ "alternateName" - Alternate name for namespace
-  , sBNamespacePropertiesPublicNetworkAccess :: !(Maybe E'PublicNetworkAccess)
+  , sBNamespacePropertiesPublicNetworkAccess :: !(Maybe E'PublicNetworkAccess2)
   -- ^ "publicNetworkAccess" - This determines if traffic is allowed over public network. By default it is enabled.
   , sBNamespacePropertiesPremiumMessagingPartitions :: !(Maybe Int)
   -- ^ "premiumMessagingPartitions" - The number of partitions of a Service Bus namespace. This property is only applicable to Premium SKU namespaces. The default value is 1 and possible values are 1, 2 and 4
@@ -1216,6 +1802,39 @@ mkSBSku sBSkuName =
     , sBSkuCapacity = Nothing
     }
 
+-- ** Subnet
+
+-- | Subnet
+-- Properties supplied for Subnet
+data Subnet = Subnet
+  { subnetId :: !(Text)
+  -- ^ /Required/ "id" - Resource ID of Virtual Network Subnet
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON Subnet
+instance A.FromJSON Subnet where
+  parseJSON = A.withObject "Subnet" $ \o ->
+    Subnet
+      <$> (o .: "id")
+
+-- | ToJSON Subnet
+instance A.ToJSON Subnet where
+  toJSON Subnet{..} =
+    _omitNulls
+      [ "id" .= subnetId
+      ]
+
+-- | Construct a value of type 'Subnet' (by applying it's required fields, if any)
+mkSubnet
+  :: Text
+  -- ^ 'subnetId': Resource ID of Virtual Network Subnet
+  -> Subnet
+mkSubnet subnetId =
+  Subnet
+    { subnetId
+    }
+
 -- ** SystemData
 
 -- | SystemData
@@ -1397,6 +2016,118 @@ mkUserAssignedIdentityProperties =
 
 -- * Enums
 
+-- ** AccessRights
+
+-- | Enum of 'Text'
+data AccessRights
+  = -- | @"Manage"@
+    AccessRights'Manage
+  | -- | @"Send"@
+    AccessRights'Send
+  | -- | @"Listen"@
+    AccessRights'Listen
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON AccessRights where toJSON = A.toJSON . fromAccessRights
+
+instance A.FromJSON AccessRights where
+  parseJSON o = P.either P.fail (pure . P.id) . toAccessRights =<< A.parseJSON o
+
+instance WH.ToHttpApiData AccessRights where
+  toQueryParam = WH.toQueryParam . fromAccessRights
+
+instance WH.FromHttpApiData AccessRights where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toAccessRights
+
+instance MimeRender MimeMultipartFormData AccessRights where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'AccessRights' enum
+fromAccessRights :: AccessRights -> Text
+fromAccessRights = \case
+  AccessRights'Manage -> "Manage"
+  AccessRights'Send -> "Send"
+  AccessRights'Listen -> "Listen"
+
+-- | parse 'AccessRights' enum
+toAccessRights :: Text -> P.Either String AccessRights
+toAccessRights = \case
+  "Manage" -> P.Right AccessRights'Manage
+  "Send" -> P.Right AccessRights'Send
+  "Listen" -> P.Right AccessRights'Listen
+  s -> P.Left $ "toAccessRights: enum parse failure: " P.++ P.show s
+
+-- ** DefaultAction
+
+-- | Enum of 'Text' .
+-- Default Action for Network Rule Set
+data DefaultAction
+  = -- | @"Allow"@
+    DefaultAction'Allow
+  | -- | @"Deny"@
+    DefaultAction'Deny
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON DefaultAction where toJSON = A.toJSON . fromDefaultAction
+
+instance A.FromJSON DefaultAction where
+  parseJSON o = P.either P.fail (pure . P.id) . toDefaultAction =<< A.parseJSON o
+
+instance WH.ToHttpApiData DefaultAction where
+  toQueryParam = WH.toQueryParam . fromDefaultAction
+
+instance WH.FromHttpApiData DefaultAction where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toDefaultAction
+
+instance MimeRender MimeMultipartFormData DefaultAction where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'DefaultAction' enum
+fromDefaultAction :: DefaultAction -> Text
+fromDefaultAction = \case
+  DefaultAction'Allow -> "Allow"
+  DefaultAction'Deny -> "Deny"
+
+-- | parse 'DefaultAction' enum
+toDefaultAction :: Text -> P.Either String DefaultAction
+toDefaultAction = \case
+  "Allow" -> P.Right DefaultAction'Allow
+  "Deny" -> P.Right DefaultAction'Deny
+  s -> P.Left $ "toDefaultAction: enum parse failure: " P.++ P.show s
+
+-- ** E'Action
+
+-- | Enum of 'Text' .
+-- The IP Filter Action
+data E'Action
+  = -- | @"Allow"@
+    E'Action'Allow
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON E'Action where toJSON = A.toJSON . fromE'Action
+
+instance A.FromJSON E'Action where
+  parseJSON o = P.either P.fail (pure . P.id) . toE'Action =<< A.parseJSON o
+
+instance WH.ToHttpApiData E'Action where toQueryParam = WH.toQueryParam . fromE'Action
+
+instance WH.FromHttpApiData E'Action where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'Action
+
+instance MimeRender MimeMultipartFormData E'Action where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'Action' enum
+fromE'Action :: E'Action -> Text
+fromE'Action = \case
+  E'Action'Allow -> "Allow"
+
+-- | parse 'E'Action' enum
+toE'Action :: Text -> P.Either String E'Action
+toE'Action = \case
+  "Allow" -> P.Right E'Action'Allow
+  s -> P.Left $ "toE'Action: enum parse failure: " P.++ P.show s
+
 -- ** E'CreatedByType
 
 -- | Enum of 'Text' .
@@ -1486,8 +2217,6 @@ data E'PublicNetworkAccess
     E'PublicNetworkAccess'Enabled
   | -- | @"Disabled"@
     E'PublicNetworkAccess'Disabled
-  | -- | @"SecuredByPerimeter"@
-    E'PublicNetworkAccess'SecuredByPerimeter
   deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
 
 instance A.ToJSON E'PublicNetworkAccess where
@@ -1510,15 +2239,56 @@ fromE'PublicNetworkAccess :: E'PublicNetworkAccess -> Text
 fromE'PublicNetworkAccess = \case
   E'PublicNetworkAccess'Enabled -> "Enabled"
   E'PublicNetworkAccess'Disabled -> "Disabled"
-  E'PublicNetworkAccess'SecuredByPerimeter -> "SecuredByPerimeter"
 
 -- | parse 'E'PublicNetworkAccess' enum
 toE'PublicNetworkAccess :: Text -> P.Either String E'PublicNetworkAccess
 toE'PublicNetworkAccess = \case
   "Enabled" -> P.Right E'PublicNetworkAccess'Enabled
   "Disabled" -> P.Right E'PublicNetworkAccess'Disabled
-  "SecuredByPerimeter" -> P.Right E'PublicNetworkAccess'SecuredByPerimeter
   s -> P.Left $ "toE'PublicNetworkAccess: enum parse failure: " P.++ P.show s
+
+-- ** E'PublicNetworkAccess2
+
+-- | Enum of 'Text' .
+-- This determines if traffic is allowed over public network. By default it is enabled.
+data E'PublicNetworkAccess2
+  = -- | @"Enabled"@
+    E'PublicNetworkAccess2'Enabled
+  | -- | @"Disabled"@
+    E'PublicNetworkAccess2'Disabled
+  | -- | @"SecuredByPerimeter"@
+    E'PublicNetworkAccess2'SecuredByPerimeter
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON E'PublicNetworkAccess2 where
+  toJSON = A.toJSON . fromE'PublicNetworkAccess2
+
+instance A.FromJSON E'PublicNetworkAccess2 where
+  parseJSON o = P.either P.fail (pure . P.id) . toE'PublicNetworkAccess2 =<< A.parseJSON o
+
+instance WH.ToHttpApiData E'PublicNetworkAccess2 where
+  toQueryParam = WH.toQueryParam . fromE'PublicNetworkAccess2
+
+instance WH.FromHttpApiData E'PublicNetworkAccess2 where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'PublicNetworkAccess2
+
+instance MimeRender MimeMultipartFormData E'PublicNetworkAccess2 where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'PublicNetworkAccess2' enum
+fromE'PublicNetworkAccess2 :: E'PublicNetworkAccess2 -> Text
+fromE'PublicNetworkAccess2 = \case
+  E'PublicNetworkAccess2'Enabled -> "Enabled"
+  E'PublicNetworkAccess2'Disabled -> "Disabled"
+  E'PublicNetworkAccess2'SecuredByPerimeter -> "SecuredByPerimeter"
+
+-- | parse 'E'PublicNetworkAccess2' enum
+toE'PublicNetworkAccess2 :: Text -> P.Either String E'PublicNetworkAccess2
+toE'PublicNetworkAccess2 = \case
+  "Enabled" -> P.Right E'PublicNetworkAccess2'Enabled
+  "Disabled" -> P.Right E'PublicNetworkAccess2'Disabled
+  "SecuredByPerimeter" -> P.Right E'PublicNetworkAccess2'SecuredByPerimeter
+  s -> P.Left $ "toE'PublicNetworkAccess2: enum parse failure: " P.++ P.show s
 
 -- ** EndPointProvisioningState
 
@@ -1650,6 +2420,43 @@ toIpAddressType = \case
   "IPv4" -> P.Right IpAddressType'IPv4
   "DualStack" -> P.Right IpAddressType'DualStack
   s -> P.Left $ "toIpAddressType: enum parse failure: " P.++ P.show s
+
+-- ** KeyType
+
+-- | Enum of 'Text' .
+-- The access key to regenerate.
+data KeyType
+  = -- | @"PrimaryKey"@
+    KeyType'PrimaryKey
+  | -- | @"SecondaryKey"@
+    KeyType'SecondaryKey
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON KeyType where toJSON = A.toJSON . fromKeyType
+
+instance A.FromJSON KeyType where
+  parseJSON o = P.either P.fail (pure . P.id) . toKeyType =<< A.parseJSON o
+
+instance WH.ToHttpApiData KeyType where toQueryParam = WH.toQueryParam . fromKeyType
+
+instance WH.FromHttpApiData KeyType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toKeyType
+
+instance MimeRender MimeMultipartFormData KeyType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'KeyType' enum
+fromKeyType :: KeyType -> Text
+fromKeyType = \case
+  KeyType'PrimaryKey -> "PrimaryKey"
+  KeyType'SecondaryKey -> "SecondaryKey"
+
+-- | parse 'KeyType' enum
+toKeyType :: Text -> P.Either String KeyType
+toKeyType = \case
+  "PrimaryKey" -> P.Right KeyType'PrimaryKey
+  "SecondaryKey" -> P.Right KeyType'SecondaryKey
+  s -> P.Left $ "toKeyType: enum parse failure: " P.++ P.show s
 
 -- ** ManagedServiceIdentityType
 
@@ -1908,6 +2715,60 @@ toTlsVersion = \case
   "1.2" -> P.Right TlsVersion'1_2
   "1.3" -> P.Right TlsVersion'1_3
   s -> P.Left $ "toTlsVersion: enum parse failure: " P.++ P.show s
+
+-- ** UnavailableReason
+
+-- | Enum of 'Text' .
+-- Specifies the reason for the unavailability of the service.
+data UnavailableReason
+  = -- | @"None"@
+    UnavailableReason'None
+  | -- | @"InvalidName"@
+    UnavailableReason'InvalidName
+  | -- | @"SubscriptionIsDisabled"@
+    UnavailableReason'SubscriptionIsDisabled
+  | -- | @"NameInUse"@
+    UnavailableReason'NameInUse
+  | -- | @"NameInLockdown"@
+    UnavailableReason'NameInLockdown
+  | -- | @"TooManyNamespaceInCurrentSubscription"@
+    UnavailableReason'TooManyNamespaceInCurrentSubscription
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON UnavailableReason where toJSON = A.toJSON . fromUnavailableReason
+
+instance A.FromJSON UnavailableReason where
+  parseJSON o = P.either P.fail (pure . P.id) . toUnavailableReason =<< A.parseJSON o
+
+instance WH.ToHttpApiData UnavailableReason where
+  toQueryParam = WH.toQueryParam . fromUnavailableReason
+
+instance WH.FromHttpApiData UnavailableReason where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toUnavailableReason
+
+instance MimeRender MimeMultipartFormData UnavailableReason where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'UnavailableReason' enum
+fromUnavailableReason :: UnavailableReason -> Text
+fromUnavailableReason = \case
+  UnavailableReason'None -> "None"
+  UnavailableReason'InvalidName -> "InvalidName"
+  UnavailableReason'SubscriptionIsDisabled -> "SubscriptionIsDisabled"
+  UnavailableReason'NameInUse -> "NameInUse"
+  UnavailableReason'NameInLockdown -> "NameInLockdown"
+  UnavailableReason'TooManyNamespaceInCurrentSubscription -> "TooManyNamespaceInCurrentSubscription"
+
+-- | parse 'UnavailableReason' enum
+toUnavailableReason :: Text -> P.Either String UnavailableReason
+toUnavailableReason = \case
+  "None" -> P.Right UnavailableReason'None
+  "InvalidName" -> P.Right UnavailableReason'InvalidName
+  "SubscriptionIsDisabled" -> P.Right UnavailableReason'SubscriptionIsDisabled
+  "NameInUse" -> P.Right UnavailableReason'NameInUse
+  "NameInLockdown" -> P.Right UnavailableReason'NameInLockdown
+  "TooManyNamespaceInCurrentSubscription" -> P.Right UnavailableReason'TooManyNamespaceInCurrentSubscription
+  s -> P.Left $ "toUnavailableReason: enum parse failure: " P.++ P.show s
 
 -- * Auth Methods
 

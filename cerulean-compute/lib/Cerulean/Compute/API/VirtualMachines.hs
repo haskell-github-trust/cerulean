@@ -75,6 +75,177 @@ import qualified Prelude as P
 
 -- ** VirtualMachines
 
+-- *** virtualMachinesAssessPatches
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}\/assessPatches@
+--
+-- Assess patches on the VM.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+virtualMachinesAssessPatches
+  :: ApiVersion
+  -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VmName
+  -- ^ "vmName" -  The name of the virtual machine.
+  -> AzureRequest
+       VirtualMachinesAssessPatches
+       MimeNoContent
+       VirtualMachineAssessPatchesResult
+       MimeJSON
+virtualMachinesAssessPatches (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VmName vmName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Compute/virtualMachines/"
+    , toPath vmName
+    , "/assessPatches"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesAssessPatches
+
+-- | @application/json@
+instance Produces VirtualMachinesAssessPatches MimeJSON
+
+-- *** virtualMachinesAttachDetachDataDisks
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}\/attachDetachDataDisks@
+--
+-- [Preview Feature] Attach and detach data disks to/from the virtual machine.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+virtualMachinesAttachDetachDataDisks
+  :: ( Consumes VirtualMachinesAttachDetachDataDisks MimeJSON
+     , MimeRender MimeJSON AttachDetachDataDisksRequest
+     )
+  => AttachDetachDataDisksRequest
+  -- ^ "parameters" -  Parameters supplied to the attach and detach data disks operation on the virtual machine.
+  -> ApiVersion
+  -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VmName
+  -- ^ "vmName" -  The name of the virtual machine.
+  -> AzureRequest VirtualMachinesAttachDetachDataDisks MimeJSON StorageProfile MimeJSON
+virtualMachinesAttachDetachDataDisks parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VmName vmName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Compute/virtualMachines/"
+    , toPath vmName
+    , "/attachDetachDataDisks"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesAttachDetachDataDisks
+
+-- | /Body Param/ "parameters" - Parameters supplied to the attach and detach data disks operation on the virtual machine.
+instance HasBodyParam VirtualMachinesAttachDetachDataDisks AttachDetachDataDisksRequest
+
+-- | @application/json@
+instance Consumes VirtualMachinesAttachDetachDataDisks MimeJSON
+
+-- | @application/json@
+instance Produces VirtualMachinesAttachDetachDataDisks MimeJSON
+
+-- *** virtualMachinesCapture
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}\/capture@
+--
+-- Captures the VM by copying virtual hard disks of the VM and outputs a template that can be used to create similar VMs.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+virtualMachinesCapture
+  :: ( Consumes VirtualMachinesCapture MimeJSON
+     , MimeRender MimeJSON VirtualMachineCaptureParameters
+     )
+  => VirtualMachineCaptureParameters
+  -- ^ "parameters" -  Parameters supplied to the Capture Virtual Machine operation.
+  -> ApiVersion
+  -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VmName
+  -- ^ "vmName" -  The name of the virtual machine.
+  -> AzureRequest VirtualMachinesCapture MimeJSON VirtualMachineCaptureResult MimeJSON
+virtualMachinesCapture parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VmName vmName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Compute/virtualMachines/"
+    , toPath vmName
+    , "/capture"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesCapture
+
+-- | /Body Param/ "parameters" - Parameters supplied to the Capture Virtual Machine operation.
+instance HasBodyParam VirtualMachinesCapture VirtualMachineCaptureParameters
+
+-- | @application/json@
+instance Consumes VirtualMachinesCapture MimeJSON
+
+-- | @application/json@
+instance Produces VirtualMachinesCapture MimeJSON
+
+-- *** virtualMachinesConvertToManagedDisks
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}\/convertToManagedDisks@
+--
+-- Converts virtual machine disks from blob-based to managed disks. Virtual machine must be stop-deallocated before invoking this operation.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+virtualMachinesConvertToManagedDisks
+  :: ApiVersion
+  -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VmName
+  -- ^ "vmName" -  The name of the virtual machine.
+  -> AzureRequest VirtualMachinesConvertToManagedDisks MimeNoContent NoContent MimeNoContent
+virtualMachinesConvertToManagedDisks (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VmName vmName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Compute/virtualMachines/"
+    , toPath vmName
+    , "/convertToManagedDisks"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesConvertToManagedDisks
+
+instance Produces VirtualMachinesConvertToManagedDisks MimeNoContent
+
 -- *** virtualMachinesCreateOrUpdate
 
 -- | @PUT \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}@
@@ -130,6 +301,51 @@ instance Consumes VirtualMachinesCreateOrUpdate MimeJSON
 -- | @application/json@
 instance Produces VirtualMachinesCreateOrUpdate MimeJSON
 
+-- *** virtualMachinesDeallocate
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}\/deallocate@
+--
+-- Shuts down the virtual machine and releases the compute resources. You are not billed for the compute resources that this virtual machine uses.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+virtualMachinesDeallocate
+  :: ApiVersion
+  -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VmName
+  -- ^ "vmName" -  The name of the virtual machine.
+  -> AzureRequest VirtualMachinesDeallocate MimeNoContent NoContent MimeNoContent
+virtualMachinesDeallocate (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VmName vmName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Compute/virtualMachines/"
+    , toPath vmName
+    , "/deallocate"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesDeallocate
+
+-- | /Optional Param/ "hibernate" - Optional parameter to hibernate a virtual machine.
+instance HasOptionalParam VirtualMachinesDeallocate Hibernate where
+  applyOptionalParam req (Hibernate xs) =
+    req `addQuery` toQuery ("hibernate", Just xs)
+
+-- | /Optional Param/ "forceDeallocate" - Optional parameter to force deallocate a virtual machine. Default is false.
+instance HasOptionalParam VirtualMachinesDeallocate ForceDeallocate where
+  applyOptionalParam req (ForceDeallocate xs) =
+    req `addQuery` toQuery ("forceDeallocate", Just xs)
+
+instance Produces VirtualMachinesDeallocate MimeNoContent
+
 -- *** virtualMachinesDelete
 
 -- | @DELETE \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}@
@@ -168,6 +384,41 @@ instance HasOptionalParam VirtualMachinesDelete ForceDeletion where
     req `addQuery` toQuery ("forceDeletion", Just xs)
 
 instance Produces VirtualMachinesDelete MimeNoContent
+
+-- *** virtualMachinesGeneralize
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}\/generalize@
+--
+-- Sets the OS state of the virtual machine to generalized. It is recommended to sysprep the virtual machine before performing this operation. For Windows, please refer to [Create a managed image of a generalized VM in Azure](https://docs.microsoft.com/azure/virtual-machines/windows/capture-image-resource). For Linux, please refer to [How to create an image of a virtual machine or VHD](https://docs.microsoft.com/azure/virtual-machines/linux/capture-image).
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+virtualMachinesGeneralize
+  :: ApiVersion
+  -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VmName
+  -- ^ "vmName" -  The name of the virtual machine.
+  -> AzureRequest VirtualMachinesGeneralize MimeNoContent NoContent MimeNoContent
+virtualMachinesGeneralize (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VmName vmName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Compute/virtualMachines/"
+    , toPath vmName
+    , "/generalize"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesGeneralize
+
+instance Produces VirtualMachinesGeneralize MimeNoContent
 
 -- *** virtualMachinesGet
 
@@ -208,6 +459,58 @@ instance HasOptionalParam VirtualMachinesGet Expand2 where
 
 -- | @application/json@
 instance Produces VirtualMachinesGet MimeJSON
+
+-- *** virtualMachinesInstallPatches
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}\/installPatches@
+--
+-- Installs patches on the VM.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+virtualMachinesInstallPatches
+  :: ( Consumes VirtualMachinesInstallPatches MimeJSON
+     , MimeRender MimeJSON VirtualMachineInstallPatchesParameters
+     )
+  => VirtualMachineInstallPatchesParameters
+  -- ^ "installPatchesInput" -  Input for InstallPatches as directly received by the API
+  -> ApiVersion
+  -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VmName
+  -- ^ "vmName" -  The name of the virtual machine.
+  -> AzureRequest
+       VirtualMachinesInstallPatches
+       MimeJSON
+       VirtualMachineInstallPatchesResult
+       MimeJSON
+virtualMachinesInstallPatches installPatchesInput (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VmName vmName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Compute/virtualMachines/"
+    , toPath vmName
+    , "/installPatches"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` installPatchesInput
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesInstallPatches
+
+-- | /Body Param/ "installPatchesInput" - Input for InstallPatches as directly received by the API
+instance HasBodyParam VirtualMachinesInstallPatches VirtualMachineInstallPatchesParameters
+
+-- | @application/json@
+instance Consumes VirtualMachinesInstallPatches MimeJSON
+
+-- | @application/json@
+instance Produces VirtualMachinesInstallPatches MimeJSON
 
 -- *** virtualMachinesInstanceView
 
@@ -326,6 +629,503 @@ instance HasOptionalParam VirtualMachinesListAll Expand where
 
 -- | @application/json@
 instance Produces VirtualMachinesListAll MimeJSON
+
+-- *** virtualMachinesListAvailableSizes
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}\/vmSizes@
+--
+-- Lists all available virtual machine sizes to which the specified virtual machine can be resized.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+virtualMachinesListAvailableSizes
+  :: ApiVersion
+  -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VmName
+  -- ^ "vmName" -  The name of the virtual machine.
+  -> AzureRequest
+       VirtualMachinesListAvailableSizes
+       MimeNoContent
+       VirtualMachineSizeListResult
+       MimeJSON
+virtualMachinesListAvailableSizes (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VmName vmName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Compute/virtualMachines/"
+    , toPath vmName
+    , "/vmSizes"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesListAvailableSizes
+
+-- | @application/json@
+instance Produces VirtualMachinesListAvailableSizes MimeJSON
+
+-- *** virtualMachinesListByLocation
+
+-- | @GET \/subscriptions\/{subscriptionId}\/providers\/Microsoft.Compute\/locations\/{location}\/virtualMachines@
+--
+-- Gets all the virtual machines under the specified subscription for the specified location.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+virtualMachinesListByLocation
+  :: ApiVersion
+  -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> Location
+  -- ^ "location" -  The name of Azure region.
+  -> AzureRequest VirtualMachinesListByLocation MimeNoContent VirtualMachineListResult MimeJSON
+virtualMachinesListByLocation (ApiVersion apiVersion) (SubscriptionId subscriptionId) (Location location) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/providers/Microsoft.Compute/locations/"
+    , toPath location
+    , "/virtualMachines"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesListByLocation
+
+-- | @application/json@
+instance Produces VirtualMachinesListByLocation MimeJSON
+
+-- *** virtualMachinesMigrateToVMScaleSet
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}\/migrateToVirtualMachineScaleSet@
+--
+-- Migrate a virtual machine from availability set to Flexible Virtual Machine Scale Set.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+virtualMachinesMigrateToVMScaleSet
+  :: Consumes VirtualMachinesMigrateToVMScaleSet MimeJSON
+  => ApiVersion
+  -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VmName
+  -- ^ "vmName" -  The name of the virtual machine.
+  -> AzureRequest VirtualMachinesMigrateToVMScaleSet MimeJSON NoContent MimeNoContent
+virtualMachinesMigrateToVMScaleSet (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VmName vmName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Compute/virtualMachines/"
+    , toPath vmName
+    , "/migrateToVirtualMachineScaleSet"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesMigrateToVMScaleSet
+
+-- | /Body Param/ "parameters" - Parameters supplied to the Migrate Virtual Machine operation.
+instance HasBodyParam VirtualMachinesMigrateToVMScaleSet MigrateVMToVirtualMachineScaleSetInput
+
+-- | @application/json@
+instance Consumes VirtualMachinesMigrateToVMScaleSet MimeJSON
+
+instance Produces VirtualMachinesMigrateToVMScaleSet MimeNoContent
+
+-- *** virtualMachinesPerformMaintenance
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}\/performMaintenance@
+--
+-- The operation to perform maintenance on a virtual machine.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+virtualMachinesPerformMaintenance
+  :: ApiVersion
+  -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VmName
+  -- ^ "vmName" -  The name of the virtual machine.
+  -> AzureRequest VirtualMachinesPerformMaintenance MimeNoContent NoContent MimeNoContent
+virtualMachinesPerformMaintenance (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VmName vmName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Compute/virtualMachines/"
+    , toPath vmName
+    , "/performMaintenance"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesPerformMaintenance
+
+instance Produces VirtualMachinesPerformMaintenance MimeNoContent
+
+-- *** virtualMachinesPowerOff
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}\/powerOff@
+--
+-- The operation to power off (stop) a virtual machine. The virtual machine can be restarted with the same provisioned resources. You are still charged for this virtual machine.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+virtualMachinesPowerOff
+  :: ApiVersion
+  -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VmName
+  -- ^ "vmName" -  The name of the virtual machine.
+  -> AzureRequest VirtualMachinesPowerOff MimeNoContent NoContent MimeNoContent
+virtualMachinesPowerOff (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VmName vmName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Compute/virtualMachines/"
+    , toPath vmName
+    , "/powerOff"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesPowerOff
+
+-- | /Optional Param/ "skipShutdown" - The parameter to request non-graceful VM shutdown. True value for this flag indicates non-graceful shutdown whereas false indicates otherwise. Default value for this flag is false if not specified
+instance HasOptionalParam VirtualMachinesPowerOff SkipShutdown where
+  applyOptionalParam req (SkipShutdown xs) =
+    req `addQuery` toQuery ("skipShutdown", Just xs)
+
+instance Produces VirtualMachinesPowerOff MimeNoContent
+
+-- *** virtualMachinesReapply
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}\/reapply@
+--
+-- The operation to reapply a virtual machine's state.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+virtualMachinesReapply
+  :: ApiVersion
+  -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VmName
+  -- ^ "vmName" -  The name of the virtual machine.
+  -> AzureRequest VirtualMachinesReapply MimeNoContent NoContent MimeNoContent
+virtualMachinesReapply (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VmName vmName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Compute/virtualMachines/"
+    , toPath vmName
+    , "/reapply"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesReapply
+
+instance Produces VirtualMachinesReapply MimeNoContent
+
+-- *** virtualMachinesRedeploy
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}\/redeploy@
+--
+-- Shuts down the virtual machine, moves it to a new node, and powers it back on.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+virtualMachinesRedeploy
+  :: ApiVersion
+  -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VmName
+  -- ^ "vmName" -  The name of the virtual machine.
+  -> AzureRequest VirtualMachinesRedeploy MimeNoContent NoContent MimeNoContent
+virtualMachinesRedeploy (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VmName vmName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Compute/virtualMachines/"
+    , toPath vmName
+    , "/redeploy"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesRedeploy
+
+instance Produces VirtualMachinesRedeploy MimeNoContent
+
+-- *** virtualMachinesReimage
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}\/reimage@
+--
+-- Reimages (upgrade the operating system) a virtual machine which don't have a ephemeral OS disk, for virtual machines who have a ephemeral OS disk the virtual machine is reset to initial state. NOTE: The retaining of old OS disk depends on the value of deleteOption of OS disk. If deleteOption is detach, the old OS disk will be preserved after reimage. If deleteOption is delete, the old OS disk will be deleted after reimage. The deleteOption of the OS disk should be updated accordingly before performing the reimage.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+virtualMachinesReimage
+  :: Consumes VirtualMachinesReimage MimeJSON
+  => ApiVersion
+  -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VmName
+  -- ^ "vmName" -  The name of the virtual machine.
+  -> AzureRequest VirtualMachinesReimage MimeJSON NoContent MimeNoContent
+virtualMachinesReimage (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VmName vmName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Compute/virtualMachines/"
+    , toPath vmName
+    , "/reimage"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesReimage
+
+-- | /Body Param/ "parameters" - Parameters supplied to the Reimage Virtual Machine operation.
+instance HasBodyParam VirtualMachinesReimage VirtualMachineReimageParameters
+
+-- | @application/json@
+instance Consumes VirtualMachinesReimage MimeJSON
+
+instance Produces VirtualMachinesReimage MimeNoContent
+
+-- *** virtualMachinesRestart
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}\/restart@
+--
+-- The operation to restart a virtual machine.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+virtualMachinesRestart
+  :: ApiVersion
+  -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VmName
+  -- ^ "vmName" -  The name of the virtual machine.
+  -> AzureRequest VirtualMachinesRestart MimeNoContent NoContent MimeNoContent
+virtualMachinesRestart (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VmName vmName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Compute/virtualMachines/"
+    , toPath vmName
+    , "/restart"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesRestart
+
+instance Produces VirtualMachinesRestart MimeNoContent
+
+-- *** virtualMachinesRetrieveBootDiagnosticsData
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}\/retrieveBootDiagnosticsData@
+--
+-- The operation to retrieve SAS URIs for a virtual machine's boot diagnostic logs.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+virtualMachinesRetrieveBootDiagnosticsData
+  :: ApiVersion
+  -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VmName
+  -- ^ "vmName" -  The name of the virtual machine.
+  -> AzureRequest
+       VirtualMachinesRetrieveBootDiagnosticsData
+       MimeNoContent
+       RetrieveBootDiagnosticsDataResult
+       MimeJSON
+virtualMachinesRetrieveBootDiagnosticsData (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VmName vmName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Compute/virtualMachines/"
+    , toPath vmName
+    , "/retrieveBootDiagnosticsData"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesRetrieveBootDiagnosticsData
+
+-- | /Optional Param/ "sasUriExpirationTimeInMinutes" - Expiration duration in minutes for the SAS URIs with a value between 1 to 1440 minutes. **Note:** If not specified, SAS URIs will be generated with a default expiration duration of 120 minutes.
+instance HasOptionalParam VirtualMachinesRetrieveBootDiagnosticsData SasUriExpirationTimeInMinutes where
+  applyOptionalParam req (SasUriExpirationTimeInMinutes xs) =
+    req `addQuery` toQuery ("sasUriExpirationTimeInMinutes", Just xs)
+
+-- | @application/json@
+instance Produces VirtualMachinesRetrieveBootDiagnosticsData MimeJSON
+
+-- *** virtualMachinesRunCommand
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}\/runCommand@
+--
+-- Run command on the VM.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+virtualMachinesRunCommand
+  :: (Consumes VirtualMachinesRunCommand MimeJSON, MimeRender MimeJSON RunCommandInput)
+  => RunCommandInput
+  -- ^ "parameters" -  Parameters supplied to the Run command operation.
+  -> ApiVersion
+  -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VmName
+  -- ^ "vmName" -  The name of the virtual machine.
+  -> AzureRequest VirtualMachinesRunCommand MimeJSON RunCommandResult MimeJSON
+virtualMachinesRunCommand parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VmName vmName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Compute/virtualMachines/"
+    , toPath vmName
+    , "/runCommand"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesRunCommand
+
+-- | /Body Param/ "parameters" - Parameters supplied to the Run command operation.
+instance HasBodyParam VirtualMachinesRunCommand RunCommandInput
+
+-- | @application/json@
+instance Consumes VirtualMachinesRunCommand MimeJSON
+
+-- | @application/json@
+instance Produces VirtualMachinesRunCommand MimeJSON
+
+-- *** virtualMachinesSimulateEviction
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}\/simulateEviction@
+--
+-- The operation to simulate the eviction of spot virtual machine.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+virtualMachinesSimulateEviction
+  :: ApiVersion
+  -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VmName
+  -- ^ "vmName" -  The name of the virtual machine.
+  -> AzureRequest VirtualMachinesSimulateEviction MimeNoContent NoContent MimeNoContent
+virtualMachinesSimulateEviction (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VmName vmName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Compute/virtualMachines/"
+    , toPath vmName
+    , "/simulateEviction"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesSimulateEviction
+
+instance Produces VirtualMachinesSimulateEviction MimeNoContent
+
+-- *** virtualMachinesStart
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}\/start@
+--
+-- The operation to start a virtual machine.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+virtualMachinesStart
+  :: ApiVersion
+  -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VmName
+  -- ^ "vmName" -  The name of the virtual machine.
+  -> AzureRequest VirtualMachinesStart MimeNoContent NoContent MimeNoContent
+virtualMachinesStart (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VmName vmName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Compute/virtualMachines/"
+    , toPath vmName
+    , "/start"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesStart
+
+instance Produces VirtualMachinesStart MimeNoContent
 
 -- *** virtualMachinesUpdate
 
