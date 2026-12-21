@@ -57,6 +57,35 @@ import qualified Prelude as P
 
 -- ** Servers
 
+-- *** serversGet
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Sql\/servers\/{serverName}@
+-- 
+-- Gets a server.
+-- 
+-- AuthMethod: 'AuthOAuthAzureAuth'
+-- 
+serversGet
+  :: ApiVersion -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ServerName -- ^ "serverName" -  The name of the server.
+  -> AzureRequest ServersGet MimeNoContent Server MimeJSON
+serversGet (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ServerName serverName) =
+  _mkRequest "GET" ["/subscriptions/",toPath subscriptionId,"/resourceGroups/",toPath resourceGroupName,"/providers/Microsoft.Sql/servers/",toPath serverName]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ServersGet  
+
+-- | /Optional Param/ "$expand" - The child resources to include in the response.
+instance HasOptionalParam ServersGet Expand where
+  applyOptionalParam req (Expand xs) =
+    req `addQuery` toQuery ("$expand", Just xs)
+-- | @application/json@
+instance Produces ServersGet MimeJSON
+
+
 -- *** serversList
 
 -- | @GET \/subscriptions\/{subscriptionId}\/providers\/Microsoft.Sql\/servers@
@@ -82,4 +111,32 @@ instance HasOptionalParam ServersList Expand where
     req `addQuery` toQuery ("$expand", Just xs)
 -- | @application/json@
 instance Produces ServersList MimeJSON
+
+
+-- *** serversListByResourceGroup
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Sql\/servers@
+-- 
+-- Gets a list of servers in a resource groups.
+-- 
+-- AuthMethod: 'AuthOAuthAzureAuth'
+-- 
+serversListByResourceGroup
+  :: ApiVersion -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> AzureRequest ServersListByResourceGroup MimeNoContent ServerListResult MimeJSON
+serversListByResourceGroup (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) =
+  _mkRequest "GET" ["/subscriptions/",toPath subscriptionId,"/resourceGroups/",toPath resourceGroupName,"/providers/Microsoft.Sql/servers"]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ServersListByResourceGroup  
+
+-- | /Optional Param/ "$expand" - The child resources to include in the response.
+instance HasOptionalParam ServersListByResourceGroup Expand where
+  applyOptionalParam req (Expand xs) =
+    req `addQuery` toQuery ("$expand", Just xs)
+-- | @application/json@
+instance Produces ServersListByResourceGroup MimeJSON
 

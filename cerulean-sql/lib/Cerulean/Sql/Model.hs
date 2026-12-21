@@ -74,6 +74,12 @@ newtype ApiVersion = ApiVersion { unApiVersion :: Text } deriving (P.Eq, P.Show)
 -- ** Expand
 newtype Expand = Expand { unExpand :: Text } deriving (P.Eq, P.Show)
 
+-- ** ResourceGroupName
+newtype ResourceGroupName = ResourceGroupName { unResourceGroupName :: Text } deriving (P.Eq, P.Show)
+
+-- ** ServerName
+newtype ServerName = ServerName { unServerName :: Text } deriving (P.Eq, P.Show)
+
 -- ** SubscriptionId
 newtype SubscriptionId = SubscriptionId { unSubscriptionId :: Text } deriving (P.Eq, P.Show)
 

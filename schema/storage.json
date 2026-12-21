@@ -161,6 +161,159 @@
           "nextLinkName": "nextLink"
         }
       }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts": {
+      "get": {
+        "operationId": "StorageAccounts_ListByResourceGroup",
+        "tags": [
+          "StorageAccounts"
+        ],
+        "description": "Lists all the storage accounts available under the given resource group. Note that storage keys are not returned; use the ListKeys operation for this.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/StorageAccountListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}": {
+      "get": {
+        "operationId": "StorageAccounts_GetProperties",
+        "tags": [
+          "StorageAccounts"
+        ],
+        "description": "Returns the properties for the specified storage account including but not limited to name, SKU name, location, and account status. The ListKeys operation should be used to retrieve storage keys.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "accountName",
+            "in": "path",
+            "description": "The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9]+$"
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "May be used to expand the properties within account's properties. By default, data is not included when fetching properties. Currently we only support geoReplicationStats and blobRestoreStatus.",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "geoReplicationStats",
+              "blobRestoreStatus"
+            ],
+            "x-ms-enum": {
+              "name": "StorageAccountExpand",
+              "modelAsString": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/StorageAccount"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/listKeys": {
+      "post": {
+        "operationId": "StorageAccounts_ListKeys",
+        "tags": [
+          "StorageAccounts"
+        ],
+        "description": "Lists the access keys or Kerberos keys (if active directory enabled) for the specified storage account.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "accountName",
+            "in": "path",
+            "description": "The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9]+$"
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Specifies type of the key to be listed. Possible value is kerb.",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "kerb"
+            ],
+            "x-ms-enum": {
+              "modelAsString": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/StorageAccountListKeysResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
     }
   },
   "definitions": {
@@ -957,6 +1110,18 @@
           "type": "string",
           "format": "date-time"
         }
+      }
+    },
+    "KeyPermission": {
+      "type": "string",
+      "description": "Permissions for the key -- read-only or full permissions.",
+      "enum": [
+        "Read",
+        "Full"
+      ],
+      "x-ms-enum": {
+        "name": "KeyPermission",
+        "modelAsString": false
       }
     },
     "KeyPolicy": {
@@ -1901,6 +2066,48 @@
         }
       }
     },
+    "StorageAccountKey": {
+      "type": "object",
+      "description": "An access key for the storage account.",
+      "properties": {
+        "keyName": {
+          "type": "string",
+          "description": "Name of the key.",
+          "readOnly": true
+        },
+        "value": {
+          "type": "string",
+          "description": "Base 64-encoded value of the key.",
+          "readOnly": true
+        },
+        "permissions": {
+          "$ref": "#/definitions/KeyPermission",
+          "description": "Permissions for the key -- read-only or full permissions.",
+          "readOnly": true
+        },
+        "creationTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation time of the key, in round trip date format.",
+          "readOnly": true
+        }
+      }
+    },
+    "StorageAccountListKeysResult": {
+      "type": "object",
+      "description": "The response from the ListKeys operation.",
+      "properties": {
+        "keys": {
+          "type": "array",
+          "description": "Gets the list of storage account keys and their properties for the specified storage account.",
+          "items": {
+            "$ref": "#/definitions/StorageAccountKey"
+          },
+          "readOnly": true,
+          "x-ms-identifiers": []
+        }
+      }
+    },
     "StorageAccountListResult": {
       "type": "object",
       "description": "The response of a StorageAccount list operation.",
@@ -2507,6 +2714,16 @@
       "required": true,
       "type": "string",
       "minLength": 1
+    },
+    "ResourceGroupNameParameter": {
+      "name": "resourceGroupName",
+      "in": "path",
+      "description": "The name of the resource group. The name is case insensitive.",
+      "required": true,
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 90,
+      "x-ms-parameter-location": "method"
     },
     "SubscriptionIdParameter": {
       "name": "subscriptionId",

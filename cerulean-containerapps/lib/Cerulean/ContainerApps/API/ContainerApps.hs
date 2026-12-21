@@ -57,6 +57,57 @@ import qualified Prelude as P
 
 -- ** ContainerApps
 
+-- *** containerAppsGet
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/containerApps\/{containerAppName}@
+-- 
+-- Get the properties of a Container App.
+-- 
+-- Get the properties of a Container App.
+-- 
+-- AuthMethod: 'AuthOAuthAzureAuth'
+-- 
+containerAppsGet
+  :: ApiVersion -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ContainerAppName -- ^ "containerAppName" -  Name of the Container App.
+  -> AzureRequest ContainerAppsGet MimeNoContent ContainerApp MimeJSON
+containerAppsGet (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ContainerAppName containerAppName) =
+  _mkRequest "GET" ["/subscriptions/",toPath subscriptionId,"/resourceGroups/",toPath resourceGroupName,"/providers/Microsoft.App/containerApps/",toPath containerAppName]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ContainerAppsGet  
+-- | @application/json@
+instance Produces ContainerAppsGet MimeJSON
+
+
+-- *** containerAppsListByResourceGroup
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/containerApps@
+-- 
+-- Get the Container Apps in a given resource group.
+-- 
+-- Get the Container Apps in a given resource group.
+-- 
+-- AuthMethod: 'AuthOAuthAzureAuth'
+-- 
+containerAppsListByResourceGroup
+  :: ApiVersion -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> AzureRequest ContainerAppsListByResourceGroup MimeNoContent ContainerAppCollection MimeJSON
+containerAppsListByResourceGroup (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) =
+  _mkRequest "GET" ["/subscriptions/",toPath subscriptionId,"/resourceGroups/",toPath resourceGroupName,"/providers/Microsoft.App/containerApps"]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ContainerAppsListByResourceGroup  
+-- | @application/json@
+instance Produces ContainerAppsListByResourceGroup MimeJSON
+
+
 -- *** containerAppsListBySubscription
 
 -- | @GET \/subscriptions\/{subscriptionId}\/providers\/Microsoft.App\/containerApps@

@@ -74,14 +74,23 @@ newtype ApiVersion = ApiVersion { unApiVersion :: Text } deriving (P.Eq, P.Show)
 -- ** Expand
 newtype Expand = Expand { unExpand :: E'Expand } deriving (P.Eq, P.Show)
 
+-- ** Expand2
+newtype Expand2 = Expand2 { unExpand2 :: E'Expand2 } deriving (P.Eq, P.Show)
+
 -- ** Filter
 newtype Filter = Filter { unFilter :: Text } deriving (P.Eq, P.Show)
+
+-- ** ResourceGroupName
+newtype ResourceGroupName = ResourceGroupName { unResourceGroupName :: Text } deriving (P.Eq, P.Show)
 
 -- ** StatusOnly
 newtype StatusOnly = StatusOnly { unStatusOnly :: Text } deriving (P.Eq, P.Show)
 
 -- ** SubscriptionId
 newtype SubscriptionId = SubscriptionId { unSubscriptionId :: Text } deriving (P.Eq, P.Show)
+
+-- ** VmName
+newtype VmName = VmName { unVmName :: Text } deriving (P.Eq, P.Show)
 
 -- * Models
 
@@ -4742,6 +4751,37 @@ toE'Expand :: Text -> P.Either String E'Expand
 toE'Expand = \case
   "instanceView" -> P.Right E'Expand'InstanceView
   s -> P.Left $ "toE'Expand: enum parse failure: " P.++ P.show s
+
+
+-- ** E'Expand2
+
+-- | Enum of 'Text'
+data E'Expand2
+  = E'Expand2'InstanceView -- ^ @"instanceView"@
+  | E'Expand2'UserData -- ^ @"userData"@
+  | E'Expand2'ResiliencyView -- ^ @"resiliencyView"@
+  deriving (P.Show, P.Eq, P.Ord, P.Bounded, P.Enum, G.Generic)
+
+instance A.ToJSON E'Expand2 where toJSON = A.toJSON . fromE'Expand2
+instance A.FromJSON E'Expand2 where parseJSON o = P.either P.fail (pure . P.id) . toE'Expand2 =<< A.parseJSON o
+instance WH.ToHttpApiData E'Expand2 where toQueryParam = WH.toQueryParam . fromE'Expand2
+instance WH.FromHttpApiData E'Expand2 where parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'Expand2
+instance MimeRender MimeMultipartFormData E'Expand2 where mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'Expand2' enum
+fromE'Expand2 :: E'Expand2 -> Text
+fromE'Expand2 = \case
+  E'Expand2'InstanceView -> "instanceView"
+  E'Expand2'UserData -> "userData"
+  E'Expand2'ResiliencyView -> "resiliencyView"
+
+-- | parse 'E'Expand2' enum
+toE'Expand2 :: Text -> P.Either String E'Expand2
+toE'Expand2 = \case
+  "instanceView" -> P.Right E'Expand2'InstanceView
+  "userData" -> P.Right E'Expand2'UserData
+  "resiliencyView" -> P.Right E'Expand2'ResiliencyView
+  s -> P.Left $ "toE'Expand2: enum parse failure: " P.++ P.show s
 
 
 -- ** ExtendedLocationType
