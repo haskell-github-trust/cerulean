@@ -164,7 +164,7 @@ if test "$key" = compute; then
 	rm -rf "$core_dir"
 	mkdir -p "$core_dir"
 	cp -r "$stage" "$core_dir/lib"
-	cp "$script_dir/../LICENSE" "$core_dir/LICENSE"
+	cp "$script_dir"/../{LICENSE,README.md,CHANGELOG.md} "$core_dir/"
 	cat >"$core_dir/package.yaml" <<-EOF
 		<<: !include "../_common.yaml"
 		name: cerulean-core
@@ -184,7 +184,7 @@ else
 fi
 
 core_version="$(sed -n 's/^version: *//p' "$script_dir/../_common.yaml")"
-cp "$script_dir/../LICENSE" "$client_dir/LICENSE"
+cp "$script_dir"/../{LICENSE,README.md,CHANGELOG.md} "$client_dir/"
 cat >"$client_dir/package.yaml" <<-EOF
 	<<: !include "../_common.yaml"
 	name: $pkg
