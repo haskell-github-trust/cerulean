@@ -75,6 +75,89 @@ import qualified Prelude as P
 
 -- ** ContainerApps
 
+-- *** containerAppsCreateOrUpdate
+
+-- | @PUT \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/containerApps\/{containerAppName}@
+--
+-- Create or update a Container App.
+--
+-- Create or update a Container App.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+containerAppsCreateOrUpdate
+  :: (Consumes ContainerAppsCreateOrUpdate MimeJSON, MimeRender MimeJSON ContainerApp)
+  => ContainerApp
+  -- ^ "containerAppEnvelope" -  Properties used to create a container app
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ContainerAppName
+  -- ^ "containerAppName" -  Name of the Container App.
+  -> AzureRequest ContainerAppsCreateOrUpdate MimeJSON ContainerApp MimeJSON
+containerAppsCreateOrUpdate containerAppEnvelope (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ContainerAppName containerAppName) =
+  _mkRequest
+    "PUT"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/containerApps/"
+    , toPath containerAppName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` containerAppEnvelope
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ContainerAppsCreateOrUpdate
+
+-- | /Body Param/ "containerAppEnvelope" - Properties used to create a container app
+instance HasBodyParam ContainerAppsCreateOrUpdate ContainerApp
+
+-- | @application/json@
+instance Consumes ContainerAppsCreateOrUpdate MimeJSON
+
+-- | @application/json@
+instance Produces ContainerAppsCreateOrUpdate MimeJSON
+
+-- *** containerAppsDelete
+
+-- | @DELETE \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/containerApps\/{containerAppName}@
+--
+-- Delete a Container App.
+--
+-- Delete a Container App.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+containerAppsDelete
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ContainerAppName
+  -- ^ "containerAppName" -  Name of the Container App.
+  -> AzureRequest ContainerAppsDelete MimeNoContent NoContent MimeNoContent
+containerAppsDelete (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ContainerAppName containerAppName) =
+  _mkRequest
+    "DELETE"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/containerApps/"
+    , toPath containerAppName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ContainerAppsDelete
+
+instance Produces ContainerAppsDelete MimeNoContent
+
 -- *** containerAppsGet
 
 -- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/containerApps\/{containerAppName}@
@@ -176,3 +259,50 @@ data ContainerAppsListBySubscription
 
 -- | @application/json@
 instance Produces ContainerAppsListBySubscription MimeJSON
+
+-- *** containerAppsUpdate
+
+-- | @PATCH \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/containerApps\/{containerAppName}@
+--
+-- Update properties of a Container App
+--
+-- Patches a Container App using JSON Merge Patch
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+containerAppsUpdate
+  :: (Consumes ContainerAppsUpdate MimeJSON, MimeRender MimeJSON ContainerApp)
+  => ContainerApp
+  -- ^ "containerAppEnvelope" -  Properties of a Container App that need to be updated
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ContainerAppName
+  -- ^ "containerAppName" -  Name of the Container App.
+  -> AzureRequest ContainerAppsUpdate MimeJSON ContainerApp MimeJSON
+containerAppsUpdate containerAppEnvelope (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ContainerAppName containerAppName) =
+  _mkRequest
+    "PATCH"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/containerApps/"
+    , toPath containerAppName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` containerAppEnvelope
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ContainerAppsUpdate
+
+-- | /Body Param/ "containerAppEnvelope" - Properties of a Container App that need to be updated
+instance HasBodyParam ContainerAppsUpdate ContainerApp
+
+-- | @application/json@
+instance Consumes ContainerAppsUpdate MimeJSON
+
+-- | @application/json@
+instance Produces ContainerAppsUpdate MimeJSON

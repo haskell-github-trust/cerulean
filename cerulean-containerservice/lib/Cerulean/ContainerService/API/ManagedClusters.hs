@@ -75,6 +75,100 @@ import qualified Prelude as P
 
 -- ** ManagedClusters
 
+-- *** managedClustersCreateOrUpdate
+
+-- | @PUT \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ContainerService\/managedClusters\/{resourceName}@
+--
+-- Creates or updates a managed cluster.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedClustersCreateOrUpdate
+  :: (Consumes ManagedClustersCreateOrUpdate MimeJSON, MimeRender MimeJSON ManagedCluster)
+  => ManagedCluster
+  -- ^ "parameters" -  The managed cluster to create or update.
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ResourceName
+  -- ^ "resourceName" -  The name of the managed cluster resource.
+  -> AzureRequest ManagedClustersCreateOrUpdate MimeJSON ManagedCluster MimeJSON
+managedClustersCreateOrUpdate parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ResourceName resourceName) =
+  _mkRequest
+    "PUT"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ContainerService/managedClusters/"
+    , toPath resourceName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedClustersCreateOrUpdate
+
+-- | /Body Param/ "parameters" - The managed cluster to create or update.
+instance HasBodyParam ManagedClustersCreateOrUpdate ManagedCluster
+
+-- | /Optional Param/ "if-match" - The request should only proceed if an entity matches this string.
+instance HasOptionalParam ManagedClustersCreateOrUpdate IfMatch where
+  applyOptionalParam req (IfMatch xs) =
+    req `addHeader` toHeader ("if-match", xs)
+
+-- | /Optional Param/ "if-none-match" - The request should only proceed if no entity matches this string.
+instance HasOptionalParam ManagedClustersCreateOrUpdate IfNoneMatch where
+  applyOptionalParam req (IfNoneMatch xs) =
+    req `addHeader` toHeader ("if-none-match", xs)
+
+-- | @application/json@
+instance Consumes ManagedClustersCreateOrUpdate MimeJSON
+
+-- | @application/json@
+instance Produces ManagedClustersCreateOrUpdate MimeJSON
+
+-- *** managedClustersDelete
+
+-- | @DELETE \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ContainerService\/managedClusters\/{resourceName}@
+--
+-- Deletes a managed cluster.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedClustersDelete
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ResourceName
+  -- ^ "resourceName" -  The name of the managed cluster resource.
+  -> AzureRequest ManagedClustersDelete MimeNoContent NoContent MimeNoContent
+managedClustersDelete (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ResourceName resourceName) =
+  _mkRequest
+    "DELETE"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ContainerService/managedClusters/"
+    , toPath resourceName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedClustersDelete
+
+-- | /Optional Param/ "if-match" - The request should only proceed if an entity matches this string.
+instance HasOptionalParam ManagedClustersDelete IfMatch where
+  applyOptionalParam req (IfMatch xs) =
+    req `addHeader` toHeader ("if-match", xs)
+
+instance Produces ManagedClustersDelete MimeNoContent
+
 -- *** managedClustersGet
 
 -- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ContainerService\/managedClusters\/{resourceName}@

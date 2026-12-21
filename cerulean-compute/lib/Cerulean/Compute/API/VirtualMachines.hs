@@ -75,6 +75,100 @@ import qualified Prelude as P
 
 -- ** VirtualMachines
 
+-- *** virtualMachinesCreateOrUpdate
+
+-- | @PUT \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}@
+--
+-- The operation to create or update a virtual machine. Please note some properties can be set only during virtual machine creation.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+virtualMachinesCreateOrUpdate
+  :: (Consumes VirtualMachinesCreateOrUpdate MimeJSON, MimeRender MimeJSON VirtualMachine)
+  => VirtualMachine
+  -- ^ "parameters" -  Parameters supplied to the Create Virtual Machine operation.
+  -> ApiVersion
+  -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VmName
+  -- ^ "vmName" -  The name of the virtual machine.
+  -> AzureRequest VirtualMachinesCreateOrUpdate MimeJSON VirtualMachine MimeJSON
+virtualMachinesCreateOrUpdate parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VmName vmName) =
+  _mkRequest
+    "PUT"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Compute/virtualMachines/"
+    , toPath vmName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesCreateOrUpdate
+
+-- | /Body Param/ "parameters" - Parameters supplied to the Create Virtual Machine operation.
+instance HasBodyParam VirtualMachinesCreateOrUpdate VirtualMachine
+
+-- | /Optional Param/ "If-Match" - The ETag of the transformation. Omit this value to always overwrite the current resource. Specify the last-seen ETag value to prevent accidentally overwriting concurrent changes.
+instance HasOptionalParam VirtualMachinesCreateOrUpdate IfMatch where
+  applyOptionalParam req (IfMatch xs) =
+    req `addHeader` toHeader ("If-Match", xs)
+
+-- | /Optional Param/ "If-None-Match" - Set to '*' to allow a new record set to be created, but to prevent updating an existing record set. Other values will result in error from server as they are not supported.
+instance HasOptionalParam VirtualMachinesCreateOrUpdate IfNoneMatch where
+  applyOptionalParam req (IfNoneMatch xs) =
+    req `addHeader` toHeader ("If-None-Match", xs)
+
+-- | @application/json@
+instance Consumes VirtualMachinesCreateOrUpdate MimeJSON
+
+-- | @application/json@
+instance Produces VirtualMachinesCreateOrUpdate MimeJSON
+
+-- *** virtualMachinesDelete
+
+-- | @DELETE \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}@
+--
+-- The operation to delete a virtual machine.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+virtualMachinesDelete
+  :: ApiVersion
+  -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VmName
+  -- ^ "vmName" -  The name of the virtual machine.
+  -> AzureRequest VirtualMachinesDelete MimeNoContent NoContent MimeNoContent
+virtualMachinesDelete (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VmName vmName) =
+  _mkRequest
+    "DELETE"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Compute/virtualMachines/"
+    , toPath vmName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesDelete
+
+-- | /Optional Param/ "forceDeletion" - Optional parameter to force delete virtual machines.
+instance HasOptionalParam VirtualMachinesDelete ForceDeletion where
+  applyOptionalParam req (ForceDeletion xs) =
+    req `addQuery` toQuery ("forceDeletion", Just xs)
+
+instance Produces VirtualMachinesDelete MimeNoContent
+
 -- *** virtualMachinesGet
 
 -- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}@
@@ -232,3 +326,58 @@ instance HasOptionalParam VirtualMachinesListAll Expand where
 
 -- | @application/json@
 instance Produces VirtualMachinesListAll MimeJSON
+
+-- *** virtualMachinesUpdate
+
+-- | @PATCH \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Compute\/virtualMachines\/{vmName}@
+--
+-- The operation to update a virtual machine.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+virtualMachinesUpdate
+  :: (Consumes VirtualMachinesUpdate MimeJSON, MimeRender MimeJSON VirtualMachineUpdate)
+  => VirtualMachineUpdate
+  -- ^ "parameters" -  Parameters supplied to the Update Virtual Machine operation.
+  -> ApiVersion
+  -- ^ "apiVersion" -  Client Api Version.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VmName
+  -- ^ "vmName" -  The name of the virtual machine.
+  -> AzureRequest VirtualMachinesUpdate MimeJSON VirtualMachine MimeJSON
+virtualMachinesUpdate parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VmName vmName) =
+  _mkRequest
+    "PATCH"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Compute/virtualMachines/"
+    , toPath vmName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data VirtualMachinesUpdate
+
+-- | /Body Param/ "parameters" - Parameters supplied to the Update Virtual Machine operation.
+instance HasBodyParam VirtualMachinesUpdate VirtualMachineUpdate
+
+-- | /Optional Param/ "If-Match" - The ETag of the transformation. Omit this value to always overwrite the current resource. Specify the last-seen ETag value to prevent accidentally overwriting concurrent changes.
+instance HasOptionalParam VirtualMachinesUpdate IfMatch where
+  applyOptionalParam req (IfMatch xs) =
+    req `addHeader` toHeader ("If-Match", xs)
+
+-- | /Optional Param/ "If-None-Match" - Set to '*' to allow a new record set to be created, but to prevent updating an existing record set. Other values will result in error from server as they are not supported.
+instance HasOptionalParam VirtualMachinesUpdate IfNoneMatch where
+  applyOptionalParam req (IfNoneMatch xs) =
+    req `addHeader` toHeader ("If-None-Match", xs)
+
+-- | @application/json@
+instance Consumes VirtualMachinesUpdate MimeJSON
+
+-- | @application/json@
+instance Produces VirtualMachinesUpdate MimeJSON

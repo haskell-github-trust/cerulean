@@ -750,6 +750,61 @@ mkResource =
     , resourceSystemData = Nothing
     }
 
+-- ** ResourceNamespacePatch
+
+-- | ResourceNamespacePatch
+data ResourceNamespacePatch = ResourceNamespacePatch
+  { resourceNamespacePatchId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , resourceNamespacePatchName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , resourceNamespacePatchType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , resourceNamespacePatchSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , resourceNamespacePatchLocation :: !(Maybe Text)
+  -- ^ "location" - Resource location
+  , resourceNamespacePatchTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ResourceNamespacePatch
+instance A.FromJSON ResourceNamespacePatch where
+  parseJSON = A.withObject "ResourceNamespacePatch" $ \o ->
+    ResourceNamespacePatch
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "location")
+      <*> (o .:? "tags")
+
+-- | ToJSON ResourceNamespacePatch
+instance A.ToJSON ResourceNamespacePatch where
+  toJSON ResourceNamespacePatch{..} =
+    _omitNulls
+      [ "id" .= resourceNamespacePatchId
+      , "name" .= resourceNamespacePatchName
+      , "type" .= resourceNamespacePatchType
+      , "systemData" .= resourceNamespacePatchSystemData
+      , "location" .= resourceNamespacePatchLocation
+      , "tags" .= resourceNamespacePatchTags
+      ]
+
+-- | Construct a value of type 'ResourceNamespacePatch' (by applying it's required fields, if any)
+mkResourceNamespacePatch
+  :: ResourceNamespacePatch
+mkResourceNamespacePatch =
+  ResourceNamespacePatch
+    { resourceNamespacePatchId = Nothing
+    , resourceNamespacePatchName = Nothing
+    , resourceNamespacePatchType = Nothing
+    , resourceNamespacePatchSystemData = Nothing
+    , resourceNamespacePatchLocation = Nothing
+    , resourceNamespacePatchTags = Nothing
+    }
+
 -- ** SBNamespace
 
 -- | SBNamespace
@@ -969,6 +1024,153 @@ mkSBNamespaceProperties =
     , sBNamespacePropertiesPlatformCapabilities = Nothing
     , sBNamespacePropertiesGeoDataReplication = Nothing
     , sBNamespacePropertiesIpAddressType = Nothing
+    }
+
+-- ** SBNamespaceUpdateParameters
+
+-- | SBNamespaceUpdateParameters
+data SBNamespaceUpdateParameters = SBNamespaceUpdateParameters
+  { sBNamespaceUpdateParametersId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , sBNamespaceUpdateParametersName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , sBNamespaceUpdateParametersType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , sBNamespaceUpdateParametersSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , sBNamespaceUpdateParametersLocation :: !(Maybe Text)
+  -- ^ "location" - Resource location
+  , sBNamespaceUpdateParametersTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  , sBNamespaceUpdateParametersSku :: !(Maybe SBSku)
+  -- ^ "sku"
+  , sBNamespaceUpdateParametersProperties :: !(Maybe SBNamespaceUpdateProperties)
+  -- ^ "properties"
+  , sBNamespaceUpdateParametersIdentity :: !(Maybe Identity)
+  -- ^ "identity"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SBNamespaceUpdateParameters
+instance A.FromJSON SBNamespaceUpdateParameters where
+  parseJSON = A.withObject "SBNamespaceUpdateParameters" $ \o ->
+    SBNamespaceUpdateParameters
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "sku")
+      <*> (o .:? "properties")
+      <*> (o .:? "identity")
+
+-- | ToJSON SBNamespaceUpdateParameters
+instance A.ToJSON SBNamespaceUpdateParameters where
+  toJSON SBNamespaceUpdateParameters{..} =
+    _omitNulls
+      [ "id" .= sBNamespaceUpdateParametersId
+      , "name" .= sBNamespaceUpdateParametersName
+      , "type" .= sBNamespaceUpdateParametersType
+      , "systemData" .= sBNamespaceUpdateParametersSystemData
+      , "location" .= sBNamespaceUpdateParametersLocation
+      , "tags" .= sBNamespaceUpdateParametersTags
+      , "sku" .= sBNamespaceUpdateParametersSku
+      , "properties" .= sBNamespaceUpdateParametersProperties
+      , "identity" .= sBNamespaceUpdateParametersIdentity
+      ]
+
+-- | Construct a value of type 'SBNamespaceUpdateParameters' (by applying it's required fields, if any)
+mkSBNamespaceUpdateParameters
+  :: SBNamespaceUpdateParameters
+mkSBNamespaceUpdateParameters =
+  SBNamespaceUpdateParameters
+    { sBNamespaceUpdateParametersId = Nothing
+    , sBNamespaceUpdateParametersName = Nothing
+    , sBNamespaceUpdateParametersType = Nothing
+    , sBNamespaceUpdateParametersSystemData = Nothing
+    , sBNamespaceUpdateParametersLocation = Nothing
+    , sBNamespaceUpdateParametersTags = Nothing
+    , sBNamespaceUpdateParametersSku = Nothing
+    , sBNamespaceUpdateParametersProperties = Nothing
+    , sBNamespaceUpdateParametersIdentity = Nothing
+    }
+
+-- ** SBNamespaceUpdateProperties
+
+-- | SBNamespaceUpdateProperties
+-- Properties of the namespace.
+data SBNamespaceUpdateProperties = SBNamespaceUpdateProperties
+  { sBNamespaceUpdatePropertiesProvisioningState :: !(Maybe Text)
+  -- ^ /ReadOnly/ "provisioningState" - Provisioning state of the namespace.
+  , sBNamespaceUpdatePropertiesStatus :: !(Maybe Text)
+  -- ^ /ReadOnly/ "status" - Status of the namespace.
+  , sBNamespaceUpdatePropertiesCreatedAt :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "createdAt" - The time the namespace was created
+  , sBNamespaceUpdatePropertiesUpdatedAt :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "updatedAt" - The time the namespace was updated.
+  , sBNamespaceUpdatePropertiesServiceBusEndpoint :: !(Maybe Text)
+  -- ^ /ReadOnly/ "serviceBusEndpoint" - Endpoint you can use to perform Service Bus operations.
+  , sBNamespaceUpdatePropertiesMetricId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "metricId" - Identifier for Azure Insights metrics
+  , sBNamespaceUpdatePropertiesEncryption :: !(Maybe Encryption)
+  -- ^ "encryption"
+  , sBNamespaceUpdatePropertiesPrivateEndpointConnections
+      :: !(Maybe [PrivateEndpointConnection])
+  -- ^ "privateEndpointConnections" - List of private endpoint connections.
+  , sBNamespaceUpdatePropertiesDisableLocalAuth :: !(Maybe Bool)
+  -- ^ "disableLocalAuth" - This property disables SAS authentication for the Service Bus namespace.
+  , sBNamespaceUpdatePropertiesAlternateName :: !(Maybe Text)
+  -- ^ "alternateName" - Alternate name for namespace
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SBNamespaceUpdateProperties
+instance A.FromJSON SBNamespaceUpdateProperties where
+  parseJSON = A.withObject "SBNamespaceUpdateProperties" $ \o ->
+    SBNamespaceUpdateProperties
+      <$> (o .:? "provisioningState")
+      <*> (o .:? "status")
+      <*> (o .:? "createdAt")
+      <*> (o .:? "updatedAt")
+      <*> (o .:? "serviceBusEndpoint")
+      <*> (o .:? "metricId")
+      <*> (o .:? "encryption")
+      <*> (o .:? "privateEndpointConnections")
+      <*> (o .:? "disableLocalAuth")
+      <*> (o .:? "alternateName")
+
+-- | ToJSON SBNamespaceUpdateProperties
+instance A.ToJSON SBNamespaceUpdateProperties where
+  toJSON SBNamespaceUpdateProperties{..} =
+    _omitNulls
+      [ "provisioningState" .= sBNamespaceUpdatePropertiesProvisioningState
+      , "status" .= sBNamespaceUpdatePropertiesStatus
+      , "createdAt" .= sBNamespaceUpdatePropertiesCreatedAt
+      , "updatedAt" .= sBNamespaceUpdatePropertiesUpdatedAt
+      , "serviceBusEndpoint" .= sBNamespaceUpdatePropertiesServiceBusEndpoint
+      , "metricId" .= sBNamespaceUpdatePropertiesMetricId
+      , "encryption" .= sBNamespaceUpdatePropertiesEncryption
+      , "privateEndpointConnections" .= sBNamespaceUpdatePropertiesPrivateEndpointConnections
+      , "disableLocalAuth" .= sBNamespaceUpdatePropertiesDisableLocalAuth
+      , "alternateName" .= sBNamespaceUpdatePropertiesAlternateName
+      ]
+
+-- | Construct a value of type 'SBNamespaceUpdateProperties' (by applying it's required fields, if any)
+mkSBNamespaceUpdateProperties
+  :: SBNamespaceUpdateProperties
+mkSBNamespaceUpdateProperties =
+  SBNamespaceUpdateProperties
+    { sBNamespaceUpdatePropertiesProvisioningState = Nothing
+    , sBNamespaceUpdatePropertiesStatus = Nothing
+    , sBNamespaceUpdatePropertiesCreatedAt = Nothing
+    , sBNamespaceUpdatePropertiesUpdatedAt = Nothing
+    , sBNamespaceUpdatePropertiesServiceBusEndpoint = Nothing
+    , sBNamespaceUpdatePropertiesMetricId = Nothing
+    , sBNamespaceUpdatePropertiesEncryption = Nothing
+    , sBNamespaceUpdatePropertiesPrivateEndpointConnections = Nothing
+    , sBNamespaceUpdatePropertiesDisableLocalAuth = Nothing
+    , sBNamespaceUpdatePropertiesAlternateName = Nothing
     }
 
 -- ** SBSku

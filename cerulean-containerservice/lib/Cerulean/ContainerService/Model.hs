@@ -89,6 +89,14 @@ import qualified Prelude as P
 
 newtype ApiVersion = ApiVersion {unApiVersion :: Text} deriving (P.Eq, P.Show)
 
+-- ** IfMatch
+
+newtype IfMatch = IfMatch {unIfMatch :: Text} deriving (P.Eq, P.Show)
+
+-- ** IfNoneMatch
+
+newtype IfNoneMatch = IfNoneMatch {unIfNoneMatch :: Text} deriving (P.Eq, P.Show)
+
 -- ** ResourceGroupName
 
 newtype ResourceGroupName = ResourceGroupName {unResourceGroupName :: Text}

@@ -101,6 +101,18 @@ newtype Expand2 = Expand2 {unExpand2 :: E'Expand2} deriving (P.Eq, P.Show)
 
 newtype Filter = Filter {unFilter :: Text} deriving (P.Eq, P.Show)
 
+-- ** ForceDeletion
+
+newtype ForceDeletion = ForceDeletion {unForceDeletion :: Bool} deriving (P.Eq, P.Show)
+
+-- ** IfMatch
+
+newtype IfMatch = IfMatch {unIfMatch :: Text} deriving (P.Eq, P.Show)
+
+-- ** IfNoneMatch
+
+newtype IfNoneMatch = IfNoneMatch {unIfNoneMatch :: Text} deriving (P.Eq, P.Show)
+
 -- ** ResourceGroupName
 
 newtype ResourceGroupName = ResourceGroupName {unResourceGroupName :: Text}
@@ -3059,6 +3071,37 @@ mkUefiSettings =
     , uefiSettingsVTpmEnabled = Nothing
     }
 
+-- ** UpdateResource
+
+-- | UpdateResource
+-- The Update Resource model definition.
+data UpdateResource = UpdateResource
+  { updateResourceTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON UpdateResource
+instance A.FromJSON UpdateResource where
+  parseJSON = A.withObject "UpdateResource" $ \o ->
+    UpdateResource
+      <$> (o .:? "tags")
+
+-- | ToJSON UpdateResource
+instance A.ToJSON UpdateResource where
+  toJSON UpdateResource{..} =
+    _omitNulls
+      [ "tags" .= updateResourceTags
+      ]
+
+-- | Construct a value of type 'UpdateResource' (by applying it's required fields, if any)
+mkUpdateResource
+  :: UpdateResource
+mkUpdateResource =
+  UpdateResource
+    { updateResourceTags = Nothing
+    }
+
 -- ** UserInitiatedReboot
 
 -- | UserInitiatedReboot
@@ -4686,6 +4729,56 @@ mkVirtualMachinePublicIPAddressDnsSettingsConfiguration virtualMachinePublicIPAd
   VirtualMachinePublicIPAddressDnsSettingsConfiguration
     { virtualMachinePublicIPAddressDnsSettingsConfigurationDomainNameLabel
     , virtualMachinePublicIPAddressDnsSettingsConfigurationDomainNameLabelScope = Nothing
+    }
+
+-- ** VirtualMachineUpdate
+
+-- | VirtualMachineUpdate
+data VirtualMachineUpdate = VirtualMachineUpdate
+  { virtualMachineUpdateTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  , virtualMachineUpdatePlan :: !(Maybe Plan)
+  -- ^ "plan"
+  , virtualMachineUpdateProperties :: !(Maybe VirtualMachineProperties)
+  -- ^ "properties"
+  , virtualMachineUpdateIdentity :: !(Maybe VirtualMachineIdentity)
+  -- ^ "identity"
+  , virtualMachineUpdateZones :: !(Maybe [Text])
+  -- ^ "zones" - The virtual machine zones.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineUpdate
+instance A.FromJSON VirtualMachineUpdate where
+  parseJSON = A.withObject "VirtualMachineUpdate" $ \o ->
+    VirtualMachineUpdate
+      <$> (o .:? "tags")
+      <*> (o .:? "plan")
+      <*> (o .:? "properties")
+      <*> (o .:? "identity")
+      <*> (o .:? "zones")
+
+-- | ToJSON VirtualMachineUpdate
+instance A.ToJSON VirtualMachineUpdate where
+  toJSON VirtualMachineUpdate{..} =
+    _omitNulls
+      [ "tags" .= virtualMachineUpdateTags
+      , "plan" .= virtualMachineUpdatePlan
+      , "properties" .= virtualMachineUpdateProperties
+      , "identity" .= virtualMachineUpdateIdentity
+      , "zones" .= virtualMachineUpdateZones
+      ]
+
+-- | Construct a value of type 'VirtualMachineUpdate' (by applying it's required fields, if any)
+mkVirtualMachineUpdate
+  :: VirtualMachineUpdate
+mkVirtualMachineUpdate =
+  VirtualMachineUpdate
+    { virtualMachineUpdateTags = Nothing
+    , virtualMachineUpdatePlan = Nothing
+    , virtualMachineUpdateProperties = Nothing
+    , virtualMachineUpdateIdentity = Nothing
+    , virtualMachineUpdateZones = Nothing
     }
 
 -- ** WinRMConfiguration

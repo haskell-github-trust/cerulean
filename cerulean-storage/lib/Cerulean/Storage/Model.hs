@@ -1824,6 +1824,84 @@ mkStorageAccount storageAccountLocation =
     , storageAccountPlacement = Nothing
     }
 
+-- ** StorageAccountCreateParameters
+
+-- | StorageAccountCreateParameters
+-- The parameters used when creating a storage account.
+data StorageAccountCreateParameters = StorageAccountCreateParameters
+  { storageAccountCreateParametersSku :: !(Sku)
+  -- ^ /Required/ "sku"
+  , storageAccountCreateParametersKind :: !(Kind)
+  -- ^ /Required/ "kind"
+  , storageAccountCreateParametersLocation :: !(Text)
+  -- ^ /Required/ "location" - Required. Gets or sets the location of the resource. This will be one of the supported and registered Azure Geo Regions (e.g. West US, East US, Southeast Asia, etc.). The geo region of a resource cannot be changed once it is created, but if an identical geo region is specified on update, the request will succeed.
+  , storageAccountCreateParametersExtendedLocation :: !(Maybe ExtendedLocation)
+  -- ^ "extendedLocation"
+  , storageAccountCreateParametersZones :: !(Maybe [Text])
+  -- ^ "zones" - Optional. Gets or sets the pinned logical availability zone for the storage account.
+  , storageAccountCreateParametersPlacement :: !(Maybe Placement)
+  -- ^ "placement"
+  , storageAccountCreateParametersTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Gets or sets a list of key value pairs that describe the resource. These tags can be used for viewing and grouping this resource (across resource groups). A maximum of 15 tags can be provided for a resource. Each tag must have a key with a length no greater than 128 characters and a value with a length no greater than 256 characters.
+  , storageAccountCreateParametersIdentity :: !(Maybe Identity)
+  -- ^ "identity"
+  , storageAccountCreateParametersProperties
+      :: !(Maybe StorageAccountPropertiesCreateParameters)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON StorageAccountCreateParameters
+instance A.FromJSON StorageAccountCreateParameters where
+  parseJSON = A.withObject "StorageAccountCreateParameters" $ \o ->
+    StorageAccountCreateParameters
+      <$> (o .: "sku")
+      <*> (o .: "kind")
+      <*> (o .: "location")
+      <*> (o .:? "extendedLocation")
+      <*> (o .:? "zones")
+      <*> (o .:? "placement")
+      <*> (o .:? "tags")
+      <*> (o .:? "identity")
+      <*> (o .:? "properties")
+
+-- | ToJSON StorageAccountCreateParameters
+instance A.ToJSON StorageAccountCreateParameters where
+  toJSON StorageAccountCreateParameters{..} =
+    _omitNulls
+      [ "sku" .= storageAccountCreateParametersSku
+      , "kind" .= storageAccountCreateParametersKind
+      , "location" .= storageAccountCreateParametersLocation
+      , "extendedLocation" .= storageAccountCreateParametersExtendedLocation
+      , "zones" .= storageAccountCreateParametersZones
+      , "placement" .= storageAccountCreateParametersPlacement
+      , "tags" .= storageAccountCreateParametersTags
+      , "identity" .= storageAccountCreateParametersIdentity
+      , "properties" .= storageAccountCreateParametersProperties
+      ]
+
+-- | Construct a value of type 'StorageAccountCreateParameters' (by applying it's required fields, if any)
+mkStorageAccountCreateParameters
+  :: Sku
+  -- ^ 'storageAccountCreateParametersSku'
+  -> Kind
+  -- ^ 'storageAccountCreateParametersKind'
+  -> Text
+  -- ^ 'storageAccountCreateParametersLocation': Required. Gets or sets the location of the resource. This will be one of the supported and registered Azure Geo Regions (e.g. West US, East US, Southeast Asia, etc.). The geo region of a resource cannot be changed once it is created, but if an identical geo region is specified on update, the request will succeed.
+  -> StorageAccountCreateParameters
+mkStorageAccountCreateParameters storageAccountCreateParametersSku storageAccountCreateParametersKind storageAccountCreateParametersLocation =
+  StorageAccountCreateParameters
+    { storageAccountCreateParametersSku
+    , storageAccountCreateParametersKind
+    , storageAccountCreateParametersLocation
+    , storageAccountCreateParametersExtendedLocation = Nothing
+    , storageAccountCreateParametersZones = Nothing
+    , storageAccountCreateParametersPlacement = Nothing
+    , storageAccountCreateParametersTags = Nothing
+    , storageAccountCreateParametersIdentity = Nothing
+    , storageAccountCreateParametersProperties = Nothing
+    }
+
 -- ** StorageAccountInternetEndpoints
 
 -- | StorageAccountInternetEndpoints
@@ -2378,6 +2456,384 @@ mkStorageAccountProperties =
     , storageAccountPropertiesAllowCrossTenantDelegationSas = Nothing
     }
 
+-- ** StorageAccountPropertiesCreateParameters
+
+-- | StorageAccountPropertiesCreateParameters
+-- The parameters used to create the storage account.
+data StorageAccountPropertiesCreateParameters = StorageAccountPropertiesCreateParameters
+  { storageAccountPropertiesCreateParametersAllowedCopyScope :: !(Maybe AllowedCopyScope)
+  -- ^ "allowedCopyScope"
+  , storageAccountPropertiesCreateParametersPublicNetworkAccess
+      :: !(Maybe PublicNetworkAccess)
+  -- ^ "publicNetworkAccess"
+  , storageAccountPropertiesCreateParametersSasPolicy :: !(Maybe SasPolicy)
+  -- ^ "sasPolicy"
+  , storageAccountPropertiesCreateParametersKeyPolicy :: !(Maybe KeyPolicy)
+  -- ^ "keyPolicy"
+  , storageAccountPropertiesCreateParametersCustomDomain :: !(Maybe CustomDomain)
+  -- ^ "customDomain"
+  , storageAccountPropertiesCreateParametersEncryption :: !(Maybe Encryption)
+  -- ^ "encryption"
+  , storageAccountPropertiesCreateParametersNetworkAcls :: !(Maybe NetworkRuleSet)
+  -- ^ "networkAcls"
+  , storageAccountPropertiesCreateParametersAccessTier :: !(Maybe AccessTier)
+  -- ^ "accessTier"
+  , storageAccountPropertiesCreateParametersTurboTier :: !(Maybe TurboTier)
+  -- ^ "turboTier"
+  , storageAccountPropertiesCreateParametersAzureFilesIdentityBasedAuthentication
+      :: !(Maybe AzureFilesIdentityBasedAuthentication)
+  -- ^ "azureFilesIdentityBasedAuthentication"
+  , storageAccountPropertiesCreateParametersSupportsHttpsTrafficOnly :: !(Maybe Bool)
+  -- ^ "supportsHttpsTrafficOnly" - Allows https traffic only to storage service if sets to true. The default value is true since API version 2019-04-01.
+  , storageAccountPropertiesCreateParametersIsSftpEnabled :: !(Maybe Bool)
+  -- ^ "isSftpEnabled" - Enables Secure File Transfer Protocol, if set to true
+  , storageAccountPropertiesCreateParametersIsLocalUserEnabled :: !(Maybe Bool)
+  -- ^ "isLocalUserEnabled" - Enables local users feature, if set to true
+  , storageAccountPropertiesCreateParametersEnableExtendedGroups :: !(Maybe Bool)
+  -- ^ "enableExtendedGroups" - Enables extended group support with local users feature, if set to true
+  , storageAccountPropertiesCreateParametersIsHnsEnabled :: !(Maybe Bool)
+  -- ^ "isHnsEnabled" - Account HierarchicalNamespace enabled if sets to true.
+  , storageAccountPropertiesCreateParametersLargeFileSharesState
+      :: !(Maybe LargeFileSharesState)
+  -- ^ "largeFileSharesState"
+  , storageAccountPropertiesCreateParametersRoutingPreference :: !(Maybe RoutingPreference)
+  -- ^ "routingPreference"
+  , storageAccountPropertiesCreateParametersDualStackEndpointPreference
+      :: !(Maybe DualStackEndpointPreference)
+  -- ^ "dualStackEndpointPreference"
+  , storageAccountPropertiesCreateParametersAllowBlobPublicAccess :: !(Maybe Bool)
+  -- ^ "allowBlobPublicAccess" - Allow or disallow public access to all blobs or containers in the storage account. The default interpretation is false for this property.
+  , storageAccountPropertiesCreateParametersMinimumTlsVersion :: !(Maybe MinimumTlsVersion)
+  -- ^ "minimumTlsVersion"
+  , storageAccountPropertiesCreateParametersAllowSharedKeyAccess :: !(Maybe Bool)
+  -- ^ "allowSharedKeyAccess" - Indicates whether the storage account permits requests to be authorized with the account access key via Shared Key. If false, then all requests, including shared access signatures, must be authorized with Azure Active Directory (Azure AD). The default value is null, which is equivalent to true.
+  , storageAccountPropertiesCreateParametersIsNfsV3Enabled :: !(Maybe Bool)
+  -- ^ "isNfsV3Enabled" - NFS 3.0 protocol support enabled if set to true.
+  , storageAccountPropertiesCreateParametersAllowCrossTenantReplication :: !(Maybe Bool)
+  -- ^ "allowCrossTenantReplication" - Allow or disallow cross AAD tenant object replication. Set this property to true for new or existing accounts only if object replication policies will involve storage accounts in different AAD tenants. The default interpretation is false for new accounts to follow best security practices by default.
+  , storageAccountPropertiesCreateParametersDefaultToOAuthAuthentication :: !(Maybe Bool)
+  -- ^ "defaultToOAuthAuthentication" - A boolean flag which indicates whether the default authentication is OAuth or not. The default interpretation is false for this property.
+  , storageAccountPropertiesCreateParametersImmutableStorageWithVersioning
+      :: !(Maybe ImmutableStorageAccount)
+  -- ^ "immutableStorageWithVersioning"
+  , storageAccountPropertiesCreateParametersDnsEndpointType :: !(Maybe DnsEndpointType)
+  -- ^ "dnsEndpointType"
+  , storageAccountPropertiesCreateParametersGeoPriorityReplicationStatus
+      :: !(Maybe GeoPriorityReplicationStatus)
+  -- ^ "geoPriorityReplicationStatus"
+  , storageAccountPropertiesCreateParametersAllowSharedKeyAccessForServices
+      :: !(Maybe StorageAccountSharedKeyAccessProperties)
+  -- ^ "allowSharedKeyAccessForServices"
+  , storageAccountPropertiesCreateParametersDataCollaborationPolicyProperties
+      :: !(Maybe StorageDataCollaborationPolicyProperties)
+  -- ^ "dataCollaborationPolicyProperties"
+  , storageAccountPropertiesCreateParametersAllowCrossTenantDelegationSas :: !(Maybe Bool)
+  -- ^ "allowCrossTenantDelegationSas" - Allow or disallow cross AAD tenant user delegation SAS (shared access signature). The default interpretation is false for this property.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON StorageAccountPropertiesCreateParameters
+instance A.FromJSON StorageAccountPropertiesCreateParameters where
+  parseJSON = A.withObject "StorageAccountPropertiesCreateParameters" $ \o ->
+    StorageAccountPropertiesCreateParameters
+      <$> (o .:? "allowedCopyScope")
+      <*> (o .:? "publicNetworkAccess")
+      <*> (o .:? "sasPolicy")
+      <*> (o .:? "keyPolicy")
+      <*> (o .:? "customDomain")
+      <*> (o .:? "encryption")
+      <*> (o .:? "networkAcls")
+      <*> (o .:? "accessTier")
+      <*> (o .:? "turboTier")
+      <*> (o .:? "azureFilesIdentityBasedAuthentication")
+      <*> (o .:? "supportsHttpsTrafficOnly")
+      <*> (o .:? "isSftpEnabled")
+      <*> (o .:? "isLocalUserEnabled")
+      <*> (o .:? "enableExtendedGroups")
+      <*> (o .:? "isHnsEnabled")
+      <*> (o .:? "largeFileSharesState")
+      <*> (o .:? "routingPreference")
+      <*> (o .:? "dualStackEndpointPreference")
+      <*> (o .:? "allowBlobPublicAccess")
+      <*> (o .:? "minimumTlsVersion")
+      <*> (o .:? "allowSharedKeyAccess")
+      <*> (o .:? "isNfsV3Enabled")
+      <*> (o .:? "allowCrossTenantReplication")
+      <*> (o .:? "defaultToOAuthAuthentication")
+      <*> (o .:? "immutableStorageWithVersioning")
+      <*> (o .:? "dnsEndpointType")
+      <*> (o .:? "geoPriorityReplicationStatus")
+      <*> (o .:? "allowSharedKeyAccessForServices")
+      <*> (o .:? "dataCollaborationPolicyProperties")
+      <*> (o .:? "allowCrossTenantDelegationSas")
+
+-- | ToJSON StorageAccountPropertiesCreateParameters
+instance A.ToJSON StorageAccountPropertiesCreateParameters where
+  toJSON StorageAccountPropertiesCreateParameters{..} =
+    _omitNulls
+      [ "allowedCopyScope" .= storageAccountPropertiesCreateParametersAllowedCopyScope
+      , "publicNetworkAccess" .= storageAccountPropertiesCreateParametersPublicNetworkAccess
+      , "sasPolicy" .= storageAccountPropertiesCreateParametersSasPolicy
+      , "keyPolicy" .= storageAccountPropertiesCreateParametersKeyPolicy
+      , "customDomain" .= storageAccountPropertiesCreateParametersCustomDomain
+      , "encryption" .= storageAccountPropertiesCreateParametersEncryption
+      , "networkAcls" .= storageAccountPropertiesCreateParametersNetworkAcls
+      , "accessTier" .= storageAccountPropertiesCreateParametersAccessTier
+      , "turboTier" .= storageAccountPropertiesCreateParametersTurboTier
+      , "azureFilesIdentityBasedAuthentication"
+          .= storageAccountPropertiesCreateParametersAzureFilesIdentityBasedAuthentication
+      , "supportsHttpsTrafficOnly"
+          .= storageAccountPropertiesCreateParametersSupportsHttpsTrafficOnly
+      , "isSftpEnabled" .= storageAccountPropertiesCreateParametersIsSftpEnabled
+      , "isLocalUserEnabled" .= storageAccountPropertiesCreateParametersIsLocalUserEnabled
+      , "enableExtendedGroups" .= storageAccountPropertiesCreateParametersEnableExtendedGroups
+      , "isHnsEnabled" .= storageAccountPropertiesCreateParametersIsHnsEnabled
+      , "largeFileSharesState" .= storageAccountPropertiesCreateParametersLargeFileSharesState
+      , "routingPreference" .= storageAccountPropertiesCreateParametersRoutingPreference
+      , "dualStackEndpointPreference"
+          .= storageAccountPropertiesCreateParametersDualStackEndpointPreference
+      , "allowBlobPublicAccess" .= storageAccountPropertiesCreateParametersAllowBlobPublicAccess
+      , "minimumTlsVersion" .= storageAccountPropertiesCreateParametersMinimumTlsVersion
+      , "allowSharedKeyAccess" .= storageAccountPropertiesCreateParametersAllowSharedKeyAccess
+      , "isNfsV3Enabled" .= storageAccountPropertiesCreateParametersIsNfsV3Enabled
+      , "allowCrossTenantReplication"
+          .= storageAccountPropertiesCreateParametersAllowCrossTenantReplication
+      , "defaultToOAuthAuthentication"
+          .= storageAccountPropertiesCreateParametersDefaultToOAuthAuthentication
+      , "immutableStorageWithVersioning"
+          .= storageAccountPropertiesCreateParametersImmutableStorageWithVersioning
+      , "dnsEndpointType" .= storageAccountPropertiesCreateParametersDnsEndpointType
+      , "geoPriorityReplicationStatus"
+          .= storageAccountPropertiesCreateParametersGeoPriorityReplicationStatus
+      , "allowSharedKeyAccessForServices"
+          .= storageAccountPropertiesCreateParametersAllowSharedKeyAccessForServices
+      , "dataCollaborationPolicyProperties"
+          .= storageAccountPropertiesCreateParametersDataCollaborationPolicyProperties
+      , "allowCrossTenantDelegationSas"
+          .= storageAccountPropertiesCreateParametersAllowCrossTenantDelegationSas
+      ]
+
+-- | Construct a value of type 'StorageAccountPropertiesCreateParameters' (by applying it's required fields, if any)
+mkStorageAccountPropertiesCreateParameters
+  :: StorageAccountPropertiesCreateParameters
+mkStorageAccountPropertiesCreateParameters =
+  StorageAccountPropertiesCreateParameters
+    { storageAccountPropertiesCreateParametersAllowedCopyScope = Nothing
+    , storageAccountPropertiesCreateParametersPublicNetworkAccess = Nothing
+    , storageAccountPropertiesCreateParametersSasPolicy = Nothing
+    , storageAccountPropertiesCreateParametersKeyPolicy = Nothing
+    , storageAccountPropertiesCreateParametersCustomDomain = Nothing
+    , storageAccountPropertiesCreateParametersEncryption = Nothing
+    , storageAccountPropertiesCreateParametersNetworkAcls = Nothing
+    , storageAccountPropertiesCreateParametersAccessTier = Nothing
+    , storageAccountPropertiesCreateParametersTurboTier = Nothing
+    , storageAccountPropertiesCreateParametersAzureFilesIdentityBasedAuthentication = Nothing
+    , storageAccountPropertiesCreateParametersSupportsHttpsTrafficOnly = Nothing
+    , storageAccountPropertiesCreateParametersIsSftpEnabled = Nothing
+    , storageAccountPropertiesCreateParametersIsLocalUserEnabled = Nothing
+    , storageAccountPropertiesCreateParametersEnableExtendedGroups = Nothing
+    , storageAccountPropertiesCreateParametersIsHnsEnabled = Nothing
+    , storageAccountPropertiesCreateParametersLargeFileSharesState = Nothing
+    , storageAccountPropertiesCreateParametersRoutingPreference = Nothing
+    , storageAccountPropertiesCreateParametersDualStackEndpointPreference = Nothing
+    , storageAccountPropertiesCreateParametersAllowBlobPublicAccess = Nothing
+    , storageAccountPropertiesCreateParametersMinimumTlsVersion = Nothing
+    , storageAccountPropertiesCreateParametersAllowSharedKeyAccess = Nothing
+    , storageAccountPropertiesCreateParametersIsNfsV3Enabled = Nothing
+    , storageAccountPropertiesCreateParametersAllowCrossTenantReplication = Nothing
+    , storageAccountPropertiesCreateParametersDefaultToOAuthAuthentication = Nothing
+    , storageAccountPropertiesCreateParametersImmutableStorageWithVersioning = Nothing
+    , storageAccountPropertiesCreateParametersDnsEndpointType = Nothing
+    , storageAccountPropertiesCreateParametersGeoPriorityReplicationStatus = Nothing
+    , storageAccountPropertiesCreateParametersAllowSharedKeyAccessForServices = Nothing
+    , storageAccountPropertiesCreateParametersDataCollaborationPolicyProperties = Nothing
+    , storageAccountPropertiesCreateParametersAllowCrossTenantDelegationSas = Nothing
+    }
+
+-- ** StorageAccountPropertiesUpdateParameters
+
+-- | StorageAccountPropertiesUpdateParameters
+-- The parameters used when updating a storage account.
+data StorageAccountPropertiesUpdateParameters = StorageAccountPropertiesUpdateParameters
+  { storageAccountPropertiesUpdateParametersCustomDomain :: !(Maybe CustomDomain)
+  -- ^ "customDomain"
+  , storageAccountPropertiesUpdateParametersEncryption :: !(Maybe Encryption)
+  -- ^ "encryption"
+  , storageAccountPropertiesUpdateParametersSasPolicy :: !(Maybe SasPolicy)
+  -- ^ "sasPolicy"
+  , storageAccountPropertiesUpdateParametersKeyPolicy :: !(Maybe KeyPolicy)
+  -- ^ "keyPolicy"
+  , storageAccountPropertiesUpdateParametersAccessTier :: !(Maybe AccessTier)
+  -- ^ "accessTier"
+  , storageAccountPropertiesUpdateParametersTurboTier :: !(Maybe TurboTier)
+  -- ^ "turboTier"
+  , storageAccountPropertiesUpdateParametersAzureFilesIdentityBasedAuthentication
+      :: !(Maybe AzureFilesIdentityBasedAuthentication)
+  -- ^ "azureFilesIdentityBasedAuthentication"
+  , storageAccountPropertiesUpdateParametersSupportsHttpsTrafficOnly :: !(Maybe Bool)
+  -- ^ "supportsHttpsTrafficOnly" - Allows https traffic only to storage service if sets to true.
+  , storageAccountPropertiesUpdateParametersIsSftpEnabled :: !(Maybe Bool)
+  -- ^ "isSftpEnabled" - Enables Secure File Transfer Protocol, if set to true
+  , storageAccountPropertiesUpdateParametersIsLocalUserEnabled :: !(Maybe Bool)
+  -- ^ "isLocalUserEnabled" - Enables local users feature, if set to true
+  , storageAccountPropertiesUpdateParametersEnableExtendedGroups :: !(Maybe Bool)
+  -- ^ "enableExtendedGroups" - Enables extended group support with local users feature, if set to true
+  , storageAccountPropertiesUpdateParametersNetworkAcls :: !(Maybe NetworkRuleSet)
+  -- ^ "networkAcls"
+  , storageAccountPropertiesUpdateParametersLargeFileSharesState
+      :: !(Maybe LargeFileSharesState)
+  -- ^ "largeFileSharesState"
+  , storageAccountPropertiesUpdateParametersRoutingPreference :: !(Maybe RoutingPreference)
+  -- ^ "routingPreference"
+  , storageAccountPropertiesUpdateParametersDualStackEndpointPreference
+      :: !(Maybe DualStackEndpointPreference)
+  -- ^ "dualStackEndpointPreference"
+  , storageAccountPropertiesUpdateParametersAllowBlobPublicAccess :: !(Maybe Bool)
+  -- ^ "allowBlobPublicAccess" - Allow or disallow public access to all blobs or containers in the storage account. The default interpretation is false for this property.
+  , storageAccountPropertiesUpdateParametersMinimumTlsVersion :: !(Maybe MinimumTlsVersion)
+  -- ^ "minimumTlsVersion"
+  , storageAccountPropertiesUpdateParametersAllowSharedKeyAccess :: !(Maybe Bool)
+  -- ^ "allowSharedKeyAccess" - Indicates whether the storage account permits requests to be authorized with the account access key via Shared Key. If false, then all requests, including shared access signatures, must be authorized with Azure Active Directory (Azure AD). The default value is null, which is equivalent to true.
+  , storageAccountPropertiesUpdateParametersAllowCrossTenantReplication :: !(Maybe Bool)
+  -- ^ "allowCrossTenantReplication" - Allow or disallow cross AAD tenant object replication. Set this property to true for new or existing accounts only if object replication policies will involve storage accounts in different AAD tenants. The default interpretation is false for new accounts to follow best security practices by default.
+  , storageAccountPropertiesUpdateParametersDefaultToOAuthAuthentication :: !(Maybe Bool)
+  -- ^ "defaultToOAuthAuthentication" - A boolean flag which indicates whether the default authentication is OAuth or not. The default interpretation is false for this property.
+  , storageAccountPropertiesUpdateParametersPublicNetworkAccess
+      :: !(Maybe PublicNetworkAccess)
+  -- ^ "publicNetworkAccess"
+  , storageAccountPropertiesUpdateParametersImmutableStorageWithVersioning
+      :: !(Maybe ImmutableStorageAccount)
+  -- ^ "immutableStorageWithVersioning"
+  , storageAccountPropertiesUpdateParametersAllowedCopyScope :: !(Maybe AllowedCopyScope)
+  -- ^ "allowedCopyScope"
+  , storageAccountPropertiesUpdateParametersDnsEndpointType :: !(Maybe DnsEndpointType)
+  -- ^ "dnsEndpointType"
+  , storageAccountPropertiesUpdateParametersGeoPriorityReplicationStatus
+      :: !(Maybe GeoPriorityReplicationStatus)
+  -- ^ "geoPriorityReplicationStatus"
+  , storageAccountPropertiesUpdateParametersAllowSharedKeyAccessForServices
+      :: !(Maybe StorageAccountSharedKeyAccessProperties)
+  -- ^ "allowSharedKeyAccessForServices"
+  , storageAccountPropertiesUpdateParametersDataCollaborationPolicyProperties
+      :: !(Maybe StorageDataCollaborationPolicyProperties)
+  -- ^ "dataCollaborationPolicyProperties"
+  , storageAccountPropertiesUpdateParametersAllowCrossTenantDelegationSas :: !(Maybe Bool)
+  -- ^ "allowCrossTenantDelegationSas" - Allow or disallow cross AAD tenant user delegation SAS (shared access signature). The default interpretation is false for this property.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON StorageAccountPropertiesUpdateParameters
+instance A.FromJSON StorageAccountPropertiesUpdateParameters where
+  parseJSON = A.withObject "StorageAccountPropertiesUpdateParameters" $ \o ->
+    StorageAccountPropertiesUpdateParameters
+      <$> (o .:? "customDomain")
+      <*> (o .:? "encryption")
+      <*> (o .:? "sasPolicy")
+      <*> (o .:? "keyPolicy")
+      <*> (o .:? "accessTier")
+      <*> (o .:? "turboTier")
+      <*> (o .:? "azureFilesIdentityBasedAuthentication")
+      <*> (o .:? "supportsHttpsTrafficOnly")
+      <*> (o .:? "isSftpEnabled")
+      <*> (o .:? "isLocalUserEnabled")
+      <*> (o .:? "enableExtendedGroups")
+      <*> (o .:? "networkAcls")
+      <*> (o .:? "largeFileSharesState")
+      <*> (o .:? "routingPreference")
+      <*> (o .:? "dualStackEndpointPreference")
+      <*> (o .:? "allowBlobPublicAccess")
+      <*> (o .:? "minimumTlsVersion")
+      <*> (o .:? "allowSharedKeyAccess")
+      <*> (o .:? "allowCrossTenantReplication")
+      <*> (o .:? "defaultToOAuthAuthentication")
+      <*> (o .:? "publicNetworkAccess")
+      <*> (o .:? "immutableStorageWithVersioning")
+      <*> (o .:? "allowedCopyScope")
+      <*> (o .:? "dnsEndpointType")
+      <*> (o .:? "geoPriorityReplicationStatus")
+      <*> (o .:? "allowSharedKeyAccessForServices")
+      <*> (o .:? "dataCollaborationPolicyProperties")
+      <*> (o .:? "allowCrossTenantDelegationSas")
+
+-- | ToJSON StorageAccountPropertiesUpdateParameters
+instance A.ToJSON StorageAccountPropertiesUpdateParameters where
+  toJSON StorageAccountPropertiesUpdateParameters{..} =
+    _omitNulls
+      [ "customDomain" .= storageAccountPropertiesUpdateParametersCustomDomain
+      , "encryption" .= storageAccountPropertiesUpdateParametersEncryption
+      , "sasPolicy" .= storageAccountPropertiesUpdateParametersSasPolicy
+      , "keyPolicy" .= storageAccountPropertiesUpdateParametersKeyPolicy
+      , "accessTier" .= storageAccountPropertiesUpdateParametersAccessTier
+      , "turboTier" .= storageAccountPropertiesUpdateParametersTurboTier
+      , "azureFilesIdentityBasedAuthentication"
+          .= storageAccountPropertiesUpdateParametersAzureFilesIdentityBasedAuthentication
+      , "supportsHttpsTrafficOnly"
+          .= storageAccountPropertiesUpdateParametersSupportsHttpsTrafficOnly
+      , "isSftpEnabled" .= storageAccountPropertiesUpdateParametersIsSftpEnabled
+      , "isLocalUserEnabled" .= storageAccountPropertiesUpdateParametersIsLocalUserEnabled
+      , "enableExtendedGroups" .= storageAccountPropertiesUpdateParametersEnableExtendedGroups
+      , "networkAcls" .= storageAccountPropertiesUpdateParametersNetworkAcls
+      , "largeFileSharesState" .= storageAccountPropertiesUpdateParametersLargeFileSharesState
+      , "routingPreference" .= storageAccountPropertiesUpdateParametersRoutingPreference
+      , "dualStackEndpointPreference"
+          .= storageAccountPropertiesUpdateParametersDualStackEndpointPreference
+      , "allowBlobPublicAccess" .= storageAccountPropertiesUpdateParametersAllowBlobPublicAccess
+      , "minimumTlsVersion" .= storageAccountPropertiesUpdateParametersMinimumTlsVersion
+      , "allowSharedKeyAccess" .= storageAccountPropertiesUpdateParametersAllowSharedKeyAccess
+      , "allowCrossTenantReplication"
+          .= storageAccountPropertiesUpdateParametersAllowCrossTenantReplication
+      , "defaultToOAuthAuthentication"
+          .= storageAccountPropertiesUpdateParametersDefaultToOAuthAuthentication
+      , "publicNetworkAccess" .= storageAccountPropertiesUpdateParametersPublicNetworkAccess
+      , "immutableStorageWithVersioning"
+          .= storageAccountPropertiesUpdateParametersImmutableStorageWithVersioning
+      , "allowedCopyScope" .= storageAccountPropertiesUpdateParametersAllowedCopyScope
+      , "dnsEndpointType" .= storageAccountPropertiesUpdateParametersDnsEndpointType
+      , "geoPriorityReplicationStatus"
+          .= storageAccountPropertiesUpdateParametersGeoPriorityReplicationStatus
+      , "allowSharedKeyAccessForServices"
+          .= storageAccountPropertiesUpdateParametersAllowSharedKeyAccessForServices
+      , "dataCollaborationPolicyProperties"
+          .= storageAccountPropertiesUpdateParametersDataCollaborationPolicyProperties
+      , "allowCrossTenantDelegationSas"
+          .= storageAccountPropertiesUpdateParametersAllowCrossTenantDelegationSas
+      ]
+
+-- | Construct a value of type 'StorageAccountPropertiesUpdateParameters' (by applying it's required fields, if any)
+mkStorageAccountPropertiesUpdateParameters
+  :: StorageAccountPropertiesUpdateParameters
+mkStorageAccountPropertiesUpdateParameters =
+  StorageAccountPropertiesUpdateParameters
+    { storageAccountPropertiesUpdateParametersCustomDomain = Nothing
+    , storageAccountPropertiesUpdateParametersEncryption = Nothing
+    , storageAccountPropertiesUpdateParametersSasPolicy = Nothing
+    , storageAccountPropertiesUpdateParametersKeyPolicy = Nothing
+    , storageAccountPropertiesUpdateParametersAccessTier = Nothing
+    , storageAccountPropertiesUpdateParametersTurboTier = Nothing
+    , storageAccountPropertiesUpdateParametersAzureFilesIdentityBasedAuthentication = Nothing
+    , storageAccountPropertiesUpdateParametersSupportsHttpsTrafficOnly = Nothing
+    , storageAccountPropertiesUpdateParametersIsSftpEnabled = Nothing
+    , storageAccountPropertiesUpdateParametersIsLocalUserEnabled = Nothing
+    , storageAccountPropertiesUpdateParametersEnableExtendedGroups = Nothing
+    , storageAccountPropertiesUpdateParametersNetworkAcls = Nothing
+    , storageAccountPropertiesUpdateParametersLargeFileSharesState = Nothing
+    , storageAccountPropertiesUpdateParametersRoutingPreference = Nothing
+    , storageAccountPropertiesUpdateParametersDualStackEndpointPreference = Nothing
+    , storageAccountPropertiesUpdateParametersAllowBlobPublicAccess = Nothing
+    , storageAccountPropertiesUpdateParametersMinimumTlsVersion = Nothing
+    , storageAccountPropertiesUpdateParametersAllowSharedKeyAccess = Nothing
+    , storageAccountPropertiesUpdateParametersAllowCrossTenantReplication = Nothing
+    , storageAccountPropertiesUpdateParametersDefaultToOAuthAuthentication = Nothing
+    , storageAccountPropertiesUpdateParametersPublicNetworkAccess = Nothing
+    , storageAccountPropertiesUpdateParametersImmutableStorageWithVersioning = Nothing
+    , storageAccountPropertiesUpdateParametersAllowedCopyScope = Nothing
+    , storageAccountPropertiesUpdateParametersDnsEndpointType = Nothing
+    , storageAccountPropertiesUpdateParametersGeoPriorityReplicationStatus = Nothing
+    , storageAccountPropertiesUpdateParametersAllowSharedKeyAccessForServices = Nothing
+    , storageAccountPropertiesUpdateParametersDataCollaborationPolicyProperties = Nothing
+    , storageAccountPropertiesUpdateParametersAllowCrossTenantDelegationSas = Nothing
+    }
+
 -- ** StorageAccountSharedKeyAccessProperties
 
 -- | StorageAccountSharedKeyAccessProperties
@@ -2468,6 +2924,68 @@ mkStorageAccountSkuConversionStatus =
     , storageAccountSkuConversionStatusTargetSkuName = Nothing
     , storageAccountSkuConversionStatusStartTime = Nothing
     , storageAccountSkuConversionStatusEndTime = Nothing
+    }
+
+-- ** StorageAccountUpdateParameters
+
+-- | StorageAccountUpdateParameters
+-- The parameters that can be provided when updating the storage account properties.
+data StorageAccountUpdateParameters = StorageAccountUpdateParameters
+  { storageAccountUpdateParametersSku :: !(Maybe Sku)
+  -- ^ "sku"
+  , storageAccountUpdateParametersTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Gets or sets a list of key value pairs that describe the resource. These tags can be used in viewing and grouping this resource (across resource groups). A maximum of 15 tags can be provided for a resource. Each tag must have a key no greater in length than 128 characters and a value no greater in length than 256 characters.
+  , storageAccountUpdateParametersIdentity :: !(Maybe Identity)
+  -- ^ "identity"
+  , storageAccountUpdateParametersProperties
+      :: !(Maybe StorageAccountPropertiesUpdateParameters)
+  -- ^ "properties"
+  , storageAccountUpdateParametersKind :: !(Maybe Kind)
+  -- ^ "kind"
+  , storageAccountUpdateParametersZones :: !(Maybe [Text])
+  -- ^ "zones" - Optional. Gets or sets the pinned logical availability zone for the storage account.
+  , storageAccountUpdateParametersPlacement :: !(Maybe Placement)
+  -- ^ "placement"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON StorageAccountUpdateParameters
+instance A.FromJSON StorageAccountUpdateParameters where
+  parseJSON = A.withObject "StorageAccountUpdateParameters" $ \o ->
+    StorageAccountUpdateParameters
+      <$> (o .:? "sku")
+      <*> (o .:? "tags")
+      <*> (o .:? "identity")
+      <*> (o .:? "properties")
+      <*> (o .:? "kind")
+      <*> (o .:? "zones")
+      <*> (o .:? "placement")
+
+-- | ToJSON StorageAccountUpdateParameters
+instance A.ToJSON StorageAccountUpdateParameters where
+  toJSON StorageAccountUpdateParameters{..} =
+    _omitNulls
+      [ "sku" .= storageAccountUpdateParametersSku
+      , "tags" .= storageAccountUpdateParametersTags
+      , "identity" .= storageAccountUpdateParametersIdentity
+      , "properties" .= storageAccountUpdateParametersProperties
+      , "kind" .= storageAccountUpdateParametersKind
+      , "zones" .= storageAccountUpdateParametersZones
+      , "placement" .= storageAccountUpdateParametersPlacement
+      ]
+
+-- | Construct a value of type 'StorageAccountUpdateParameters' (by applying it's required fields, if any)
+mkStorageAccountUpdateParameters
+  :: StorageAccountUpdateParameters
+mkStorageAccountUpdateParameters =
+  StorageAccountUpdateParameters
+    { storageAccountUpdateParametersSku = Nothing
+    , storageAccountUpdateParametersTags = Nothing
+    , storageAccountUpdateParametersIdentity = Nothing
+    , storageAccountUpdateParametersProperties = Nothing
+    , storageAccountUpdateParametersKind = Nothing
+    , storageAccountUpdateParametersZones = Nothing
+    , storageAccountUpdateParametersPlacement = Nothing
     }
 
 -- ** StorageDataCollaborationPolicyProperties

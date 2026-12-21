@@ -75,6 +75,87 @@ import qualified Prelude as P
 
 -- ** StorageAccounts
 
+-- *** storageAccountsCreate
+
+-- | @PUT \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Storage\/storageAccounts\/{accountName}@
+--
+-- Asynchronously creates a new storage account with the specified parameters. If an account is already created and a subsequent create request is issued with different properties, the account properties will be updated. If an account is already created and a subsequent create or update request is issued with the exact same set of properties, the request will succeed.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+storageAccountsCreate
+  :: ( Consumes StorageAccountsCreate MimeJSON
+     , MimeRender MimeJSON StorageAccountCreateParameters
+     )
+  => StorageAccountCreateParameters
+  -- ^ "parameters" -  The parameters to provide for the created account.
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> AccountName
+  -- ^ "accountName" -  The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
+  -> AzureRequest StorageAccountsCreate MimeJSON StorageAccount MimeJSON
+storageAccountsCreate parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (AccountName accountName) =
+  _mkRequest
+    "PUT"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Storage/storageAccounts/"
+    , toPath accountName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data StorageAccountsCreate
+
+-- | /Body Param/ "parameters" - The parameters to provide for the created account.
+instance HasBodyParam StorageAccountsCreate StorageAccountCreateParameters
+
+-- | @application/json@
+instance Consumes StorageAccountsCreate MimeJSON
+
+-- | @application/json@
+instance Produces StorageAccountsCreate MimeJSON
+
+-- *** storageAccountsDelete
+
+-- | @DELETE \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Storage\/storageAccounts\/{accountName}@
+--
+-- Deletes a storage account in Microsoft Azure.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+storageAccountsDelete
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> AccountName
+  -- ^ "accountName" -  The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
+  -> AzureRequest StorageAccountsDelete MimeNoContent NoContent MimeNoContent
+storageAccountsDelete (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (AccountName accountName) =
+  _mkRequest
+    "DELETE"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Storage/storageAccounts/"
+    , toPath accountName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data StorageAccountsDelete
+
+instance Produces StorageAccountsDelete MimeNoContent
+
 -- *** storageAccountsGetProperties
 
 -- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Storage\/storageAccounts\/{accountName}@
@@ -216,3 +297,50 @@ instance HasOptionalParam StorageAccountsListKeys Expand2 where
 
 -- | @application/json@
 instance Produces StorageAccountsListKeys MimeJSON
+
+-- *** storageAccountsUpdate
+
+-- | @PATCH \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Storage\/storageAccounts\/{accountName}@
+--
+-- The update operation can be used to update the SKU, encryption, access tier, or tags for a storage account. It can also be used to map the account to a custom domain. Only one custom domain is supported per storage account; the replacement/change of custom domain is not supported. In order to replace an old custom domain, the old value must be cleared/unregistered before a new value can be set. The update of multiple properties is supported. This call does not change the storage keys for the account. If you want to change the storage account keys, use the regenerate keys operation. The location and name of the storage account cannot be changed after creation.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+storageAccountsUpdate
+  :: ( Consumes StorageAccountsUpdate MimeJSON
+     , MimeRender MimeJSON StorageAccountUpdateParameters
+     )
+  => StorageAccountUpdateParameters
+  -- ^ "parameters" -  The parameters to provide for the updated account.
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> AccountName
+  -- ^ "accountName" -  The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
+  -> AzureRequest StorageAccountsUpdate MimeJSON StorageAccount MimeJSON
+storageAccountsUpdate parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (AccountName accountName) =
+  _mkRequest
+    "PATCH"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Storage/storageAccounts/"
+    , toPath accountName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data StorageAccountsUpdate
+
+-- | /Body Param/ "parameters" - The parameters to provide for the updated account.
+instance HasBodyParam StorageAccountsUpdate StorageAccountUpdateParameters
+
+-- | @application/json@
+instance Consumes StorageAccountsUpdate MimeJSON
+
+-- | @application/json@
+instance Produces StorageAccountsUpdate MimeJSON
