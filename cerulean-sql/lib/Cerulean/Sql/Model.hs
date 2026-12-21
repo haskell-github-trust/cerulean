@@ -89,9 +89,32 @@ import qualified Prelude as P
 
 newtype ApiVersion = ApiVersion {unApiVersion :: Text} deriving (P.Eq, P.Show)
 
+-- ** DatabaseName
+
+newtype DatabaseName = DatabaseName {unDatabaseName :: Text} deriving (P.Eq, P.Show)
+
+-- ** ElasticPoolName
+
+newtype ElasticPoolName = ElasticPoolName {unElasticPoolName :: Text}
+  deriving (P.Eq, P.Show)
+
 -- ** Expand
 
 newtype Expand = Expand {unExpand :: Text} deriving (P.Eq, P.Show)
+
+-- ** Filter
+
+newtype Filter = Filter {unFilter :: Text} deriving (P.Eq, P.Show)
+
+-- ** FirewallRuleName
+
+newtype FirewallRuleName = FirewallRuleName {unFirewallRuleName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** ReplicaType
+
+newtype ReplicaType = ReplicaType {unReplicaType :: E'ReplicaType}
+  deriving (P.Eq, P.Show)
 
 -- ** ResourceGroupName
 
@@ -101,6 +124,10 @@ newtype ResourceGroupName = ResourceGroupName {unResourceGroupName :: Text}
 -- ** ServerName
 
 newtype ServerName = ServerName {unServerName :: Text} deriving (P.Eq, P.Show)
+
+-- ** SkipToken
+
+newtype SkipToken = SkipToken {unSkipToken :: Text} deriving (P.Eq, P.Show)
 
 -- ** SubscriptionId
 
@@ -193,6 +220,828 @@ mkCheckNameAvailabilityResponse =
     , checkNameAvailabilityResponseAvailable = Nothing
     , checkNameAvailabilityResponseReason = Nothing
     , checkNameAvailabilityResponseMessage = Nothing
+    }
+
+-- ** Database
+
+-- | Database
+data Database = Database
+  { databaseId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , databaseName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , databaseType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , databaseSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , databaseTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , databaseLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , databaseProperties :: !(Maybe DatabaseProperties)
+  -- ^ "properties"
+  , databaseSku :: !(Maybe Sku)
+  -- ^ "sku"
+  , databaseKind :: !(Maybe Text)
+  -- ^ /ReadOnly/ "kind" - Kind of database. This is metadata used for the Azure portal experience.
+  , databaseManagedBy :: !(Maybe Text)
+  -- ^ /ReadOnly/ "managedBy" - Resource that manages the database.
+  , databaseIdentity :: !(Maybe DatabaseIdentity)
+  -- ^ "identity"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON Database
+instance A.FromJSON Database where
+  parseJSON = A.withObject "Database" $ \o ->
+    Database
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "tags")
+      <*> (o .: "location")
+      <*> (o .:? "properties")
+      <*> (o .:? "sku")
+      <*> (o .:? "kind")
+      <*> (o .:? "managedBy")
+      <*> (o .:? "identity")
+
+-- | ToJSON Database
+instance A.ToJSON Database where
+  toJSON Database{..} =
+    _omitNulls
+      [ "id" .= databaseId
+      , "name" .= databaseName
+      , "type" .= databaseType
+      , "systemData" .= databaseSystemData
+      , "tags" .= databaseTags
+      , "location" .= databaseLocation
+      , "properties" .= databaseProperties
+      , "sku" .= databaseSku
+      , "kind" .= databaseKind
+      , "managedBy" .= databaseManagedBy
+      , "identity" .= databaseIdentity
+      ]
+
+-- | Construct a value of type 'Database' (by applying it's required fields, if any)
+mkDatabase
+  :: Text
+  -- ^ 'databaseLocation': The geo-location where the resource lives
+  -> Database
+mkDatabase databaseLocation =
+  Database
+    { databaseId = Nothing
+    , databaseName = Nothing
+    , databaseType = Nothing
+    , databaseSystemData = Nothing
+    , databaseTags = Nothing
+    , databaseLocation
+    , databaseProperties = Nothing
+    , databaseSku = Nothing
+    , databaseKind = Nothing
+    , databaseManagedBy = Nothing
+    , databaseIdentity = Nothing
+    }
+
+-- ** DatabaseIdentity
+
+-- | DatabaseIdentity
+-- Azure Active Directory identity configuration for a resource.
+data DatabaseIdentity = DatabaseIdentity
+  { databaseIdentityType :: !(Maybe DatabaseIdentityType)
+  -- ^ "type"
+  , databaseIdentityTenantId :: !(Maybe Text)
+  -- ^ "tenantId" - Universally Unique Identifier
+  , databaseIdentityUserAssignedIdentities :: !(Maybe (Map.Map String DatabaseUserIdentity))
+  -- ^ "userAssignedIdentities" - The resource ids of the user assigned identities to use
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DatabaseIdentity
+instance A.FromJSON DatabaseIdentity where
+  parseJSON = A.withObject "DatabaseIdentity" $ \o ->
+    DatabaseIdentity
+      <$> (o .:? "type")
+      <*> (o .:? "tenantId")
+      <*> (o .:? "userAssignedIdentities")
+
+-- | ToJSON DatabaseIdentity
+instance A.ToJSON DatabaseIdentity where
+  toJSON DatabaseIdentity{..} =
+    _omitNulls
+      [ "type" .= databaseIdentityType
+      , "tenantId" .= databaseIdentityTenantId
+      , "userAssignedIdentities" .= databaseIdentityUserAssignedIdentities
+      ]
+
+-- | Construct a value of type 'DatabaseIdentity' (by applying it's required fields, if any)
+mkDatabaseIdentity
+  :: DatabaseIdentity
+mkDatabaseIdentity =
+  DatabaseIdentity
+    { databaseIdentityType = Nothing
+    , databaseIdentityTenantId = Nothing
+    , databaseIdentityUserAssignedIdentities = Nothing
+    }
+
+-- ** DatabaseKey
+
+-- | DatabaseKey
+-- Database level key used for encryption at rest.
+data DatabaseKey = DatabaseKey
+  { databaseKeyType :: !(Maybe DatabaseKeyType)
+  -- ^ "type"
+  , databaseKeyThumbprint :: !(Maybe Text)
+  -- ^ /ReadOnly/ "thumbprint" - Thumbprint of the database key.
+  , databaseKeyCreationDate :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "creationDate" - The database key creation date.
+  , databaseKeySubregion :: !(Maybe Text)
+  -- ^ /ReadOnly/ "subregion" - Subregion of the server key.
+  , databaseKeyKeyVersion :: !(Maybe Text)
+  -- ^ /ReadOnly/ "keyVersion" - The database key&#39;s version.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DatabaseKey
+instance A.FromJSON DatabaseKey where
+  parseJSON = A.withObject "DatabaseKey" $ \o ->
+    DatabaseKey
+      <$> (o .:? "type")
+      <*> (o .:? "thumbprint")
+      <*> (o .:? "creationDate")
+      <*> (o .:? "subregion")
+      <*> (o .:? "keyVersion")
+
+-- | ToJSON DatabaseKey
+instance A.ToJSON DatabaseKey where
+  toJSON DatabaseKey{..} =
+    _omitNulls
+      [ "type" .= databaseKeyType
+      , "thumbprint" .= databaseKeyThumbprint
+      , "creationDate" .= databaseKeyCreationDate
+      , "subregion" .= databaseKeySubregion
+      , "keyVersion" .= databaseKeyKeyVersion
+      ]
+
+-- | Construct a value of type 'DatabaseKey' (by applying it's required fields, if any)
+mkDatabaseKey
+  :: DatabaseKey
+mkDatabaseKey =
+  DatabaseKey
+    { databaseKeyType = Nothing
+    , databaseKeyThumbprint = Nothing
+    , databaseKeyCreationDate = Nothing
+    , databaseKeySubregion = Nothing
+    , databaseKeyKeyVersion = Nothing
+    }
+
+-- ** DatabaseListResult
+
+-- | DatabaseListResult
+-- The response of a Database list operation.
+data DatabaseListResult = DatabaseListResult
+  { databaseListResultValue :: !([Database])
+  -- ^ /Required/ "value" - The Database items on this page
+  , databaseListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DatabaseListResult
+instance A.FromJSON DatabaseListResult where
+  parseJSON = A.withObject "DatabaseListResult" $ \o ->
+    DatabaseListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON DatabaseListResult
+instance A.ToJSON DatabaseListResult where
+  toJSON DatabaseListResult{..} =
+    _omitNulls
+      [ "value" .= databaseListResultValue
+      , "nextLink" .= databaseListResultNextLink
+      ]
+
+-- | Construct a value of type 'DatabaseListResult' (by applying it's required fields, if any)
+mkDatabaseListResult
+  :: [Database]
+  -- ^ 'databaseListResultValue': The Database items on this page
+  -> DatabaseListResult
+mkDatabaseListResult databaseListResultValue =
+  DatabaseListResult
+    { databaseListResultValue
+    , databaseListResultNextLink = Nothing
+    }
+
+-- ** DatabaseProperties
+
+-- | DatabaseProperties
+-- The database's properties.
+data DatabaseProperties = DatabaseProperties
+  { databasePropertiesCreateMode :: !(Maybe CreateMode)
+  -- ^ "createMode"
+  , databasePropertiesCollation :: !(Maybe Text)
+  -- ^ "collation" - The collation of the database.
+  , databasePropertiesMaxSizeBytes :: !(Maybe Integer)
+  -- ^ "maxSizeBytes" - The max size of the database expressed in bytes.
+  , databasePropertiesSampleName :: !(Maybe SampleName)
+  -- ^ "sampleName"
+  , databasePropertiesElasticPoolId :: !(Maybe Text)
+  -- ^ "elasticPoolId" - The resource identifier of the elastic pool containing this database.
+  , databasePropertiesSourceDatabaseId :: !(Maybe Text)
+  -- ^ "sourceDatabaseId" - The resource identifier of the source database associated with create operation of this database.
+  , databasePropertiesStatus :: !(Maybe DatabaseStatus)
+  -- ^ "status"
+  , databasePropertiesDatabaseId :: !(Maybe Text)
+  -- ^ "databaseId" - Universally Unique Identifier
+  , databasePropertiesCreationDate :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "creationDate" - The creation date of the database (ISO8601 format).
+  , databasePropertiesCurrentServiceObjectiveName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "currentServiceObjectiveName" - The current service level objective name of the database.
+  , databasePropertiesRequestedServiceObjectiveName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "requestedServiceObjectiveName" - The requested service level objective name of the database.
+  , databasePropertiesDefaultSecondaryLocation :: !(Maybe Text)
+  -- ^ /ReadOnly/ "defaultSecondaryLocation" - The default secondary region for this database.
+  , databasePropertiesFailoverGroupId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "failoverGroupId" - Failover Group resource identifier that this database belongs to.
+  , databasePropertiesRestorePointInTime :: !(Maybe DateTime)
+  -- ^ "restorePointInTime" - Specifies the point in time (ISO8601 format) of the source database that will be restored to create the new database.
+  , databasePropertiesSourceDatabaseDeletionDate :: !(Maybe DateTime)
+  -- ^ "sourceDatabaseDeletionDate" - Specifies the time that the database was deleted.
+  , databasePropertiesRecoveryServicesRecoveryPointId :: !(Maybe Text)
+  -- ^ "recoveryServicesRecoveryPointId" - The resource identifier of the recovery point associated with create operation of this database.
+  , databasePropertiesLongTermRetentionBackupResourceId :: !(Maybe Text)
+  -- ^ "longTermRetentionBackupResourceId" - The resource identifier of the long term retention backup associated with create operation of this database.
+  , databasePropertiesRecoverableDatabaseId :: !(Maybe Text)
+  -- ^ "recoverableDatabaseId" - The resource identifier of the recoverable database associated with create operation of this database.
+  , databasePropertiesRestorableDroppedDatabaseId :: !(Maybe Text)
+  -- ^ "restorableDroppedDatabaseId" - The resource identifier of the restorable dropped database associated with create operation of this database.
+  , databasePropertiesCatalogCollation :: !(Maybe CatalogCollationType)
+  -- ^ "catalogCollation"
+  , databasePropertiesZoneRedundant :: !(Maybe Bool)
+  -- ^ "zoneRedundant" - Whether or not this database is zone redundant, which means the replicas of this database will be spread across multiple availability zones.
+  , databasePropertiesLicenseType :: !(Maybe DatabaseLicenseType)
+  -- ^ "licenseType"
+  , databasePropertiesMaxLogSizeBytes :: !(Maybe Integer)
+  -- ^ /ReadOnly/ "maxLogSizeBytes" - The max log size for this database.
+  , databasePropertiesEarliestRestoreDate :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "earliestRestoreDate" - This records the earliest start date and time that restore is available for this database (ISO8601 format).
+  , databasePropertiesReadScale :: !(Maybe DatabaseReadScale)
+  -- ^ "readScale"
+  , databasePropertiesHighAvailabilityReplicaCount :: !(Maybe Int)
+  -- ^ "highAvailabilityReplicaCount" - The number of secondary replicas associated with the Business Critical, Premium, or Hyperscale edition database that are used to provide high availability. Not applicable to a Hyperscale database within an elastic pool.
+  , databasePropertiesSecondaryType :: !(Maybe SecondaryType)
+  -- ^ "secondaryType"
+  , databasePropertiesCurrentSku :: !(Maybe Sku)
+  -- ^ "currentSku"
+  , databasePropertiesAutoPauseDelay :: !(Maybe Int)
+  -- ^ "autoPauseDelay" - Time in minutes after which database is automatically paused. A value of -1 means that automatic pause is disabled
+  , databasePropertiesCurrentBackupStorageRedundancy :: !(Maybe BackupStorageRedundancy)
+  -- ^ "currentBackupStorageRedundancy"
+  , databasePropertiesRequestedBackupStorageRedundancy :: !(Maybe BackupStorageRedundancy)
+  -- ^ "requestedBackupStorageRedundancy"
+  , databasePropertiesMinCapacity :: !(Maybe Double)
+  -- ^ "minCapacity" - Minimal capacity that database will always have allocated, if not paused
+  , databasePropertiesPausedDate :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "pausedDate" - The date when database was paused by user configuration or action(ISO8601 format). Null if the database is ready.
+  , databasePropertiesResumedDate :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "resumedDate" - The date when database was resumed by user action or database login (ISO8601 format). Null if the database is paused.
+  , databasePropertiesMaintenanceConfigurationId :: !(Maybe Text)
+  -- ^ "maintenanceConfigurationId" - Maintenance configuration id assigned to the database. This configuration defines the period when the maintenance updates will occur.
+  , databasePropertiesIsLedgerOn :: !(Maybe Bool)
+  -- ^ "isLedgerOn" - Whether or not this database is a ledger database, which means all tables in the database are ledger tables. Note: the value of this property cannot be changed after the database has been created.
+  , databasePropertiesIsInfraEncryptionEnabled :: !(Maybe Bool)
+  -- ^ /ReadOnly/ "isInfraEncryptionEnabled" - Infra encryption is enabled for this database.
+  , databasePropertiesFederatedClientId :: !(Maybe Text)
+  -- ^ "federatedClientId" - Universally Unique Identifier
+  , databasePropertiesKeys :: !(Maybe (Map.Map String DatabaseKey))
+  -- ^ "keys" - The resource ids of the user assigned identities to use
+  , databasePropertiesEncryptionProtector :: !(Maybe Text)
+  -- ^ "encryptionProtector" - The azure key vault URI of the database if it&#39;s configured with per Database Customer Managed Keys.
+  , databasePropertiesPreferredEnclaveType :: !(Maybe AlwaysEncryptedEnclaveType)
+  -- ^ "preferredEnclaveType"
+  , databasePropertiesUseFreeLimit :: !(Maybe Bool)
+  -- ^ "useFreeLimit" - Whether or not the database uses free monthly limits. Allowed on one database in a subscription.
+  , databasePropertiesFreeLimitExhaustionBehavior :: !(Maybe FreeLimitExhaustionBehavior)
+  -- ^ "freeLimitExhaustionBehavior"
+  , databasePropertiesSourceResourceId :: !(Maybe Text)
+  -- ^ "sourceResourceId" - The resource identifier of the source associated with the create operation of this database.  This property is only supported for DataWarehouse edition and allows to restore across subscriptions.  When sourceResourceId is specified, sourceDatabaseId, recoverableDatabaseId, restorableDroppedDatabaseId and sourceDatabaseDeletionDate must not be specified and CreateMode must be PointInTimeRestore, Restore or Recover.  When createMode is PointInTimeRestore, sourceResourceId must be the resource ID of the existing database or existing sql pool, and restorePointInTime must be specified.  When createMode is Restore, sourceResourceId must be the resource ID of restorable dropped database or restorable dropped sql pool.  When createMode is Recover, sourceResourceId must be the resource ID of recoverable database or recoverable sql pool.  When source subscription belongs to a different tenant than target subscription, “x-ms-authorization-auxiliary” header must contain authentication token for the source tenant. For more details about “x-ms-authorization-auxiliary” header see https://docs.microsoft.com/en-us/azure/azure-resource-manager/management/authenticate-multi-tenant
+  , databasePropertiesManualCutover :: !(Maybe Bool)
+  -- ^ "manualCutover" - Whether or not customer controlled manual cutover needs to be done during Update Database operation to Hyperscale tier.  This property is only applicable when scaling database from Business Critical/General Purpose/Premium/Standard tier to Hyperscale tier.  When manualCutover is specified, the scaling operation will wait for user input to trigger cutover to Hyperscale database.  To trigger cutover, please provide &#39;performCutover&#39; parameter when the Scaling operation is in Waiting state.
+  , databasePropertiesPerformCutover :: !(Maybe Bool)
+  -- ^ "performCutover" - To trigger customer controlled manual cutover during the wait state while Scaling operation is in progress.  This property parameter is only applicable for scaling operations that are initiated along with &#39;manualCutover&#39; parameter.  This property is only applicable when scaling database from Business Critical/General Purpose/Premium/Standard tier to Hyperscale tier is already in progress.  When performCutover is specified, the scaling operation will trigger cutover and perform role-change to Hyperscale database.
+  , databasePropertiesAvailabilityZone :: !(Maybe AvailabilityZoneType)
+  -- ^ "availabilityZone"
+  , databasePropertiesEncryptionProtectorAutoRotation :: !(Maybe Bool)
+  -- ^ "encryptionProtectorAutoRotation" - The flag to enable or disable auto rotation of database encryption protector AKV key.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DatabaseProperties
+instance A.FromJSON DatabaseProperties where
+  parseJSON = A.withObject "DatabaseProperties" $ \o ->
+    DatabaseProperties
+      <$> (o .:? "createMode")
+      <*> (o .:? "collation")
+      <*> (o .:? "maxSizeBytes")
+      <*> (o .:? "sampleName")
+      <*> (o .:? "elasticPoolId")
+      <*> (o .:? "sourceDatabaseId")
+      <*> (o .:? "status")
+      <*> (o .:? "databaseId")
+      <*> (o .:? "creationDate")
+      <*> (o .:? "currentServiceObjectiveName")
+      <*> (o .:? "requestedServiceObjectiveName")
+      <*> (o .:? "defaultSecondaryLocation")
+      <*> (o .:? "failoverGroupId")
+      <*> (o .:? "restorePointInTime")
+      <*> (o .:? "sourceDatabaseDeletionDate")
+      <*> (o .:? "recoveryServicesRecoveryPointId")
+      <*> (o .:? "longTermRetentionBackupResourceId")
+      <*> (o .:? "recoverableDatabaseId")
+      <*> (o .:? "restorableDroppedDatabaseId")
+      <*> (o .:? "catalogCollation")
+      <*> (o .:? "zoneRedundant")
+      <*> (o .:? "licenseType")
+      <*> (o .:? "maxLogSizeBytes")
+      <*> (o .:? "earliestRestoreDate")
+      <*> (o .:? "readScale")
+      <*> (o .:? "highAvailabilityReplicaCount")
+      <*> (o .:? "secondaryType")
+      <*> (o .:? "currentSku")
+      <*> (o .:? "autoPauseDelay")
+      <*> (o .:? "currentBackupStorageRedundancy")
+      <*> (o .:? "requestedBackupStorageRedundancy")
+      <*> (o .:? "minCapacity")
+      <*> (o .:? "pausedDate")
+      <*> (o .:? "resumedDate")
+      <*> (o .:? "maintenanceConfigurationId")
+      <*> (o .:? "isLedgerOn")
+      <*> (o .:? "isInfraEncryptionEnabled")
+      <*> (o .:? "federatedClientId")
+      <*> (o .:? "keys")
+      <*> (o .:? "encryptionProtector")
+      <*> (o .:? "preferredEnclaveType")
+      <*> (o .:? "useFreeLimit")
+      <*> (o .:? "freeLimitExhaustionBehavior")
+      <*> (o .:? "sourceResourceId")
+      <*> (o .:? "manualCutover")
+      <*> (o .:? "performCutover")
+      <*> (o .:? "availabilityZone")
+      <*> (o .:? "encryptionProtectorAutoRotation")
+
+-- | ToJSON DatabaseProperties
+instance A.ToJSON DatabaseProperties where
+  toJSON DatabaseProperties{..} =
+    _omitNulls
+      [ "createMode" .= databasePropertiesCreateMode
+      , "collation" .= databasePropertiesCollation
+      , "maxSizeBytes" .= databasePropertiesMaxSizeBytes
+      , "sampleName" .= databasePropertiesSampleName
+      , "elasticPoolId" .= databasePropertiesElasticPoolId
+      , "sourceDatabaseId" .= databasePropertiesSourceDatabaseId
+      , "status" .= databasePropertiesStatus
+      , "databaseId" .= databasePropertiesDatabaseId
+      , "creationDate" .= databasePropertiesCreationDate
+      , "currentServiceObjectiveName" .= databasePropertiesCurrentServiceObjectiveName
+      , "requestedServiceObjectiveName" .= databasePropertiesRequestedServiceObjectiveName
+      , "defaultSecondaryLocation" .= databasePropertiesDefaultSecondaryLocation
+      , "failoverGroupId" .= databasePropertiesFailoverGroupId
+      , "restorePointInTime" .= databasePropertiesRestorePointInTime
+      , "sourceDatabaseDeletionDate" .= databasePropertiesSourceDatabaseDeletionDate
+      , "recoveryServicesRecoveryPointId" .= databasePropertiesRecoveryServicesRecoveryPointId
+      , "longTermRetentionBackupResourceId" .= databasePropertiesLongTermRetentionBackupResourceId
+      , "recoverableDatabaseId" .= databasePropertiesRecoverableDatabaseId
+      , "restorableDroppedDatabaseId" .= databasePropertiesRestorableDroppedDatabaseId
+      , "catalogCollation" .= databasePropertiesCatalogCollation
+      , "zoneRedundant" .= databasePropertiesZoneRedundant
+      , "licenseType" .= databasePropertiesLicenseType
+      , "maxLogSizeBytes" .= databasePropertiesMaxLogSizeBytes
+      , "earliestRestoreDate" .= databasePropertiesEarliestRestoreDate
+      , "readScale" .= databasePropertiesReadScale
+      , "highAvailabilityReplicaCount" .= databasePropertiesHighAvailabilityReplicaCount
+      , "secondaryType" .= databasePropertiesSecondaryType
+      , "currentSku" .= databasePropertiesCurrentSku
+      , "autoPauseDelay" .= databasePropertiesAutoPauseDelay
+      , "currentBackupStorageRedundancy" .= databasePropertiesCurrentBackupStorageRedundancy
+      , "requestedBackupStorageRedundancy" .= databasePropertiesRequestedBackupStorageRedundancy
+      , "minCapacity" .= databasePropertiesMinCapacity
+      , "pausedDate" .= databasePropertiesPausedDate
+      , "resumedDate" .= databasePropertiesResumedDate
+      , "maintenanceConfigurationId" .= databasePropertiesMaintenanceConfigurationId
+      , "isLedgerOn" .= databasePropertiesIsLedgerOn
+      , "isInfraEncryptionEnabled" .= databasePropertiesIsInfraEncryptionEnabled
+      , "federatedClientId" .= databasePropertiesFederatedClientId
+      , "keys" .= databasePropertiesKeys
+      , "encryptionProtector" .= databasePropertiesEncryptionProtector
+      , "preferredEnclaveType" .= databasePropertiesPreferredEnclaveType
+      , "useFreeLimit" .= databasePropertiesUseFreeLimit
+      , "freeLimitExhaustionBehavior" .= databasePropertiesFreeLimitExhaustionBehavior
+      , "sourceResourceId" .= databasePropertiesSourceResourceId
+      , "manualCutover" .= databasePropertiesManualCutover
+      , "performCutover" .= databasePropertiesPerformCutover
+      , "availabilityZone" .= databasePropertiesAvailabilityZone
+      , "encryptionProtectorAutoRotation" .= databasePropertiesEncryptionProtectorAutoRotation
+      ]
+
+-- | Construct a value of type 'DatabaseProperties' (by applying it's required fields, if any)
+mkDatabaseProperties
+  :: DatabaseProperties
+mkDatabaseProperties =
+  DatabaseProperties
+    { databasePropertiesCreateMode = Nothing
+    , databasePropertiesCollation = Nothing
+    , databasePropertiesMaxSizeBytes = Nothing
+    , databasePropertiesSampleName = Nothing
+    , databasePropertiesElasticPoolId = Nothing
+    , databasePropertiesSourceDatabaseId = Nothing
+    , databasePropertiesStatus = Nothing
+    , databasePropertiesDatabaseId = Nothing
+    , databasePropertiesCreationDate = Nothing
+    , databasePropertiesCurrentServiceObjectiveName = Nothing
+    , databasePropertiesRequestedServiceObjectiveName = Nothing
+    , databasePropertiesDefaultSecondaryLocation = Nothing
+    , databasePropertiesFailoverGroupId = Nothing
+    , databasePropertiesRestorePointInTime = Nothing
+    , databasePropertiesSourceDatabaseDeletionDate = Nothing
+    , databasePropertiesRecoveryServicesRecoveryPointId = Nothing
+    , databasePropertiesLongTermRetentionBackupResourceId = Nothing
+    , databasePropertiesRecoverableDatabaseId = Nothing
+    , databasePropertiesRestorableDroppedDatabaseId = Nothing
+    , databasePropertiesCatalogCollation = Nothing
+    , databasePropertiesZoneRedundant = Nothing
+    , databasePropertiesLicenseType = Nothing
+    , databasePropertiesMaxLogSizeBytes = Nothing
+    , databasePropertiesEarliestRestoreDate = Nothing
+    , databasePropertiesReadScale = Nothing
+    , databasePropertiesHighAvailabilityReplicaCount = Nothing
+    , databasePropertiesSecondaryType = Nothing
+    , databasePropertiesCurrentSku = Nothing
+    , databasePropertiesAutoPauseDelay = Nothing
+    , databasePropertiesCurrentBackupStorageRedundancy = Nothing
+    , databasePropertiesRequestedBackupStorageRedundancy = Nothing
+    , databasePropertiesMinCapacity = Nothing
+    , databasePropertiesPausedDate = Nothing
+    , databasePropertiesResumedDate = Nothing
+    , databasePropertiesMaintenanceConfigurationId = Nothing
+    , databasePropertiesIsLedgerOn = Nothing
+    , databasePropertiesIsInfraEncryptionEnabled = Nothing
+    , databasePropertiesFederatedClientId = Nothing
+    , databasePropertiesKeys = Nothing
+    , databasePropertiesEncryptionProtector = Nothing
+    , databasePropertiesPreferredEnclaveType = Nothing
+    , databasePropertiesUseFreeLimit = Nothing
+    , databasePropertiesFreeLimitExhaustionBehavior = Nothing
+    , databasePropertiesSourceResourceId = Nothing
+    , databasePropertiesManualCutover = Nothing
+    , databasePropertiesPerformCutover = Nothing
+    , databasePropertiesAvailabilityZone = Nothing
+    , databasePropertiesEncryptionProtectorAutoRotation = Nothing
+    }
+
+-- ** DatabaseUpdate
+
+-- | DatabaseUpdate
+-- A database update resource.
+data DatabaseUpdate = DatabaseUpdate
+  { databaseUpdateSku :: !(Maybe Sku)
+  -- ^ "sku"
+  , databaseUpdateIdentity :: !(Maybe DatabaseIdentity)
+  -- ^ "identity"
+  , databaseUpdateProperties :: !(Maybe DatabaseUpdateProperties)
+  -- ^ "properties"
+  , databaseUpdateTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DatabaseUpdate
+instance A.FromJSON DatabaseUpdate where
+  parseJSON = A.withObject "DatabaseUpdate" $ \o ->
+    DatabaseUpdate
+      <$> (o .:? "sku")
+      <*> (o .:? "identity")
+      <*> (o .:? "properties")
+      <*> (o .:? "tags")
+
+-- | ToJSON DatabaseUpdate
+instance A.ToJSON DatabaseUpdate where
+  toJSON DatabaseUpdate{..} =
+    _omitNulls
+      [ "sku" .= databaseUpdateSku
+      , "identity" .= databaseUpdateIdentity
+      , "properties" .= databaseUpdateProperties
+      , "tags" .= databaseUpdateTags
+      ]
+
+-- | Construct a value of type 'DatabaseUpdate' (by applying it's required fields, if any)
+mkDatabaseUpdate
+  :: DatabaseUpdate
+mkDatabaseUpdate =
+  DatabaseUpdate
+    { databaseUpdateSku = Nothing
+    , databaseUpdateIdentity = Nothing
+    , databaseUpdateProperties = Nothing
+    , databaseUpdateTags = Nothing
+    }
+
+-- ** DatabaseUpdateProperties
+
+-- | DatabaseUpdateProperties
+-- A database update properties.
+data DatabaseUpdateProperties = DatabaseUpdateProperties
+  { databaseUpdatePropertiesCreateMode :: !(Maybe CreateMode)
+  -- ^ "createMode"
+  , databaseUpdatePropertiesCollation :: !(Maybe Text)
+  -- ^ "collation" - The collation of the database.
+  , databaseUpdatePropertiesMaxSizeBytes :: !(Maybe Integer)
+  -- ^ "maxSizeBytes" - The max size of the database expressed in bytes.
+  , databaseUpdatePropertiesSampleName :: !(Maybe SampleName)
+  -- ^ "sampleName"
+  , databaseUpdatePropertiesElasticPoolId :: !(Maybe Text)
+  -- ^ "elasticPoolId" - The resource identifier of the elastic pool containing this database.
+  , databaseUpdatePropertiesSourceDatabaseId :: !(Maybe Text)
+  -- ^ "sourceDatabaseId" - The resource identifier of the source database associated with create operation of this database.
+  , databaseUpdatePropertiesStatus :: !(Maybe DatabaseStatus)
+  -- ^ "status"
+  , databaseUpdatePropertiesDatabaseId :: !(Maybe Text)
+  -- ^ "databaseId" - Universally Unique Identifier
+  , databaseUpdatePropertiesCreationDate :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "creationDate" - The creation date of the database (ISO8601 format).
+  , databaseUpdatePropertiesCurrentServiceObjectiveName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "currentServiceObjectiveName" - The current service level objective name of the database.
+  , databaseUpdatePropertiesRequestedServiceObjectiveName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "requestedServiceObjectiveName" - The requested service level objective name of the database.
+  , databaseUpdatePropertiesDefaultSecondaryLocation :: !(Maybe Text)
+  -- ^ /ReadOnly/ "defaultSecondaryLocation" - The default secondary region for this database.
+  , databaseUpdatePropertiesFailoverGroupId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "failoverGroupId" - Failover Group resource identifier that this database belongs to.
+  , databaseUpdatePropertiesRestorePointInTime :: !(Maybe DateTime)
+  -- ^ "restorePointInTime" - Specifies the point in time (ISO8601 format) of the source database that will be restored to create the new database.
+  , databaseUpdatePropertiesSourceDatabaseDeletionDate :: !(Maybe DateTime)
+  -- ^ "sourceDatabaseDeletionDate" - Specifies the time that the database was deleted.
+  , databaseUpdatePropertiesRecoveryServicesRecoveryPointId :: !(Maybe Text)
+  -- ^ "recoveryServicesRecoveryPointId" - The resource identifier of the recovery point associated with create operation of this database.
+  , databaseUpdatePropertiesLongTermRetentionBackupResourceId :: !(Maybe Text)
+  -- ^ "longTermRetentionBackupResourceId" - The resource identifier of the long term retention backup associated with create operation of this database.
+  , databaseUpdatePropertiesRecoverableDatabaseId :: !(Maybe Text)
+  -- ^ "recoverableDatabaseId" - The resource identifier of the recoverable database associated with create operation of this database.
+  , databaseUpdatePropertiesRestorableDroppedDatabaseId :: !(Maybe Text)
+  -- ^ "restorableDroppedDatabaseId" - The resource identifier of the restorable dropped database associated with create operation of this database.
+  , databaseUpdatePropertiesCatalogCollation :: !(Maybe CatalogCollationType)
+  -- ^ "catalogCollation"
+  , databaseUpdatePropertiesZoneRedundant :: !(Maybe Bool)
+  -- ^ "zoneRedundant" - Whether or not this database is zone redundant, which means the replicas of this database will be spread across multiple availability zones.
+  , databaseUpdatePropertiesLicenseType :: !(Maybe DatabaseLicenseType)
+  -- ^ "licenseType"
+  , databaseUpdatePropertiesMaxLogSizeBytes :: !(Maybe Integer)
+  -- ^ /ReadOnly/ "maxLogSizeBytes" - The max log size for this database.
+  , databaseUpdatePropertiesEarliestRestoreDate :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "earliestRestoreDate" - This records the earliest start date and time that restore is available for this database (ISO8601 format).
+  , databaseUpdatePropertiesReadScale :: !(Maybe DatabaseReadScale)
+  -- ^ "readScale"
+  , databaseUpdatePropertiesHighAvailabilityReplicaCount :: !(Maybe Int)
+  -- ^ "highAvailabilityReplicaCount" - The number of secondary replicas associated with the Business Critical, Premium, or Hyperscale edition database that are used to provide high availability. Not applicable to a Hyperscale database within an elastic pool.
+  , databaseUpdatePropertiesSecondaryType :: !(Maybe SecondaryType)
+  -- ^ "secondaryType"
+  , databaseUpdatePropertiesCurrentSku :: !(Maybe Sku)
+  -- ^ "currentSku"
+  , databaseUpdatePropertiesAutoPauseDelay :: !(Maybe Int)
+  -- ^ "autoPauseDelay" - Time in minutes after which database is automatically paused. A value of -1 means that automatic pause is disabled
+  , databaseUpdatePropertiesCurrentBackupStorageRedundancy :: !(Maybe BackupStorageRedundancy)
+  -- ^ "currentBackupStorageRedundancy"
+  , databaseUpdatePropertiesRequestedBackupStorageRedundancy
+      :: !(Maybe BackupStorageRedundancy)
+  -- ^ "requestedBackupStorageRedundancy"
+  , databaseUpdatePropertiesMinCapacity :: !(Maybe Double)
+  -- ^ "minCapacity" - Minimal capacity that database will always have allocated, if not paused
+  , databaseUpdatePropertiesPausedDate :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "pausedDate" - The date when database was paused by user configuration or action(ISO8601 format). Null if the database is ready.
+  , databaseUpdatePropertiesResumedDate :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "resumedDate" - The date when database was resumed by user action or database login (ISO8601 format). Null if the database is paused.
+  , databaseUpdatePropertiesMaintenanceConfigurationId :: !(Maybe Text)
+  -- ^ "maintenanceConfigurationId" - Maintenance configuration id assigned to the database. This configuration defines the period when the maintenance updates will occur.
+  , databaseUpdatePropertiesIsLedgerOn :: !(Maybe Bool)
+  -- ^ "isLedgerOn" - Whether or not this database is a ledger database, which means all tables in the database are ledger tables. Note: the value of this property cannot be changed after the database has been created.
+  , databaseUpdatePropertiesIsInfraEncryptionEnabled :: !(Maybe Bool)
+  -- ^ /ReadOnly/ "isInfraEncryptionEnabled" - Infra encryption is enabled for this database.
+  , databaseUpdatePropertiesFederatedClientId :: !(Maybe Text)
+  -- ^ "federatedClientId" - Universally Unique Identifier
+  , databaseUpdatePropertiesKeys :: !(Maybe (Map.Map String DatabaseKey))
+  -- ^ "keys" - The resource ids of the user assigned identities to use
+  , databaseUpdatePropertiesEncryptionProtector :: !(Maybe Text)
+  -- ^ "encryptionProtector" - The azure key vault URI of the database if it&#39;s configured with per Database Customer Managed Keys.
+  , databaseUpdatePropertiesPreferredEnclaveType :: !(Maybe AlwaysEncryptedEnclaveType)
+  -- ^ "preferredEnclaveType"
+  , databaseUpdatePropertiesUseFreeLimit :: !(Maybe Bool)
+  -- ^ "useFreeLimit" - Whether or not the database uses free monthly limits. Allowed on one database in a subscription.
+  , databaseUpdatePropertiesFreeLimitExhaustionBehavior
+      :: !(Maybe FreeLimitExhaustionBehavior)
+  -- ^ "freeLimitExhaustionBehavior"
+  , databaseUpdatePropertiesManualCutover :: !(Maybe Bool)
+  -- ^ "manualCutover" - Whether or not customer controlled manual cutover needs to be done during Update Database operation to Hyperscale tier.  This property is only applicable when scaling database from Business Critical/General Purpose/Premium/Standard tier to Hyperscale tier.  When manualCutover is specified, the scaling operation will wait for user input to trigger cutover to Hyperscale database.  To trigger cutover, please provide &#39;performCutover&#39; parameter when the Scaling operation is in Waiting state.
+  , databaseUpdatePropertiesPerformCutover :: !(Maybe Bool)
+  -- ^ "performCutover" - To trigger customer controlled manual cutover during the wait state while Scaling operation is in progress.  This property parameter is only applicable for scaling operations that are initiated along with &#39;manualCutover&#39; parameter.  This property is only applicable when scaling database from Business Critical/General Purpose/Premium/Standard tier to Hyperscale tier is already in progress.  When performCutover is specified, the scaling operation will trigger cutover and perform role-change to Hyperscale database.
+  , databaseUpdatePropertiesEncryptionProtectorAutoRotation :: !(Maybe Bool)
+  -- ^ "encryptionProtectorAutoRotation" - The flag to enable or disable auto rotation of database encryption protector AKV key.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DatabaseUpdateProperties
+instance A.FromJSON DatabaseUpdateProperties where
+  parseJSON = A.withObject "DatabaseUpdateProperties" $ \o ->
+    DatabaseUpdateProperties
+      <$> (o .:? "createMode")
+      <*> (o .:? "collation")
+      <*> (o .:? "maxSizeBytes")
+      <*> (o .:? "sampleName")
+      <*> (o .:? "elasticPoolId")
+      <*> (o .:? "sourceDatabaseId")
+      <*> (o .:? "status")
+      <*> (o .:? "databaseId")
+      <*> (o .:? "creationDate")
+      <*> (o .:? "currentServiceObjectiveName")
+      <*> (o .:? "requestedServiceObjectiveName")
+      <*> (o .:? "defaultSecondaryLocation")
+      <*> (o .:? "failoverGroupId")
+      <*> (o .:? "restorePointInTime")
+      <*> (o .:? "sourceDatabaseDeletionDate")
+      <*> (o .:? "recoveryServicesRecoveryPointId")
+      <*> (o .:? "longTermRetentionBackupResourceId")
+      <*> (o .:? "recoverableDatabaseId")
+      <*> (o .:? "restorableDroppedDatabaseId")
+      <*> (o .:? "catalogCollation")
+      <*> (o .:? "zoneRedundant")
+      <*> (o .:? "licenseType")
+      <*> (o .:? "maxLogSizeBytes")
+      <*> (o .:? "earliestRestoreDate")
+      <*> (o .:? "readScale")
+      <*> (o .:? "highAvailabilityReplicaCount")
+      <*> (o .:? "secondaryType")
+      <*> (o .:? "currentSku")
+      <*> (o .:? "autoPauseDelay")
+      <*> (o .:? "currentBackupStorageRedundancy")
+      <*> (o .:? "requestedBackupStorageRedundancy")
+      <*> (o .:? "minCapacity")
+      <*> (o .:? "pausedDate")
+      <*> (o .:? "resumedDate")
+      <*> (o .:? "maintenanceConfigurationId")
+      <*> (o .:? "isLedgerOn")
+      <*> (o .:? "isInfraEncryptionEnabled")
+      <*> (o .:? "federatedClientId")
+      <*> (o .:? "keys")
+      <*> (o .:? "encryptionProtector")
+      <*> (o .:? "preferredEnclaveType")
+      <*> (o .:? "useFreeLimit")
+      <*> (o .:? "freeLimitExhaustionBehavior")
+      <*> (o .:? "manualCutover")
+      <*> (o .:? "performCutover")
+      <*> (o .:? "encryptionProtectorAutoRotation")
+
+-- | ToJSON DatabaseUpdateProperties
+instance A.ToJSON DatabaseUpdateProperties where
+  toJSON DatabaseUpdateProperties{..} =
+    _omitNulls
+      [ "createMode" .= databaseUpdatePropertiesCreateMode
+      , "collation" .= databaseUpdatePropertiesCollation
+      , "maxSizeBytes" .= databaseUpdatePropertiesMaxSizeBytes
+      , "sampleName" .= databaseUpdatePropertiesSampleName
+      , "elasticPoolId" .= databaseUpdatePropertiesElasticPoolId
+      , "sourceDatabaseId" .= databaseUpdatePropertiesSourceDatabaseId
+      , "status" .= databaseUpdatePropertiesStatus
+      , "databaseId" .= databaseUpdatePropertiesDatabaseId
+      , "creationDate" .= databaseUpdatePropertiesCreationDate
+      , "currentServiceObjectiveName" .= databaseUpdatePropertiesCurrentServiceObjectiveName
+      , "requestedServiceObjectiveName" .= databaseUpdatePropertiesRequestedServiceObjectiveName
+      , "defaultSecondaryLocation" .= databaseUpdatePropertiesDefaultSecondaryLocation
+      , "failoverGroupId" .= databaseUpdatePropertiesFailoverGroupId
+      , "restorePointInTime" .= databaseUpdatePropertiesRestorePointInTime
+      , "sourceDatabaseDeletionDate" .= databaseUpdatePropertiesSourceDatabaseDeletionDate
+      , "recoveryServicesRecoveryPointId"
+          .= databaseUpdatePropertiesRecoveryServicesRecoveryPointId
+      , "longTermRetentionBackupResourceId"
+          .= databaseUpdatePropertiesLongTermRetentionBackupResourceId
+      , "recoverableDatabaseId" .= databaseUpdatePropertiesRecoverableDatabaseId
+      , "restorableDroppedDatabaseId" .= databaseUpdatePropertiesRestorableDroppedDatabaseId
+      , "catalogCollation" .= databaseUpdatePropertiesCatalogCollation
+      , "zoneRedundant" .= databaseUpdatePropertiesZoneRedundant
+      , "licenseType" .= databaseUpdatePropertiesLicenseType
+      , "maxLogSizeBytes" .= databaseUpdatePropertiesMaxLogSizeBytes
+      , "earliestRestoreDate" .= databaseUpdatePropertiesEarliestRestoreDate
+      , "readScale" .= databaseUpdatePropertiesReadScale
+      , "highAvailabilityReplicaCount" .= databaseUpdatePropertiesHighAvailabilityReplicaCount
+      , "secondaryType" .= databaseUpdatePropertiesSecondaryType
+      , "currentSku" .= databaseUpdatePropertiesCurrentSku
+      , "autoPauseDelay" .= databaseUpdatePropertiesAutoPauseDelay
+      , "currentBackupStorageRedundancy" .= databaseUpdatePropertiesCurrentBackupStorageRedundancy
+      , "requestedBackupStorageRedundancy"
+          .= databaseUpdatePropertiesRequestedBackupStorageRedundancy
+      , "minCapacity" .= databaseUpdatePropertiesMinCapacity
+      , "pausedDate" .= databaseUpdatePropertiesPausedDate
+      , "resumedDate" .= databaseUpdatePropertiesResumedDate
+      , "maintenanceConfigurationId" .= databaseUpdatePropertiesMaintenanceConfigurationId
+      , "isLedgerOn" .= databaseUpdatePropertiesIsLedgerOn
+      , "isInfraEncryptionEnabled" .= databaseUpdatePropertiesIsInfraEncryptionEnabled
+      , "federatedClientId" .= databaseUpdatePropertiesFederatedClientId
+      , "keys" .= databaseUpdatePropertiesKeys
+      , "encryptionProtector" .= databaseUpdatePropertiesEncryptionProtector
+      , "preferredEnclaveType" .= databaseUpdatePropertiesPreferredEnclaveType
+      , "useFreeLimit" .= databaseUpdatePropertiesUseFreeLimit
+      , "freeLimitExhaustionBehavior" .= databaseUpdatePropertiesFreeLimitExhaustionBehavior
+      , "manualCutover" .= databaseUpdatePropertiesManualCutover
+      , "performCutover" .= databaseUpdatePropertiesPerformCutover
+      , "encryptionProtectorAutoRotation"
+          .= databaseUpdatePropertiesEncryptionProtectorAutoRotation
+      ]
+
+-- | Construct a value of type 'DatabaseUpdateProperties' (by applying it's required fields, if any)
+mkDatabaseUpdateProperties
+  :: DatabaseUpdateProperties
+mkDatabaseUpdateProperties =
+  DatabaseUpdateProperties
+    { databaseUpdatePropertiesCreateMode = Nothing
+    , databaseUpdatePropertiesCollation = Nothing
+    , databaseUpdatePropertiesMaxSizeBytes = Nothing
+    , databaseUpdatePropertiesSampleName = Nothing
+    , databaseUpdatePropertiesElasticPoolId = Nothing
+    , databaseUpdatePropertiesSourceDatabaseId = Nothing
+    , databaseUpdatePropertiesStatus = Nothing
+    , databaseUpdatePropertiesDatabaseId = Nothing
+    , databaseUpdatePropertiesCreationDate = Nothing
+    , databaseUpdatePropertiesCurrentServiceObjectiveName = Nothing
+    , databaseUpdatePropertiesRequestedServiceObjectiveName = Nothing
+    , databaseUpdatePropertiesDefaultSecondaryLocation = Nothing
+    , databaseUpdatePropertiesFailoverGroupId = Nothing
+    , databaseUpdatePropertiesRestorePointInTime = Nothing
+    , databaseUpdatePropertiesSourceDatabaseDeletionDate = Nothing
+    , databaseUpdatePropertiesRecoveryServicesRecoveryPointId = Nothing
+    , databaseUpdatePropertiesLongTermRetentionBackupResourceId = Nothing
+    , databaseUpdatePropertiesRecoverableDatabaseId = Nothing
+    , databaseUpdatePropertiesRestorableDroppedDatabaseId = Nothing
+    , databaseUpdatePropertiesCatalogCollation = Nothing
+    , databaseUpdatePropertiesZoneRedundant = Nothing
+    , databaseUpdatePropertiesLicenseType = Nothing
+    , databaseUpdatePropertiesMaxLogSizeBytes = Nothing
+    , databaseUpdatePropertiesEarliestRestoreDate = Nothing
+    , databaseUpdatePropertiesReadScale = Nothing
+    , databaseUpdatePropertiesHighAvailabilityReplicaCount = Nothing
+    , databaseUpdatePropertiesSecondaryType = Nothing
+    , databaseUpdatePropertiesCurrentSku = Nothing
+    , databaseUpdatePropertiesAutoPauseDelay = Nothing
+    , databaseUpdatePropertiesCurrentBackupStorageRedundancy = Nothing
+    , databaseUpdatePropertiesRequestedBackupStorageRedundancy = Nothing
+    , databaseUpdatePropertiesMinCapacity = Nothing
+    , databaseUpdatePropertiesPausedDate = Nothing
+    , databaseUpdatePropertiesResumedDate = Nothing
+    , databaseUpdatePropertiesMaintenanceConfigurationId = Nothing
+    , databaseUpdatePropertiesIsLedgerOn = Nothing
+    , databaseUpdatePropertiesIsInfraEncryptionEnabled = Nothing
+    , databaseUpdatePropertiesFederatedClientId = Nothing
+    , databaseUpdatePropertiesKeys = Nothing
+    , databaseUpdatePropertiesEncryptionProtector = Nothing
+    , databaseUpdatePropertiesPreferredEnclaveType = Nothing
+    , databaseUpdatePropertiesUseFreeLimit = Nothing
+    , databaseUpdatePropertiesFreeLimitExhaustionBehavior = Nothing
+    , databaseUpdatePropertiesManualCutover = Nothing
+    , databaseUpdatePropertiesPerformCutover = Nothing
+    , databaseUpdatePropertiesEncryptionProtectorAutoRotation = Nothing
+    }
+
+-- ** DatabaseUserIdentity
+
+-- | DatabaseUserIdentity
+-- Azure Active Directory identity configuration for a resource.
+data DatabaseUserIdentity = DatabaseUserIdentity
+  { databaseUserIdentityPrincipalId :: !(Maybe Text)
+  -- ^ "principalId" - Universally Unique Identifier
+  , databaseUserIdentityClientId :: !(Maybe Text)
+  -- ^ "clientId" - Universally Unique Identifier
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DatabaseUserIdentity
+instance A.FromJSON DatabaseUserIdentity where
+  parseJSON = A.withObject "DatabaseUserIdentity" $ \o ->
+    DatabaseUserIdentity
+      <$> (o .:? "principalId")
+      <*> (o .:? "clientId")
+
+-- | ToJSON DatabaseUserIdentity
+instance A.ToJSON DatabaseUserIdentity where
+  toJSON DatabaseUserIdentity{..} =
+    _omitNulls
+      [ "principalId" .= databaseUserIdentityPrincipalId
+      , "clientId" .= databaseUserIdentityClientId
+      ]
+
+-- | Construct a value of type 'DatabaseUserIdentity' (by applying it's required fields, if any)
+mkDatabaseUserIdentity
+  :: DatabaseUserIdentity
+mkDatabaseUserIdentity =
+  DatabaseUserIdentity
+    { databaseUserIdentityPrincipalId = Nothing
+    , databaseUserIdentityClientId = Nothing
     }
 
 -- ** ErrorAdditionalInfo
@@ -313,6 +1162,258 @@ mkErrorResponse
 mkErrorResponse =
   ErrorResponse
     { errorResponseError = Nothing
+    }
+
+-- ** ExportDatabaseDefinition
+
+-- | ExportDatabaseDefinition
+-- Contains the information necessary to perform export database operation.
+data ExportDatabaseDefinition = ExportDatabaseDefinition
+  { exportDatabaseDefinitionStorageKeyType :: !(StorageKeyType)
+  -- ^ /Required/ "storageKeyType"
+  , exportDatabaseDefinitionStorageKey :: !(Text)
+  -- ^ /Required/ "storageKey" - Storage key for the storage account. If StorageKeyType is ManagedIdentity, this field should specify the Managed Identity&#39;s resource ID.
+  , exportDatabaseDefinitionStorageUri :: !(Text)
+  -- ^ /Required/ "storageUri" - Storage Uri.
+  , exportDatabaseDefinitionAdministratorLogin :: !(Text)
+  -- ^ /Required/ "administratorLogin" - Administrator login name. If AuthenticationType is ManagedIdentity, this field should specify the Managed Identity&#39;s resource ID.
+  , exportDatabaseDefinitionAdministratorLoginPassword :: !(Maybe Text)
+  -- ^ "administratorLoginPassword" - Administrator login password. If AuthenticationType is ManagedIdentity, this field should not be specified.
+  , exportDatabaseDefinitionAuthenticationType :: !(Maybe Text)
+  -- ^ "authenticationType" - Type of credentials provided for access to the target SQL server: SQL, ADPassword or ManagedIdentity.
+  , exportDatabaseDefinitionNetworkIsolation :: !(Maybe NetworkIsolationSettings)
+  -- ^ "networkIsolation"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ExportDatabaseDefinition
+instance A.FromJSON ExportDatabaseDefinition where
+  parseJSON = A.withObject "ExportDatabaseDefinition" $ \o ->
+    ExportDatabaseDefinition
+      <$> (o .: "storageKeyType")
+      <*> (o .: "storageKey")
+      <*> (o .: "storageUri")
+      <*> (o .: "administratorLogin")
+      <*> (o .:? "administratorLoginPassword")
+      <*> (o .:? "authenticationType")
+      <*> (o .:? "networkIsolation")
+
+-- | ToJSON ExportDatabaseDefinition
+instance A.ToJSON ExportDatabaseDefinition where
+  toJSON ExportDatabaseDefinition{..} =
+    _omitNulls
+      [ "storageKeyType" .= exportDatabaseDefinitionStorageKeyType
+      , "storageKey" .= exportDatabaseDefinitionStorageKey
+      , "storageUri" .= exportDatabaseDefinitionStorageUri
+      , "administratorLogin" .= exportDatabaseDefinitionAdministratorLogin
+      , "administratorLoginPassword" .= exportDatabaseDefinitionAdministratorLoginPassword
+      , "authenticationType" .= exportDatabaseDefinitionAuthenticationType
+      , "networkIsolation" .= exportDatabaseDefinitionNetworkIsolation
+      ]
+
+-- | Construct a value of type 'ExportDatabaseDefinition' (by applying it's required fields, if any)
+mkExportDatabaseDefinition
+  :: StorageKeyType
+  -- ^ 'exportDatabaseDefinitionStorageKeyType'
+  -> Text
+  -- ^ 'exportDatabaseDefinitionStorageKey': Storage key for the storage account. If StorageKeyType is ManagedIdentity, this field should specify the Managed Identity's resource ID.
+  -> Text
+  -- ^ 'exportDatabaseDefinitionStorageUri': Storage Uri.
+  -> Text
+  -- ^ 'exportDatabaseDefinitionAdministratorLogin': Administrator login name. If AuthenticationType is ManagedIdentity, this field should specify the Managed Identity's resource ID.
+  -> ExportDatabaseDefinition
+mkExportDatabaseDefinition exportDatabaseDefinitionStorageKeyType exportDatabaseDefinitionStorageKey exportDatabaseDefinitionStorageUri exportDatabaseDefinitionAdministratorLogin =
+  ExportDatabaseDefinition
+    { exportDatabaseDefinitionStorageKeyType
+    , exportDatabaseDefinitionStorageKey
+    , exportDatabaseDefinitionStorageUri
+    , exportDatabaseDefinitionAdministratorLogin
+    , exportDatabaseDefinitionAdministratorLoginPassword = Nothing
+    , exportDatabaseDefinitionAuthenticationType = Nothing
+    , exportDatabaseDefinitionNetworkIsolation = Nothing
+    }
+
+-- ** FirewallRule
+
+-- | FirewallRule
+data FirewallRule = FirewallRule
+  { firewallRuleId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource ID.
+  , firewallRuleName :: !(Maybe Text)
+  -- ^ "name" - Resource name.
+  , firewallRuleType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type.
+  , firewallRuleProperties :: !(Maybe ServerFirewallRuleProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON FirewallRule
+instance A.FromJSON FirewallRule where
+  parseJSON = A.withObject "FirewallRule" $ \o ->
+    FirewallRule
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "properties")
+
+-- | ToJSON FirewallRule
+instance A.ToJSON FirewallRule where
+  toJSON FirewallRule{..} =
+    _omitNulls
+      [ "id" .= firewallRuleId
+      , "name" .= firewallRuleName
+      , "type" .= firewallRuleType
+      , "properties" .= firewallRuleProperties
+      ]
+
+-- | Construct a value of type 'FirewallRule' (by applying it's required fields, if any)
+mkFirewallRule
+  :: FirewallRule
+mkFirewallRule =
+  FirewallRule
+    { firewallRuleId = Nothing
+    , firewallRuleName = Nothing
+    , firewallRuleType = Nothing
+    , firewallRuleProperties = Nothing
+    }
+
+-- ** FirewallRuleList
+
+-- | FirewallRuleList
+-- A list of server firewall rules.
+data FirewallRuleList = FirewallRuleList
+  { firewallRuleListValues :: !(Maybe [FirewallRule])
+  -- ^ "values"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON FirewallRuleList
+instance A.FromJSON FirewallRuleList where
+  parseJSON = A.withObject "FirewallRuleList" $ \o ->
+    FirewallRuleList
+      <$> (o .:? "values")
+
+-- | ToJSON FirewallRuleList
+instance A.ToJSON FirewallRuleList where
+  toJSON FirewallRuleList{..} =
+    _omitNulls
+      [ "values" .= firewallRuleListValues
+      ]
+
+-- | Construct a value of type 'FirewallRuleList' (by applying it's required fields, if any)
+mkFirewallRuleList
+  :: FirewallRuleList
+mkFirewallRuleList =
+  FirewallRuleList
+    { firewallRuleListValues = Nothing
+    }
+
+-- ** FirewallRuleListResult
+
+-- | FirewallRuleListResult
+-- The response of a FirewallRule list operation.
+data FirewallRuleListResult = FirewallRuleListResult
+  { firewallRuleListResultValue :: !([FirewallRule])
+  -- ^ /Required/ "value" - The FirewallRule items on this page
+  , firewallRuleListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON FirewallRuleListResult
+instance A.FromJSON FirewallRuleListResult where
+  parseJSON = A.withObject "FirewallRuleListResult" $ \o ->
+    FirewallRuleListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON FirewallRuleListResult
+instance A.ToJSON FirewallRuleListResult where
+  toJSON FirewallRuleListResult{..} =
+    _omitNulls
+      [ "value" .= firewallRuleListResultValue
+      , "nextLink" .= firewallRuleListResultNextLink
+      ]
+
+-- | Construct a value of type 'FirewallRuleListResult' (by applying it's required fields, if any)
+mkFirewallRuleListResult
+  :: [FirewallRule]
+  -- ^ 'firewallRuleListResultValue': The FirewallRule items on this page
+  -> FirewallRuleListResult
+mkFirewallRuleListResult firewallRuleListResultValue =
+  FirewallRuleListResult
+    { firewallRuleListResultValue
+    , firewallRuleListResultNextLink = Nothing
+    }
+
+-- ** ImportExistingDatabaseDefinition
+
+-- | ImportExistingDatabaseDefinition
+-- Contains the information necessary to perform import operation for existing database.
+data ImportExistingDatabaseDefinition = ImportExistingDatabaseDefinition
+  { importExistingDatabaseDefinitionStorageKeyType :: !(StorageKeyType)
+  -- ^ /Required/ "storageKeyType"
+  , importExistingDatabaseDefinitionStorageKey :: !(Text)
+  -- ^ /Required/ "storageKey" - Storage key for the storage account. If StorageKeyType is ManagedIdentity, this field should specify the Managed Identity&#39;s resource ID.
+  , importExistingDatabaseDefinitionStorageUri :: !(Text)
+  -- ^ /Required/ "storageUri" - Storage Uri.
+  , importExistingDatabaseDefinitionAdministratorLogin :: !(Text)
+  -- ^ /Required/ "administratorLogin" - Administrator login name. If AuthenticationType is ManagedIdentity, this field should specify the Managed Identity&#39;s resource ID.
+  , importExistingDatabaseDefinitionAdministratorLoginPassword :: !(Maybe Text)
+  -- ^ "administratorLoginPassword" - Administrator login password. If AuthenticationType is ManagedIdentity, this field should not be specified.
+  , importExistingDatabaseDefinitionAuthenticationType :: !(Maybe Text)
+  -- ^ "authenticationType" - Type of credentials provided for access to the target SQL server: SQL, ADPassword or ManagedIdentity.
+  , importExistingDatabaseDefinitionNetworkIsolation :: !(Maybe NetworkIsolationSettings)
+  -- ^ "networkIsolation"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ImportExistingDatabaseDefinition
+instance A.FromJSON ImportExistingDatabaseDefinition where
+  parseJSON = A.withObject "ImportExistingDatabaseDefinition" $ \o ->
+    ImportExistingDatabaseDefinition
+      <$> (o .: "storageKeyType")
+      <*> (o .: "storageKey")
+      <*> (o .: "storageUri")
+      <*> (o .: "administratorLogin")
+      <*> (o .:? "administratorLoginPassword")
+      <*> (o .:? "authenticationType")
+      <*> (o .:? "networkIsolation")
+
+-- | ToJSON ImportExistingDatabaseDefinition
+instance A.ToJSON ImportExistingDatabaseDefinition where
+  toJSON ImportExistingDatabaseDefinition{..} =
+    _omitNulls
+      [ "storageKeyType" .= importExistingDatabaseDefinitionStorageKeyType
+      , "storageKey" .= importExistingDatabaseDefinitionStorageKey
+      , "storageUri" .= importExistingDatabaseDefinitionStorageUri
+      , "administratorLogin" .= importExistingDatabaseDefinitionAdministratorLogin
+      , "administratorLoginPassword" .= importExistingDatabaseDefinitionAdministratorLoginPassword
+      , "authenticationType" .= importExistingDatabaseDefinitionAuthenticationType
+      , "networkIsolation" .= importExistingDatabaseDefinitionNetworkIsolation
+      ]
+
+-- | Construct a value of type 'ImportExistingDatabaseDefinition' (by applying it's required fields, if any)
+mkImportExistingDatabaseDefinition
+  :: StorageKeyType
+  -- ^ 'importExistingDatabaseDefinitionStorageKeyType'
+  -> Text
+  -- ^ 'importExistingDatabaseDefinitionStorageKey': Storage key for the storage account. If StorageKeyType is ManagedIdentity, this field should specify the Managed Identity's resource ID.
+  -> Text
+  -- ^ 'importExistingDatabaseDefinitionStorageUri': Storage Uri.
+  -> Text
+  -- ^ 'importExistingDatabaseDefinitionAdministratorLogin': Administrator login name. If AuthenticationType is ManagedIdentity, this field should specify the Managed Identity's resource ID.
+  -> ImportExistingDatabaseDefinition
+mkImportExistingDatabaseDefinition importExistingDatabaseDefinitionStorageKeyType importExistingDatabaseDefinitionStorageKey importExistingDatabaseDefinitionStorageUri importExistingDatabaseDefinitionAdministratorLogin =
+  ImportExistingDatabaseDefinition
+    { importExistingDatabaseDefinitionStorageKeyType
+    , importExistingDatabaseDefinitionStorageKey
+    , importExistingDatabaseDefinitionStorageUri
+    , importExistingDatabaseDefinitionAdministratorLogin
+    , importExistingDatabaseDefinitionAdministratorLoginPassword = Nothing
+    , importExistingDatabaseDefinitionAuthenticationType = Nothing
+    , importExistingDatabaseDefinitionNetworkIsolation = Nothing
     }
 
 -- ** ImportExportOperationResult
@@ -783,6 +1884,47 @@ mkProxyResource =
     , proxyResourceSystemData = Nothing
     }
 
+-- ** ProxyResourceWithWritableName
+
+-- | ProxyResourceWithWritableName
+-- ARM proxy resource.
+data ProxyResourceWithWritableName = ProxyResourceWithWritableName
+  { proxyResourceWithWritableNameId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource ID.
+  , proxyResourceWithWritableNameName :: !(Maybe Text)
+  -- ^ "name" - Resource name.
+  , proxyResourceWithWritableNameType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ProxyResourceWithWritableName
+instance A.FromJSON ProxyResourceWithWritableName where
+  parseJSON = A.withObject "ProxyResourceWithWritableName" $ \o ->
+    ProxyResourceWithWritableName
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+
+-- | ToJSON ProxyResourceWithWritableName
+instance A.ToJSON ProxyResourceWithWritableName where
+  toJSON ProxyResourceWithWritableName{..} =
+    _omitNulls
+      [ "id" .= proxyResourceWithWritableNameId
+      , "name" .= proxyResourceWithWritableNameName
+      , "type" .= proxyResourceWithWritableNameType
+      ]
+
+-- | Construct a value of type 'ProxyResourceWithWritableName' (by applying it's required fields, if any)
+mkProxyResourceWithWritableName
+  :: ProxyResourceWithWritableName
+mkProxyResourceWithWritableName =
+  ProxyResourceWithWritableName
+    { proxyResourceWithWritableNameId = Nothing
+    , proxyResourceWithWritableNameName = Nothing
+    , proxyResourceWithWritableNameType = Nothing
+    }
+
 -- ** RefreshExternalGovernanceStatusOperationResult
 
 -- | RefreshExternalGovernanceStatusOperationResult
@@ -984,6 +2126,80 @@ mkResourceIdentity =
     , resourceIdentityTenantId = Nothing
     }
 
+-- ** ResourceMoveDefinition
+
+-- | ResourceMoveDefinition
+-- Contains the information necessary to perform a resource move (rename).
+data ResourceMoveDefinition = ResourceMoveDefinition
+  { resourceMoveDefinitionId :: !(Text)
+  -- ^ /Required/ "id" - The target ID for the resource
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ResourceMoveDefinition
+instance A.FromJSON ResourceMoveDefinition where
+  parseJSON = A.withObject "ResourceMoveDefinition" $ \o ->
+    ResourceMoveDefinition
+      <$> (o .: "id")
+
+-- | ToJSON ResourceMoveDefinition
+instance A.ToJSON ResourceMoveDefinition where
+  toJSON ResourceMoveDefinition{..} =
+    _omitNulls
+      [ "id" .= resourceMoveDefinitionId
+      ]
+
+-- | Construct a value of type 'ResourceMoveDefinition' (by applying it's required fields, if any)
+mkResourceMoveDefinition
+  :: Text
+  -- ^ 'resourceMoveDefinitionId': The target ID for the resource
+  -> ResourceMoveDefinition
+mkResourceMoveDefinition resourceMoveDefinitionId =
+  ResourceMoveDefinition
+    { resourceMoveDefinitionId
+    }
+
+-- ** ResourceWithWritableName
+
+-- | ResourceWithWritableName
+-- ARM resource.
+data ResourceWithWritableName = ResourceWithWritableName
+  { resourceWithWritableNameId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource ID.
+  , resourceWithWritableNameName :: !(Maybe Text)
+  -- ^ "name" - Resource name.
+  , resourceWithWritableNameType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ResourceWithWritableName
+instance A.FromJSON ResourceWithWritableName where
+  parseJSON = A.withObject "ResourceWithWritableName" $ \o ->
+    ResourceWithWritableName
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+
+-- | ToJSON ResourceWithWritableName
+instance A.ToJSON ResourceWithWritableName where
+  toJSON ResourceWithWritableName{..} =
+    _omitNulls
+      [ "id" .= resourceWithWritableNameId
+      , "name" .= resourceWithWritableNameName
+      , "type" .= resourceWithWritableNameType
+      ]
+
+-- | Construct a value of type 'ResourceWithWritableName' (by applying it's required fields, if any)
+mkResourceWithWritableName
+  :: ResourceWithWritableName
+mkResourceWithWritableName =
+  ResourceWithWritableName
+    { resourceWithWritableNameId = Nothing
+    , resourceWithWritableNameName = Nothing
+    , resourceWithWritableNameType = Nothing
+    }
+
 -- ** Server
 
 -- | Server
@@ -1110,6 +2326,42 @@ mkServerExternalAdministrator =
     , serverExternalAdministratorSid = Nothing
     , serverExternalAdministratorTenantId = Nothing
     , serverExternalAdministratorAzureAdOnlyAuthentication = Nothing
+    }
+
+-- ** ServerFirewallRuleProperties
+
+-- | ServerFirewallRuleProperties
+-- The properties of a server firewall rule.
+data ServerFirewallRuleProperties = ServerFirewallRuleProperties
+  { serverFirewallRulePropertiesStartIpAddress :: !(Maybe Text)
+  -- ^ "startIpAddress" - The start IP address of the firewall rule. Must be IPv4 format. Use value &#39;0.0.0.0&#39; for all Azure-internal IP addresses.
+  , serverFirewallRulePropertiesEndIpAddress :: !(Maybe Text)
+  -- ^ "endIpAddress" - The end IP address of the firewall rule. Must be IPv4 format. Must be greater than or equal to startIpAddress. Use value &#39;0.0.0.0&#39; for all Azure-internal IP addresses.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ServerFirewallRuleProperties
+instance A.FromJSON ServerFirewallRuleProperties where
+  parseJSON = A.withObject "ServerFirewallRuleProperties" $ \o ->
+    ServerFirewallRuleProperties
+      <$> (o .:? "startIpAddress")
+      <*> (o .:? "endIpAddress")
+
+-- | ToJSON ServerFirewallRuleProperties
+instance A.ToJSON ServerFirewallRuleProperties where
+  toJSON ServerFirewallRuleProperties{..} =
+    _omitNulls
+      [ "startIpAddress" .= serverFirewallRulePropertiesStartIpAddress
+      , "endIpAddress" .= serverFirewallRulePropertiesEndIpAddress
+      ]
+
+-- | Construct a value of type 'ServerFirewallRuleProperties' (by applying it's required fields, if any)
+mkServerFirewallRuleProperties
+  :: ServerFirewallRuleProperties
+mkServerFirewallRuleProperties =
+  ServerFirewallRuleProperties
+    { serverFirewallRulePropertiesStartIpAddress = Nothing
+    , serverFirewallRulePropertiesEndIpAddress = Nothing
     }
 
 -- ** ServerListResult
@@ -1343,6 +2595,59 @@ mkServerUpdate =
     , serverUpdateTags = Nothing
     }
 
+-- ** Sku
+
+-- | Sku
+-- An ARM Resource SKU.
+data Sku = Sku
+  { skuName :: !(Text)
+  -- ^ /Required/ "name" - The name of the SKU, typically, a letter + Number code, e.g. P3.
+  , skuTier :: !(Maybe Text)
+  -- ^ "tier" - The tier or edition of the particular SKU, e.g. Basic, Premium.
+  , skuSize :: !(Maybe Text)
+  -- ^ "size" - Size of the particular SKU
+  , skuFamily :: !(Maybe Text)
+  -- ^ "family" - If the service has different generations of hardware, for the same SKU, then that can be captured here.
+  , skuCapacity :: !(Maybe Int)
+  -- ^ "capacity" - Capacity of the particular SKU.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON Sku
+instance A.FromJSON Sku where
+  parseJSON = A.withObject "Sku" $ \o ->
+    Sku
+      <$> (o .: "name")
+      <*> (o .:? "tier")
+      <*> (o .:? "size")
+      <*> (o .:? "family")
+      <*> (o .:? "capacity")
+
+-- | ToJSON Sku
+instance A.ToJSON Sku where
+  toJSON Sku{..} =
+    _omitNulls
+      [ "name" .= skuName
+      , "tier" .= skuTier
+      , "size" .= skuSize
+      , "family" .= skuFamily
+      , "capacity" .= skuCapacity
+      ]
+
+-- | Construct a value of type 'Sku' (by applying it's required fields, if any)
+mkSku
+  :: Text
+  -- ^ 'skuName': The name of the SKU, typically, a letter + Number code, e.g. P3.
+  -> Sku
+mkSku skuName =
+  Sku
+    { skuName
+    , skuTier = Nothing
+    , skuSize = Nothing
+    , skuFamily = Nothing
+    , skuCapacity = Nothing
+    }
+
 -- ** SystemData
 
 -- | SystemData
@@ -1528,6 +2833,176 @@ toAdministratorType = \case
   "ActiveDirectory" -> P.Right AdministratorType'ActiveDirectory
   s -> P.Left $ "toAdministratorType: enum parse failure: " P.++ P.show s
 
+-- ** AlwaysEncryptedEnclaveType
+
+-- | Enum of 'Text' .
+-- Type of enclave requested on the database i.e. Default or VBS enclaves.
+data AlwaysEncryptedEnclaveType
+  = -- | @"Default"@
+    AlwaysEncryptedEnclaveType'Default
+  | -- | @"VBS"@
+    AlwaysEncryptedEnclaveType'VBS
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON AlwaysEncryptedEnclaveType where
+  toJSON = A.toJSON . fromAlwaysEncryptedEnclaveType
+
+instance A.FromJSON AlwaysEncryptedEnclaveType where
+  parseJSON o = P.either P.fail (pure . P.id) . toAlwaysEncryptedEnclaveType =<< A.parseJSON o
+
+instance WH.ToHttpApiData AlwaysEncryptedEnclaveType where
+  toQueryParam = WH.toQueryParam . fromAlwaysEncryptedEnclaveType
+
+instance WH.FromHttpApiData AlwaysEncryptedEnclaveType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toAlwaysEncryptedEnclaveType
+
+instance MimeRender MimeMultipartFormData AlwaysEncryptedEnclaveType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'AlwaysEncryptedEnclaveType' enum
+fromAlwaysEncryptedEnclaveType :: AlwaysEncryptedEnclaveType -> Text
+fromAlwaysEncryptedEnclaveType = \case
+  AlwaysEncryptedEnclaveType'Default -> "Default"
+  AlwaysEncryptedEnclaveType'VBS -> "VBS"
+
+-- | parse 'AlwaysEncryptedEnclaveType' enum
+toAlwaysEncryptedEnclaveType :: Text -> P.Either String AlwaysEncryptedEnclaveType
+toAlwaysEncryptedEnclaveType = \case
+  "Default" -> P.Right AlwaysEncryptedEnclaveType'Default
+  "VBS" -> P.Right AlwaysEncryptedEnclaveType'VBS
+  s -> P.Left $ "toAlwaysEncryptedEnclaveType: enum parse failure: " P.++ P.show s
+
+-- ** AvailabilityZoneType
+
+-- | Enum of 'Text' .
+-- Specifies the availability zone the database is pinned to.
+data AvailabilityZoneType
+  = -- | @"NoPreference"@
+    AvailabilityZoneType'NoPreference
+  | -- | @"1"@
+    AvailabilityZoneType'1
+  | -- | @"2"@
+    AvailabilityZoneType'2
+  | -- | @"3"@
+    AvailabilityZoneType'3
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON AvailabilityZoneType where toJSON = A.toJSON . fromAvailabilityZoneType
+
+instance A.FromJSON AvailabilityZoneType where
+  parseJSON o = P.either P.fail (pure . P.id) . toAvailabilityZoneType =<< A.parseJSON o
+
+instance WH.ToHttpApiData AvailabilityZoneType where
+  toQueryParam = WH.toQueryParam . fromAvailabilityZoneType
+
+instance WH.FromHttpApiData AvailabilityZoneType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toAvailabilityZoneType
+
+instance MimeRender MimeMultipartFormData AvailabilityZoneType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'AvailabilityZoneType' enum
+fromAvailabilityZoneType :: AvailabilityZoneType -> Text
+fromAvailabilityZoneType = \case
+  AvailabilityZoneType'NoPreference -> "NoPreference"
+  AvailabilityZoneType'1 -> "1"
+  AvailabilityZoneType'2 -> "2"
+  AvailabilityZoneType'3 -> "3"
+
+-- | parse 'AvailabilityZoneType' enum
+toAvailabilityZoneType :: Text -> P.Either String AvailabilityZoneType
+toAvailabilityZoneType = \case
+  "NoPreference" -> P.Right AvailabilityZoneType'NoPreference
+  "1" -> P.Right AvailabilityZoneType'1
+  "2" -> P.Right AvailabilityZoneType'2
+  "3" -> P.Right AvailabilityZoneType'3
+  s -> P.Left $ "toAvailabilityZoneType: enum parse failure: " P.++ P.show s
+
+-- ** BackupStorageRedundancy
+
+-- | Enum of 'Text' .
+-- The storage account type used to store backups for this database.
+data BackupStorageRedundancy
+  = -- | @"Geo"@
+    BackupStorageRedundancy'Geo
+  | -- | @"Local"@
+    BackupStorageRedundancy'Local
+  | -- | @"Zone"@
+    BackupStorageRedundancy'Zone
+  | -- | @"GeoZone"@
+    BackupStorageRedundancy'GeoZone
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON BackupStorageRedundancy where
+  toJSON = A.toJSON . fromBackupStorageRedundancy
+
+instance A.FromJSON BackupStorageRedundancy where
+  parseJSON o = P.either P.fail (pure . P.id) . toBackupStorageRedundancy =<< A.parseJSON o
+
+instance WH.ToHttpApiData BackupStorageRedundancy where
+  toQueryParam = WH.toQueryParam . fromBackupStorageRedundancy
+
+instance WH.FromHttpApiData BackupStorageRedundancy where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toBackupStorageRedundancy
+
+instance MimeRender MimeMultipartFormData BackupStorageRedundancy where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'BackupStorageRedundancy' enum
+fromBackupStorageRedundancy :: BackupStorageRedundancy -> Text
+fromBackupStorageRedundancy = \case
+  BackupStorageRedundancy'Geo -> "Geo"
+  BackupStorageRedundancy'Local -> "Local"
+  BackupStorageRedundancy'Zone -> "Zone"
+  BackupStorageRedundancy'GeoZone -> "GeoZone"
+
+-- | parse 'BackupStorageRedundancy' enum
+toBackupStorageRedundancy :: Text -> P.Either String BackupStorageRedundancy
+toBackupStorageRedundancy = \case
+  "Geo" -> P.Right BackupStorageRedundancy'Geo
+  "Local" -> P.Right BackupStorageRedundancy'Local
+  "Zone" -> P.Right BackupStorageRedundancy'Zone
+  "GeoZone" -> P.Right BackupStorageRedundancy'GeoZone
+  s -> P.Left $ "toBackupStorageRedundancy: enum parse failure: " P.++ P.show s
+
+-- ** CatalogCollationType
+
+-- | Enum of 'Text' .
+-- Collation of the metadata catalog.
+data CatalogCollationType
+  = -- | @"DATABASE_DEFAULT"@
+    CatalogCollationType'DATABASE_DEFAULT
+  | -- | @"SQL_Latin1_General_CP1_CI_AS"@
+    CatalogCollationType'SQL_Latin1_General_CP1_CI_AS
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON CatalogCollationType where toJSON = A.toJSON . fromCatalogCollationType
+
+instance A.FromJSON CatalogCollationType where
+  parseJSON o = P.either P.fail (pure . P.id) . toCatalogCollationType =<< A.parseJSON o
+
+instance WH.ToHttpApiData CatalogCollationType where
+  toQueryParam = WH.toQueryParam . fromCatalogCollationType
+
+instance WH.FromHttpApiData CatalogCollationType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toCatalogCollationType
+
+instance MimeRender MimeMultipartFormData CatalogCollationType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'CatalogCollationType' enum
+fromCatalogCollationType :: CatalogCollationType -> Text
+fromCatalogCollationType = \case
+  CatalogCollationType'DATABASE_DEFAULT -> "DATABASE_DEFAULT"
+  CatalogCollationType'SQL_Latin1_General_CP1_CI_AS -> "SQL_Latin1_General_CP1_CI_AS"
+
+-- | parse 'CatalogCollationType' enum
+toCatalogCollationType :: Text -> P.Either String CatalogCollationType
+toCatalogCollationType = \case
+  "DATABASE_DEFAULT" -> P.Right CatalogCollationType'DATABASE_DEFAULT
+  "SQL_Latin1_General_CP1_CI_AS" -> P.Right CatalogCollationType'SQL_Latin1_General_CP1_CI_AS
+  s -> P.Left $ "toCatalogCollationType: enum parse failure: " P.++ P.show s
+
 -- ** CheckNameAvailabilityReason
 
 -- | Enum of 'Text' .
@@ -1602,6 +3077,349 @@ toCheckNameAvailabilityResourceType = \case
   "Microsoft.Sql/servers" -> P.Right CheckNameAvailabilityResourceType'Microsoft_Sql_servers
   s -> P.Left $ "toCheckNameAvailabilityResourceType: enum parse failure: " P.++ P.show s
 
+-- ** CreateMode
+
+-- | Enum of 'Text' .
+-- Specifies the mode of database creation.  Default: regular database creation.  Copy: creates a database as a copy of an existing database. sourceDatabaseId must be specified as the resource ID of the source database.  Secondary: creates a database as a secondary replica of an existing database. sourceDatabaseId must be specified as the resource ID of the existing primary database.  PointInTimeRestore: Creates a database by restoring a point in time backup of an existing database. sourceDatabaseId must be specified as the resource ID of the existing database, and restorePointInTime must be specified.  Recovery: Creates a database by restoring a geo-replicated backup. sourceDatabaseId must be specified as the recoverable database resource ID to restore.  Restore: Creates a database by restoring a backup of a deleted database. sourceDatabaseId must be specified. If sourceDatabaseId is the database's original resource ID, then sourceDatabaseDeletionDate must be specified. Otherwise sourceDatabaseId must be the restorable dropped database resource ID and sourceDatabaseDeletionDate is ignored. restorePointInTime may also be specified to restore from an earlier point in time.  RestoreLongTermRetentionBackup: Creates a database by restoring from a long term retention vault. recoveryServicesRecoveryPointResourceId must be specified as the recovery point resource ID.  Copy, Secondary, and RestoreLongTermRetentionBackup are not supported for DataWarehouse edition.
+data CreateMode
+  = -- | @"Default"@
+    CreateMode'Default
+  | -- | @"Copy"@
+    CreateMode'Copy
+  | -- | @"Secondary"@
+    CreateMode'Secondary
+  | -- | @"PointInTimeRestore"@
+    CreateMode'PointInTimeRestore
+  | -- | @"Restore"@
+    CreateMode'Restore
+  | -- | @"Recovery"@
+    CreateMode'Recovery
+  | -- | @"RestoreExternalBackup"@
+    CreateMode'RestoreExternalBackup
+  | -- | @"RestoreExternalBackupSecondary"@
+    CreateMode'RestoreExternalBackupSecondary
+  | -- | @"RestoreLongTermRetentionBackup"@
+    CreateMode'RestoreLongTermRetentionBackup
+  | -- | @"OnlineSecondary"@
+    CreateMode'OnlineSecondary
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON CreateMode where toJSON = A.toJSON . fromCreateMode
+
+instance A.FromJSON CreateMode where
+  parseJSON o = P.either P.fail (pure . P.id) . toCreateMode =<< A.parseJSON o
+
+instance WH.ToHttpApiData CreateMode where toQueryParam = WH.toQueryParam . fromCreateMode
+
+instance WH.FromHttpApiData CreateMode where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toCreateMode
+
+instance MimeRender MimeMultipartFormData CreateMode where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'CreateMode' enum
+fromCreateMode :: CreateMode -> Text
+fromCreateMode = \case
+  CreateMode'Default -> "Default"
+  CreateMode'Copy -> "Copy"
+  CreateMode'Secondary -> "Secondary"
+  CreateMode'PointInTimeRestore -> "PointInTimeRestore"
+  CreateMode'Restore -> "Restore"
+  CreateMode'Recovery -> "Recovery"
+  CreateMode'RestoreExternalBackup -> "RestoreExternalBackup"
+  CreateMode'RestoreExternalBackupSecondary -> "RestoreExternalBackupSecondary"
+  CreateMode'RestoreLongTermRetentionBackup -> "RestoreLongTermRetentionBackup"
+  CreateMode'OnlineSecondary -> "OnlineSecondary"
+
+-- | parse 'CreateMode' enum
+toCreateMode :: Text -> P.Either String CreateMode
+toCreateMode = \case
+  "Default" -> P.Right CreateMode'Default
+  "Copy" -> P.Right CreateMode'Copy
+  "Secondary" -> P.Right CreateMode'Secondary
+  "PointInTimeRestore" -> P.Right CreateMode'PointInTimeRestore
+  "Restore" -> P.Right CreateMode'Restore
+  "Recovery" -> P.Right CreateMode'Recovery
+  "RestoreExternalBackup" -> P.Right CreateMode'RestoreExternalBackup
+  "RestoreExternalBackupSecondary" -> P.Right CreateMode'RestoreExternalBackupSecondary
+  "RestoreLongTermRetentionBackup" -> P.Right CreateMode'RestoreLongTermRetentionBackup
+  "OnlineSecondary" -> P.Right CreateMode'OnlineSecondary
+  s -> P.Left $ "toCreateMode: enum parse failure: " P.++ P.show s
+
+-- ** DatabaseIdentityType
+
+-- | Enum of 'Text' .
+-- The identity type
+data DatabaseIdentityType
+  = -- | @"None"@
+    DatabaseIdentityType'None
+  | -- | @"UserAssigned"@
+    DatabaseIdentityType'UserAssigned
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON DatabaseIdentityType where toJSON = A.toJSON . fromDatabaseIdentityType
+
+instance A.FromJSON DatabaseIdentityType where
+  parseJSON o = P.either P.fail (pure . P.id) . toDatabaseIdentityType =<< A.parseJSON o
+
+instance WH.ToHttpApiData DatabaseIdentityType where
+  toQueryParam = WH.toQueryParam . fromDatabaseIdentityType
+
+instance WH.FromHttpApiData DatabaseIdentityType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toDatabaseIdentityType
+
+instance MimeRender MimeMultipartFormData DatabaseIdentityType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'DatabaseIdentityType' enum
+fromDatabaseIdentityType :: DatabaseIdentityType -> Text
+fromDatabaseIdentityType = \case
+  DatabaseIdentityType'None -> "None"
+  DatabaseIdentityType'UserAssigned -> "UserAssigned"
+
+-- | parse 'DatabaseIdentityType' enum
+toDatabaseIdentityType :: Text -> P.Either String DatabaseIdentityType
+toDatabaseIdentityType = \case
+  "None" -> P.Right DatabaseIdentityType'None
+  "UserAssigned" -> P.Right DatabaseIdentityType'UserAssigned
+  s -> P.Left $ "toDatabaseIdentityType: enum parse failure: " P.++ P.show s
+
+-- ** DatabaseKeyType
+
+-- | Enum of 'Text' .
+-- The database key type. Only supported value is 'AzureKeyVault'.
+data DatabaseKeyType
+  = -- | @"AzureKeyVault"@
+    DatabaseKeyType'AzureKeyVault
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON DatabaseKeyType where toJSON = A.toJSON . fromDatabaseKeyType
+
+instance A.FromJSON DatabaseKeyType where
+  parseJSON o = P.either P.fail (pure . P.id) . toDatabaseKeyType =<< A.parseJSON o
+
+instance WH.ToHttpApiData DatabaseKeyType where
+  toQueryParam = WH.toQueryParam . fromDatabaseKeyType
+
+instance WH.FromHttpApiData DatabaseKeyType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toDatabaseKeyType
+
+instance MimeRender MimeMultipartFormData DatabaseKeyType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'DatabaseKeyType' enum
+fromDatabaseKeyType :: DatabaseKeyType -> Text
+fromDatabaseKeyType = \case
+  DatabaseKeyType'AzureKeyVault -> "AzureKeyVault"
+
+-- | parse 'DatabaseKeyType' enum
+toDatabaseKeyType :: Text -> P.Either String DatabaseKeyType
+toDatabaseKeyType = \case
+  "AzureKeyVault" -> P.Right DatabaseKeyType'AzureKeyVault
+  s -> P.Left $ "toDatabaseKeyType: enum parse failure: " P.++ P.show s
+
+-- ** DatabaseLicenseType
+
+-- | Enum of 'Text' .
+-- The license type to apply for this database. `LicenseIncluded` if you need a license, or `BasePrice` if you have a license and are eligible for the Azure Hybrid Benefit.
+data DatabaseLicenseType
+  = -- | @"LicenseIncluded"@
+    DatabaseLicenseType'LicenseIncluded
+  | -- | @"BasePrice"@
+    DatabaseLicenseType'BasePrice
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON DatabaseLicenseType where toJSON = A.toJSON . fromDatabaseLicenseType
+
+instance A.FromJSON DatabaseLicenseType where
+  parseJSON o = P.either P.fail (pure . P.id) . toDatabaseLicenseType =<< A.parseJSON o
+
+instance WH.ToHttpApiData DatabaseLicenseType where
+  toQueryParam = WH.toQueryParam . fromDatabaseLicenseType
+
+instance WH.FromHttpApiData DatabaseLicenseType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toDatabaseLicenseType
+
+instance MimeRender MimeMultipartFormData DatabaseLicenseType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'DatabaseLicenseType' enum
+fromDatabaseLicenseType :: DatabaseLicenseType -> Text
+fromDatabaseLicenseType = \case
+  DatabaseLicenseType'LicenseIncluded -> "LicenseIncluded"
+  DatabaseLicenseType'BasePrice -> "BasePrice"
+
+-- | parse 'DatabaseLicenseType' enum
+toDatabaseLicenseType :: Text -> P.Either String DatabaseLicenseType
+toDatabaseLicenseType = \case
+  "LicenseIncluded" -> P.Right DatabaseLicenseType'LicenseIncluded
+  "BasePrice" -> P.Right DatabaseLicenseType'BasePrice
+  s -> P.Left $ "toDatabaseLicenseType: enum parse failure: " P.++ P.show s
+
+-- ** DatabaseReadScale
+
+-- | Enum of 'Text' .
+-- The state of read-only routing. If enabled, connections that have application intent set to readonly in their connection string may be routed to a readonly secondary replica in the same region. Not applicable to a Hyperscale database within an elastic pool.
+data DatabaseReadScale
+  = -- | @"Enabled"@
+    DatabaseReadScale'Enabled
+  | -- | @"Disabled"@
+    DatabaseReadScale'Disabled
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON DatabaseReadScale where toJSON = A.toJSON . fromDatabaseReadScale
+
+instance A.FromJSON DatabaseReadScale where
+  parseJSON o = P.either P.fail (pure . P.id) . toDatabaseReadScale =<< A.parseJSON o
+
+instance WH.ToHttpApiData DatabaseReadScale where
+  toQueryParam = WH.toQueryParam . fromDatabaseReadScale
+
+instance WH.FromHttpApiData DatabaseReadScale where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toDatabaseReadScale
+
+instance MimeRender MimeMultipartFormData DatabaseReadScale where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'DatabaseReadScale' enum
+fromDatabaseReadScale :: DatabaseReadScale -> Text
+fromDatabaseReadScale = \case
+  DatabaseReadScale'Enabled -> "Enabled"
+  DatabaseReadScale'Disabled -> "Disabled"
+
+-- | parse 'DatabaseReadScale' enum
+toDatabaseReadScale :: Text -> P.Either String DatabaseReadScale
+toDatabaseReadScale = \case
+  "Enabled" -> P.Right DatabaseReadScale'Enabled
+  "Disabled" -> P.Right DatabaseReadScale'Disabled
+  s -> P.Left $ "toDatabaseReadScale: enum parse failure: " P.++ P.show s
+
+-- ** DatabaseStatus
+
+-- | Enum of 'Text' .
+-- The status of the database.
+data DatabaseStatus
+  = -- | @"Online"@
+    DatabaseStatus'Online
+  | -- | @"Restoring"@
+    DatabaseStatus'Restoring
+  | -- | @"RecoveryPending"@
+    DatabaseStatus'RecoveryPending
+  | -- | @"Recovering"@
+    DatabaseStatus'Recovering
+  | -- | @"Suspect"@
+    DatabaseStatus'Suspect
+  | -- | @"Offline"@
+    DatabaseStatus'Offline
+  | -- | @"Standby"@
+    DatabaseStatus'Standby
+  | -- | @"Shutdown"@
+    DatabaseStatus'Shutdown
+  | -- | @"EmergencyMode"@
+    DatabaseStatus'EmergencyMode
+  | -- | @"AutoClosed"@
+    DatabaseStatus'AutoClosed
+  | -- | @"Copying"@
+    DatabaseStatus'Copying
+  | -- | @"Creating"@
+    DatabaseStatus'Creating
+  | -- | @"Inaccessible"@
+    DatabaseStatus'Inaccessible
+  | -- | @"OfflineSecondary"@
+    DatabaseStatus'OfflineSecondary
+  | -- | @"Pausing"@
+    DatabaseStatus'Pausing
+  | -- | @"Paused"@
+    DatabaseStatus'Paused
+  | -- | @"Resuming"@
+    DatabaseStatus'Resuming
+  | -- | @"Scaling"@
+    DatabaseStatus'Scaling
+  | -- | @"OfflineChangingDwPerformanceTiers"@
+    DatabaseStatus'OfflineChangingDwPerformanceTiers
+  | -- | @"OnlineChangingDwPerformanceTiers"@
+    DatabaseStatus'OnlineChangingDwPerformanceTiers
+  | -- | @"Disabled"@
+    DatabaseStatus'Disabled
+  | -- | @"Stopping"@
+    DatabaseStatus'Stopping
+  | -- | @"Stopped"@
+    DatabaseStatus'Stopped
+  | -- | @"Starting"@
+    DatabaseStatus'Starting
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON DatabaseStatus where toJSON = A.toJSON . fromDatabaseStatus
+
+instance A.FromJSON DatabaseStatus where
+  parseJSON o = P.either P.fail (pure . P.id) . toDatabaseStatus =<< A.parseJSON o
+
+instance WH.ToHttpApiData DatabaseStatus where
+  toQueryParam = WH.toQueryParam . fromDatabaseStatus
+
+instance WH.FromHttpApiData DatabaseStatus where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toDatabaseStatus
+
+instance MimeRender MimeMultipartFormData DatabaseStatus where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'DatabaseStatus' enum
+fromDatabaseStatus :: DatabaseStatus -> Text
+fromDatabaseStatus = \case
+  DatabaseStatus'Online -> "Online"
+  DatabaseStatus'Restoring -> "Restoring"
+  DatabaseStatus'RecoveryPending -> "RecoveryPending"
+  DatabaseStatus'Recovering -> "Recovering"
+  DatabaseStatus'Suspect -> "Suspect"
+  DatabaseStatus'Offline -> "Offline"
+  DatabaseStatus'Standby -> "Standby"
+  DatabaseStatus'Shutdown -> "Shutdown"
+  DatabaseStatus'EmergencyMode -> "EmergencyMode"
+  DatabaseStatus'AutoClosed -> "AutoClosed"
+  DatabaseStatus'Copying -> "Copying"
+  DatabaseStatus'Creating -> "Creating"
+  DatabaseStatus'Inaccessible -> "Inaccessible"
+  DatabaseStatus'OfflineSecondary -> "OfflineSecondary"
+  DatabaseStatus'Pausing -> "Pausing"
+  DatabaseStatus'Paused -> "Paused"
+  DatabaseStatus'Resuming -> "Resuming"
+  DatabaseStatus'Scaling -> "Scaling"
+  DatabaseStatus'OfflineChangingDwPerformanceTiers -> "OfflineChangingDwPerformanceTiers"
+  DatabaseStatus'OnlineChangingDwPerformanceTiers -> "OnlineChangingDwPerformanceTiers"
+  DatabaseStatus'Disabled -> "Disabled"
+  DatabaseStatus'Stopping -> "Stopping"
+  DatabaseStatus'Stopped -> "Stopped"
+  DatabaseStatus'Starting -> "Starting"
+
+-- | parse 'DatabaseStatus' enum
+toDatabaseStatus :: Text -> P.Either String DatabaseStatus
+toDatabaseStatus = \case
+  "Online" -> P.Right DatabaseStatus'Online
+  "Restoring" -> P.Right DatabaseStatus'Restoring
+  "RecoveryPending" -> P.Right DatabaseStatus'RecoveryPending
+  "Recovering" -> P.Right DatabaseStatus'Recovering
+  "Suspect" -> P.Right DatabaseStatus'Suspect
+  "Offline" -> P.Right DatabaseStatus'Offline
+  "Standby" -> P.Right DatabaseStatus'Standby
+  "Shutdown" -> P.Right DatabaseStatus'Shutdown
+  "EmergencyMode" -> P.Right DatabaseStatus'EmergencyMode
+  "AutoClosed" -> P.Right DatabaseStatus'AutoClosed
+  "Copying" -> P.Right DatabaseStatus'Copying
+  "Creating" -> P.Right DatabaseStatus'Creating
+  "Inaccessible" -> P.Right DatabaseStatus'Inaccessible
+  "OfflineSecondary" -> P.Right DatabaseStatus'OfflineSecondary
+  "Pausing" -> P.Right DatabaseStatus'Pausing
+  "Paused" -> P.Right DatabaseStatus'Paused
+  "Resuming" -> P.Right DatabaseStatus'Resuming
+  "Scaling" -> P.Right DatabaseStatus'Scaling
+  "OfflineChangingDwPerformanceTiers" -> P.Right DatabaseStatus'OfflineChangingDwPerformanceTiers
+  "OnlineChangingDwPerformanceTiers" -> P.Right DatabaseStatus'OnlineChangingDwPerformanceTiers
+  "Disabled" -> P.Right DatabaseStatus'Disabled
+  "Stopping" -> P.Right DatabaseStatus'Stopping
+  "Stopped" -> P.Right DatabaseStatus'Stopped
+  "Starting" -> P.Right DatabaseStatus'Starting
+  s -> P.Left $ "toDatabaseStatus: enum parse failure: " P.++ P.show s
+
 -- ** E'CreatedByType
 
 -- | Enum of 'Text' .
@@ -1648,6 +3466,43 @@ toE'CreatedByType = \case
   "Key" -> P.Right E'CreatedByType'Key
   s -> P.Left $ "toE'CreatedByType: enum parse failure: " P.++ P.show s
 
+-- ** E'ReplicaType
+
+-- | Enum of 'Text'
+data E'ReplicaType
+  = -- | @"Primary"@
+    E'ReplicaType'Primary
+  | -- | @"ReadableSecondary"@
+    E'ReplicaType'ReadableSecondary
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON E'ReplicaType where toJSON = A.toJSON . fromE'ReplicaType
+
+instance A.FromJSON E'ReplicaType where
+  parseJSON o = P.either P.fail (pure . P.id) . toE'ReplicaType =<< A.parseJSON o
+
+instance WH.ToHttpApiData E'ReplicaType where
+  toQueryParam = WH.toQueryParam . fromE'ReplicaType
+
+instance WH.FromHttpApiData E'ReplicaType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'ReplicaType
+
+instance MimeRender MimeMultipartFormData E'ReplicaType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'ReplicaType' enum
+fromE'ReplicaType :: E'ReplicaType -> Text
+fromE'ReplicaType = \case
+  E'ReplicaType'Primary -> "Primary"
+  E'ReplicaType'ReadableSecondary -> "ReadableSecondary"
+
+-- | parse 'E'ReplicaType' enum
+toE'ReplicaType :: Text -> P.Either String E'ReplicaType
+toE'ReplicaType = \case
+  "Primary" -> P.Right E'ReplicaType'Primary
+  "ReadableSecondary" -> P.Right E'ReplicaType'ReadableSecondary
+  s -> P.Left $ "toE'ReplicaType: enum parse failure: " P.++ P.show s
+
 -- ** ExternalGovernanceStatus
 
 -- | Enum of 'Text' .
@@ -1686,6 +3541,45 @@ toExternalGovernanceStatus = \case
   "Enabled" -> P.Right ExternalGovernanceStatus'Enabled
   "Disabled" -> P.Right ExternalGovernanceStatus'Disabled
   s -> P.Left $ "toExternalGovernanceStatus: enum parse failure: " P.++ P.show s
+
+-- ** FreeLimitExhaustionBehavior
+
+-- | Enum of 'Text' .
+-- Specifies the behavior when monthly free limits are exhausted for the free database.  AutoPause: The database will be auto paused upon exhaustion of free limits for remainder of the month.  BillForUsage: The database will continue to be online upon exhaustion of free limits and any overage will be billed.
+data FreeLimitExhaustionBehavior
+  = -- | @"AutoPause"@
+    FreeLimitExhaustionBehavior'AutoPause
+  | -- | @"BillOverUsage"@
+    FreeLimitExhaustionBehavior'BillOverUsage
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON FreeLimitExhaustionBehavior where
+  toJSON = A.toJSON . fromFreeLimitExhaustionBehavior
+
+instance A.FromJSON FreeLimitExhaustionBehavior where
+  parseJSON o = P.either P.fail (pure . P.id) . toFreeLimitExhaustionBehavior =<< A.parseJSON o
+
+instance WH.ToHttpApiData FreeLimitExhaustionBehavior where
+  toQueryParam = WH.toQueryParam . fromFreeLimitExhaustionBehavior
+
+instance WH.FromHttpApiData FreeLimitExhaustionBehavior where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toFreeLimitExhaustionBehavior
+
+instance MimeRender MimeMultipartFormData FreeLimitExhaustionBehavior where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'FreeLimitExhaustionBehavior' enum
+fromFreeLimitExhaustionBehavior :: FreeLimitExhaustionBehavior -> Text
+fromFreeLimitExhaustionBehavior = \case
+  FreeLimitExhaustionBehavior'AutoPause -> "AutoPause"
+  FreeLimitExhaustionBehavior'BillOverUsage -> "BillOverUsage"
+
+-- | parse 'FreeLimitExhaustionBehavior' enum
+toFreeLimitExhaustionBehavior :: Text -> P.Either String FreeLimitExhaustionBehavior
+toFreeLimitExhaustionBehavior = \case
+  "AutoPause" -> P.Right FreeLimitExhaustionBehavior'AutoPause
+  "BillOverUsage" -> P.Right FreeLimitExhaustionBehavior'BillOverUsage
+  s -> P.Left $ "toFreeLimitExhaustionBehavior: enum parse failure: " P.++ P.show s
 
 -- ** IdentityType
 
@@ -1970,6 +3864,89 @@ toPrivateLinkServiceConnectionStateStatus = \case
   "Disconnected" -> P.Right PrivateLinkServiceConnectionStateStatus'Disconnected
   s ->
     P.Left $ "toPrivateLinkServiceConnectionStateStatus: enum parse failure: " P.++ P.show s
+
+-- ** SampleName
+
+-- | Enum of 'Text' .
+-- The name of the sample schema to apply when creating this database.
+data SampleName
+  = -- | @"AdventureWorksLT"@
+    SampleName'AdventureWorksLT
+  | -- | @"WideWorldImportersStd"@
+    SampleName'WideWorldImportersStd
+  | -- | @"WideWorldImportersFull"@
+    SampleName'WideWorldImportersFull
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON SampleName where toJSON = A.toJSON . fromSampleName
+
+instance A.FromJSON SampleName where
+  parseJSON o = P.either P.fail (pure . P.id) . toSampleName =<< A.parseJSON o
+
+instance WH.ToHttpApiData SampleName where toQueryParam = WH.toQueryParam . fromSampleName
+
+instance WH.FromHttpApiData SampleName where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toSampleName
+
+instance MimeRender MimeMultipartFormData SampleName where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'SampleName' enum
+fromSampleName :: SampleName -> Text
+fromSampleName = \case
+  SampleName'AdventureWorksLT -> "AdventureWorksLT"
+  SampleName'WideWorldImportersStd -> "WideWorldImportersStd"
+  SampleName'WideWorldImportersFull -> "WideWorldImportersFull"
+
+-- | parse 'SampleName' enum
+toSampleName :: Text -> P.Either String SampleName
+toSampleName = \case
+  "AdventureWorksLT" -> P.Right SampleName'AdventureWorksLT
+  "WideWorldImportersStd" -> P.Right SampleName'WideWorldImportersStd
+  "WideWorldImportersFull" -> P.Right SampleName'WideWorldImportersFull
+  s -> P.Left $ "toSampleName: enum parse failure: " P.++ P.show s
+
+-- ** SecondaryType
+
+-- | Enum of 'Text' .
+-- The secondary type of the database if it is a secondary.  Valid values are Geo, Named and Standby.
+data SecondaryType
+  = -- | @"Geo"@
+    SecondaryType'Geo
+  | -- | @"Named"@
+    SecondaryType'Named
+  | -- | @"Standby"@
+    SecondaryType'Standby
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON SecondaryType where toJSON = A.toJSON . fromSecondaryType
+
+instance A.FromJSON SecondaryType where
+  parseJSON o = P.either P.fail (pure . P.id) . toSecondaryType =<< A.parseJSON o
+
+instance WH.ToHttpApiData SecondaryType where
+  toQueryParam = WH.toQueryParam . fromSecondaryType
+
+instance WH.FromHttpApiData SecondaryType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toSecondaryType
+
+instance MimeRender MimeMultipartFormData SecondaryType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'SecondaryType' enum
+fromSecondaryType :: SecondaryType -> Text
+fromSecondaryType = \case
+  SecondaryType'Geo -> "Geo"
+  SecondaryType'Named -> "Named"
+  SecondaryType'Standby -> "Standby"
+
+-- | parse 'SecondaryType' enum
+toSecondaryType :: Text -> P.Either String SecondaryType
+toSecondaryType = \case
+  "Geo" -> P.Right SecondaryType'Geo
+  "Named" -> P.Right SecondaryType'Named
+  "Standby" -> P.Right SecondaryType'Standby
+  s -> P.Left $ "toSecondaryType: enum parse failure: " P.++ P.show s
 
 -- ** ServerCreateMode
 

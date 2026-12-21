@@ -11,7 +11,11 @@
 -- |
 -- Module : Cerulean.Sql.API
 module Cerulean.Sql.API (
+  module Cerulean.Sql.API.Databases,
+  module Cerulean.Sql.API.FirewallRules,
   module Cerulean.Sql.API.Servers,
 ) where
 
+import Cerulean.Sql.API.Databases
+import Cerulean.Sql.API.FirewallRules
 import Cerulean.Sql.API.Servers

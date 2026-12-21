@@ -978,6 +978,1809 @@
           }
         }
       }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/queues": {
+      "get": {
+        "operationId": "Queues_ListByNamespace",
+        "tags": [
+          "Queues"
+        ],
+        "description": "Gets the queues within a namespace.",
+        "externalDocs": {
+          "url": "https://msdn.microsoft.com/en-us/library/azure/mt639415.aspx"
+        },
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "$skip",
+            "in": "query",
+            "description": "Skip is only used if a previous operation returned a partial result. If a previous response contains a nextLink element, the value of the nextLink element will include a skip parameter that specifies a starting point to use for subsequent calls.",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "maximum": 1000
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "May be used to limit the number of results to the most recent N usageDetails.",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "maximum": 1000
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/SBQueueListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/queues/{queueName}": {
+      "get": {
+        "operationId": "Queues_Get",
+        "tags": [
+          "Queues"
+        ],
+        "description": "Returns a description for the specified queue.",
+        "externalDocs": {
+          "url": "https://msdn.microsoft.com/en-us/library/azure/mt639380.aspx"
+        },
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "queueName",
+            "in": "path",
+            "description": "The queue name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/SBQueue"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "Queues_CreateOrUpdate",
+        "tags": [
+          "Queues"
+        ],
+        "description": "Creates or updates a Service Bus queue. This operation is idempotent.",
+        "externalDocs": {
+          "url": "https://msdn.microsoft.com/en-us/library/azure/mt639395.aspx"
+        },
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "queueName",
+            "in": "path",
+            "description": "The queue name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "name": "parameters",
+            "in": "body",
+            "description": "Parameters supplied to create or update a queue resource.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SBQueue"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource 'SBQueue' update operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/SBQueue"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "Queues_Delete",
+        "tags": [
+          "Queues"
+        ],
+        "description": "Deletes a queue from the specified namespace in a resource group.",
+        "externalDocs": {
+          "url": "https://msdn.microsoft.com/en-us/library/azure/mt639411.aspx"
+        },
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "queueName",
+            "in": "path",
+            "description": "The queue name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource deleted successfully."
+          },
+          "204": {
+            "description": "Resource does not exist."
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/queues/{queueName}/authorizationRules": {
+      "get": {
+        "operationId": "Queues_ListAuthorizationRules",
+        "tags": [
+          "Queues"
+        ],
+        "description": "Gets all authorization rules for a queue.",
+        "externalDocs": {
+          "url": "https://msdn.microsoft.com/en-us/library/azure/mt705607.aspx"
+        },
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "queueName",
+            "in": "path",
+            "description": "The queue name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/SBAuthorizationRuleListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/queues/{queueName}/authorizationRules/{authorizationRuleName}": {
+      "get": {
+        "operationId": "Queues_GetAuthorizationRule",
+        "tags": [
+          "Queues"
+        ],
+        "description": "Gets an authorization rule for a queue by rule name.",
+        "externalDocs": {
+          "url": "https://msdn.microsoft.com/en-us/library/azure/mt705611.aspx"
+        },
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "queueName",
+            "in": "path",
+            "description": "The queue name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "name": "authorizationRuleName",
+            "in": "path",
+            "description": "The authorization rule name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/SBAuthorizationRule"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "Queues_CreateOrUpdateAuthorizationRule",
+        "tags": [
+          "Queues"
+        ],
+        "description": "Creates an authorization rule for a queue.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "queueName",
+            "in": "path",
+            "description": "The queue name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "name": "authorizationRuleName",
+            "in": "path",
+            "description": "The authorization rule name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          {
+            "name": "parameters",
+            "in": "body",
+            "description": "The shared access authorization rule.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SBAuthorizationRule"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource 'SBAuthorizationRule' update operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/SBAuthorizationRule"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "Queues_DeleteAuthorizationRule",
+        "tags": [
+          "Queues"
+        ],
+        "description": "Deletes a queue authorization rule.",
+        "externalDocs": {
+          "url": "https://msdn.microsoft.com/en-us/library/azure/mt705609.aspx"
+        },
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "queueName",
+            "in": "path",
+            "description": "The queue name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "name": "authorizationRuleName",
+            "in": "path",
+            "description": "The authorization rule name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource deleted successfully."
+          },
+          "204": {
+            "description": "Resource does not exist."
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/queues/{queueName}/authorizationRules/{authorizationRuleName}/listKeys": {
+      "post": {
+        "operationId": "Queues_ListKeys",
+        "tags": [
+          "Queues"
+        ],
+        "description": "Primary and secondary connection strings to the queue.",
+        "externalDocs": {
+          "url": "https://msdn.microsoft.com/en-us/library/azure/mt705608.aspx"
+        },
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "queueName",
+            "in": "path",
+            "description": "The queue name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "name": "authorizationRuleName",
+            "in": "path",
+            "description": "The authorization rule name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/AccessKeys"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/queues/{queueName}/authorizationRules/{authorizationRuleName}/regenerateKeys": {
+      "post": {
+        "operationId": "Queues_RegenerateKeys",
+        "tags": [
+          "Queues"
+        ],
+        "description": "Regenerates the primary or secondary connection strings to the queue.",
+        "externalDocs": {
+          "url": "https://msdn.microsoft.com/en-us/library/azure/mt705606.aspx"
+        },
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "queueName",
+            "in": "path",
+            "description": "The queue name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "name": "authorizationRuleName",
+            "in": "path",
+            "description": "The authorization rule name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          {
+            "name": "parameters",
+            "in": "body",
+            "description": "Parameters supplied to regenerate the authorization rule.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/RegenerateAccessKeyParameters"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/AccessKeys"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/topics": {
+      "get": {
+        "operationId": "Topics_ListByNamespace",
+        "tags": [
+          "Topics"
+        ],
+        "description": "Gets all the topics in a namespace.",
+        "externalDocs": {
+          "url": "https://msdn.microsoft.com/en-us/library/azure/mt639388.aspx"
+        },
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "$skip",
+            "in": "query",
+            "description": "Skip is only used if a previous operation returned a partial result. If a previous response contains a nextLink element, the value of the nextLink element will include a skip parameter that specifies a starting point to use for subsequent calls.",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "maximum": 1000
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "May be used to limit the number of results to the most recent N usageDetails.",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "maximum": 1000
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/SBTopicListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/topics/{topicName}": {
+      "get": {
+        "operationId": "Topics_Get",
+        "tags": [
+          "Topics"
+        ],
+        "description": "Returns a description for the specified topic.",
+        "externalDocs": {
+          "url": "https://msdn.microsoft.com/en-us/library/azure/mt639399.aspx"
+        },
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "topicName",
+            "in": "path",
+            "description": "The topic name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/SBTopic"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "Topics_CreateOrUpdate",
+        "tags": [
+          "Topics"
+        ],
+        "description": "Creates a topic in the specified namespace.",
+        "externalDocs": {
+          "url": "https://msdn.microsoft.com/en-us/library/azure/mt639409.aspx"
+        },
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "topicName",
+            "in": "path",
+            "description": "The topic name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "name": "parameters",
+            "in": "body",
+            "description": "Parameters supplied to create a topic resource.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SBTopic"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource 'SBTopic' update operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/SBTopic"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "Topics_Delete",
+        "tags": [
+          "Topics"
+        ],
+        "description": "Deletes a topic from the specified namespace and resource group.",
+        "externalDocs": {
+          "url": "https://msdn.microsoft.com/en-us/library/azure/mt639404.aspx"
+        },
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "topicName",
+            "in": "path",
+            "description": "The topic name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource deleted successfully."
+          },
+          "204": {
+            "description": "Resource does not exist."
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/topics/{topicName}/authorizationRules": {
+      "get": {
+        "operationId": "Topics_ListAuthorizationRules",
+        "tags": [
+          "Topics"
+        ],
+        "description": "Gets authorization rules for a topic.",
+        "externalDocs": {
+          "url": "https://msdn.microsoft.com/en-us/library/azure/mt720681.aspx"
+        },
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "topicName",
+            "in": "path",
+            "description": "The topic name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/SBAuthorizationRuleListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/topics/{topicName}/authorizationRules/{authorizationRuleName}": {
+      "get": {
+        "operationId": "Topics_GetAuthorizationRule",
+        "tags": [
+          "Topics"
+        ],
+        "description": "Returns the specified authorization rule.",
+        "externalDocs": {
+          "url": "https://msdn.microsoft.com/en-us/library/azure/mt720676.aspx"
+        },
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "topicName",
+            "in": "path",
+            "description": "The topic name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "name": "authorizationRuleName",
+            "in": "path",
+            "description": "The authorization rule name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/SBAuthorizationRule"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "Topics_CreateOrUpdateAuthorizationRule",
+        "tags": [
+          "Topics"
+        ],
+        "description": "Creates an authorization rule for the specified topic.",
+        "externalDocs": {
+          "url": "https://msdn.microsoft.com/en-us/library/azure/mt720678.aspx"
+        },
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "topicName",
+            "in": "path",
+            "description": "The topic name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "name": "authorizationRuleName",
+            "in": "path",
+            "description": "The authorization rule name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          {
+            "name": "parameters",
+            "in": "body",
+            "description": "The shared access authorization rule.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SBAuthorizationRule"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource 'SBAuthorizationRule' update operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/SBAuthorizationRule"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "Topics_DeleteAuthorizationRule",
+        "tags": [
+          "Topics"
+        ],
+        "description": "Deletes a topic authorization rule.",
+        "externalDocs": {
+          "url": "https://msdn.microsoft.com/en-us/library/azure/mt720681.aspx"
+        },
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "topicName",
+            "in": "path",
+            "description": "The topic name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "name": "authorizationRuleName",
+            "in": "path",
+            "description": "The authorization rule name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource deleted successfully."
+          },
+          "204": {
+            "description": "Resource does not exist."
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/topics/{topicName}/authorizationRules/{authorizationRuleName}/listKeys": {
+      "post": {
+        "operationId": "Topics_ListKeys",
+        "tags": [
+          "Topics"
+        ],
+        "description": "Gets the primary and secondary connection strings for the topic.",
+        "externalDocs": {
+          "url": "https://msdn.microsoft.com/en-us/library/azure/mt720677.aspx"
+        },
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "topicName",
+            "in": "path",
+            "description": "The topic name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "name": "authorizationRuleName",
+            "in": "path",
+            "description": "The authorization rule name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/AccessKeys"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/topics/{topicName}/authorizationRules/{authorizationRuleName}/regenerateKeys": {
+      "post": {
+        "operationId": "Topics_RegenerateKeys",
+        "tags": [
+          "Topics"
+        ],
+        "description": "Regenerates primary or secondary connection strings for the topic.",
+        "externalDocs": {
+          "url": "https://msdn.microsoft.com/en-us/library/azure/mt720679.aspx"
+        },
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "topicName",
+            "in": "path",
+            "description": "The topic name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "name": "authorizationRuleName",
+            "in": "path",
+            "description": "The authorization rule name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          {
+            "name": "parameters",
+            "in": "body",
+            "description": "Parameters supplied to regenerate the authorization rule.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/RegenerateAccessKeyParameters"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/AccessKeys"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/topics/{topicName}/subscriptions": {
+      "get": {
+        "operationId": "Subscriptions_ListByTopic",
+        "tags": [
+          "Subscriptions"
+        ],
+        "description": "List all the subscriptions under a specified topic.",
+        "externalDocs": {
+          "url": "https://msdn.microsoft.com/en-us/library/azure/mt639400.aspx"
+        },
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "topicName",
+            "in": "path",
+            "description": "The topic name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "name": "$skip",
+            "in": "query",
+            "description": "Skip is only used if a previous operation returned a partial result. If a previous response contains a nextLink element, the value of the nextLink element will include a skip parameter that specifies a starting point to use for subsequent calls.",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "maximum": 1000
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "May be used to limit the number of results to the most recent N usageDetails.",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "maximum": 1000
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/SBSubscriptionListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/topics/{topicName}/subscriptions/{subscriptionName}": {
+      "get": {
+        "operationId": "Subscriptions_Get",
+        "tags": [
+          "Subscriptions"
+        ],
+        "description": "Returns a subscription description for the specified topic.",
+        "externalDocs": {
+          "url": "https://msdn.microsoft.com/en-us/library/azure/mt639402.aspx"
+        },
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "topicName",
+            "in": "path",
+            "description": "The topic name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "name": "subscriptionName",
+            "in": "path",
+            "description": "The subscription name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/SBSubscription"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "Subscriptions_CreateOrUpdate",
+        "tags": [
+          "Subscriptions"
+        ],
+        "description": "Creates a topic subscription.",
+        "externalDocs": {
+          "url": "https://msdn.microsoft.com/en-us/library/azure/mt639385.aspx"
+        },
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "topicName",
+            "in": "path",
+            "description": "The topic name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "name": "subscriptionName",
+            "in": "path",
+            "description": "The subscription name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          {
+            "name": "parameters",
+            "in": "body",
+            "description": "Parameters supplied to create a subscription resource.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SBSubscription"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource 'SBSubscription' update operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/SBSubscription"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "Subscriptions_Delete",
+        "tags": [
+          "Subscriptions"
+        ],
+        "description": "Deletes a subscription from the specified topic.",
+        "externalDocs": {
+          "url": "https://msdn.microsoft.com/en-us/library/azure/mt639381.aspx"
+        },
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "topicName",
+            "in": "path",
+            "description": "The topic name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "name": "subscriptionName",
+            "in": "path",
+            "description": "The subscription name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource deleted successfully."
+          },
+          "204": {
+            "description": "Resource does not exist."
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/topics/{topicName}/subscriptions/{subscriptionName}/rules": {
+      "get": {
+        "operationId": "Rules_ListBySubscriptions",
+        "tags": [
+          "Rules"
+        ],
+        "description": "List all the rules within given topic-subscription",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "topicName",
+            "in": "path",
+            "description": "The topic name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "name": "subscriptionName",
+            "in": "path",
+            "description": "The subscription name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          {
+            "name": "$skip",
+            "in": "query",
+            "description": "Skip is only used if a previous operation returned a partial result. If a previous response contains a nextLink element, the value of the nextLink element will include a skip parameter that specifies a starting point to use for subsequent calls.",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "maximum": 1000
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "May be used to limit the number of results to the most recent N usageDetails.",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "maximum": 1000
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/RuleListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/topics/{topicName}/subscriptions/{subscriptionName}/rules/{ruleName}": {
+      "get": {
+        "operationId": "Rules_Get",
+        "tags": [
+          "Rules"
+        ],
+        "description": "Retrieves the description for the specified rule.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "topicName",
+            "in": "path",
+            "description": "The topic name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "name": "subscriptionName",
+            "in": "path",
+            "description": "The subscription name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          {
+            "name": "ruleName",
+            "in": "path",
+            "description": "The rule name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/Rule"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "Rules_CreateOrUpdate",
+        "tags": [
+          "Rules"
+        ],
+        "description": "Creates a new rule and updates an existing rule",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "topicName",
+            "in": "path",
+            "description": "The topic name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "name": "subscriptionName",
+            "in": "path",
+            "description": "The subscription name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          {
+            "name": "ruleName",
+            "in": "path",
+            "description": "The rule name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          {
+            "name": "parameters",
+            "in": "body",
+            "description": "Parameters supplied to create a rule.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Rule"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource 'Rule' update operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/Rule"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "Rules_Delete",
+        "tags": [
+          "Rules"
+        ],
+        "description": "Deletes an existing rule.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50
+          },
+          {
+            "name": "topicName",
+            "in": "path",
+            "description": "The topic name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "name": "subscriptionName",
+            "in": "path",
+            "description": "The subscription name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          {
+            "name": "ruleName",
+            "in": "path",
+            "description": "The rule name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource deleted successfully."
+          },
+          "204": {
+            "description": "Resource does not exist."
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
     }
   },
   "definitions": {
@@ -1034,6 +2837,26 @@
         "modelAsString": false
       }
     },
+    "Action": {
+      "type": "object",
+      "description": "Represents the filter actions which are allowed for the transformation of a message that have been matched by a filter expression.",
+      "properties": {
+        "sqlExpression": {
+          "type": "string",
+          "description": "SQL expression. e.g. MyProperty='ABC'"
+        },
+        "compatibilityLevel": {
+          "type": "integer",
+          "format": "int32",
+          "description": "This property is reserved for future use. An integer value showing the compatibility level, currently hard-coded to 20."
+        },
+        "requiresPreprocessing": {
+          "type": "boolean",
+          "description": "Value that indicates whether the rule action requires preprocessing.",
+          "default": true
+        }
+      }
+    },
     "CheckNameAvailability": {
       "type": "object",
       "description": "Description of a Check Name availability request properties.",
@@ -1086,6 +2909,56 @@
         "description": {
           "type": "string",
           "description": "Description of the connection state."
+        }
+      }
+    },
+    "CorrelationFilter": {
+      "type": "object",
+      "description": "Represents the correlation filter expression.",
+      "properties": {
+        "properties": {
+          "type": "object",
+          "description": "dictionary object for custom filters",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "correlationId": {
+          "type": "string",
+          "description": "Identifier of the correlation."
+        },
+        "messageId": {
+          "type": "string",
+          "description": "Identifier of the message."
+        },
+        "to": {
+          "type": "string",
+          "description": "Address to send to."
+        },
+        "replyTo": {
+          "type": "string",
+          "description": "Address of the queue to reply to."
+        },
+        "label": {
+          "type": "string",
+          "description": "Application specific label."
+        },
+        "sessionId": {
+          "type": "string",
+          "description": "Session identifier."
+        },
+        "replyToSessionId": {
+          "type": "string",
+          "description": "Session identifier to reply to."
+        },
+        "contentType": {
+          "type": "string",
+          "description": "Content type of the message."
+        },
+        "requiresPreprocessing": {
+          "type": "boolean",
+          "description": "Value that indicates whether the rule action requires preprocessing.",
+          "default": true
         }
       }
     },
@@ -1182,6 +3055,25 @@
         ]
       }
     },
+    "EntityStatus": {
+      "type": "string",
+      "description": "Entity status.",
+      "enum": [
+        "Active",
+        "Disabled",
+        "Restoring",
+        "SendDisabled",
+        "ReceiveDisabled",
+        "Creating",
+        "Deleting",
+        "Renaming",
+        "Unknown"
+      ],
+      "x-ms-enum": {
+        "name": "EntityStatus",
+        "modelAsString": false
+      }
+    },
     "ErrorAdditionalInfo": {
       "type": "object",
       "description": "The resource management error additional info.",
@@ -1264,6 +3156,18 @@
           "type": "boolean",
           "description": "If Force is false then graceful failover is attempted after ensuring no data loss. If Force flag is set to true, Forced failover is attempted with possible data loss."
         }
+      }
+    },
+    "FilterType": {
+      "type": "string",
+      "description": "Rule filter types",
+      "enum": [
+        "SqlFilter",
+        "CorrelationFilter"
+      ],
+      "x-ms-enum": {
+        "name": "FilterType",
+        "modelAsString": false
       }
     },
     "GeoDRRoleType": {
@@ -1403,6 +3307,42 @@
       "x-ms-enum": {
         "name": "ManagedServiceIdentityType",
         "modelAsString": false
+      }
+    },
+    "MessageCountDetails": {
+      "type": "object",
+      "description": "Message Count Details.",
+      "properties": {
+        "activeMessageCount": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Number of active messages in the queue, topic, or subscription.",
+          "readOnly": true
+        },
+        "deadLetterMessageCount": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Number of messages that are dead lettered.",
+          "readOnly": true
+        },
+        "scheduledMessageCount": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Number of scheduled messages.",
+          "readOnly": true
+        },
+        "transferMessageCount": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Number of messages transferred to another queue, topic, or subscription.",
+          "readOnly": true
+        },
+        "transferDeadLetterMessageCount": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Number of messages transferred into dead letters.",
+          "readOnly": true
+        }
       }
     },
     "Mode": {
@@ -1704,6 +3644,70 @@
         }
       ]
     },
+    "Rule": {
+      "type": "object",
+      "description": "Description of Rule Resource.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/Ruleproperties",
+          "description": "Properties of Rule resource",
+          "x-ms-client-flatten": true
+        },
+        "location": {
+          "type": "string",
+          "description": "The geo-location where the resource lives",
+          "readOnly": true
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/ProxyResource"
+        }
+      ]
+    },
+    "RuleListResult": {
+      "type": "object",
+      "description": "The response of a Rule list operation.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The Rule items on this page",
+          "items": {
+            "$ref": "#/definitions/Rule"
+          }
+        },
+        "nextLink": {
+          "type": "string",
+          "format": "uri",
+          "description": "The link to the next page of items"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "Ruleproperties": {
+      "type": "object",
+      "description": "Description of Rule Resource.",
+      "properties": {
+        "action": {
+          "$ref": "#/definitions/Action",
+          "description": "Represents the filter actions which are allowed for the transformation of a message that have been matched by a filter expression."
+        },
+        "filterType": {
+          "$ref": "#/definitions/FilterType",
+          "description": "Filter type that is evaluated against a BrokeredMessage."
+        },
+        "sqlFilter": {
+          "$ref": "#/definitions/SqlFilter",
+          "description": "Properties of sqlFilter"
+        },
+        "correlationFilter": {
+          "$ref": "#/definitions/CorrelationFilter",
+          "description": "Properties of correlationFilter"
+        }
+      }
+    },
     "SBAuthorizationRule": {
       "type": "object",
       "description": "Description of a namespace authorization rule.",
@@ -1761,6 +3765,24 @@
       "required": [
         "rights"
       ]
+    },
+    "SBClientAffineProperties": {
+      "type": "object",
+      "description": "Properties specific to client affine subscriptions.",
+      "properties": {
+        "clientId": {
+          "type": "string",
+          "description": "Indicates the Client ID of the application that created the client-affine subscription."
+        },
+        "isDurable": {
+          "type": "boolean",
+          "description": "For client-affine subscriptions, this value indicates whether the subscription is durable or not."
+        },
+        "isShared": {
+          "type": "boolean",
+          "description": "For client-affine subscriptions, this value indicates whether the subscription is shared or not."
+        }
+      }
     },
     "SBNamespace": {
       "type": "object",
@@ -2001,6 +4023,164 @@
         }
       }
     },
+    "SBQueue": {
+      "type": "object",
+      "description": "Description of queue Resource.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/SBQueueProperties",
+          "description": "Queue Properties",
+          "x-ms-client-flatten": true
+        },
+        "location": {
+          "type": "string",
+          "description": "The geo-location where the resource lives",
+          "readOnly": true
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/ProxyResource"
+        }
+      ]
+    },
+    "SBQueueListResult": {
+      "type": "object",
+      "description": "The response of a SBQueue list operation.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The SBQueue items on this page",
+          "items": {
+            "$ref": "#/definitions/SBQueue"
+          }
+        },
+        "nextLink": {
+          "type": "string",
+          "format": "uri",
+          "description": "The link to the next page of items"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "SBQueueProperties": {
+      "type": "object",
+      "description": "The Queue Properties definition.",
+      "properties": {
+        "countDetails": {
+          "$ref": "#/definitions/MessageCountDetails",
+          "description": "Message Count Details.",
+          "readOnly": true
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The exact time the message was created.",
+          "readOnly": true
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The exact time the message was updated.",
+          "readOnly": true
+        },
+        "accessedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last time a message was sent, or the last time there was a receive request to this queue.",
+          "readOnly": true
+        },
+        "sizeInBytes": {
+          "type": "integer",
+          "format": "int64",
+          "description": "The size of the queue, in bytes.",
+          "readOnly": true
+        },
+        "messageCount": {
+          "type": "integer",
+          "format": "int64",
+          "description": "The number of messages in the queue.",
+          "readOnly": true
+        },
+        "lockDuration": {
+          "type": "string",
+          "format": "duration",
+          "description": "ISO 8601 timespan duration of a peek-lock; that is, the amount of time that the message is locked for other receivers. The maximum value for LockDuration is 5 minutes; the default value is 1 minute."
+        },
+        "maxSizeInMegabytes": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The maximum size of the queue in megabytes, which is the size of memory allocated for the queue. Default is 1024."
+        },
+        "maxMessageSizeInKilobytes": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Maximum size (in KB) of the message payload that can be accepted by the queue. This property is only used in Premium today and default is 1024."
+        },
+        "requiresDuplicateDetection": {
+          "type": "boolean",
+          "description": "A value indicating if this queue requires duplicate detection."
+        },
+        "requiresSession": {
+          "type": "boolean",
+          "description": "A value that indicates whether the queue supports the concept of sessions."
+        },
+        "defaultMessageTimeToLive": {
+          "type": "string",
+          "format": "duration",
+          "description": "ISO 8601 default message timespan to live value. This is the duration after which the message expires, starting from when the message is sent to Service Bus. This is the default value used when TimeToLive is not set on a message itself."
+        },
+        "deadLetteringOnMessageExpiration": {
+          "type": "boolean",
+          "description": "A value that indicates whether this queue has dead letter support when a message expires."
+        },
+        "duplicateDetectionHistoryTimeWindow": {
+          "type": "string",
+          "format": "duration",
+          "description": "ISO 8601 timeSpan structure that defines the duration of the duplicate detection history. The default value is 10 minutes."
+        },
+        "maxDeliveryCount": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The maximum delivery count. A message is automatically deadlettered after this number of deliveries. default value is 10."
+        },
+        "status": {
+          "$ref": "#/definitions/EntityStatus",
+          "description": "Enumerates the possible values for the status of a messaging entity."
+        },
+        "enableBatchedOperations": {
+          "type": "boolean",
+          "description": "Value that indicates whether server-side batched operations are enabled."
+        },
+        "autoDeleteOnIdle": {
+          "type": "string",
+          "format": "duration",
+          "description": "ISO 8061 timeSpan idle interval after which the queue is automatically deleted. The minimum duration is 5 minutes."
+        },
+        "enablePartitioning": {
+          "type": "boolean",
+          "description": "A value that indicates whether the queue is to be partitioned across multiple message brokers."
+        },
+        "enableExpress": {
+          "type": "boolean",
+          "description": "A value that indicates whether Express Entities are enabled. An express queue holds a message in memory temporarily before writing it to persistent storage."
+        },
+        "forwardTo": {
+          "type": "string",
+          "description": "Queue/Topic name to forward the messages"
+        },
+        "forwardDeadLetteredMessagesTo": {
+          "type": "string",
+          "description": "Queue/Topic name to forward the Dead Letter message"
+        },
+        "userMetadata": {
+          "type": "string",
+          "description": "Gets and Sets Metadata of User."
+        }
+      }
+    },
     "SBSku": {
       "type": "object",
       "description": "SKU of the namespace.",
@@ -2022,6 +4202,284 @@
       "required": [
         "name"
       ]
+    },
+    "SBSubscription": {
+      "type": "object",
+      "description": "Description of subscription resource.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/SBSubscriptionProperties",
+          "description": "Properties of subscriptions resource.",
+          "x-ms-client-flatten": true
+        },
+        "location": {
+          "type": "string",
+          "description": "The geo-location where the resource lives",
+          "readOnly": true
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/ProxyResource"
+        }
+      ]
+    },
+    "SBSubscriptionListResult": {
+      "type": "object",
+      "description": "The response of a SBSubscription list operation.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The SBSubscription items on this page",
+          "items": {
+            "$ref": "#/definitions/SBSubscription"
+          }
+        },
+        "nextLink": {
+          "type": "string",
+          "format": "uri",
+          "description": "The link to the next page of items"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "SBSubscriptionProperties": {
+      "type": "object",
+      "description": "Description of Subscription Resource.",
+      "properties": {
+        "messageCount": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Number of messages.",
+          "readOnly": true
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Exact time the message was created.",
+          "readOnly": true
+        },
+        "accessedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last time there was a receive request to this subscription.",
+          "readOnly": true
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The exact time the message was updated.",
+          "readOnly": true
+        },
+        "countDetails": {
+          "$ref": "#/definitions/MessageCountDetails",
+          "description": "Message count details",
+          "readOnly": true
+        },
+        "lockDuration": {
+          "type": "string",
+          "format": "duration",
+          "description": "ISO 8061 lock duration timespan for the subscription. The default value is 1 minute."
+        },
+        "requiresSession": {
+          "type": "boolean",
+          "description": "Value indicating if a subscription supports the concept of sessions."
+        },
+        "defaultMessageTimeToLive": {
+          "type": "string",
+          "format": "duration",
+          "description": "ISO 8061 Default message timespan to live value. This is the duration after which the message expires, starting from when the message is sent to Service Bus. This is the default value used when TimeToLive is not set on a message itself."
+        },
+        "deadLetteringOnFilterEvaluationExceptions": {
+          "type": "boolean",
+          "description": "Value that indicates whether a subscription has dead letter support on filter evaluation exceptions."
+        },
+        "deadLetteringOnMessageExpiration": {
+          "type": "boolean",
+          "description": "Value that indicates whether a subscription has dead letter support when a message expires."
+        },
+        "duplicateDetectionHistoryTimeWindow": {
+          "type": "string",
+          "format": "duration",
+          "description": "ISO 8601 timeSpan structure that defines the duration of the duplicate detection history. The default value is 10 minutes."
+        },
+        "maxDeliveryCount": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Number of maximum deliveries."
+        },
+        "status": {
+          "$ref": "#/definitions/EntityStatus",
+          "description": "Enumerates the possible values for the status of a messaging entity."
+        },
+        "enableBatchedOperations": {
+          "type": "boolean",
+          "description": "Value that indicates whether server-side batched operations are enabled."
+        },
+        "autoDeleteOnIdle": {
+          "type": "string",
+          "format": "duration",
+          "description": "ISO 8061 timeSpan idle interval after which the topic is automatically deleted. The minimum duration is 5 minutes."
+        },
+        "forwardTo": {
+          "type": "string",
+          "description": "Queue/Topic name to forward the messages"
+        },
+        "forwardDeadLetteredMessagesTo": {
+          "type": "string",
+          "description": "Queue/Topic name to forward the Dead Letter message"
+        },
+        "isClientAffine": {
+          "type": "boolean",
+          "description": "Value that indicates whether the subscription has an affinity to the client id."
+        },
+        "userMetadata": {
+          "type": "string",
+          "description": "Gets and Sets Metadata of User."
+        },
+        "clientAffineProperties": {
+          "$ref": "#/definitions/SBClientAffineProperties",
+          "description": "Properties specific to client affine subscriptions."
+        }
+      }
+    },
+    "SBTopic": {
+      "type": "object",
+      "description": "Description of topic resource.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/SBTopicProperties",
+          "description": "Properties of topic resource.",
+          "x-ms-client-flatten": true
+        },
+        "location": {
+          "type": "string",
+          "description": "The geo-location where the resource lives",
+          "readOnly": true
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/ProxyResource"
+        }
+      ]
+    },
+    "SBTopicListResult": {
+      "type": "object",
+      "description": "The response of a SBTopic list operation.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The SBTopic items on this page",
+          "items": {
+            "$ref": "#/definitions/SBTopic"
+          }
+        },
+        "nextLink": {
+          "type": "string",
+          "format": "uri",
+          "description": "The link to the next page of items"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "SBTopicProperties": {
+      "type": "object",
+      "description": "The Topic Properties definition.",
+      "properties": {
+        "sizeInBytes": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Size of the topic, in bytes.",
+          "readOnly": true
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Exact time the message was created.",
+          "readOnly": true
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The exact time the message was updated.",
+          "readOnly": true
+        },
+        "accessedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last time the message was sent, or a request was received, for this topic.",
+          "readOnly": true
+        },
+        "subscriptionCount": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Number of subscriptions.",
+          "readOnly": true
+        },
+        "countDetails": {
+          "$ref": "#/definitions/MessageCountDetails",
+          "description": "Message count details",
+          "readOnly": true
+        },
+        "defaultMessageTimeToLive": {
+          "type": "string",
+          "format": "duration",
+          "description": "ISO 8601 Default message timespan to live value. This is the duration after which the message expires, starting from when the message is sent to Service Bus. This is the default value used when TimeToLive is not set on a message itself."
+        },
+        "maxSizeInMegabytes": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Maximum size of the topic in megabytes, which is the size of the memory allocated for the topic. Default is 1024."
+        },
+        "maxMessageSizeInKilobytes": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Maximum size (in KB) of the message payload that can be accepted by the topic. This property is only used in Premium today and default is 1024."
+        },
+        "requiresDuplicateDetection": {
+          "type": "boolean",
+          "description": "Value indicating if this topic requires duplicate detection."
+        },
+        "duplicateDetectionHistoryTimeWindow": {
+          "type": "string",
+          "format": "duration",
+          "description": "ISO8601 timespan structure that defines the duration of the duplicate detection history. The default value is 10 minutes."
+        },
+        "enableBatchedOperations": {
+          "type": "boolean",
+          "description": "Value that indicates whether server-side batched operations are enabled."
+        },
+        "status": {
+          "$ref": "#/definitions/EntityStatus",
+          "description": "Enumerates the possible values for the status of a messaging entity."
+        },
+        "supportOrdering": {
+          "type": "boolean",
+          "description": "Value that indicates whether the topic supports ordering."
+        },
+        "autoDeleteOnIdle": {
+          "type": "string",
+          "format": "duration",
+          "description": "ISO 8601 timespan idle interval after which the topic is automatically deleted. The minimum duration is 5 minutes."
+        },
+        "enablePartitioning": {
+          "type": "boolean",
+          "description": "Value that indicates whether the topic to be partitioned across multiple message brokers is enabled."
+        },
+        "enableExpress": {
+          "type": "boolean",
+          "description": "Value that indicates whether Express Entities are enabled. An express topic holds a message in memory temporarily before writing it to persistent storage."
+        },
+        "userMetadata": {
+          "type": "string",
+          "description": "Gets and Sets Metadata of User."
+        }
+      }
     },
     "SkuName": {
       "type": "string",
@@ -2047,6 +4505,26 @@
       "x-ms-enum": {
         "name": "SkuTier",
         "modelAsString": false
+      }
+    },
+    "SqlFilter": {
+      "type": "object",
+      "description": "Represents a filter which is a composition of an expression and an action that is executed in the pub/sub pipeline.",
+      "properties": {
+        "sqlExpression": {
+          "type": "string",
+          "description": "The SQL expression. e.g. MyProperty='ABC'"
+        },
+        "compatibilityLevel": {
+          "type": "integer",
+          "format": "int32",
+          "description": "This property is reserved for future use. An integer value showing the compatibility level, currently hard-coded to 20."
+        },
+        "requiresPreprocessing": {
+          "type": "boolean",
+          "description": "Value that indicates whether the rule action requires preprocessing.",
+          "default": true
+        }
       }
     },
     "Subnet": {

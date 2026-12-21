@@ -11,7 +11,19 @@
 -- |
 -- Module : Cerulean.Compute.API
 module Cerulean.Compute.API (
+  module Cerulean.Compute.API.AvailabilitySets,
+  module Cerulean.Compute.API.Disks,
+  module Cerulean.Compute.API.Images,
+  module Cerulean.Compute.API.Snapshots,
+  module Cerulean.Compute.API.VirtualMachineScaleSetVMs,
+  module Cerulean.Compute.API.VirtualMachineScaleSets,
   module Cerulean.Compute.API.VirtualMachines,
 ) where
 
+import Cerulean.Compute.API.AvailabilitySets
+import Cerulean.Compute.API.Disks
+import Cerulean.Compute.API.Images
+import Cerulean.Compute.API.Snapshots
+import Cerulean.Compute.API.VirtualMachineScaleSetVMs
+import Cerulean.Compute.API.VirtualMachineScaleSets
 import Cerulean.Compute.API.VirtualMachines

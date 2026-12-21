@@ -1,0 +1,10 @@
+<<: !include "../_common.yaml"
+name: cerulean-resources
+synopsis: Client for the Azure Resources resource management API
+description: |
+  Generated client for the Azure Resources resource management API (a subset of operations),
+  built on cerulean-core.
+library:
+  source-dirs: lib
+  dependencies:
+    - cerulean-core == 0.1.1.0

@@ -93,6 +93,10 @@ newtype AccountName = AccountName {unAccountName :: Text} deriving (P.Eq, P.Show
 
 newtype ApiVersion = ApiVersion {unApiVersion :: Text} deriving (P.Eq, P.Show)
 
+-- ** ContainerName
+
+newtype ContainerName = ContainerName {unContainerName :: Text} deriving (P.Eq, P.Show)
+
 -- ** Expand
 
 newtype Expand = Expand {unExpand :: E'Expand} deriving (P.Eq, P.Show)
@@ -105,6 +109,22 @@ newtype Expand2 = Expand2 {unExpand2 :: E'Expand2} deriving (P.Eq, P.Show)
 
 newtype FailoverType = FailoverType {unFailoverType :: E'FailoverType}
   deriving (P.Eq, P.Show)
+
+-- ** Filter
+
+newtype Filter = Filter {unFilter :: Text} deriving (P.Eq, P.Show)
+
+-- ** IfMatch
+
+newtype IfMatch = IfMatch {unIfMatch :: Text} deriving (P.Eq, P.Show)
+
+-- ** Include
+
+newtype Include = Include {unInclude :: E'Include} deriving (P.Eq, P.Show)
+
+-- ** Maxpagesize
+
+newtype Maxpagesize = Maxpagesize {unMaxpagesize :: Text} deriving (P.Eq, P.Show)
 
 -- ** MigrationName
 
@@ -310,6 +330,56 @@ mkActiveDirectoryProperties =
     , activeDirectoryPropertiesAccountType = Nothing
     }
 
+-- ** AzureEntityResource
+
+-- | AzureEntityResource
+data AzureEntityResource = AzureEntityResource
+  { azureEntityResourceId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , azureEntityResourceName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , azureEntityResourceType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , azureEntityResourceSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , azureEntityResourceEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - Resource Etag.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AzureEntityResource
+instance A.FromJSON AzureEntityResource where
+  parseJSON = A.withObject "AzureEntityResource" $ \o ->
+    AzureEntityResource
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "etag")
+
+-- | ToJSON AzureEntityResource
+instance A.ToJSON AzureEntityResource where
+  toJSON AzureEntityResource{..} =
+    _omitNulls
+      [ "id" .= azureEntityResourceId
+      , "name" .= azureEntityResourceName
+      , "type" .= azureEntityResourceType
+      , "systemData" .= azureEntityResourceSystemData
+      , "etag" .= azureEntityResourceEtag
+      ]
+
+-- | Construct a value of type 'AzureEntityResource' (by applying it's required fields, if any)
+mkAzureEntityResource
+  :: AzureEntityResource
+mkAzureEntityResource =
+  AzureEntityResource
+    { azureEntityResourceId = Nothing
+    , azureEntityResourceName = Nothing
+    , azureEntityResourceType = Nothing
+    , azureEntityResourceSystemData = Nothing
+    , azureEntityResourceEtag = Nothing
+    }
+
 -- ** AzureFilesIdentityBasedAuthentication
 
 -- | AzureFilesIdentityBasedAuthentication
@@ -359,6 +429,100 @@ mkAzureFilesIdentityBasedAuthentication azureFilesIdentityBasedAuthenticationDir
     , azureFilesIdentityBasedAuthenticationActiveDirectoryProperties = Nothing
     , azureFilesIdentityBasedAuthenticationDefaultSharePermission = Nothing
     , azureFilesIdentityBasedAuthenticationSmbOAuthSettings = Nothing
+    }
+
+-- ** BlobAccessPointConfigurationConnection
+
+-- | BlobAccessPointConfigurationConnection
+-- Blob Access Point configuration associated with a blob container.
+data BlobAccessPointConfigurationConnection = BlobAccessPointConfigurationConnection
+  { blobAccessPointConfigurationConnectionBlobAccessPointConfigurationName :: !(Maybe Text)
+  -- ^ "blobAccessPointConfigurationName" - Name of the Blob Access Point Configuration to connect to.
+  , blobAccessPointConfigurationConnectionBlobAccessPointConfigurationUniqueId
+      :: !(Maybe Text)
+  -- ^ "blobAccessPointConfigurationUniqueId" - System-generated unique identifier of the Blob Access Point Configuration to connect to. If not provided on create, the service looks up and persists the current unique id.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON BlobAccessPointConfigurationConnection
+instance A.FromJSON BlobAccessPointConfigurationConnection where
+  parseJSON = A.withObject "BlobAccessPointConfigurationConnection" $ \o ->
+    BlobAccessPointConfigurationConnection
+      <$> (o .:? "blobAccessPointConfigurationName")
+      <*> (o .:? "blobAccessPointConfigurationUniqueId")
+
+-- | ToJSON BlobAccessPointConfigurationConnection
+instance A.ToJSON BlobAccessPointConfigurationConnection where
+  toJSON BlobAccessPointConfigurationConnection{..} =
+    _omitNulls
+      [ "blobAccessPointConfigurationName"
+          .= blobAccessPointConfigurationConnectionBlobAccessPointConfigurationName
+      , "blobAccessPointConfigurationUniqueId"
+          .= blobAccessPointConfigurationConnectionBlobAccessPointConfigurationUniqueId
+      ]
+
+-- | Construct a value of type 'BlobAccessPointConfigurationConnection' (by applying it's required fields, if any)
+mkBlobAccessPointConfigurationConnection
+  :: BlobAccessPointConfigurationConnection
+mkBlobAccessPointConfigurationConnection =
+  BlobAccessPointConfigurationConnection
+    { blobAccessPointConfigurationConnectionBlobAccessPointConfigurationName = Nothing
+    , blobAccessPointConfigurationConnectionBlobAccessPointConfigurationUniqueId = Nothing
+    }
+
+-- ** BlobContainer
+
+-- | BlobContainer
+data BlobContainer = BlobContainer
+  { blobContainerId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , blobContainerName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , blobContainerType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , blobContainerSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , blobContainerProperties :: !(Maybe ContainerProperties)
+  -- ^ "properties"
+  , blobContainerEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - Resource Etag.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON BlobContainer
+instance A.FromJSON BlobContainer where
+  parseJSON = A.withObject "BlobContainer" $ \o ->
+    BlobContainer
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "properties")
+      <*> (o .:? "etag")
+
+-- | ToJSON BlobContainer
+instance A.ToJSON BlobContainer where
+  toJSON BlobContainer{..} =
+    _omitNulls
+      [ "id" .= blobContainerId
+      , "name" .= blobContainerName
+      , "type" .= blobContainerType
+      , "systemData" .= blobContainerSystemData
+      , "properties" .= blobContainerProperties
+      , "etag" .= blobContainerEtag
+      ]
+
+-- | Construct a value of type 'BlobContainer' (by applying it's required fields, if any)
+mkBlobContainer
+  :: BlobContainer
+mkBlobContainer =
+  BlobContainer
+    { blobContainerId = Nothing
+    , blobContainerName = Nothing
+    , blobContainerType = Nothing
+    , blobContainerSystemData = Nothing
+    , blobContainerProperties = Nothing
+    , blobContainerEtag = Nothing
     }
 
 -- ** BlobRestoreParameters
@@ -487,6 +651,213 @@ mkBlobRestoreStatus =
     , blobRestoreStatusParameters = Nothing
     }
 
+-- ** BlobServiceItems
+
+-- | BlobServiceItems
+data BlobServiceItems = BlobServiceItems
+  { blobServiceItemsValue :: !(Maybe [BlobServiceProperties])
+  -- ^ /ReadOnly/ "value" - List of blob services returned.
+  , blobServiceItemsNextLink :: !(Maybe Text)
+  -- ^ "nextLink"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON BlobServiceItems
+instance A.FromJSON BlobServiceItems where
+  parseJSON = A.withObject "BlobServiceItems" $ \o ->
+    BlobServiceItems
+      <$> (o .:? "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON BlobServiceItems
+instance A.ToJSON BlobServiceItems where
+  toJSON BlobServiceItems{..} =
+    _omitNulls
+      [ "value" .= blobServiceItemsValue
+      , "nextLink" .= blobServiceItemsNextLink
+      ]
+
+-- | Construct a value of type 'BlobServiceItems' (by applying it's required fields, if any)
+mkBlobServiceItems
+  :: BlobServiceItems
+mkBlobServiceItems =
+  BlobServiceItems
+    { blobServiceItemsValue = Nothing
+    , blobServiceItemsNextLink = Nothing
+    }
+
+-- ** BlobServiceProperties
+
+-- | BlobServiceProperties
+data BlobServiceProperties = BlobServiceProperties
+  { blobServicePropertiesId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , blobServicePropertiesName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , blobServicePropertiesType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , blobServicePropertiesSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , blobServicePropertiesProperties :: !(Maybe BlobServicePropertiesProperties)
+  -- ^ "properties"
+  , blobServicePropertiesSku :: !(Maybe Sku)
+  -- ^ "sku"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON BlobServiceProperties
+instance A.FromJSON BlobServiceProperties where
+  parseJSON = A.withObject "BlobServiceProperties" $ \o ->
+    BlobServiceProperties
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "properties")
+      <*> (o .:? "sku")
+
+-- | ToJSON BlobServiceProperties
+instance A.ToJSON BlobServiceProperties where
+  toJSON BlobServiceProperties{..} =
+    _omitNulls
+      [ "id" .= blobServicePropertiesId
+      , "name" .= blobServicePropertiesName
+      , "type" .= blobServicePropertiesType
+      , "systemData" .= blobServicePropertiesSystemData
+      , "properties" .= blobServicePropertiesProperties
+      , "sku" .= blobServicePropertiesSku
+      ]
+
+-- | Construct a value of type 'BlobServiceProperties' (by applying it's required fields, if any)
+mkBlobServiceProperties
+  :: BlobServiceProperties
+mkBlobServiceProperties =
+  BlobServiceProperties
+    { blobServicePropertiesId = Nothing
+    , blobServicePropertiesName = Nothing
+    , blobServicePropertiesType = Nothing
+    , blobServicePropertiesSystemData = Nothing
+    , blobServicePropertiesProperties = Nothing
+    , blobServicePropertiesSku = Nothing
+    }
+
+-- ** BlobServicePropertiesProperties
+
+-- | BlobServicePropertiesProperties
+-- The properties of a storage account’s Blob service.
+data BlobServicePropertiesProperties = BlobServicePropertiesProperties
+  { blobServicePropertiesPropertiesCors :: !(Maybe CorsRules)
+  -- ^ "cors"
+  , blobServicePropertiesPropertiesDefaultServiceVersion :: !(Maybe Text)
+  -- ^ "defaultServiceVersion" - DefaultServiceVersion indicates the default version to use for requests to the Blob service if an incoming request’s version is not specified. Possible values include version 2008-10-27 and all more recent versions.
+  , blobServicePropertiesPropertiesDeleteRetentionPolicy :: !(Maybe DeleteRetentionPolicy)
+  -- ^ "deleteRetentionPolicy"
+  , blobServicePropertiesPropertiesStaticWebsite :: !(Maybe StaticWebsite)
+  -- ^ "staticWebsite"
+  , blobServicePropertiesPropertiesIsVersioningEnabled :: !(Maybe Bool)
+  -- ^ "isVersioningEnabled" - Versioning is enabled if set to true.
+  , blobServicePropertiesPropertiesAutomaticSnapshotPolicyEnabled :: !(Maybe Bool)
+  -- ^ "automaticSnapshotPolicyEnabled" - Deprecated in favor of isVersioningEnabled property.
+  , blobServicePropertiesPropertiesChangeFeed :: !(Maybe ChangeFeed)
+  -- ^ "changeFeed"
+  , blobServicePropertiesPropertiesRestorePolicy :: !(Maybe RestorePolicyProperties)
+  -- ^ "restorePolicy"
+  , blobServicePropertiesPropertiesContainerDeleteRetentionPolicy
+      :: !(Maybe DeleteRetentionPolicy)
+  -- ^ "containerDeleteRetentionPolicy"
+  , blobServicePropertiesPropertiesLastAccessTimeTrackingPolicy
+      :: !(Maybe LastAccessTimeTrackingPolicy)
+  -- ^ "lastAccessTimeTrackingPolicy"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON BlobServicePropertiesProperties
+instance A.FromJSON BlobServicePropertiesProperties where
+  parseJSON = A.withObject "BlobServicePropertiesProperties" $ \o ->
+    BlobServicePropertiesProperties
+      <$> (o .:? "cors")
+      <*> (o .:? "defaultServiceVersion")
+      <*> (o .:? "deleteRetentionPolicy")
+      <*> (o .:? "staticWebsite")
+      <*> (o .:? "isVersioningEnabled")
+      <*> (o .:? "automaticSnapshotPolicyEnabled")
+      <*> (o .:? "changeFeed")
+      <*> (o .:? "restorePolicy")
+      <*> (o .:? "containerDeleteRetentionPolicy")
+      <*> (o .:? "lastAccessTimeTrackingPolicy")
+
+-- | ToJSON BlobServicePropertiesProperties
+instance A.ToJSON BlobServicePropertiesProperties where
+  toJSON BlobServicePropertiesProperties{..} =
+    _omitNulls
+      [ "cors" .= blobServicePropertiesPropertiesCors
+      , "defaultServiceVersion" .= blobServicePropertiesPropertiesDefaultServiceVersion
+      , "deleteRetentionPolicy" .= blobServicePropertiesPropertiesDeleteRetentionPolicy
+      , "staticWebsite" .= blobServicePropertiesPropertiesStaticWebsite
+      , "isVersioningEnabled" .= blobServicePropertiesPropertiesIsVersioningEnabled
+      , "automaticSnapshotPolicyEnabled"
+          .= blobServicePropertiesPropertiesAutomaticSnapshotPolicyEnabled
+      , "changeFeed" .= blobServicePropertiesPropertiesChangeFeed
+      , "restorePolicy" .= blobServicePropertiesPropertiesRestorePolicy
+      , "containerDeleteRetentionPolicy"
+          .= blobServicePropertiesPropertiesContainerDeleteRetentionPolicy
+      , "lastAccessTimeTrackingPolicy"
+          .= blobServicePropertiesPropertiesLastAccessTimeTrackingPolicy
+      ]
+
+-- | Construct a value of type 'BlobServicePropertiesProperties' (by applying it's required fields, if any)
+mkBlobServicePropertiesProperties
+  :: BlobServicePropertiesProperties
+mkBlobServicePropertiesProperties =
+  BlobServicePropertiesProperties
+    { blobServicePropertiesPropertiesCors = Nothing
+    , blobServicePropertiesPropertiesDefaultServiceVersion = Nothing
+    , blobServicePropertiesPropertiesDeleteRetentionPolicy = Nothing
+    , blobServicePropertiesPropertiesStaticWebsite = Nothing
+    , blobServicePropertiesPropertiesIsVersioningEnabled = Nothing
+    , blobServicePropertiesPropertiesAutomaticSnapshotPolicyEnabled = Nothing
+    , blobServicePropertiesPropertiesChangeFeed = Nothing
+    , blobServicePropertiesPropertiesRestorePolicy = Nothing
+    , blobServicePropertiesPropertiesContainerDeleteRetentionPolicy = Nothing
+    , blobServicePropertiesPropertiesLastAccessTimeTrackingPolicy = Nothing
+    }
+
+-- ** ChangeFeed
+
+-- | ChangeFeed
+-- The blob service properties for change feed events.
+data ChangeFeed = ChangeFeed
+  { changeFeedEnabled :: !(Maybe Bool)
+  -- ^ "enabled" - Indicates whether change feed event logging is enabled for the Blob service.
+  , changeFeedRetentionInDays :: !(Maybe Int)
+  -- ^ "retentionInDays" - Indicates the duration of changeFeed retention in days. Minimum value is 1 day and maximum value is 146000 days (400 years). A null value indicates an infinite retention of the change feed.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ChangeFeed
+instance A.FromJSON ChangeFeed where
+  parseJSON = A.withObject "ChangeFeed" $ \o ->
+    ChangeFeed
+      <$> (o .:? "enabled")
+      <*> (o .:? "retentionInDays")
+
+-- | ToJSON ChangeFeed
+instance A.ToJSON ChangeFeed where
+  toJSON ChangeFeed{..} =
+    _omitNulls
+      [ "enabled" .= changeFeedEnabled
+      , "retentionInDays" .= changeFeedRetentionInDays
+      ]
+
+-- | Construct a value of type 'ChangeFeed' (by applying it's required fields, if any)
+mkChangeFeed
+  :: ChangeFeed
+mkChangeFeed =
+  ChangeFeed
+    { changeFeedEnabled = Nothing
+    , changeFeedRetentionInDays = Nothing
+    }
+
 -- ** CheckNameAvailabilityResult
 
 -- | CheckNameAvailabilityResult
@@ -528,6 +899,303 @@ mkCheckNameAvailabilityResult =
     , checkNameAvailabilityResultMessage = Nothing
     }
 
+-- ** CloudError
+
+-- | CloudError
+-- An error response from the Storage service.
+data CloudError = CloudError
+  { cloudErrorError :: !(Maybe CloudErrorBody)
+  -- ^ "error"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CloudError
+instance A.FromJSON CloudError where
+  parseJSON = A.withObject "CloudError" $ \o ->
+    CloudError
+      <$> (o .:? "error")
+
+-- | ToJSON CloudError
+instance A.ToJSON CloudError where
+  toJSON CloudError{..} =
+    _omitNulls
+      [ "error" .= cloudErrorError
+      ]
+
+-- | Construct a value of type 'CloudError' (by applying it's required fields, if any)
+mkCloudError
+  :: CloudError
+mkCloudError =
+  CloudError
+    { cloudErrorError = Nothing
+    }
+
+-- ** CloudErrorBody
+
+-- | CloudErrorBody
+-- An error response from the Storage service.
+data CloudErrorBody = CloudErrorBody
+  { cloudErrorBodyCode :: !(Maybe Text)
+  -- ^ "code" - An identifier for the error. Codes are invariant and are intended to be consumed programmatically.
+  , cloudErrorBodyMessage :: !(Maybe Text)
+  -- ^ "message" - A message describing the error, intended to be suitable for display in a user interface.
+  , cloudErrorBodyTarget :: !(Maybe Text)
+  -- ^ "target" - The target of the particular error. For example, the name of the property in error.
+  , cloudErrorBodyDetails :: !(Maybe [CloudErrorBody])
+  -- ^ "details" - A list of additional details about the error.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CloudErrorBody
+instance A.FromJSON CloudErrorBody where
+  parseJSON = A.withObject "CloudErrorBody" $ \o ->
+    CloudErrorBody
+      <$> (o .:? "code")
+      <*> (o .:? "message")
+      <*> (o .:? "target")
+      <*> (o .:? "details")
+
+-- | ToJSON CloudErrorBody
+instance A.ToJSON CloudErrorBody where
+  toJSON CloudErrorBody{..} =
+    _omitNulls
+      [ "code" .= cloudErrorBodyCode
+      , "message" .= cloudErrorBodyMessage
+      , "target" .= cloudErrorBodyTarget
+      , "details" .= cloudErrorBodyDetails
+      ]
+
+-- | Construct a value of type 'CloudErrorBody' (by applying it's required fields, if any)
+mkCloudErrorBody
+  :: CloudErrorBody
+mkCloudErrorBody =
+  CloudErrorBody
+    { cloudErrorBodyCode = Nothing
+    , cloudErrorBodyMessage = Nothing
+    , cloudErrorBodyTarget = Nothing
+    , cloudErrorBodyDetails = Nothing
+    }
+
+-- ** ContainerProperties
+
+-- | ContainerProperties
+-- The properties of a container.
+data ContainerProperties = ContainerProperties
+  { containerPropertiesVersion :: !(Maybe Text)
+  -- ^ /ReadOnly/ "version" - The version of the deleted blob container.
+  , containerPropertiesDeleted :: !(Maybe Bool)
+  -- ^ /ReadOnly/ "deleted" - Indicates whether the blob container was deleted.
+  , containerPropertiesDeletedTime :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "deletedTime" - Blob container deletion time.
+  , containerPropertiesRemainingRetentionDays :: !(Maybe Int)
+  -- ^ /ReadOnly/ "remainingRetentionDays" - Remaining retention days for soft deleted blob container.
+  , containerPropertiesDefaultEncryptionScope :: !(Maybe Text)
+  -- ^ "defaultEncryptionScope" - Default the container to use specified encryption scope for all writes.
+  , containerPropertiesDenyEncryptionScopeOverride :: !(Maybe Bool)
+  -- ^ "denyEncryptionScopeOverride" - Block override of encryption scope from the container default.
+  , containerPropertiesPublicAccess :: !(Maybe PublicAccess)
+  -- ^ "publicAccess"
+  , containerPropertiesLastModifiedTime :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "lastModifiedTime" - Returns the date and time the container was last modified.
+  , containerPropertiesLeaseStatus :: !(Maybe LeaseStatus)
+  -- ^ "leaseStatus"
+  , containerPropertiesLeaseState :: !(Maybe LeaseState)
+  -- ^ "leaseState"
+  , containerPropertiesLeaseDuration :: !(Maybe LeaseDuration)
+  -- ^ "leaseDuration"
+  , containerPropertiesMetadata :: !(Maybe (Map.Map String Text))
+  -- ^ "metadata" - A name-value pair to associate with the container as metadata.
+  , containerPropertiesImmutabilityPolicy :: !(Maybe ImmutabilityPolicyProperties)
+  -- ^ "immutabilityPolicy"
+  , containerPropertiesLegalHold :: !(Maybe LegalHoldProperties)
+  -- ^ "legalHold"
+  , containerPropertiesHasLegalHold :: !(Maybe Bool)
+  -- ^ /ReadOnly/ "hasLegalHold" - The hasLegalHold public property is set to true by SRP if there are at least one existing tag. The hasLegalHold public property is set to false by SRP if all existing legal hold tags are cleared out. There can be a maximum of 1000 blob containers with hasLegalHold&#x3D;true for a given account.
+  , containerPropertiesHasImmutabilityPolicy :: !(Maybe Bool)
+  -- ^ /ReadOnly/ "hasImmutabilityPolicy" - The hasImmutabilityPolicy public property is set to true by SRP if ImmutabilityPolicy has been created for this container. The hasImmutabilityPolicy public property is set to false by SRP if ImmutabilityPolicy has not been created for this container.
+  , containerPropertiesImmutableStorageWithVersioning
+      :: !(Maybe ImmutableStorageWithVersioning)
+  -- ^ "immutableStorageWithVersioning"
+  , containerPropertiesEnableNfsV3RootSquash :: !(Maybe Bool)
+  -- ^ "enableNfsV3RootSquash" - Enable NFSv3 root squash on blob container.
+  , containerPropertiesEnableNfsV3AllSquash :: !(Maybe Bool)
+  -- ^ "enableNfsV3AllSquash" - Enable NFSv3 all squash on blob container.
+  , containerPropertiesBlobAccessPointConfiguration
+      :: !(Maybe BlobAccessPointConfigurationConnection)
+  -- ^ "blobAccessPointConfiguration"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ContainerProperties
+instance A.FromJSON ContainerProperties where
+  parseJSON = A.withObject "ContainerProperties" $ \o ->
+    ContainerProperties
+      <$> (o .:? "version")
+      <*> (o .:? "deleted")
+      <*> (o .:? "deletedTime")
+      <*> (o .:? "remainingRetentionDays")
+      <*> (o .:? "defaultEncryptionScope")
+      <*> (o .:? "denyEncryptionScopeOverride")
+      <*> (o .:? "publicAccess")
+      <*> (o .:? "lastModifiedTime")
+      <*> (o .:? "leaseStatus")
+      <*> (o .:? "leaseState")
+      <*> (o .:? "leaseDuration")
+      <*> (o .:? "metadata")
+      <*> (o .:? "immutabilityPolicy")
+      <*> (o .:? "legalHold")
+      <*> (o .:? "hasLegalHold")
+      <*> (o .:? "hasImmutabilityPolicy")
+      <*> (o .:? "immutableStorageWithVersioning")
+      <*> (o .:? "enableNfsV3RootSquash")
+      <*> (o .:? "enableNfsV3AllSquash")
+      <*> (o .:? "blobAccessPointConfiguration")
+
+-- | ToJSON ContainerProperties
+instance A.ToJSON ContainerProperties where
+  toJSON ContainerProperties{..} =
+    _omitNulls
+      [ "version" .= containerPropertiesVersion
+      , "deleted" .= containerPropertiesDeleted
+      , "deletedTime" .= containerPropertiesDeletedTime
+      , "remainingRetentionDays" .= containerPropertiesRemainingRetentionDays
+      , "defaultEncryptionScope" .= containerPropertiesDefaultEncryptionScope
+      , "denyEncryptionScopeOverride" .= containerPropertiesDenyEncryptionScopeOverride
+      , "publicAccess" .= containerPropertiesPublicAccess
+      , "lastModifiedTime" .= containerPropertiesLastModifiedTime
+      , "leaseStatus" .= containerPropertiesLeaseStatus
+      , "leaseState" .= containerPropertiesLeaseState
+      , "leaseDuration" .= containerPropertiesLeaseDuration
+      , "metadata" .= containerPropertiesMetadata
+      , "immutabilityPolicy" .= containerPropertiesImmutabilityPolicy
+      , "legalHold" .= containerPropertiesLegalHold
+      , "hasLegalHold" .= containerPropertiesHasLegalHold
+      , "hasImmutabilityPolicy" .= containerPropertiesHasImmutabilityPolicy
+      , "immutableStorageWithVersioning" .= containerPropertiesImmutableStorageWithVersioning
+      , "enableNfsV3RootSquash" .= containerPropertiesEnableNfsV3RootSquash
+      , "enableNfsV3AllSquash" .= containerPropertiesEnableNfsV3AllSquash
+      , "blobAccessPointConfiguration" .= containerPropertiesBlobAccessPointConfiguration
+      ]
+
+-- | Construct a value of type 'ContainerProperties' (by applying it's required fields, if any)
+mkContainerProperties
+  :: ContainerProperties
+mkContainerProperties =
+  ContainerProperties
+    { containerPropertiesVersion = Nothing
+    , containerPropertiesDeleted = Nothing
+    , containerPropertiesDeletedTime = Nothing
+    , containerPropertiesRemainingRetentionDays = Nothing
+    , containerPropertiesDefaultEncryptionScope = Nothing
+    , containerPropertiesDenyEncryptionScopeOverride = Nothing
+    , containerPropertiesPublicAccess = Nothing
+    , containerPropertiesLastModifiedTime = Nothing
+    , containerPropertiesLeaseStatus = Nothing
+    , containerPropertiesLeaseState = Nothing
+    , containerPropertiesLeaseDuration = Nothing
+    , containerPropertiesMetadata = Nothing
+    , containerPropertiesImmutabilityPolicy = Nothing
+    , containerPropertiesLegalHold = Nothing
+    , containerPropertiesHasLegalHold = Nothing
+    , containerPropertiesHasImmutabilityPolicy = Nothing
+    , containerPropertiesImmutableStorageWithVersioning = Nothing
+    , containerPropertiesEnableNfsV3RootSquash = Nothing
+    , containerPropertiesEnableNfsV3AllSquash = Nothing
+    , containerPropertiesBlobAccessPointConfiguration = Nothing
+    }
+
+-- ** CorsRule
+
+-- | CorsRule
+-- Specifies a CORS rule for the Blob service.
+data CorsRule = CorsRule
+  { corsRuleAllowedOrigins :: !([Text])
+  -- ^ /Required/ "allowedOrigins" - Required if CorsRule element is present. A list of origin domains that will be allowed via CORS, or \&quot;*\&quot; to allow all domains
+  , corsRuleAllowedMethods :: !([AllowedMethods])
+  -- ^ /Required/ "allowedMethods" - Required if CorsRule element is present. A list of HTTP methods that are allowed to be executed by the origin.
+  , corsRuleMaxAgeInSeconds :: !(Int)
+  -- ^ /Required/ "maxAgeInSeconds" - Required if CorsRule element is present. The number of seconds that the client/browser should cache a preflight response.
+  , corsRuleExposedHeaders :: !([Text])
+  -- ^ /Required/ "exposedHeaders" - Required if CorsRule element is present. A list of response headers to expose to CORS clients.
+  , corsRuleAllowedHeaders :: !([Text])
+  -- ^ /Required/ "allowedHeaders" - Required if CorsRule element is present. A list of headers allowed to be part of the cross-origin request.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CorsRule
+instance A.FromJSON CorsRule where
+  parseJSON = A.withObject "CorsRule" $ \o ->
+    CorsRule
+      <$> (o .: "allowedOrigins")
+      <*> (o .: "allowedMethods")
+      <*> (o .: "maxAgeInSeconds")
+      <*> (o .: "exposedHeaders")
+      <*> (o .: "allowedHeaders")
+
+-- | ToJSON CorsRule
+instance A.ToJSON CorsRule where
+  toJSON CorsRule{..} =
+    _omitNulls
+      [ "allowedOrigins" .= corsRuleAllowedOrigins
+      , "allowedMethods" .= corsRuleAllowedMethods
+      , "maxAgeInSeconds" .= corsRuleMaxAgeInSeconds
+      , "exposedHeaders" .= corsRuleExposedHeaders
+      , "allowedHeaders" .= corsRuleAllowedHeaders
+      ]
+
+-- | Construct a value of type 'CorsRule' (by applying it's required fields, if any)
+mkCorsRule
+  :: [Text]
+  -- ^ 'corsRuleAllowedOrigins': Required if CorsRule element is present. A list of origin domains that will be allowed via CORS, or \"*\" to allow all domains
+  -> [AllowedMethods]
+  -- ^ 'corsRuleAllowedMethods': Required if CorsRule element is present. A list of HTTP methods that are allowed to be executed by the origin.
+  -> Int
+  -- ^ 'corsRuleMaxAgeInSeconds': Required if CorsRule element is present. The number of seconds that the client/browser should cache a preflight response.
+  -> [Text]
+  -- ^ 'corsRuleExposedHeaders': Required if CorsRule element is present. A list of response headers to expose to CORS clients.
+  -> [Text]
+  -- ^ 'corsRuleAllowedHeaders': Required if CorsRule element is present. A list of headers allowed to be part of the cross-origin request.
+  -> CorsRule
+mkCorsRule corsRuleAllowedOrigins corsRuleAllowedMethods corsRuleMaxAgeInSeconds corsRuleExposedHeaders corsRuleAllowedHeaders =
+  CorsRule
+    { corsRuleAllowedOrigins
+    , corsRuleAllowedMethods
+    , corsRuleMaxAgeInSeconds
+    , corsRuleExposedHeaders
+    , corsRuleAllowedHeaders
+    }
+
+-- ** CorsRules
+
+-- | CorsRules
+-- Sets the CORS rules. You can include up to five CorsRule elements in the request.
+data CorsRules = CorsRules
+  { corsRulesCorsRules :: !(Maybe [CorsRule])
+  -- ^ "corsRules" - The List of CORS rules. You can include up to five CorsRule elements in the request.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CorsRules
+instance A.FromJSON CorsRules where
+  parseJSON = A.withObject "CorsRules" $ \o ->
+    CorsRules
+      <$> (o .:? "corsRules")
+
+-- | ToJSON CorsRules
+instance A.ToJSON CorsRules where
+  toJSON CorsRules{..} =
+    _omitNulls
+      [ "corsRules" .= corsRulesCorsRules
+      ]
+
+-- | Construct a value of type 'CorsRules' (by applying it's required fields, if any)
+mkCorsRules
+  :: CorsRules
+mkCorsRules =
+  CorsRules
+    { corsRulesCorsRules = Nothing
+    }
+
 -- ** CustomDomain
 
 -- | CustomDomain
@@ -564,6 +1232,47 @@ mkCustomDomain customDomainName =
   CustomDomain
     { customDomainName
     , customDomainUseSubDomainName = Nothing
+    }
+
+-- ** DeleteRetentionPolicy
+
+-- | DeleteRetentionPolicy
+-- The service properties for soft delete.
+data DeleteRetentionPolicy = DeleteRetentionPolicy
+  { deleteRetentionPolicyEnabled :: !(Maybe Bool)
+  -- ^ "enabled" - Indicates whether DeleteRetentionPolicy is enabled.
+  , deleteRetentionPolicyDays :: !(Maybe Int)
+  -- ^ "days" - Indicates the number of days that the deleted item should be retained. The minimum specified value can be 1 and the maximum value can be 365.
+  , deleteRetentionPolicyAllowPermanentDelete :: !(Maybe Bool)
+  -- ^ "allowPermanentDelete" - This property when set to true allows deletion of the soft deleted blob versions and snapshots. This property cannot be used blob restore policy. This property only applies to blob service and does not apply to containers or file share.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DeleteRetentionPolicy
+instance A.FromJSON DeleteRetentionPolicy where
+  parseJSON = A.withObject "DeleteRetentionPolicy" $ \o ->
+    DeleteRetentionPolicy
+      <$> (o .:? "enabled")
+      <*> (o .:? "days")
+      <*> (o .:? "allowPermanentDelete")
+
+-- | ToJSON DeleteRetentionPolicy
+instance A.ToJSON DeleteRetentionPolicy where
+  toJSON DeleteRetentionPolicy{..} =
+    _omitNulls
+      [ "enabled" .= deleteRetentionPolicyEnabled
+      , "days" .= deleteRetentionPolicyDays
+      , "allowPermanentDelete" .= deleteRetentionPolicyAllowPermanentDelete
+      ]
+
+-- | Construct a value of type 'DeleteRetentionPolicy' (by applying it's required fields, if any)
+mkDeleteRetentionPolicy
+  :: DeleteRetentionPolicy
+mkDeleteRetentionPolicy =
+  DeleteRetentionPolicy
+    { deleteRetentionPolicyEnabled = Nothing
+    , deleteRetentionPolicyDays = Nothing
+    , deleteRetentionPolicyAllowPermanentDelete = Nothing
     }
 
 -- ** DualStackEndpointPreference
@@ -1118,6 +1827,151 @@ mkIdentity identityType =
     , identityUserAssignedIdentities = Nothing
     }
 
+-- ** ImmutabilityPolicy
+
+-- | ImmutabilityPolicy
+data ImmutabilityPolicy = ImmutabilityPolicy
+  { immutabilityPolicyId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , immutabilityPolicyName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , immutabilityPolicyType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , immutabilityPolicySystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , immutabilityPolicyProperties :: !(ImmutabilityPolicyProperty)
+  -- ^ /Required/ "properties"
+  , immutabilityPolicyEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - Resource Etag.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ImmutabilityPolicy
+instance A.FromJSON ImmutabilityPolicy where
+  parseJSON = A.withObject "ImmutabilityPolicy" $ \o ->
+    ImmutabilityPolicy
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .: "properties")
+      <*> (o .:? "etag")
+
+-- | ToJSON ImmutabilityPolicy
+instance A.ToJSON ImmutabilityPolicy where
+  toJSON ImmutabilityPolicy{..} =
+    _omitNulls
+      [ "id" .= immutabilityPolicyId
+      , "name" .= immutabilityPolicyName
+      , "type" .= immutabilityPolicyType
+      , "systemData" .= immutabilityPolicySystemData
+      , "properties" .= immutabilityPolicyProperties
+      , "etag" .= immutabilityPolicyEtag
+      ]
+
+-- | Construct a value of type 'ImmutabilityPolicy' (by applying it's required fields, if any)
+mkImmutabilityPolicy
+  :: ImmutabilityPolicyProperty
+  -- ^ 'immutabilityPolicyProperties'
+  -> ImmutabilityPolicy
+mkImmutabilityPolicy immutabilityPolicyProperties =
+  ImmutabilityPolicy
+    { immutabilityPolicyId = Nothing
+    , immutabilityPolicyName = Nothing
+    , immutabilityPolicyType = Nothing
+    , immutabilityPolicySystemData = Nothing
+    , immutabilityPolicyProperties
+    , immutabilityPolicyEtag = Nothing
+    }
+
+-- ** ImmutabilityPolicyProperties
+
+-- | ImmutabilityPolicyProperties
+-- The properties of an ImmutabilityPolicy of a blob container.
+data ImmutabilityPolicyProperties = ImmutabilityPolicyProperties
+  { immutabilityPolicyPropertiesProperties :: !(Maybe ImmutabilityPolicyProperty)
+  -- ^ "properties"
+  , immutabilityPolicyPropertiesEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - ImmutabilityPolicy Etag.
+  , immutabilityPolicyPropertiesUpdateHistory :: !(Maybe [UpdateHistoryProperty])
+  -- ^ /ReadOnly/ "updateHistory" - The ImmutabilityPolicy update history of the blob container.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ImmutabilityPolicyProperties
+instance A.FromJSON ImmutabilityPolicyProperties where
+  parseJSON = A.withObject "ImmutabilityPolicyProperties" $ \o ->
+    ImmutabilityPolicyProperties
+      <$> (o .:? "properties")
+      <*> (o .:? "etag")
+      <*> (o .:? "updateHistory")
+
+-- | ToJSON ImmutabilityPolicyProperties
+instance A.ToJSON ImmutabilityPolicyProperties where
+  toJSON ImmutabilityPolicyProperties{..} =
+    _omitNulls
+      [ "properties" .= immutabilityPolicyPropertiesProperties
+      , "etag" .= immutabilityPolicyPropertiesEtag
+      , "updateHistory" .= immutabilityPolicyPropertiesUpdateHistory
+      ]
+
+-- | Construct a value of type 'ImmutabilityPolicyProperties' (by applying it's required fields, if any)
+mkImmutabilityPolicyProperties
+  :: ImmutabilityPolicyProperties
+mkImmutabilityPolicyProperties =
+  ImmutabilityPolicyProperties
+    { immutabilityPolicyPropertiesProperties = Nothing
+    , immutabilityPolicyPropertiesEtag = Nothing
+    , immutabilityPolicyPropertiesUpdateHistory = Nothing
+    }
+
+-- ** ImmutabilityPolicyProperty
+
+-- | ImmutabilityPolicyProperty
+-- The properties of an ImmutabilityPolicy of a blob container.
+data ImmutabilityPolicyProperty = ImmutabilityPolicyProperty
+  { immutabilityPolicyPropertyImmutabilityPeriodSinceCreationInDays :: !(Maybe Int)
+  -- ^ "immutabilityPeriodSinceCreationInDays" - The immutability period for the blobs in the container since the policy creation, in days.
+  , immutabilityPolicyPropertyState :: !(Maybe ImmutabilityPolicyState)
+  -- ^ "state"
+  , immutabilityPolicyPropertyAllowProtectedAppendWrites :: !(Maybe Bool)
+  -- ^ "allowProtectedAppendWrites" - This property can only be changed for unlocked time-based retention policies. When enabled, new blocks can be written to an append blob while maintaining immutability protection and compliance. Only new blocks can be added and any existing blocks cannot be modified or deleted. This property cannot be changed with ExtendImmutabilityPolicy API.
+  , immutabilityPolicyPropertyAllowProtectedAppendWritesAll :: !(Maybe Bool)
+  -- ^ "allowProtectedAppendWritesAll" - This property can only be changed for unlocked time-based retention policies. When enabled, new blocks can be written to both &#39;Append and Bock Blobs&#39; while maintaining immutability protection and compliance. Only new blocks can be added and any existing blocks cannot be modified or deleted. This property cannot be changed with ExtendImmutabilityPolicy API. The &#39;allowProtectedAppendWrites&#39; and &#39;allowProtectedAppendWritesAll&#39; properties are mutually exclusive.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ImmutabilityPolicyProperty
+instance A.FromJSON ImmutabilityPolicyProperty where
+  parseJSON = A.withObject "ImmutabilityPolicyProperty" $ \o ->
+    ImmutabilityPolicyProperty
+      <$> (o .:? "immutabilityPeriodSinceCreationInDays")
+      <*> (o .:? "state")
+      <*> (o .:? "allowProtectedAppendWrites")
+      <*> (o .:? "allowProtectedAppendWritesAll")
+
+-- | ToJSON ImmutabilityPolicyProperty
+instance A.ToJSON ImmutabilityPolicyProperty where
+  toJSON ImmutabilityPolicyProperty{..} =
+    _omitNulls
+      [ "immutabilityPeriodSinceCreationInDays"
+          .= immutabilityPolicyPropertyImmutabilityPeriodSinceCreationInDays
+      , "state" .= immutabilityPolicyPropertyState
+      , "allowProtectedAppendWrites" .= immutabilityPolicyPropertyAllowProtectedAppendWrites
+      , "allowProtectedAppendWritesAll" .= immutabilityPolicyPropertyAllowProtectedAppendWritesAll
+      ]
+
+-- | Construct a value of type 'ImmutabilityPolicyProperty' (by applying it's required fields, if any)
+mkImmutabilityPolicyProperty
+  :: ImmutabilityPolicyProperty
+mkImmutabilityPolicyProperty =
+  ImmutabilityPolicyProperty
+    { immutabilityPolicyPropertyImmutabilityPeriodSinceCreationInDays = Nothing
+    , immutabilityPolicyPropertyState = Nothing
+    , immutabilityPolicyPropertyAllowProtectedAppendWrites = Nothing
+    , immutabilityPolicyPropertyAllowProtectedAppendWritesAll = Nothing
+    }
+
 -- ** ImmutableStorageAccount
 
 -- | ImmutableStorageAccount
@@ -1152,6 +2006,47 @@ mkImmutableStorageAccount =
   ImmutableStorageAccount
     { immutableStorageAccountEnabled = Nothing
     , immutableStorageAccountImmutabilityPolicy = Nothing
+    }
+
+-- ** ImmutableStorageWithVersioning
+
+-- | ImmutableStorageWithVersioning
+-- Object level immutability properties of the container.
+data ImmutableStorageWithVersioning = ImmutableStorageWithVersioning
+  { immutableStorageWithVersioningEnabled :: !(Maybe Bool)
+  -- ^ "enabled" - This is an immutable property, when set to true it enables object level immutability at the container level.
+  , immutableStorageWithVersioningTimeStamp :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "timeStamp" - Returns the date and time the object level immutability was enabled.
+  , immutableStorageWithVersioningMigrationState :: !(Maybe MigrationState)
+  -- ^ "migrationState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ImmutableStorageWithVersioning
+instance A.FromJSON ImmutableStorageWithVersioning where
+  parseJSON = A.withObject "ImmutableStorageWithVersioning" $ \o ->
+    ImmutableStorageWithVersioning
+      <$> (o .:? "enabled")
+      <*> (o .:? "timeStamp")
+      <*> (o .:? "migrationState")
+
+-- | ToJSON ImmutableStorageWithVersioning
+instance A.ToJSON ImmutableStorageWithVersioning where
+  toJSON ImmutableStorageWithVersioning{..} =
+    _omitNulls
+      [ "enabled" .= immutableStorageWithVersioningEnabled
+      , "timeStamp" .= immutableStorageWithVersioningTimeStamp
+      , "migrationState" .= immutableStorageWithVersioningMigrationState
+      ]
+
+-- | Construct a value of type 'ImmutableStorageWithVersioning' (by applying it's required fields, if any)
+mkImmutableStorageWithVersioning
+  :: ImmutableStorageWithVersioning
+mkImmutableStorageWithVersioning =
+  ImmutableStorageWithVersioning
+    { immutableStorageWithVersioningEnabled = Nothing
+    , immutableStorageWithVersioningTimeStamp = Nothing
+    , immutableStorageWithVersioningMigrationState = Nothing
     }
 
 -- ** KeyCreationTime
@@ -1280,6 +2175,227 @@ mkKeyVaultProperties =
     , keyVaultPropertiesCurrentVersionedKeyExpirationTimestamp = Nothing
     }
 
+-- ** LastAccessTimeTrackingPolicy
+
+-- | LastAccessTimeTrackingPolicy
+-- The blob service properties for Last access time based tracking policy.
+data LastAccessTimeTrackingPolicy = LastAccessTimeTrackingPolicy
+  { lastAccessTimeTrackingPolicyEnable :: !(Bool)
+  -- ^ /Required/ "enable" - When set to true last access time based tracking is enabled.
+  , lastAccessTimeTrackingPolicyName :: !(Maybe Name)
+  -- ^ "name"
+  , lastAccessTimeTrackingPolicyTrackingGranularityInDays :: !(Maybe Int)
+  -- ^ "trackingGranularityInDays" - The field specifies blob object tracking granularity in days, typically how often the blob object should be tracked.This field is currently read only with value as 1
+  , lastAccessTimeTrackingPolicyBlobType :: !(Maybe [Text])
+  -- ^ "blobType" - An array of predefined supported blob types. Only blockBlob is the supported value. This field is currently read only
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON LastAccessTimeTrackingPolicy
+instance A.FromJSON LastAccessTimeTrackingPolicy where
+  parseJSON = A.withObject "LastAccessTimeTrackingPolicy" $ \o ->
+    LastAccessTimeTrackingPolicy
+      <$> (o .: "enable")
+      <*> (o .:? "name")
+      <*> (o .:? "trackingGranularityInDays")
+      <*> (o .:? "blobType")
+
+-- | ToJSON LastAccessTimeTrackingPolicy
+instance A.ToJSON LastAccessTimeTrackingPolicy where
+  toJSON LastAccessTimeTrackingPolicy{..} =
+    _omitNulls
+      [ "enable" .= lastAccessTimeTrackingPolicyEnable
+      , "name" .= lastAccessTimeTrackingPolicyName
+      , "trackingGranularityInDays" .= lastAccessTimeTrackingPolicyTrackingGranularityInDays
+      , "blobType" .= lastAccessTimeTrackingPolicyBlobType
+      ]
+
+-- | Construct a value of type 'LastAccessTimeTrackingPolicy' (by applying it's required fields, if any)
+mkLastAccessTimeTrackingPolicy
+  :: Bool
+  -- ^ 'lastAccessTimeTrackingPolicyEnable': When set to true last access time based tracking is enabled.
+  -> LastAccessTimeTrackingPolicy
+mkLastAccessTimeTrackingPolicy lastAccessTimeTrackingPolicyEnable =
+  LastAccessTimeTrackingPolicy
+    { lastAccessTimeTrackingPolicyEnable
+    , lastAccessTimeTrackingPolicyName = Nothing
+    , lastAccessTimeTrackingPolicyTrackingGranularityInDays = Nothing
+    , lastAccessTimeTrackingPolicyBlobType = Nothing
+    }
+
+-- ** LeaseContainerRequest
+
+-- | LeaseContainerRequest
+-- Lease Container request schema.
+data LeaseContainerRequest = LeaseContainerRequest
+  { leaseContainerRequestAction :: !(LeaseContainerRequestAction)
+  -- ^ /Required/ "action"
+  , leaseContainerRequestLeaseId :: !(Maybe Text)
+  -- ^ "leaseId" - Identifies the lease. Can be specified in any valid GUID string format.
+  , leaseContainerRequestBreakPeriod :: !(Maybe Int)
+  -- ^ "breakPeriod" - Optional. For a break action, proposed duration the lease should continue before it is broken, in seconds, between 0 and 60.
+  , leaseContainerRequestLeaseDuration :: !(Maybe Int)
+  -- ^ "leaseDuration" - Required for acquire. Specifies the duration of the lease, in seconds, or negative one (-1) for a lease that never expires.
+  , leaseContainerRequestProposedLeaseId :: !(Maybe Text)
+  -- ^ "proposedLeaseId" - Optional for acquire, required for change. Proposed lease ID, in a GUID string format.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON LeaseContainerRequest
+instance A.FromJSON LeaseContainerRequest where
+  parseJSON = A.withObject "LeaseContainerRequest" $ \o ->
+    LeaseContainerRequest
+      <$> (o .: "action")
+      <*> (o .:? "leaseId")
+      <*> (o .:? "breakPeriod")
+      <*> (o .:? "leaseDuration")
+      <*> (o .:? "proposedLeaseId")
+
+-- | ToJSON LeaseContainerRequest
+instance A.ToJSON LeaseContainerRequest where
+  toJSON LeaseContainerRequest{..} =
+    _omitNulls
+      [ "action" .= leaseContainerRequestAction
+      , "leaseId" .= leaseContainerRequestLeaseId
+      , "breakPeriod" .= leaseContainerRequestBreakPeriod
+      , "leaseDuration" .= leaseContainerRequestLeaseDuration
+      , "proposedLeaseId" .= leaseContainerRequestProposedLeaseId
+      ]
+
+-- | Construct a value of type 'LeaseContainerRequest' (by applying it's required fields, if any)
+mkLeaseContainerRequest
+  :: LeaseContainerRequestAction
+  -- ^ 'leaseContainerRequestAction'
+  -> LeaseContainerRequest
+mkLeaseContainerRequest leaseContainerRequestAction =
+  LeaseContainerRequest
+    { leaseContainerRequestAction
+    , leaseContainerRequestLeaseId = Nothing
+    , leaseContainerRequestBreakPeriod = Nothing
+    , leaseContainerRequestLeaseDuration = Nothing
+    , leaseContainerRequestProposedLeaseId = Nothing
+    }
+
+-- ** LeaseContainerResponse
+
+-- | LeaseContainerResponse
+-- Lease Container response schema.
+data LeaseContainerResponse = LeaseContainerResponse
+  { leaseContainerResponseLeaseId :: !(Maybe Text)
+  -- ^ "leaseId" - Returned unique lease ID that must be included with any request to delete the container, or to renew, change, or release the lease.
+  , leaseContainerResponseLeaseTimeSeconds :: !(Maybe Text)
+  -- ^ "leaseTimeSeconds" - Approximate time remaining in the lease period, in seconds.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON LeaseContainerResponse
+instance A.FromJSON LeaseContainerResponse where
+  parseJSON = A.withObject "LeaseContainerResponse" $ \o ->
+    LeaseContainerResponse
+      <$> (o .:? "leaseId")
+      <*> (o .:? "leaseTimeSeconds")
+
+-- | ToJSON LeaseContainerResponse
+instance A.ToJSON LeaseContainerResponse where
+  toJSON LeaseContainerResponse{..} =
+    _omitNulls
+      [ "leaseId" .= leaseContainerResponseLeaseId
+      , "leaseTimeSeconds" .= leaseContainerResponseLeaseTimeSeconds
+      ]
+
+-- | Construct a value of type 'LeaseContainerResponse' (by applying it's required fields, if any)
+mkLeaseContainerResponse
+  :: LeaseContainerResponse
+mkLeaseContainerResponse =
+  LeaseContainerResponse
+    { leaseContainerResponseLeaseId = Nothing
+    , leaseContainerResponseLeaseTimeSeconds = Nothing
+    }
+
+-- ** LegalHold
+
+-- | LegalHold
+-- The LegalHold property of a blob container.
+data LegalHold = LegalHold
+  { legalHoldHasLegalHold :: !(Maybe Bool)
+  -- ^ /ReadOnly/ "hasLegalHold" - The hasLegalHold public property is set to true by SRP if there are at least one existing tag. The hasLegalHold public property is set to false by SRP if all existing legal hold tags are cleared out. There can be a maximum of 1000 blob containers with hasLegalHold&#x3D;true for a given account.
+  , legalHoldTags :: !([Text])
+  -- ^ /Required/ "tags" - Each tag should be 3 to 23 alphanumeric characters and is normalized to lower case at SRP.
+  , legalHoldAllowProtectedAppendWritesAll :: !(Maybe Bool)
+  -- ^ "allowProtectedAppendWritesAll" - When enabled, new blocks can be written to both &#39;Append and Bock Blobs&#39; while maintaining legal hold protection and compliance. Only new blocks can be added and any existing blocks cannot be modified or deleted.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON LegalHold
+instance A.FromJSON LegalHold where
+  parseJSON = A.withObject "LegalHold" $ \o ->
+    LegalHold
+      <$> (o .:? "hasLegalHold")
+      <*> (o .: "tags")
+      <*> (o .:? "allowProtectedAppendWritesAll")
+
+-- | ToJSON LegalHold
+instance A.ToJSON LegalHold where
+  toJSON LegalHold{..} =
+    _omitNulls
+      [ "hasLegalHold" .= legalHoldHasLegalHold
+      , "tags" .= legalHoldTags
+      , "allowProtectedAppendWritesAll" .= legalHoldAllowProtectedAppendWritesAll
+      ]
+
+-- | Construct a value of type 'LegalHold' (by applying it's required fields, if any)
+mkLegalHold
+  :: [Text]
+  -- ^ 'legalHoldTags': Each tag should be 3 to 23 alphanumeric characters and is normalized to lower case at SRP.
+  -> LegalHold
+mkLegalHold legalHoldTags =
+  LegalHold
+    { legalHoldHasLegalHold = Nothing
+    , legalHoldTags
+    , legalHoldAllowProtectedAppendWritesAll = Nothing
+    }
+
+-- ** LegalHoldProperties
+
+-- | LegalHoldProperties
+-- The LegalHold property of a blob container.
+data LegalHoldProperties = LegalHoldProperties
+  { legalHoldPropertiesHasLegalHold :: !(Maybe Bool)
+  -- ^ /ReadOnly/ "hasLegalHold" - The hasLegalHold public property is set to true by SRP if there are at least one existing tag. The hasLegalHold public property is set to false by SRP if all existing legal hold tags are cleared out. There can be a maximum of 1000 blob containers with hasLegalHold&#x3D;true for a given account.
+  , legalHoldPropertiesTags :: !(Maybe [TagProperty])
+  -- ^ "tags" - The list of LegalHold tags of a blob container.
+  , legalHoldPropertiesProtectedAppendWritesHistory :: !(Maybe ProtectedAppendWritesHistory)
+  -- ^ "protectedAppendWritesHistory"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON LegalHoldProperties
+instance A.FromJSON LegalHoldProperties where
+  parseJSON = A.withObject "LegalHoldProperties" $ \o ->
+    LegalHoldProperties
+      <$> (o .:? "hasLegalHold")
+      <*> (o .:? "tags")
+      <*> (o .:? "protectedAppendWritesHistory")
+
+-- | ToJSON LegalHoldProperties
+instance A.ToJSON LegalHoldProperties where
+  toJSON LegalHoldProperties{..} =
+    _omitNulls
+      [ "hasLegalHold" .= legalHoldPropertiesHasLegalHold
+      , "tags" .= legalHoldPropertiesTags
+      , "protectedAppendWritesHistory" .= legalHoldPropertiesProtectedAppendWritesHistory
+      ]
+
+-- | Construct a value of type 'LegalHoldProperties' (by applying it's required fields, if any)
+mkLegalHoldProperties
+  :: LegalHoldProperties
+mkLegalHoldProperties =
+  LegalHoldProperties
+    { legalHoldPropertiesHasLegalHold = Nothing
+    , legalHoldPropertiesTags = Nothing
+    , legalHoldPropertiesProtectedAppendWritesHistory = Nothing
+    }
+
 -- ** ListAccountSasResponse
 
 -- | ListAccountSasResponse
@@ -1309,6 +2425,99 @@ mkListAccountSasResponse
 mkListAccountSasResponse =
   ListAccountSasResponse
     { listAccountSasResponseAccountSasToken = Nothing
+    }
+
+-- ** ListContainerItem
+
+-- | ListContainerItem
+data ListContainerItem = ListContainerItem
+  { listContainerItemId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , listContainerItemName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , listContainerItemType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , listContainerItemSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , listContainerItemEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - Resource Etag.
+  , listContainerItemProperties :: !(Maybe ContainerProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ListContainerItem
+instance A.FromJSON ListContainerItem where
+  parseJSON = A.withObject "ListContainerItem" $ \o ->
+    ListContainerItem
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "etag")
+      <*> (o .:? "properties")
+
+-- | ToJSON ListContainerItem
+instance A.ToJSON ListContainerItem where
+  toJSON ListContainerItem{..} =
+    _omitNulls
+      [ "id" .= listContainerItemId
+      , "name" .= listContainerItemName
+      , "type" .= listContainerItemType
+      , "systemData" .= listContainerItemSystemData
+      , "etag" .= listContainerItemEtag
+      , "properties" .= listContainerItemProperties
+      ]
+
+-- | Construct a value of type 'ListContainerItem' (by applying it's required fields, if any)
+mkListContainerItem
+  :: ListContainerItem
+mkListContainerItem =
+  ListContainerItem
+    { listContainerItemId = Nothing
+    , listContainerItemName = Nothing
+    , listContainerItemType = Nothing
+    , listContainerItemSystemData = Nothing
+    , listContainerItemEtag = Nothing
+    , listContainerItemProperties = Nothing
+    }
+
+-- ** ListContainerItems
+
+-- | ListContainerItems
+-- Response schema. Contains list of blobs returned, and if paging is requested or required, a URL to next page of containers.
+data ListContainerItems = ListContainerItems
+  { listContainerItemsValue :: !([ListContainerItem])
+  -- ^ /Required/ /ReadOnly/ "value" - The ListContainerItem items on this page
+  , listContainerItemsNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ListContainerItems
+instance A.FromJSON ListContainerItems where
+  parseJSON = A.withObject "ListContainerItems" $ \o ->
+    ListContainerItems
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON ListContainerItems
+instance A.ToJSON ListContainerItems where
+  toJSON ListContainerItems{..} =
+    _omitNulls
+      [ "value" .= listContainerItemsValue
+      , "nextLink" .= listContainerItemsNextLink
+      ]
+
+-- | Construct a value of type 'ListContainerItems' (by applying it's required fields, if any)
+mkListContainerItems
+  :: [ListContainerItem]
+  -- ^ 'listContainerItemsValue': The ListContainerItem items on this page
+  -> ListContainerItems
+mkListContainerItems listContainerItemsValue =
+  ListContainerItems
+    { listContainerItemsValue
+    , listContainerItemsNextLink = Nothing
     }
 
 -- ** ListServiceSasResponse
@@ -1599,6 +2808,43 @@ mkPrivateLinkServiceConnectionState =
     , privateLinkServiceConnectionStateActionRequired = Nothing
     }
 
+-- ** ProtectedAppendWritesHistory
+
+-- | ProtectedAppendWritesHistory
+-- Protected append writes history setting for the blob container with Legal holds.
+data ProtectedAppendWritesHistory = ProtectedAppendWritesHistory
+  { protectedAppendWritesHistoryAllowProtectedAppendWritesAll :: !(Maybe Bool)
+  -- ^ "allowProtectedAppendWritesAll" - When enabled, new blocks can be written to both &#39;Append and Bock Blobs&#39; while maintaining legal hold protection and compliance. Only new blocks can be added and any existing blocks cannot be modified or deleted.
+  , protectedAppendWritesHistoryTimestamp :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "timestamp" - Returns the date and time the tag was added.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ProtectedAppendWritesHistory
+instance A.FromJSON ProtectedAppendWritesHistory where
+  parseJSON = A.withObject "ProtectedAppendWritesHistory" $ \o ->
+    ProtectedAppendWritesHistory
+      <$> (o .:? "allowProtectedAppendWritesAll")
+      <*> (o .:? "timestamp")
+
+-- | ToJSON ProtectedAppendWritesHistory
+instance A.ToJSON ProtectedAppendWritesHistory where
+  toJSON ProtectedAppendWritesHistory{..} =
+    _omitNulls
+      [ "allowProtectedAppendWritesAll"
+          .= protectedAppendWritesHistoryAllowProtectedAppendWritesAll
+      , "timestamp" .= protectedAppendWritesHistoryTimestamp
+      ]
+
+-- | Construct a value of type 'ProtectedAppendWritesHistory' (by applying it's required fields, if any)
+mkProtectedAppendWritesHistory
+  :: ProtectedAppendWritesHistory
+mkProtectedAppendWritesHistory =
+  ProtectedAppendWritesHistory
+    { protectedAppendWritesHistoryAllowProtectedAppendWritesAll = Nothing
+    , protectedAppendWritesHistoryTimestamp = Nothing
+    }
+
 -- ** ProxyResource
 
 -- | ProxyResource
@@ -1729,6 +2975,54 @@ mkResourceAccessRule =
   ResourceAccessRule
     { resourceAccessRuleTenantId = Nothing
     , resourceAccessRuleResourceId = Nothing
+    }
+
+-- ** RestorePolicyProperties
+
+-- | RestorePolicyProperties
+-- The blob service properties for blob restore policy
+data RestorePolicyProperties = RestorePolicyProperties
+  { restorePolicyPropertiesEnabled :: !(Bool)
+  -- ^ /Required/ "enabled" - Blob restore is enabled if set to true.
+  , restorePolicyPropertiesDays :: !(Maybe Int)
+  -- ^ "days" - how long this blob can be restored. It should be great than zero and less than DeleteRetentionPolicy.days.
+  , restorePolicyPropertiesLastEnabledTime :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "lastEnabledTime" - Deprecated in favor of minRestoreTime property.
+  , restorePolicyPropertiesMinRestoreTime :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "minRestoreTime" - Returns the minimum date and time that the restore can be started.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RestorePolicyProperties
+instance A.FromJSON RestorePolicyProperties where
+  parseJSON = A.withObject "RestorePolicyProperties" $ \o ->
+    RestorePolicyProperties
+      <$> (o .: "enabled")
+      <*> (o .:? "days")
+      <*> (o .:? "lastEnabledTime")
+      <*> (o .:? "minRestoreTime")
+
+-- | ToJSON RestorePolicyProperties
+instance A.ToJSON RestorePolicyProperties where
+  toJSON RestorePolicyProperties{..} =
+    _omitNulls
+      [ "enabled" .= restorePolicyPropertiesEnabled
+      , "days" .= restorePolicyPropertiesDays
+      , "lastEnabledTime" .= restorePolicyPropertiesLastEnabledTime
+      , "minRestoreTime" .= restorePolicyPropertiesMinRestoreTime
+      ]
+
+-- | Construct a value of type 'RestorePolicyProperties' (by applying it's required fields, if any)
+mkRestorePolicyProperties
+  :: Bool
+  -- ^ 'restorePolicyPropertiesEnabled': Blob restore is enabled if set to true.
+  -> RestorePolicyProperties
+mkRestorePolicyProperties restorePolicyPropertiesEnabled =
+  RestorePolicyProperties
+    { restorePolicyPropertiesEnabled
+    , restorePolicyPropertiesDays = Nothing
+    , restorePolicyPropertiesLastEnabledTime = Nothing
+    , restorePolicyPropertiesMinRestoreTime = Nothing
     }
 
 -- ** RoutingPreference
@@ -2039,6 +3333,54 @@ mkSmbOAuthSettings
 mkSmbOAuthSettings =
   SmbOAuthSettings
     { smbOAuthSettingsIsSmbOAuthEnabled = Nothing
+    }
+
+-- ** StaticWebsite
+
+-- | StaticWebsite
+-- The static website properties for blob storage.
+data StaticWebsite = StaticWebsite
+  { staticWebsiteEnabled :: !(Bool)
+  -- ^ /Required/ "enabled" - Indicates whether static website support is enabled for the specified account.
+  , staticWebsiteIndexDocument :: !(Maybe Text)
+  -- ^ "indexDocument" - The webpage that Azure Storage serves for requests to the root of a website or any subfolder (for example, index.html). The value is case-sensitive.
+  , staticWebsiteDefaultIndexDocumentPath :: !(Maybe Text)
+  -- ^ "defaultIndexDocumentPath" - The absolute path where the default index file is present. This absolute path is mutually exclusive to \&quot;indexDocument\&quot; and it is case-sensitive.
+  , staticWebsiteErrorDocument404Path :: !(Maybe Text)
+  -- ^ "errorDocument404Path" - The absolute path to a webpage that Azure Storage serves for requests that don&#39;t correspond to an existing file. The contents of the page are returned with HTTP 404 Not Found. Only a single custom 404 page is supported in each static website.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON StaticWebsite
+instance A.FromJSON StaticWebsite where
+  parseJSON = A.withObject "StaticWebsite" $ \o ->
+    StaticWebsite
+      <$> (o .: "enabled")
+      <*> (o .:? "indexDocument")
+      <*> (o .:? "defaultIndexDocumentPath")
+      <*> (o .:? "errorDocument404Path")
+
+-- | ToJSON StaticWebsite
+instance A.ToJSON StaticWebsite where
+  toJSON StaticWebsite{..} =
+    _omitNulls
+      [ "enabled" .= staticWebsiteEnabled
+      , "indexDocument" .= staticWebsiteIndexDocument
+      , "defaultIndexDocumentPath" .= staticWebsiteDefaultIndexDocumentPath
+      , "errorDocument404Path" .= staticWebsiteErrorDocument404Path
+      ]
+
+-- | Construct a value of type 'StaticWebsite' (by applying it's required fields, if any)
+mkStaticWebsite
+  :: Bool
+  -- ^ 'staticWebsiteEnabled': Indicates whether static website support is enabled for the specified account.
+  -> StaticWebsite
+mkStaticWebsite staticWebsiteEnabled =
+  StaticWebsite
+    { staticWebsiteEnabled
+    , staticWebsiteIndexDocument = Nothing
+    , staticWebsiteDefaultIndexDocumentPath = Nothing
+    , staticWebsiteErrorDocument404Path = Nothing
     }
 
 -- ** StorageAccount
@@ -3574,6 +4916,57 @@ mkSystemData =
     , systemDataLastModifiedAt = Nothing
     }
 
+-- ** TagProperty
+
+-- | TagProperty
+-- A tag of the LegalHold of a blob container.
+data TagProperty = TagProperty
+  { tagPropertyTag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "tag" - The tag value.
+  , tagPropertyTimestamp :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "timestamp" - Returns the date and time the tag was added.
+  , tagPropertyObjectIdentifier :: !(Maybe Text)
+  -- ^ /ReadOnly/ "objectIdentifier" - Returns the Object ID of the user who added the tag.
+  , tagPropertyTenantId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "tenantId" - Returns the Tenant ID that issued the token for the user who added the tag.
+  , tagPropertyUpn :: !(Maybe Text)
+  -- ^ /ReadOnly/ "upn" - Returns the User Principal Name of the user who added the tag.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON TagProperty
+instance A.FromJSON TagProperty where
+  parseJSON = A.withObject "TagProperty" $ \o ->
+    TagProperty
+      <$> (o .:? "tag")
+      <*> (o .:? "timestamp")
+      <*> (o .:? "objectIdentifier")
+      <*> (o .:? "tenantId")
+      <*> (o .:? "upn")
+
+-- | ToJSON TagProperty
+instance A.ToJSON TagProperty where
+  toJSON TagProperty{..} =
+    _omitNulls
+      [ "tag" .= tagPropertyTag
+      , "timestamp" .= tagPropertyTimestamp
+      , "objectIdentifier" .= tagPropertyObjectIdentifier
+      , "tenantId" .= tagPropertyTenantId
+      , "upn" .= tagPropertyUpn
+      ]
+
+-- | Construct a value of type 'TagProperty' (by applying it's required fields, if any)
+mkTagProperty
+  :: TagProperty
+mkTagProperty =
+  TagProperty
+    { tagPropertyTag = Nothing
+    , tagPropertyTimestamp = Nothing
+    , tagPropertyObjectIdentifier = Nothing
+    , tagPropertyTenantId = Nothing
+    , tagPropertyUpn = Nothing
+    }
+
 -- ** TrackedResource
 
 -- | TrackedResource
@@ -3665,6 +5058,73 @@ mkTurboTier =
   TurboTier
     { turboTierStatus = Nothing
     , turboTierTargetPercent = Nothing
+    }
+
+-- ** UpdateHistoryProperty
+
+-- | UpdateHistoryProperty
+-- An update history of the ImmutabilityPolicy of a blob container.
+data UpdateHistoryProperty = UpdateHistoryProperty
+  { updateHistoryPropertyUpdate :: !(Maybe ImmutabilityPolicyUpdateType)
+  -- ^ "update"
+  , updateHistoryPropertyImmutabilityPeriodSinceCreationInDays :: !(Maybe Int)
+  -- ^ /ReadOnly/ "immutabilityPeriodSinceCreationInDays" - The immutability period for the blobs in the container since the policy creation, in days.
+  , updateHistoryPropertyTimestamp :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "timestamp" - Returns the date and time the ImmutabilityPolicy was updated.
+  , updateHistoryPropertyObjectIdentifier :: !(Maybe Text)
+  -- ^ /ReadOnly/ "objectIdentifier" - Returns the Object ID of the user who updated the ImmutabilityPolicy.
+  , updateHistoryPropertyTenantId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "tenantId" - Returns the Tenant ID that issued the token for the user who updated the ImmutabilityPolicy.
+  , updateHistoryPropertyUpn :: !(Maybe Text)
+  -- ^ /ReadOnly/ "upn" - Returns the User Principal Name of the user who updated the ImmutabilityPolicy.
+  , updateHistoryPropertyAllowProtectedAppendWrites :: !(Maybe Bool)
+  -- ^ "allowProtectedAppendWrites" - This property can only be changed for unlocked time-based retention policies. When enabled, new blocks can be written to an append blob while maintaining immutability protection and compliance. Only new blocks can be added and any existing blocks cannot be modified or deleted. This property cannot be changed with ExtendImmutabilityPolicy API.
+  , updateHistoryPropertyAllowProtectedAppendWritesAll :: !(Maybe Bool)
+  -- ^ "allowProtectedAppendWritesAll" - This property can only be changed for unlocked time-based retention policies. When enabled, new blocks can be written to both &#39;Append and Bock Blobs&#39; while maintaining immutability protection and compliance. Only new blocks can be added and any existing blocks cannot be modified or deleted. This property cannot be changed with ExtendImmutabilityPolicy API. The &#39;allowProtectedAppendWrites&#39; and &#39;allowProtectedAppendWritesAll&#39; properties are mutually exclusive.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON UpdateHistoryProperty
+instance A.FromJSON UpdateHistoryProperty where
+  parseJSON = A.withObject "UpdateHistoryProperty" $ \o ->
+    UpdateHistoryProperty
+      <$> (o .:? "update")
+      <*> (o .:? "immutabilityPeriodSinceCreationInDays")
+      <*> (o .:? "timestamp")
+      <*> (o .:? "objectIdentifier")
+      <*> (o .:? "tenantId")
+      <*> (o .:? "upn")
+      <*> (o .:? "allowProtectedAppendWrites")
+      <*> (o .:? "allowProtectedAppendWritesAll")
+
+-- | ToJSON UpdateHistoryProperty
+instance A.ToJSON UpdateHistoryProperty where
+  toJSON UpdateHistoryProperty{..} =
+    _omitNulls
+      [ "update" .= updateHistoryPropertyUpdate
+      , "immutabilityPeriodSinceCreationInDays"
+          .= updateHistoryPropertyImmutabilityPeriodSinceCreationInDays
+      , "timestamp" .= updateHistoryPropertyTimestamp
+      , "objectIdentifier" .= updateHistoryPropertyObjectIdentifier
+      , "tenantId" .= updateHistoryPropertyTenantId
+      , "upn" .= updateHistoryPropertyUpn
+      , "allowProtectedAppendWrites" .= updateHistoryPropertyAllowProtectedAppendWrites
+      , "allowProtectedAppendWritesAll" .= updateHistoryPropertyAllowProtectedAppendWritesAll
+      ]
+
+-- | Construct a value of type 'UpdateHistoryProperty' (by applying it's required fields, if any)
+mkUpdateHistoryProperty
+  :: UpdateHistoryProperty
+mkUpdateHistoryProperty =
+  UpdateHistoryProperty
+    { updateHistoryPropertyUpdate = Nothing
+    , updateHistoryPropertyImmutabilityPeriodSinceCreationInDays = Nothing
+    , updateHistoryPropertyTimestamp = Nothing
+    , updateHistoryPropertyObjectIdentifier = Nothing
+    , updateHistoryPropertyTenantId = Nothing
+    , updateHistoryPropertyUpn = Nothing
+    , updateHistoryPropertyAllowProtectedAppendWrites = Nothing
+    , updateHistoryPropertyAllowProtectedAppendWritesAll = Nothing
     }
 
 -- ** UserAssignedIdentity
@@ -3957,6 +5417,75 @@ toAllowedCopyScope = \case
   "AAD" -> P.Right AllowedCopyScope'AAD
   "All" -> P.Right AllowedCopyScope'All
   s -> P.Left $ "toAllowedCopyScope: enum parse failure: " P.++ P.show s
+
+-- ** AllowedMethods
+
+-- | Enum of 'Text'
+data AllowedMethods
+  = -- | @"DELETE"@
+    AllowedMethods'DELETE
+  | -- | @"GET"@
+    AllowedMethods'GET
+  | -- | @"HEAD"@
+    AllowedMethods'HEAD
+  | -- | @"MERGE"@
+    AllowedMethods'MERGE
+  | -- | @"POST"@
+    AllowedMethods'POST
+  | -- | @"OPTIONS"@
+    AllowedMethods'OPTIONS
+  | -- | @"PUT"@
+    AllowedMethods'PUT
+  | -- | @"PATCH"@
+    AllowedMethods'PATCH
+  | -- | @"CONNECT"@
+    AllowedMethods'CONNECT
+  | -- | @"TRACE"@
+    AllowedMethods'TRACE
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON AllowedMethods where toJSON = A.toJSON . fromAllowedMethods
+
+instance A.FromJSON AllowedMethods where
+  parseJSON o = P.either P.fail (pure . P.id) . toAllowedMethods =<< A.parseJSON o
+
+instance WH.ToHttpApiData AllowedMethods where
+  toQueryParam = WH.toQueryParam . fromAllowedMethods
+
+instance WH.FromHttpApiData AllowedMethods where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toAllowedMethods
+
+instance MimeRender MimeMultipartFormData AllowedMethods where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'AllowedMethods' enum
+fromAllowedMethods :: AllowedMethods -> Text
+fromAllowedMethods = \case
+  AllowedMethods'DELETE -> "DELETE"
+  AllowedMethods'GET -> "GET"
+  AllowedMethods'HEAD -> "HEAD"
+  AllowedMethods'MERGE -> "MERGE"
+  AllowedMethods'POST -> "POST"
+  AllowedMethods'OPTIONS -> "OPTIONS"
+  AllowedMethods'PUT -> "PUT"
+  AllowedMethods'PATCH -> "PATCH"
+  AllowedMethods'CONNECT -> "CONNECT"
+  AllowedMethods'TRACE -> "TRACE"
+
+-- | parse 'AllowedMethods' enum
+toAllowedMethods :: Text -> P.Either String AllowedMethods
+toAllowedMethods = \case
+  "DELETE" -> P.Right AllowedMethods'DELETE
+  "GET" -> P.Right AllowedMethods'GET
+  "HEAD" -> P.Right AllowedMethods'HEAD
+  "MERGE" -> P.Right AllowedMethods'MERGE
+  "POST" -> P.Right AllowedMethods'POST
+  "OPTIONS" -> P.Right AllowedMethods'OPTIONS
+  "PUT" -> P.Right AllowedMethods'PUT
+  "PATCH" -> P.Right AllowedMethods'PATCH
+  "CONNECT" -> P.Right AllowedMethods'CONNECT
+  "TRACE" -> P.Right AllowedMethods'TRACE
+  s -> P.Left $ "toAllowedMethods: enum parse failure: " P.++ P.show s
 
 -- ** BlobRestoreProgressStatus
 
@@ -4434,6 +5963,38 @@ toE'FailoverType = \case
   "Planned" -> P.Right E'FailoverType'Planned
   s -> P.Left $ "toE'FailoverType: enum parse failure: " P.++ P.show s
 
+-- ** E'Include
+
+-- | Enum of 'Text'
+data E'Include
+  = -- | @"deleted"@
+    E'Include'Deleted
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON E'Include where toJSON = A.toJSON . fromE'Include
+
+instance A.FromJSON E'Include where
+  parseJSON o = P.either P.fail (pure . P.id) . toE'Include =<< A.parseJSON o
+
+instance WH.ToHttpApiData E'Include where toQueryParam = WH.toQueryParam . fromE'Include
+
+instance WH.FromHttpApiData E'Include where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'Include
+
+instance MimeRender MimeMultipartFormData E'Include where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'Include' enum
+fromE'Include :: E'Include -> Text
+fromE'Include = \case
+  E'Include'Deleted -> "deleted"
+
+-- | parse 'E'Include' enum
+toE'Include :: Text -> P.Either String E'Include
+toE'Include = \case
+  "deleted" -> P.Right E'Include'Deleted
+  s -> P.Left $ "toE'Include: enum parse failure: " P.++ P.show s
+
 -- ** E'KeySource
 
 -- | Enum of 'Text' .
@@ -4699,6 +6260,88 @@ toIdentityType = \case
   "SystemAssigned,UserAssigned" -> P.Right IdentityType'SystemAssignedUserAssigned
   s -> P.Left $ "toIdentityType: enum parse failure: " P.++ P.show s
 
+-- ** ImmutabilityPolicyState
+
+-- | Enum of 'Text' .
+-- The ImmutabilityPolicy state of a blob container, possible values include: Locked and Unlocked.
+data ImmutabilityPolicyState
+  = -- | @"Locked"@
+    ImmutabilityPolicyState'Locked
+  | -- | @"Unlocked"@
+    ImmutabilityPolicyState'Unlocked
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON ImmutabilityPolicyState where
+  toJSON = A.toJSON . fromImmutabilityPolicyState
+
+instance A.FromJSON ImmutabilityPolicyState where
+  parseJSON o = P.either P.fail (pure . P.id) . toImmutabilityPolicyState =<< A.parseJSON o
+
+instance WH.ToHttpApiData ImmutabilityPolicyState where
+  toQueryParam = WH.toQueryParam . fromImmutabilityPolicyState
+
+instance WH.FromHttpApiData ImmutabilityPolicyState where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toImmutabilityPolicyState
+
+instance MimeRender MimeMultipartFormData ImmutabilityPolicyState where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'ImmutabilityPolicyState' enum
+fromImmutabilityPolicyState :: ImmutabilityPolicyState -> Text
+fromImmutabilityPolicyState = \case
+  ImmutabilityPolicyState'Locked -> "Locked"
+  ImmutabilityPolicyState'Unlocked -> "Unlocked"
+
+-- | parse 'ImmutabilityPolicyState' enum
+toImmutabilityPolicyState :: Text -> P.Either String ImmutabilityPolicyState
+toImmutabilityPolicyState = \case
+  "Locked" -> P.Right ImmutabilityPolicyState'Locked
+  "Unlocked" -> P.Right ImmutabilityPolicyState'Unlocked
+  s -> P.Left $ "toImmutabilityPolicyState: enum parse failure: " P.++ P.show s
+
+-- ** ImmutabilityPolicyUpdateType
+
+-- | Enum of 'Text' .
+-- The ImmutabilityPolicy update type of a blob container, possible values include: put, lock and extend.
+data ImmutabilityPolicyUpdateType
+  = -- | @"put"@
+    ImmutabilityPolicyUpdateType'Put
+  | -- | @"lock"@
+    ImmutabilityPolicyUpdateType'Lock
+  | -- | @"extend"@
+    ImmutabilityPolicyUpdateType'Extend
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON ImmutabilityPolicyUpdateType where
+  toJSON = A.toJSON . fromImmutabilityPolicyUpdateType
+
+instance A.FromJSON ImmutabilityPolicyUpdateType where
+  parseJSON o = P.either P.fail (pure . P.id) . toImmutabilityPolicyUpdateType =<< A.parseJSON o
+
+instance WH.ToHttpApiData ImmutabilityPolicyUpdateType where
+  toQueryParam = WH.toQueryParam . fromImmutabilityPolicyUpdateType
+
+instance WH.FromHttpApiData ImmutabilityPolicyUpdateType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toImmutabilityPolicyUpdateType
+
+instance MimeRender MimeMultipartFormData ImmutabilityPolicyUpdateType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'ImmutabilityPolicyUpdateType' enum
+fromImmutabilityPolicyUpdateType :: ImmutabilityPolicyUpdateType -> Text
+fromImmutabilityPolicyUpdateType = \case
+  ImmutabilityPolicyUpdateType'Put -> "put"
+  ImmutabilityPolicyUpdateType'Lock -> "lock"
+  ImmutabilityPolicyUpdateType'Extend -> "extend"
+
+-- | parse 'ImmutabilityPolicyUpdateType' enum
+toImmutabilityPolicyUpdateType :: Text -> P.Either String ImmutabilityPolicyUpdateType
+toImmutabilityPolicyUpdateType = \case
+  "put" -> P.Right ImmutabilityPolicyUpdateType'Put
+  "lock" -> P.Right ImmutabilityPolicyUpdateType'Lock
+  "extend" -> P.Right ImmutabilityPolicyUpdateType'Extend
+  s -> P.Left $ "toImmutabilityPolicyUpdateType: enum parse failure: " P.++ P.show s
+
 -- ** KeyPermission
 
 -- | Enum of 'Text' .
@@ -4861,6 +6504,220 @@ toLargeFileSharesState = \case
   "Enabled" -> P.Right LargeFileSharesState'Enabled
   s -> P.Left $ "toLargeFileSharesState: enum parse failure: " P.++ P.show s
 
+-- ** LeaseContainerRequestAction
+
+-- | Enum of 'Text' .
+-- Specifies the lease action. Can be one of the available actions.
+data LeaseContainerRequestAction
+  = -- | @"Acquire"@
+    LeaseContainerRequestAction'Acquire
+  | -- | @"Renew"@
+    LeaseContainerRequestAction'Renew
+  | -- | @"Change"@
+    LeaseContainerRequestAction'Change
+  | -- | @"Release"@
+    LeaseContainerRequestAction'Release
+  | -- | @"Break"@
+    LeaseContainerRequestAction'Break
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON LeaseContainerRequestAction where
+  toJSON = A.toJSON . fromLeaseContainerRequestAction
+
+instance A.FromJSON LeaseContainerRequestAction where
+  parseJSON o = P.either P.fail (pure . P.id) . toLeaseContainerRequestAction =<< A.parseJSON o
+
+instance WH.ToHttpApiData LeaseContainerRequestAction where
+  toQueryParam = WH.toQueryParam . fromLeaseContainerRequestAction
+
+instance WH.FromHttpApiData LeaseContainerRequestAction where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toLeaseContainerRequestAction
+
+instance MimeRender MimeMultipartFormData LeaseContainerRequestAction where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'LeaseContainerRequestAction' enum
+fromLeaseContainerRequestAction :: LeaseContainerRequestAction -> Text
+fromLeaseContainerRequestAction = \case
+  LeaseContainerRequestAction'Acquire -> "Acquire"
+  LeaseContainerRequestAction'Renew -> "Renew"
+  LeaseContainerRequestAction'Change -> "Change"
+  LeaseContainerRequestAction'Release -> "Release"
+  LeaseContainerRequestAction'Break -> "Break"
+
+-- | parse 'LeaseContainerRequestAction' enum
+toLeaseContainerRequestAction :: Text -> P.Either String LeaseContainerRequestAction
+toLeaseContainerRequestAction = \case
+  "Acquire" -> P.Right LeaseContainerRequestAction'Acquire
+  "Renew" -> P.Right LeaseContainerRequestAction'Renew
+  "Change" -> P.Right LeaseContainerRequestAction'Change
+  "Release" -> P.Right LeaseContainerRequestAction'Release
+  "Break" -> P.Right LeaseContainerRequestAction'Break
+  s -> P.Left $ "toLeaseContainerRequestAction: enum parse failure: " P.++ P.show s
+
+-- ** LeaseDuration
+
+-- | Enum of 'Text' .
+-- Specifies whether the lease on a container is of infinite or fixed duration, only when the container is leased.
+data LeaseDuration
+  = -- | @"Infinite"@
+    LeaseDuration'Infinite
+  | -- | @"Fixed"@
+    LeaseDuration'Fixed
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON LeaseDuration where toJSON = A.toJSON . fromLeaseDuration
+
+instance A.FromJSON LeaseDuration where
+  parseJSON o = P.either P.fail (pure . P.id) . toLeaseDuration =<< A.parseJSON o
+
+instance WH.ToHttpApiData LeaseDuration where
+  toQueryParam = WH.toQueryParam . fromLeaseDuration
+
+instance WH.FromHttpApiData LeaseDuration where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toLeaseDuration
+
+instance MimeRender MimeMultipartFormData LeaseDuration where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'LeaseDuration' enum
+fromLeaseDuration :: LeaseDuration -> Text
+fromLeaseDuration = \case
+  LeaseDuration'Infinite -> "Infinite"
+  LeaseDuration'Fixed -> "Fixed"
+
+-- | parse 'LeaseDuration' enum
+toLeaseDuration :: Text -> P.Either String LeaseDuration
+toLeaseDuration = \case
+  "Infinite" -> P.Right LeaseDuration'Infinite
+  "Fixed" -> P.Right LeaseDuration'Fixed
+  s -> P.Left $ "toLeaseDuration: enum parse failure: " P.++ P.show s
+
+-- ** LeaseState
+
+-- | Enum of 'Text' .
+-- Lease state of the container.
+data LeaseState
+  = -- | @"Available"@
+    LeaseState'Available
+  | -- | @"Leased"@
+    LeaseState'Leased
+  | -- | @"Expired"@
+    LeaseState'Expired
+  | -- | @"Breaking"@
+    LeaseState'Breaking
+  | -- | @"Broken"@
+    LeaseState'Broken
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON LeaseState where toJSON = A.toJSON . fromLeaseState
+
+instance A.FromJSON LeaseState where
+  parseJSON o = P.either P.fail (pure . P.id) . toLeaseState =<< A.parseJSON o
+
+instance WH.ToHttpApiData LeaseState where toQueryParam = WH.toQueryParam . fromLeaseState
+
+instance WH.FromHttpApiData LeaseState where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toLeaseState
+
+instance MimeRender MimeMultipartFormData LeaseState where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'LeaseState' enum
+fromLeaseState :: LeaseState -> Text
+fromLeaseState = \case
+  LeaseState'Available -> "Available"
+  LeaseState'Leased -> "Leased"
+  LeaseState'Expired -> "Expired"
+  LeaseState'Breaking -> "Breaking"
+  LeaseState'Broken -> "Broken"
+
+-- | parse 'LeaseState' enum
+toLeaseState :: Text -> P.Either String LeaseState
+toLeaseState = \case
+  "Available" -> P.Right LeaseState'Available
+  "Leased" -> P.Right LeaseState'Leased
+  "Expired" -> P.Right LeaseState'Expired
+  "Breaking" -> P.Right LeaseState'Breaking
+  "Broken" -> P.Right LeaseState'Broken
+  s -> P.Left $ "toLeaseState: enum parse failure: " P.++ P.show s
+
+-- ** LeaseStatus
+
+-- | Enum of 'Text' .
+-- The lease status of the container.
+data LeaseStatus
+  = -- | @"Locked"@
+    LeaseStatus'Locked
+  | -- | @"Unlocked"@
+    LeaseStatus'Unlocked
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON LeaseStatus where toJSON = A.toJSON . fromLeaseStatus
+
+instance A.FromJSON LeaseStatus where
+  parseJSON o = P.either P.fail (pure . P.id) . toLeaseStatus =<< A.parseJSON o
+
+instance WH.ToHttpApiData LeaseStatus where
+  toQueryParam = WH.toQueryParam . fromLeaseStatus
+
+instance WH.FromHttpApiData LeaseStatus where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toLeaseStatus
+
+instance MimeRender MimeMultipartFormData LeaseStatus where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'LeaseStatus' enum
+fromLeaseStatus :: LeaseStatus -> Text
+fromLeaseStatus = \case
+  LeaseStatus'Locked -> "Locked"
+  LeaseStatus'Unlocked -> "Unlocked"
+
+-- | parse 'LeaseStatus' enum
+toLeaseStatus :: Text -> P.Either String LeaseStatus
+toLeaseStatus = \case
+  "Locked" -> P.Right LeaseStatus'Locked
+  "Unlocked" -> P.Right LeaseStatus'Unlocked
+  s -> P.Left $ "toLeaseStatus: enum parse failure: " P.++ P.show s
+
+-- ** MigrationState
+
+-- | Enum of 'Text' .
+-- This property denotes the container level immutability to object level immutability migration state.
+data MigrationState
+  = -- | @"InProgress"@
+    MigrationState'InProgress
+  | -- | @"Completed"@
+    MigrationState'Completed
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON MigrationState where toJSON = A.toJSON . fromMigrationState
+
+instance A.FromJSON MigrationState where
+  parseJSON o = P.either P.fail (pure . P.id) . toMigrationState =<< A.parseJSON o
+
+instance WH.ToHttpApiData MigrationState where
+  toQueryParam = WH.toQueryParam . fromMigrationState
+
+instance WH.FromHttpApiData MigrationState where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toMigrationState
+
+instance MimeRender MimeMultipartFormData MigrationState where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'MigrationState' enum
+fromMigrationState :: MigrationState -> Text
+fromMigrationState = \case
+  MigrationState'InProgress -> "InProgress"
+  MigrationState'Completed -> "Completed"
+
+-- | parse 'MigrationState' enum
+toMigrationState :: Text -> P.Either String MigrationState
+toMigrationState = \case
+  "InProgress" -> P.Right MigrationState'InProgress
+  "Completed" -> P.Right MigrationState'Completed
+  s -> P.Left $ "toMigrationState: enum parse failure: " P.++ P.show s
+
 -- ** MigrationStatus
 
 -- | Enum of 'Text' .
@@ -4956,6 +6813,39 @@ toMinimumTlsVersion = \case
   "TLS1_2" -> P.Right MinimumTlsVersion'TLS1_2
   "TLS1_3" -> P.Right MinimumTlsVersion'TLS1_3
   s -> P.Left $ "toMinimumTlsVersion: enum parse failure: " P.++ P.show s
+
+-- ** Name
+
+-- | Enum of 'Text' .
+-- Name of the policy. The valid value is AccessTimeTracking. This field is currently read only
+data Name
+  = -- | @"AccessTimeTracking"@
+    Name'AccessTimeTracking
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON Name where toJSON = A.toJSON . fromName
+
+instance A.FromJSON Name where
+  parseJSON o = P.either P.fail (pure . P.id) . toName =<< A.parseJSON o
+
+instance WH.ToHttpApiData Name where toQueryParam = WH.toQueryParam . fromName
+
+instance WH.FromHttpApiData Name where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toName
+
+instance MimeRender MimeMultipartFormData Name where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'Name' enum
+fromName :: Name -> Text
+fromName = \case
+  Name'AccessTimeTracking -> "AccessTimeTracking"
+
+-- | parse 'Name' enum
+toName :: Text -> P.Either String Name
+toName = \case
+  "AccessTimeTracking" -> P.Right Name'AccessTimeTracking
+  s -> P.Left $ "toName: enum parse failure: " P.++ P.show s
 
 -- ** Permissions
 
@@ -5289,6 +7179,48 @@ toProvisioningState = \case
   "ResolvingDNS" -> P.Right ProvisioningState'ResolvingDNS
   "Succeeded" -> P.Right ProvisioningState'Succeeded
   s -> P.Left $ "toProvisioningState: enum parse failure: " P.++ P.show s
+
+-- ** PublicAccess
+
+-- | Enum of 'Text' .
+-- Specifies whether data in the container may be accessed publicly and the level of access.
+data PublicAccess
+  = -- | @"Container"@
+    PublicAccess'Container
+  | -- | @"Blob"@
+    PublicAccess'Blob
+  | -- | @"None"@
+    PublicAccess'None
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON PublicAccess where toJSON = A.toJSON . fromPublicAccess
+
+instance A.FromJSON PublicAccess where
+  parseJSON o = P.either P.fail (pure . P.id) . toPublicAccess =<< A.parseJSON o
+
+instance WH.ToHttpApiData PublicAccess where
+  toQueryParam = WH.toQueryParam . fromPublicAccess
+
+instance WH.FromHttpApiData PublicAccess where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toPublicAccess
+
+instance MimeRender MimeMultipartFormData PublicAccess where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'PublicAccess' enum
+fromPublicAccess :: PublicAccess -> Text
+fromPublicAccess = \case
+  PublicAccess'Container -> "Container"
+  PublicAccess'Blob -> "Blob"
+  PublicAccess'None -> "None"
+
+-- | parse 'PublicAccess' enum
+toPublicAccess :: Text -> P.Either String PublicAccess
+toPublicAccess = \case
+  "Container" -> P.Right PublicAccess'Container
+  "Blob" -> P.Right PublicAccess'Blob
+  "None" -> P.Right PublicAccess'None
+  s -> P.Left $ "toPublicAccess: enum parse failure: " P.++ P.show s
 
 -- ** PublicNetworkAccess
 

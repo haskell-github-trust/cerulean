@@ -8,4 +8,6 @@ packages:
   - cerulean-storage
   - cerulean-containerapps
   - cerulean-servicebus
+  - cerulean-network
+  - cerulean-resources
 ...

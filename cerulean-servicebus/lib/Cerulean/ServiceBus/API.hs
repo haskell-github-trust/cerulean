@@ -14,8 +14,16 @@ module Cerulean.ServiceBus.API (
   module Cerulean.ServiceBus.API.ApiDefault,
   module Cerulean.ServiceBus.API.Namespaces,
   module Cerulean.ServiceBus.API.NamespacesAuthorizationRule,
+  module Cerulean.ServiceBus.API.Queues,
+  module Cerulean.ServiceBus.API.Rules,
+  module Cerulean.ServiceBus.API.Subscriptions,
+  module Cerulean.ServiceBus.API.Topics,
 ) where
 
 import Cerulean.ServiceBus.API.ApiDefault
 import Cerulean.ServiceBus.API.Namespaces
 import Cerulean.ServiceBus.API.NamespacesAuthorizationRule
+import Cerulean.ServiceBus.API.Queues
+import Cerulean.ServiceBus.API.Rules
+import Cerulean.ServiceBus.API.Subscriptions
+import Cerulean.ServiceBus.API.Topics

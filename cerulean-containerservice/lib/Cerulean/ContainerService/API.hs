@@ -11,7 +11,9 @@
 -- |
 -- Module : Cerulean.ContainerService.API
 module Cerulean.ContainerService.API (
+  module Cerulean.ContainerService.API.AgentPools,
   module Cerulean.ContainerService.API.ManagedClusters,
 ) where
 
+import Cerulean.ContainerService.API.AgentPools
 import Cerulean.ContainerService.API.ManagedClusters

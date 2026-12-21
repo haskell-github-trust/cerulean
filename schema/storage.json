@@ -584,6 +584,1057 @@
         }
       }
     },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/blobServices": {
+      "get": {
+        "operationId": "BlobServices_List",
+        "tags": [
+          "BlobServices"
+        ],
+        "description": "List blob services of storage account. It returns a collection of one object named default.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "accountName",
+            "in": "path",
+            "description": "The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9]+$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/BlobServiceItems"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/blobServices/default": {
+      "get": {
+        "operationId": "BlobServices_GetServiceProperties",
+        "tags": [
+          "BlobServices"
+        ],
+        "description": "Gets the properties of a storage account’s Blob service, including properties for Storage Analytics and CORS (Cross-Origin Resource Sharing) rules.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "accountName",
+            "in": "path",
+            "description": "The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9]+$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/BlobServiceProperties"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "BlobServices_SetServiceProperties",
+        "tags": [
+          "BlobServices"
+        ],
+        "description": "Sets the properties of a storage account’s Blob service, including properties for Storage Analytics and CORS (Cross-Origin Resource Sharing) rules.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "accountName",
+            "in": "path",
+            "description": "The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9]+$"
+          },
+          {
+            "name": "parameters",
+            "in": "body",
+            "description": "The properties of a storage account’s Blob service, including properties for Storage Analytics and CORS (Cross-Origin Resource Sharing) rules.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/BlobServiceProperties"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource 'BlobServiceProperties' update operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/BlobServiceProperties"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/blobServices/default/containers": {
+      "get": {
+        "operationId": "BlobContainers_List",
+        "tags": [
+          "BlobServices"
+        ],
+        "description": "Lists all containers and does not support a prefix like data plane. Also SRP today does not return continuation token.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "accountName",
+            "in": "path",
+            "description": "The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9]+$"
+          },
+          {
+            "name": "$maxpagesize",
+            "in": "query",
+            "description": "Optional. Specified maximum number of containers that can be included in the list.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Optional. When specified, only container names starting with the filter will be listed.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "$include",
+            "in": "query",
+            "description": "Optional, used to include the properties for soft deleted blob containers.",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "deleted"
+            ],
+            "x-ms-enum": {
+              "name": "ListContainersInclude",
+              "modelAsString": true,
+              "values": [
+                {
+                  "name": "deleted",
+                  "value": "deleted"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/ListContainerItems"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/blobServices/default/containers/{containerName}": {
+      "get": {
+        "operationId": "BlobContainers_Get",
+        "tags": [
+          "BlobContainers"
+        ],
+        "description": "Gets properties of a specified container.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "accountName",
+            "in": "path",
+            "description": "The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9]+$"
+          },
+          {
+            "name": "containerName",
+            "in": "path",
+            "description": "The name of the blob container within the specified storage account. Blob container names must be between 3 and 63 characters in length and use numbers, lower-case letters and dash (-) only. Every dash (-) character must be immediately preceded and followed by a letter or number.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 63
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/BlobContainer"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "BlobContainers_Create",
+        "tags": [
+          "BlobContainers"
+        ],
+        "description": "Creates a new container under the specified account as described by request body. The container resource includes metadata and properties for that container. It does not include a list of the blobs contained by the container.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "accountName",
+            "in": "path",
+            "description": "The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9]+$"
+          },
+          {
+            "name": "containerName",
+            "in": "path",
+            "description": "The name of the blob container within the specified storage account. Blob container names must be between 3 and 63 characters in length and use numbers, lower-case letters and dash (-) only. Every dash (-) character must be immediately preceded and followed by a letter or number.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 63
+          },
+          {
+            "name": "blobContainer",
+            "in": "body",
+            "description": "Properties of the blob container to create.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/BlobContainer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource 'BlobContainer' update operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/BlobContainer"
+            }
+          },
+          "201": {
+            "description": "Resource 'BlobContainer' create operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/BlobContainer"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "BlobContainers_Update",
+        "tags": [
+          "BlobContainers"
+        ],
+        "description": "Updates container properties as specified in request body. Properties not mentioned in the request will be unchanged. Update fails if the specified container doesn't already exist.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "accountName",
+            "in": "path",
+            "description": "The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9]+$"
+          },
+          {
+            "name": "containerName",
+            "in": "path",
+            "description": "The name of the blob container within the specified storage account. Blob container names must be between 3 and 63 characters in length and use numbers, lower-case letters and dash (-) only. Every dash (-) character must be immediately preceded and followed by a letter or number.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 63
+          },
+          {
+            "name": "blobContainer",
+            "in": "body",
+            "description": "Properties to update for the blob container.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/BlobContainer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/BlobContainer"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "BlobContainers_Delete",
+        "tags": [
+          "BlobContainers"
+        ],
+        "description": "Deletes specified container under its account.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "accountName",
+            "in": "path",
+            "description": "The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9]+$"
+          },
+          {
+            "name": "containerName",
+            "in": "path",
+            "description": "The name of the blob container within the specified storage account. Blob container names must be between 3 and 63 characters in length and use numbers, lower-case letters and dash (-) only. Every dash (-) character must be immediately preceded and followed by a letter or number.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 63
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource deleted successfully."
+          },
+          "204": {
+            "description": "Resource does not exist."
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/blobServices/default/containers/{containerName}/clearLegalHold": {
+      "post": {
+        "operationId": "BlobContainers_ClearLegalHold",
+        "tags": [
+          "BlobContainers"
+        ],
+        "description": "Clears legal hold tags. Clearing the same or non-existent tag results in an idempotent operation. ClearLegalHold clears out only the specified tags in the request.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "accountName",
+            "in": "path",
+            "description": "The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9]+$"
+          },
+          {
+            "name": "containerName",
+            "in": "path",
+            "description": "The name of the blob container within the specified storage account. Blob container names must be between 3 and 63 characters in length and use numbers, lower-case letters and dash (-) only. Every dash (-) character must be immediately preceded and followed by a letter or number.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 63
+          },
+          {
+            "name": "LegalHold",
+            "in": "body",
+            "description": "The LegalHold property that will be clear from a blob container.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/LegalHold"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/LegalHold"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/blobServices/default/containers/{containerName}/immutabilityPolicies/default": {
+      "get": {
+        "operationId": "BlobContainers_GetImmutabilityPolicy",
+        "tags": [
+          "ImmutabilityPolicies"
+        ],
+        "description": "Gets the existing immutability policy along with the corresponding ETag in response headers and body.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "accountName",
+            "in": "path",
+            "description": "The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9]+$"
+          },
+          {
+            "name": "containerName",
+            "in": "path",
+            "description": "The name of the blob container within the specified storage account. Blob container names must be between 3 and 63 characters in length and use numbers, lower-case letters and dash (-) only. Every dash (-) character must be immediately preceded and followed by a letter or number.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 63
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "The entity state (ETag) version of the immutability policy to update must be returned to the server for all update operations. The ETag value must include the leading and trailing double quotes as returned by the service.",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "schema": {
+              "$ref": "#/definitions/ImmutabilityPolicy"
+            },
+            "headers": {
+              "ETag": {
+                "type": "string",
+                "description": "The ETag HTTP response header. This is an opaque string. You can use it to detect whether the resource has changed between requests. In particular, you can pass the ETag to one of the If-Match or If-None-Match headers."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "BlobContainers_CreateOrUpdateImmutabilityPolicy",
+        "tags": [
+          "ImmutabilityPolicies"
+        ],
+        "description": "Creates or updates an unlocked immutability policy. ETag in If-Match is honored if given but not required for this operation.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "accountName",
+            "in": "path",
+            "description": "The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9]+$"
+          },
+          {
+            "name": "containerName",
+            "in": "path",
+            "description": "The name of the blob container within the specified storage account. Blob container names must be between 3 and 63 characters in length and use numbers, lower-case letters and dash (-) only. Every dash (-) character must be immediately preceded and followed by a letter or number.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 63
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "The entity state (ETag) version of the immutability policy to update must be returned to the server for all update operations. The ETag value must include the leading and trailing double quotes as returned by the service.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "parameters",
+            "in": "body",
+            "description": "The ImmutabilityPolicy Properties that will be created or updated to a blob container.",
+            "required": false,
+            "schema": {
+              "$ref": "#/definitions/ImmutabilityPolicy"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "schema": {
+              "$ref": "#/definitions/ImmutabilityPolicy"
+            },
+            "headers": {
+              "ETag": {
+                "type": "string",
+                "description": "The ETag HTTP response header. This is an opaque string. You can use it to detect whether the resource has changed between requests. In particular, you can pass the ETag to one of the If-Match or If-None-Match headers."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "BlobContainers_DeleteImmutabilityPolicy",
+        "tags": [
+          "ImmutabilityPolicies"
+        ],
+        "description": "Aborts an unlocked immutability policy. The response of delete has immutabilityPeriodSinceCreationInDays set to 0. ETag in If-Match is required for this operation. Deleting a locked immutability policy is not allowed, the only way is to delete the container after deleting all expired blobs inside the policy locked container.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "accountName",
+            "in": "path",
+            "description": "The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9]+$"
+          },
+          {
+            "name": "containerName",
+            "in": "path",
+            "description": "The name of the blob container within the specified storage account. Blob container names must be between 3 and 63 characters in length and use numbers, lower-case letters and dash (-) only. Every dash (-) character must be immediately preceded and followed by a letter or number.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 63
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "The entity state (ETag) version of the immutability policy to update must be returned to the server for all update operations. The ETag value must include the leading and trailing double quotes as returned by the service.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "schema": {
+              "$ref": "#/definitions/ImmutabilityPolicy"
+            },
+            "headers": {
+              "ETag": {
+                "type": "string",
+                "description": "The ETag HTTP response header. This is an opaque string. You can use it to detect whether the resource has changed between requests. In particular, you can pass the ETag to one of the If-Match or If-None-Match headers."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/blobServices/default/containers/{containerName}/immutabilityPolicies/default/extend": {
+      "post": {
+        "operationId": "BlobContainers_ExtendImmutabilityPolicy",
+        "tags": [
+          "ImmutabilityPolicies"
+        ],
+        "description": "Extends the immutabilityPeriodSinceCreationInDays of a locked immutabilityPolicy. The only action allowed on a Locked policy will be this action. ETag in If-Match is required for this operation.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "accountName",
+            "in": "path",
+            "description": "The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9]+$"
+          },
+          {
+            "name": "containerName",
+            "in": "path",
+            "description": "The name of the blob container within the specified storage account. Blob container names must be between 3 and 63 characters in length and use numbers, lower-case letters and dash (-) only. Every dash (-) character must be immediately preceded and followed by a letter or number.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 63
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "The entity state (ETag) version of the immutability policy to update must be returned to the server for all update operations. The ETag value must include the leading and trailing double quotes as returned by the service.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "parameters",
+            "in": "body",
+            "description": "The content of the action request",
+            "required": false,
+            "schema": {
+              "$ref": "#/definitions/ImmutabilityPolicy"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/ImmutabilityPolicy"
+            },
+            "headers": {
+              "ETag": {
+                "type": "string",
+                "description": "The ETag HTTP response header. This is an opaque string. You can use it to detect whether the resource has changed between requests. In particular, you can pass the ETag to one of the If-Match or If-None-Match headers."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/blobServices/default/containers/{containerName}/immutabilityPolicies/default/lock": {
+      "post": {
+        "operationId": "BlobContainers_LockImmutabilityPolicy",
+        "tags": [
+          "ImmutabilityPolicies"
+        ],
+        "description": "Sets the ImmutabilityPolicy to Locked state. The only action allowed on a Locked policy is ExtendImmutabilityPolicy action. ETag in If-Match is required for this operation.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "accountName",
+            "in": "path",
+            "description": "The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9]+$"
+          },
+          {
+            "name": "containerName",
+            "in": "path",
+            "description": "The name of the blob container within the specified storage account. Blob container names must be between 3 and 63 characters in length and use numbers, lower-case letters and dash (-) only. Every dash (-) character must be immediately preceded and followed by a letter or number.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 63
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "The entity state (ETag) version of the immutability policy to update must be returned to the server for all update operations. The ETag value must include the leading and trailing double quotes as returned by the service.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/ImmutabilityPolicy"
+            },
+            "headers": {
+              "ETag": {
+                "type": "string",
+                "description": "The ETag HTTP response header. This is an opaque string. You can use it to detect whether the resource has changed between requests. In particular, you can pass the ETag to one of the If-Match or If-None-Match headers."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/blobServices/default/containers/{containerName}/lease": {
+      "post": {
+        "operationId": "BlobContainers_Lease",
+        "tags": [
+          "BlobContainers"
+        ],
+        "description": "The Lease Container operation establishes and manages a lock on a container for delete operations. The lock duration can be 15 to 60 seconds, or can be infinite.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "accountName",
+            "in": "path",
+            "description": "The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9]+$"
+          },
+          {
+            "name": "containerName",
+            "in": "path",
+            "description": "The name of the blob container within the specified storage account. Blob container names must be between 3 and 63 characters in length and use numbers, lower-case letters and dash (-) only. Every dash (-) character must be immediately preceded and followed by a letter or number.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 63
+          },
+          {
+            "name": "parameters",
+            "in": "body",
+            "description": "The content of the action request",
+            "required": false,
+            "schema": {
+              "$ref": "#/definitions/LeaseContainerRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/LeaseContainerResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/blobServices/default/containers/{containerName}/migrate": {
+      "post": {
+        "operationId": "BlobContainers_ObjectLevelWorm",
+        "tags": [
+          "BlobContainers"
+        ],
+        "description": "This operation migrates a blob container from container level WORM to object level immutability enabled container. Prerequisites require a container level immutability policy either in locked or unlocked state, Account level versioning must be enabled and there should be no Legal hold on the container.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "accountName",
+            "in": "path",
+            "description": "The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9]+$"
+          },
+          {
+            "name": "containerName",
+            "in": "path",
+            "description": "The name of the blob container within the specified storage account. Blob container names must be between 3 and 63 characters in length and use numbers, lower-case letters and dash (-) only. Every dash (-) character must be immediately preceded and followed by a letter or number.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 63
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully."
+          },
+          "202": {
+            "description": "Resource operation accepted.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The Location header contains the URL where the status of the long running operation can be checked."
+              },
+              "Retry-After": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/CloudError"
+            }
+          }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "location"
+        },
+        "x-ms-long-running-operation": true
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/blobServices/default/containers/{containerName}/setLegalHold": {
+      "post": {
+        "operationId": "BlobContainers_SetLegalHold",
+        "tags": [
+          "BlobContainers"
+        ],
+        "description": "Sets legal hold tags. Setting the same tag results in an idempotent operation. SetLegalHold follows an append pattern and does not clear out the existing tags that are not specified in the request.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "accountName",
+            "in": "path",
+            "description": "The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9]+$"
+          },
+          {
+            "name": "containerName",
+            "in": "path",
+            "description": "The name of the blob container within the specified storage account. Blob container names must be between 3 and 63 characters in length and use numbers, lower-case letters and dash (-) only. Every dash (-) character must be immediately preceded and followed by a letter or number.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 63
+          },
+          {
+            "name": "LegalHold",
+            "in": "body",
+            "description": "The LegalHold property that will be set to a blob container.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/LegalHold"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/LegalHold"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/failover": {
       "post": {
         "operationId": "StorageAccounts_Failover",
@@ -1339,6 +2390,84 @@
         ]
       }
     },
+    "AllowedMethods": {
+      "type": "string",
+      "enum": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "MERGE",
+        "POST",
+        "OPTIONS",
+        "PUT",
+        "PATCH",
+        "CONNECT",
+        "TRACE"
+      ],
+      "x-ms-enum": {
+        "name": "AllowedMethods",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "DELETE",
+            "value": "DELETE"
+          },
+          {
+            "name": "GET",
+            "value": "GET"
+          },
+          {
+            "name": "HEAD",
+            "value": "HEAD"
+          },
+          {
+            "name": "MERGE",
+            "value": "MERGE"
+          },
+          {
+            "name": "POST",
+            "value": "POST"
+          },
+          {
+            "name": "OPTIONS",
+            "value": "OPTIONS"
+          },
+          {
+            "name": "PUT",
+            "value": "PUT"
+          },
+          {
+            "name": "PATCH",
+            "value": "PATCH"
+          },
+          {
+            "name": "CONNECT",
+            "value": "CONNECT"
+          },
+          {
+            "name": "TRACE",
+            "value": "TRACE"
+          }
+        ]
+      }
+    },
+    "AzureEntityResource": {
+      "type": "object",
+      "title": "Entity Resource",
+      "description": "The resource model definition for an Azure Resource Manager resource with an etag.",
+      "properties": {
+        "etag": {
+          "type": "string",
+          "description": "Resource Etag.",
+          "readOnly": true
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/Resource"
+        }
+      ]
+    },
     "AzureFilesIdentityBasedAuthentication": {
       "type": "object",
       "description": "Settings for Azure Files identity based authentication.",
@@ -1362,6 +2491,42 @@
       },
       "required": [
         "directoryServiceOptions"
+      ]
+    },
+    "BlobAccessPointConfigurationConnection": {
+      "type": "object",
+      "description": "Blob Access Point configuration associated with a blob container.",
+      "properties": {
+        "blobAccessPointConfigurationName": {
+          "type": "string",
+          "description": "Name of the Blob Access Point Configuration to connect to."
+        },
+        "blobAccessPointConfigurationUniqueId": {
+          "type": "string",
+          "description": "System-generated unique identifier of the Blob Access Point Configuration to connect to. If not provided on create, the service looks up and persists the current unique id."
+        }
+      }
+    },
+    "BlobContainer": {
+      "type": "object",
+      "description": "Properties of the blob container, including Id, resource name, resource type, Etag.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/ContainerProperties",
+          "description": "Properties of the blob container.",
+          "x-ms-client-flatten": true,
+          "x-ms-client-name": "ContainerProperties"
+        },
+        "etag": {
+          "type": "string",
+          "description": "Resource Etag.",
+          "readOnly": true
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/ProxyResource"
+        }
       ]
     },
     "BlobRestoreParameters": {
@@ -1458,6 +2623,107 @@
         }
       }
     },
+    "BlobServiceItems": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "List of blob services returned.",
+          "items": {
+            "$ref": "#/definitions/BlobServiceProperties"
+          },
+          "readOnly": true
+        },
+        "nextLink": {
+          "type": "string"
+        }
+      }
+    },
+    "BlobServiceProperties": {
+      "type": "object",
+      "description": "The properties of a storage account’s Blob service.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/BlobServicePropertiesProperties",
+          "description": "The properties of a storage account’s Blob service.",
+          "x-ms-client-flatten": true,
+          "x-ms-client-name": "BlobServiceProperties"
+        },
+        "sku": {
+          "$ref": "#/definitions/Sku",
+          "description": "Sku name and tier.",
+          "readOnly": true
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/ProxyResource"
+        }
+      ]
+    },
+    "BlobServicePropertiesProperties": {
+      "type": "object",
+      "description": "The properties of a storage account’s Blob service.",
+      "properties": {
+        "cors": {
+          "$ref": "#/definitions/CorsRules",
+          "description": "Specifies CORS rules for the Blob service. You can include up to five CorsRule elements in the request. If no CorsRule elements are included in the request body, all CORS rules will be deleted, and CORS will be disabled for the Blob service."
+        },
+        "defaultServiceVersion": {
+          "type": "string",
+          "description": "DefaultServiceVersion indicates the default version to use for requests to the Blob service if an incoming request’s version is not specified. Possible values include version 2008-10-27 and all more recent versions."
+        },
+        "deleteRetentionPolicy": {
+          "$ref": "#/definitions/DeleteRetentionPolicy",
+          "description": "The blob service properties for blob soft delete."
+        },
+        "staticWebsite": {
+          "$ref": "#/definitions/StaticWebsite",
+          "description": "The static website properties for blob storage."
+        },
+        "isVersioningEnabled": {
+          "type": "boolean",
+          "description": "Versioning is enabled if set to true."
+        },
+        "automaticSnapshotPolicyEnabled": {
+          "type": "boolean",
+          "description": "Deprecated in favor of isVersioningEnabled property."
+        },
+        "changeFeed": {
+          "$ref": "#/definitions/ChangeFeed",
+          "description": "The blob service properties for change feed events."
+        },
+        "restorePolicy": {
+          "$ref": "#/definitions/RestorePolicyProperties",
+          "description": "The blob service properties for blob restore policy."
+        },
+        "containerDeleteRetentionPolicy": {
+          "$ref": "#/definitions/DeleteRetentionPolicy",
+          "description": "The blob service properties for container soft delete."
+        },
+        "lastAccessTimeTrackingPolicy": {
+          "$ref": "#/definitions/LastAccessTimeTrackingPolicy",
+          "description": "The blob service property to configure last access time based tracking policy."
+        }
+      }
+    },
+    "ChangeFeed": {
+      "type": "object",
+      "description": "The blob service properties for change feed events.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Indicates whether change feed event logging is enabled for the Blob service."
+        },
+        "retentionInDays": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Indicates the duration of changeFeed retention in days. Minimum value is 1 day and maximum value is 146000 days (400 years). A null value indicates an infinite retention of the change feed.",
+          "minimum": 1,
+          "maximum": 146000
+        }
+      }
+    },
     "CheckNameAvailabilityResult": {
       "type": "object",
       "description": "The CheckNameAvailability operation response.",
@@ -1476,6 +2742,213 @@
           "type": "string",
           "description": "Gets an error message explaining the Reason value in more detail.",
           "readOnly": true
+        }
+      }
+    },
+    "CloudError": {
+      "type": "object",
+      "description": "An error response from the Storage service.",
+      "properties": {
+        "error": {
+          "$ref": "#/definitions/CloudErrorBody",
+          "description": "An error response from the Storage service."
+        }
+      },
+      "x-ms-external": true
+    },
+    "CloudErrorBody": {
+      "type": "object",
+      "description": "An error response from the Storage service.",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "An identifier for the error. Codes are invariant and are intended to be consumed programmatically."
+        },
+        "message": {
+          "type": "string",
+          "description": "A message describing the error, intended to be suitable for display in a user interface."
+        },
+        "target": {
+          "type": "string",
+          "description": "The target of the particular error. For example, the name of the property in error."
+        },
+        "details": {
+          "type": "array",
+          "description": "A list of additional details about the error.",
+          "items": {
+            "$ref": "#/definitions/CloudErrorBody"
+          },
+          "x-ms-identifiers": []
+        }
+      },
+      "x-ms-external": true
+    },
+    "ContainerProperties": {
+      "type": "object",
+      "description": "The properties of a container.",
+      "properties": {
+        "version": {
+          "type": "string",
+          "description": "The version of the deleted blob container.",
+          "readOnly": true
+        },
+        "deleted": {
+          "type": "boolean",
+          "description": "Indicates whether the blob container was deleted.",
+          "readOnly": true
+        },
+        "deletedTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Blob container deletion time.",
+          "readOnly": true
+        },
+        "remainingRetentionDays": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Remaining retention days for soft deleted blob container.",
+          "readOnly": true
+        },
+        "defaultEncryptionScope": {
+          "type": "string",
+          "description": "Default the container to use specified encryption scope for all writes."
+        },
+        "denyEncryptionScopeOverride": {
+          "type": "boolean",
+          "description": "Block override of encryption scope from the container default."
+        },
+        "publicAccess": {
+          "$ref": "#/definitions/PublicAccess",
+          "description": "Specifies whether data in the container may be accessed publicly and the level of access."
+        },
+        "lastModifiedTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Returns the date and time the container was last modified.",
+          "readOnly": true
+        },
+        "leaseStatus": {
+          "$ref": "#/definitions/LeaseStatus",
+          "description": "The lease status of the container.",
+          "readOnly": true
+        },
+        "leaseState": {
+          "$ref": "#/definitions/LeaseState",
+          "description": "Lease state of the container.",
+          "readOnly": true
+        },
+        "leaseDuration": {
+          "$ref": "#/definitions/LeaseDuration",
+          "description": "Specifies whether the lease on a container is of infinite or fixed duration, only when the container is leased.",
+          "readOnly": true
+        },
+        "metadata": {
+          "type": "object",
+          "description": "A name-value pair to associate with the container as metadata.",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "immutabilityPolicy": {
+          "$ref": "#/definitions/ImmutabilityPolicyProperties",
+          "description": "The ImmutabilityPolicy property of the container.",
+          "readOnly": true,
+          "x-ms-client-name": "ImmutabilityPolicy"
+        },
+        "legalHold": {
+          "$ref": "#/definitions/LegalHoldProperties",
+          "description": "The LegalHold property of the container.",
+          "readOnly": true
+        },
+        "hasLegalHold": {
+          "type": "boolean",
+          "description": "The hasLegalHold public property is set to true by SRP if there are at least one existing tag. The hasLegalHold public property is set to false by SRP if all existing legal hold tags are cleared out. There can be a maximum of 1000 blob containers with hasLegalHold=true for a given account.",
+          "readOnly": true
+        },
+        "hasImmutabilityPolicy": {
+          "type": "boolean",
+          "description": "The hasImmutabilityPolicy public property is set to true by SRP if ImmutabilityPolicy has been created for this container. The hasImmutabilityPolicy public property is set to false by SRP if ImmutabilityPolicy has not been created for this container.",
+          "readOnly": true
+        },
+        "immutableStorageWithVersioning": {
+          "$ref": "#/definitions/ImmutableStorageWithVersioning",
+          "description": "The object level immutability property of the container. The property is immutable and can only be set to true at the container creation time. Existing containers must undergo a migration process."
+        },
+        "enableNfsV3RootSquash": {
+          "type": "boolean",
+          "description": "Enable NFSv3 root squash on blob container."
+        },
+        "enableNfsV3AllSquash": {
+          "type": "boolean",
+          "description": "Enable NFSv3 all squash on blob container."
+        },
+        "blobAccessPointConfiguration": {
+          "$ref": "#/definitions/BlobAccessPointConfigurationConnection",
+          "description": "Configuration that attaches this container to a Blob Access Point. If set, the container is a read-only virtual container whose read/list requests are forwarded to the connected backing data store. Cannot be changed, removed, or added after container creation.",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
+        }
+      }
+    },
+    "CorsRule": {
+      "type": "object",
+      "description": "Specifies a CORS rule for the Blob service.",
+      "properties": {
+        "allowedOrigins": {
+          "type": "array",
+          "description": "Required if CorsRule element is present. A list of origin domains that will be allowed via CORS, or \"*\" to allow all domains",
+          "items": {
+            "type": "string"
+          }
+        },
+        "allowedMethods": {
+          "type": "array",
+          "description": "Required if CorsRule element is present. A list of HTTP methods that are allowed to be executed by the origin.",
+          "items": {
+            "$ref": "#/definitions/AllowedMethods"
+          }
+        },
+        "maxAgeInSeconds": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required if CorsRule element is present. The number of seconds that the client/browser should cache a preflight response."
+        },
+        "exposedHeaders": {
+          "type": "array",
+          "description": "Required if CorsRule element is present. A list of response headers to expose to CORS clients.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "allowedHeaders": {
+          "type": "array",
+          "description": "Required if CorsRule element is present. A list of headers allowed to be part of the cross-origin request.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "allowedOrigins",
+        "allowedMethods",
+        "maxAgeInSeconds",
+        "exposedHeaders",
+        "allowedHeaders"
+      ]
+    },
+    "CorsRules": {
+      "type": "object",
+      "description": "Sets the CORS rules. You can include up to five CorsRule elements in the request.",
+      "properties": {
+        "corsRules": {
+          "type": "array",
+          "description": "The List of CORS rules. You can include up to five CorsRule elements in the request.",
+          "items": {
+            "$ref": "#/definitions/CorsRule"
+          },
+          "x-ms-identifiers": []
         }
       }
     },
@@ -1526,6 +2999,27 @@
             "value": "StorageFileDataSmbShareElevatedContributor"
           }
         ]
+      }
+    },
+    "DeleteRetentionPolicy": {
+      "type": "object",
+      "description": "The service properties for soft delete.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Indicates whether DeleteRetentionPolicy is enabled."
+        },
+        "days": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Indicates the number of days that the deleted item should be retained. The minimum specified value can be 1 and the maximum value can be 365.",
+          "minimum": 1,
+          "maximum": 365
+        },
+        "allowPermanentDelete": {
+          "type": "boolean",
+          "description": "This property when set to true allows deletion of the soft deleted blob versions and snapshots. This property cannot be used blob restore policy. This property only applies to blob service and does not apply to containers or file share."
+        }
       }
     },
     "DirectoryServiceOptions": {
@@ -1977,6 +3471,128 @@
         ]
       }
     },
+    "ImmutabilityPolicy": {
+      "type": "object",
+      "description": "The ImmutabilityPolicy property of a blob container, including Id, resource name, resource type, Etag.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/ImmutabilityPolicyProperty",
+          "description": "The properties of an ImmutabilityPolicy of a blob container.",
+          "x-ms-client-flatten": true
+        },
+        "etag": {
+          "type": "string",
+          "description": "Resource Etag.",
+          "readOnly": true
+        }
+      },
+      "required": [
+        "properties"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/definitions/ProxyResource"
+        }
+      ]
+    },
+    "ImmutabilityPolicyProperties": {
+      "type": "object",
+      "description": "The properties of an ImmutabilityPolicy of a blob container.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/ImmutabilityPolicyProperty",
+          "description": "The properties of an ImmutabilityPolicy of a blob container.",
+          "x-ms-client-flatten": true
+        },
+        "etag": {
+          "type": "string",
+          "description": "ImmutabilityPolicy Etag.",
+          "readOnly": true
+        },
+        "updateHistory": {
+          "type": "array",
+          "description": "The ImmutabilityPolicy update history of the blob container.",
+          "items": {
+            "$ref": "#/definitions/UpdateHistoryProperty"
+          },
+          "readOnly": true,
+          "x-ms-identifiers": []
+        }
+      }
+    },
+    "ImmutabilityPolicyProperty": {
+      "type": "object",
+      "description": "The properties of an ImmutabilityPolicy of a blob container.",
+      "properties": {
+        "immutabilityPeriodSinceCreationInDays": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The immutability period for the blobs in the container since the policy creation, in days."
+        },
+        "state": {
+          "$ref": "#/definitions/ImmutabilityPolicyState",
+          "description": "The ImmutabilityPolicy state of a blob container, possible values include: Locked and Unlocked.",
+          "readOnly": true
+        },
+        "allowProtectedAppendWrites": {
+          "type": "boolean",
+          "description": "This property can only be changed for unlocked time-based retention policies. When enabled, new blocks can be written to an append blob while maintaining immutability protection and compliance. Only new blocks can be added and any existing blocks cannot be modified or deleted. This property cannot be changed with ExtendImmutabilityPolicy API."
+        },
+        "allowProtectedAppendWritesAll": {
+          "type": "boolean",
+          "description": "This property can only be changed for unlocked time-based retention policies. When enabled, new blocks can be written to both 'Append and Bock Blobs' while maintaining immutability protection and compliance. Only new blocks can be added and any existing blocks cannot be modified or deleted. This property cannot be changed with ExtendImmutabilityPolicy API. The 'allowProtectedAppendWrites' and 'allowProtectedAppendWritesAll' properties are mutually exclusive."
+        }
+      }
+    },
+    "ImmutabilityPolicyState": {
+      "type": "string",
+      "description": "The ImmutabilityPolicy state of a blob container, possible values include: Locked and Unlocked.",
+      "enum": [
+        "Locked",
+        "Unlocked"
+      ],
+      "x-ms-enum": {
+        "name": "ImmutabilityPolicyState",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Locked",
+            "value": "Locked"
+          },
+          {
+            "name": "Unlocked",
+            "value": "Unlocked"
+          }
+        ]
+      }
+    },
+    "ImmutabilityPolicyUpdateType": {
+      "type": "string",
+      "description": "The ImmutabilityPolicy update type of a blob container, possible values include: put, lock and extend.",
+      "enum": [
+        "put",
+        "lock",
+        "extend"
+      ],
+      "x-ms-enum": {
+        "name": "ImmutabilityPolicyUpdateType",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "put",
+            "value": "put"
+          },
+          {
+            "name": "lock",
+            "value": "lock"
+          },
+          {
+            "name": "extend",
+            "value": "extend"
+          }
+        ]
+      }
+    },
     "ImmutableStorageAccount": {
       "type": "object",
       "description": "This property enables and defines account-level immutability. Enabling the feature auto-enables Blob Versioning.",
@@ -1988,6 +3604,27 @@
         "immutabilityPolicy": {
           "$ref": "#/definitions/AccountImmutabilityPolicyProperties",
           "description": "Specifies the default account-level immutability policy which is inherited and applied to objects that do not possess an explicit immutability policy at the object level. The object-level immutability policy has higher precedence than the container-level immutability policy, which has a higher precedence than the account-level immutability policy."
+        }
+      }
+    },
+    "ImmutableStorageWithVersioning": {
+      "type": "object",
+      "description": "Object level immutability properties of the container.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "This is an immutable property, when set to true it enables object level immutability at the container level."
+        },
+        "timeStamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Returns the date and time the object level immutability was enabled.",
+          "readOnly": true
+        },
+        "migrationState": {
+          "$ref": "#/definitions/MigrationState",
+          "description": "This property denotes the container level immutability to object level immutability migration state.",
+          "readOnly": true
         }
       }
     },
@@ -2153,6 +3790,251 @@
         ]
       }
     },
+    "LastAccessTimeTrackingPolicy": {
+      "type": "object",
+      "description": "The blob service properties for Last access time based tracking policy.",
+      "properties": {
+        "enable": {
+          "type": "boolean",
+          "description": "When set to true last access time based tracking is enabled."
+        },
+        "name": {
+          "$ref": "#/definitions/Name",
+          "description": "Name of the policy. The valid value is AccessTimeTracking. This field is currently read only"
+        },
+        "trackingGranularityInDays": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The field specifies blob object tracking granularity in days, typically how often the blob object should be tracked.This field is currently read only with value as 1"
+        },
+        "blobType": {
+          "type": "array",
+          "description": "An array of predefined supported blob types. Only blockBlob is the supported value. This field is currently read only",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "enable"
+      ]
+    },
+    "LeaseContainerRequest": {
+      "type": "object",
+      "description": "Lease Container request schema.",
+      "properties": {
+        "action": {
+          "$ref": "#/definitions/LeaseContainerRequestAction",
+          "description": "Specifies the lease action. Can be one of the available actions."
+        },
+        "leaseId": {
+          "type": "string",
+          "description": "Identifies the lease. Can be specified in any valid GUID string format."
+        },
+        "breakPeriod": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. For a break action, proposed duration the lease should continue before it is broken, in seconds, between 0 and 60."
+        },
+        "leaseDuration": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required for acquire. Specifies the duration of the lease, in seconds, or negative one (-1) for a lease that never expires."
+        },
+        "proposedLeaseId": {
+          "type": "string",
+          "description": "Optional for acquire, required for change. Proposed lease ID, in a GUID string format."
+        }
+      },
+      "required": [
+        "action"
+      ]
+    },
+    "LeaseContainerRequestAction": {
+      "type": "string",
+      "description": "Specifies the lease action. Can be one of the available actions.",
+      "enum": [
+        "Acquire",
+        "Renew",
+        "Change",
+        "Release",
+        "Break"
+      ],
+      "x-ms-enum": {
+        "name": "LeaseContainerRequestAction",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Acquire",
+            "value": "Acquire"
+          },
+          {
+            "name": "Renew",
+            "value": "Renew"
+          },
+          {
+            "name": "Change",
+            "value": "Change"
+          },
+          {
+            "name": "Release",
+            "value": "Release"
+          },
+          {
+            "name": "Break",
+            "value": "Break"
+          }
+        ]
+      }
+    },
+    "LeaseContainerResponse": {
+      "type": "object",
+      "description": "Lease Container response schema.",
+      "properties": {
+        "leaseId": {
+          "type": "string",
+          "description": "Returned unique lease ID that must be included with any request to delete the container, or to renew, change, or release the lease."
+        },
+        "leaseTimeSeconds": {
+          "type": "string",
+          "description": "Approximate time remaining in the lease period, in seconds."
+        }
+      }
+    },
+    "LeaseDuration": {
+      "type": "string",
+      "description": "Specifies whether the lease on a container is of infinite or fixed duration, only when the container is leased.",
+      "enum": [
+        "Infinite",
+        "Fixed"
+      ],
+      "x-ms-enum": {
+        "name": "LeaseDuration",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Infinite",
+            "value": "Infinite"
+          },
+          {
+            "name": "Fixed",
+            "value": "Fixed"
+          }
+        ]
+      }
+    },
+    "LeaseState": {
+      "type": "string",
+      "description": "Lease state of the container.",
+      "enum": [
+        "Available",
+        "Leased",
+        "Expired",
+        "Breaking",
+        "Broken"
+      ],
+      "x-ms-enum": {
+        "name": "LeaseState",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Available",
+            "value": "Available"
+          },
+          {
+            "name": "Leased",
+            "value": "Leased"
+          },
+          {
+            "name": "Expired",
+            "value": "Expired"
+          },
+          {
+            "name": "Breaking",
+            "value": "Breaking"
+          },
+          {
+            "name": "Broken",
+            "value": "Broken"
+          }
+        ]
+      }
+    },
+    "LeaseStatus": {
+      "type": "string",
+      "description": "The lease status of the container.",
+      "enum": [
+        "Locked",
+        "Unlocked"
+      ],
+      "x-ms-enum": {
+        "name": "LeaseStatus",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Locked",
+            "value": "Locked"
+          },
+          {
+            "name": "Unlocked",
+            "value": "Unlocked"
+          }
+        ]
+      }
+    },
+    "LegalHold": {
+      "type": "object",
+      "description": "The LegalHold property of a blob container.",
+      "properties": {
+        "hasLegalHold": {
+          "type": "boolean",
+          "description": "The hasLegalHold public property is set to true by SRP if there are at least one existing tag. The hasLegalHold public property is set to false by SRP if all existing legal hold tags are cleared out. There can be a maximum of 1000 blob containers with hasLegalHold=true for a given account.",
+          "readOnly": true
+        },
+        "tags": {
+          "type": "array",
+          "description": "Each tag should be 3 to 23 alphanumeric characters and is normalized to lower case at SRP.",
+          "items": {
+            "$ref": "#/definitions/LimitedString"
+          }
+        },
+        "allowProtectedAppendWritesAll": {
+          "type": "boolean",
+          "description": "When enabled, new blocks can be written to both 'Append and Bock Blobs' while maintaining legal hold protection and compliance. Only new blocks can be added and any existing blocks cannot be modified or deleted."
+        }
+      },
+      "required": [
+        "tags"
+      ]
+    },
+    "LegalHoldProperties": {
+      "type": "object",
+      "description": "The LegalHold property of a blob container.",
+      "properties": {
+        "hasLegalHold": {
+          "type": "boolean",
+          "description": "The hasLegalHold public property is set to true by SRP if there are at least one existing tag. The hasLegalHold public property is set to false by SRP if all existing legal hold tags are cleared out. There can be a maximum of 1000 blob containers with hasLegalHold=true for a given account.",
+          "readOnly": true
+        },
+        "tags": {
+          "type": "array",
+          "description": "The list of LegalHold tags of a blob container.",
+          "items": {
+            "$ref": "#/definitions/TagProperty"
+          },
+          "x-ms-identifiers": []
+        },
+        "protectedAppendWritesHistory": {
+          "$ref": "#/definitions/ProtectedAppendWritesHistory",
+          "description": "Protected append blob writes history."
+        }
+      }
+    },
+    "LimitedString": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 23
+    },
     "ListAccountSasResponse": {
       "type": "object",
       "description": "The List SAS credentials operation response.",
@@ -2164,6 +4046,44 @@
         }
       }
     },
+    "ListContainerItem": {
+      "type": "object",
+      "description": "The blob container properties be listed out.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/ContainerProperties",
+          "description": "The blob container properties be listed out.",
+          "x-ms-client-flatten": true
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/AzureEntityResource"
+        }
+      ]
+    },
+    "ListContainerItems": {
+      "type": "object",
+      "description": "Response schema. Contains list of blobs returned, and if paging is requested or required, a URL to next page of containers.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The ListContainerItem items on this page",
+          "items": {
+            "$ref": "#/definitions/ListContainerItem"
+          },
+          "readOnly": true
+        },
+        "nextLink": {
+          "type": "string",
+          "format": "uri",
+          "description": "The link to the next page of items"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
     "ListServiceSasResponse": {
       "type": "object",
       "description": "The List service SAS credentials operation response.",
@@ -2173,6 +4093,28 @@
           "description": "List service SAS credentials of specific resource.",
           "readOnly": true
         }
+      }
+    },
+    "MigrationState": {
+      "type": "string",
+      "description": "This property denotes the container level immutability to object level immutability migration state.",
+      "enum": [
+        "InProgress",
+        "Completed"
+      ],
+      "x-ms-enum": {
+        "name": "MigrationState",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "InProgress",
+            "value": "InProgress"
+          },
+          {
+            "name": "Completed",
+            "value": "Completed"
+          }
+        ]
       }
     },
     "MinimumTlsVersion": {
@@ -2203,6 +4145,23 @@
           {
             "name": "TLS1_3",
             "value": "TLS1_3"
+          }
+        ]
+      }
+    },
+    "Name": {
+      "type": "string",
+      "description": "Name of the policy. The valid value is AccessTimeTracking. This field is currently read only",
+      "enum": [
+        "AccessTimeTracking"
+      ],
+      "x-ms-enum": {
+        "name": "Name",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "AccessTimeTracking",
+            "value": "AccessTimeTracking"
           }
         ]
       }
@@ -2567,6 +4526,22 @@
         }
       }
     },
+    "ProtectedAppendWritesHistory": {
+      "type": "object",
+      "description": "Protected append writes history setting for the blob container with Legal holds.",
+      "properties": {
+        "allowProtectedAppendWritesAll": {
+          "type": "boolean",
+          "description": "When enabled, new blocks can be written to both 'Append and Bock Blobs' while maintaining legal hold protection and compliance. Only new blocks can be added and any existing blocks cannot be modified or deleted."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Returns the date and time the tag was added.",
+          "readOnly": true
+        }
+      }
+    },
     "ProvisioningState": {
       "type": "string",
       "description": "Gets the status of the storage account at the time the operation was called.",
@@ -2592,6 +4567,19 @@
             "value": "Succeeded"
           }
         ]
+      }
+    },
+    "PublicAccess": {
+      "type": "string",
+      "description": "Specifies whether data in the container may be accessed publicly and the level of access.",
+      "enum": [
+        "Container",
+        "Blob",
+        "None"
+      ],
+      "x-ms-enum": {
+        "name": "PublicAccess",
+        "modelAsString": false
       }
     },
     "PublicNetworkAccess": {
@@ -2646,6 +4634,38 @@
           "description": "Resource Id"
         }
       }
+    },
+    "RestorePolicyProperties": {
+      "type": "object",
+      "description": "The blob service properties for blob restore policy",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Blob restore is enabled if set to true."
+        },
+        "days": {
+          "type": "integer",
+          "format": "int32",
+          "description": "how long this blob can be restored. It should be great than zero and less than DeleteRetentionPolicy.days.",
+          "minimum": 1,
+          "maximum": 365
+        },
+        "lastEnabledTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Deprecated in favor of minRestoreTime property.",
+          "readOnly": true
+        },
+        "minRestoreTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Returns the minimum date and time that the restore can be started.",
+          "readOnly": true
+        }
+      },
+      "required": [
+        "enabled"
+      ]
     },
     "RoutingChoice": {
       "type": "string",
@@ -3120,6 +5140,31 @@
         ]
       },
       "readOnly": true
+    },
+    "StaticWebsite": {
+      "type": "object",
+      "description": "The static website properties for blob storage.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Indicates whether static website support is enabled for the specified account."
+        },
+        "indexDocument": {
+          "type": "string",
+          "description": "The webpage that Azure Storage serves for requests to the root of a website or any subfolder (for example, index.html). The value is case-sensitive."
+        },
+        "defaultIndexDocumentPath": {
+          "type": "string",
+          "description": "The absolute path where the default index file is present. This absolute path is mutually exclusive to \"indexDocument\" and it is case-sensitive."
+        },
+        "errorDocument404Path": {
+          "type": "string",
+          "description": "The absolute path to a webpage that Azure Storage serves for requests that don't correspond to an existing file. The contents of the page are returned with HTTP 404 Not Found. Only a single custom 404 page is supported in each static website."
+        }
+      },
+      "required": [
+        "enabled"
+      ]
     },
     "StorageAccount": {
       "type": "object",
@@ -4083,6 +6128,38 @@
         }
       }
     },
+    "TagProperty": {
+      "type": "object",
+      "description": "A tag of the LegalHold of a blob container.",
+      "properties": {
+        "tag": {
+          "type": "string",
+          "description": "The tag value.",
+          "readOnly": true
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Returns the date and time the tag was added.",
+          "readOnly": true
+        },
+        "objectIdentifier": {
+          "type": "string",
+          "description": "Returns the Object ID of the user who added the tag.",
+          "readOnly": true
+        },
+        "tenantId": {
+          "type": "string",
+          "description": "Returns the Tenant ID that issued the token for the user who added the tag.",
+          "readOnly": true
+        },
+        "upn": {
+          "type": "string",
+          "description": "Returns the User Principal Name of the user who added the tag.",
+          "readOnly": true
+        }
+      }
+    },
     "TurboTier": {
       "type": "object",
       "description": "Configures Turbo Tier for a storage account.",
@@ -4122,6 +6199,52 @@
             "description": "Turbo Tier is disabled."
           }
         ]
+      }
+    },
+    "UpdateHistoryProperty": {
+      "type": "object",
+      "description": "An update history of the ImmutabilityPolicy of a blob container.",
+      "properties": {
+        "update": {
+          "$ref": "#/definitions/ImmutabilityPolicyUpdateType",
+          "description": "The ImmutabilityPolicy update type of a blob container, possible values include: put, lock and extend.",
+          "readOnly": true
+        },
+        "immutabilityPeriodSinceCreationInDays": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The immutability period for the blobs in the container since the policy creation, in days.",
+          "readOnly": true
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Returns the date and time the ImmutabilityPolicy was updated.",
+          "readOnly": true
+        },
+        "objectIdentifier": {
+          "type": "string",
+          "description": "Returns the Object ID of the user who updated the ImmutabilityPolicy.",
+          "readOnly": true
+        },
+        "tenantId": {
+          "type": "string",
+          "description": "Returns the Tenant ID that issued the token for the user who updated the ImmutabilityPolicy.",
+          "readOnly": true
+        },
+        "upn": {
+          "type": "string",
+          "description": "Returns the User Principal Name of the user who updated the ImmutabilityPolicy.",
+          "readOnly": true
+        },
+        "allowProtectedAppendWrites": {
+          "type": "boolean",
+          "description": "This property can only be changed for unlocked time-based retention policies. When enabled, new blocks can be written to an append blob while maintaining immutability protection and compliance. Only new blocks can be added and any existing blocks cannot be modified or deleted. This property cannot be changed with ExtendImmutabilityPolicy API."
+        },
+        "allowProtectedAppendWritesAll": {
+          "type": "boolean",
+          "description": "This property can only be changed for unlocked time-based retention policies. When enabled, new blocks can be written to both 'Append and Bock Blobs' while maintaining immutability protection and compliance. Only new blocks can be added and any existing blocks cannot be modified or deleted. This property cannot be changed with ExtendImmutabilityPolicy API. The 'allowProtectedAppendWrites' and 'allowProtectedAppendWritesAll' properties are mutually exclusive."
+        }
       }
     },
     "UserAssignedIdentity": {
@@ -4237,6 +6360,35 @@
         }
       ]
     },
+    "Resource": {
+      "type": "object",
+      "title": "Resource",
+      "description": "Common fields that are returned in the response for all Azure Resource Manager resources",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "arm-id",
+          "description": "Fully qualified resource ID for the resource. E.g. \"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\"",
+          "readOnly": true
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the resource",
+          "readOnly": true
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\"",
+          "readOnly": true
+        },
+        "systemData": {
+          "$ref": "#/definitions/systemData",
+          "description": "Azure Resource Manager metadata containing createdBy and modifiedBy information.",
+          "readOnly": true
+        }
+      },
+      "x-ms-azure-resource": true
+    },
     "TrackedResource": {
       "type": "object",
       "title": "Tracked Resource",
@@ -4271,35 +6423,6 @@
           "$ref": "#/definitions/Resource"
         }
       ]
-    },
-    "Resource": {
-      "type": "object",
-      "title": "Resource",
-      "description": "Common fields that are returned in the response for all Azure Resource Manager resources",
-      "properties": {
-        "id": {
-          "type": "string",
-          "format": "arm-id",
-          "description": "Fully qualified resource ID for the resource. E.g. \"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\"",
-          "readOnly": true
-        },
-        "name": {
-          "type": "string",
-          "description": "The name of the resource",
-          "readOnly": true
-        },
-        "type": {
-          "type": "string",
-          "description": "The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\"",
-          "readOnly": true
-        },
-        "systemData": {
-          "$ref": "#/definitions/systemData",
-          "description": "Azure Resource Manager metadata containing createdBy and modifiedBy information.",
-          "readOnly": true
-        }
-      },
-      "x-ms-azure-resource": true
     },
     "systemData": {
       "type": "object",
