@@ -26,6 +26,11 @@ jobs:
 
       - uses: extractions/setup-just@v3
 
+      - name: Install fourmolu
+        run: |
+          curl -fsSL -o /tmp/fourmolu.zip https://github.com/fourmolu/fourmolu/releases/download/v0.21.1.0/fourmolu-0.21.1.0-linux-x86_64.zip
+          sudo unzip -j -o /tmp/fourmolu.zip -d /usr/local/bin
+
       - name: Regenerate clients
         run: just gen
 
