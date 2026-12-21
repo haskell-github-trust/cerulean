@@ -99,6 +99,11 @@ newtype ContainerAppName = ContainerAppName {unContainerAppName :: Text}
 newtype CustomHostname = CustomHostname {unCustomHostname :: Text}
   deriving (P.Eq, P.Show)
 
+-- ** EnvironmentName
+
+newtype EnvironmentName = EnvironmentName {unEnvironmentName :: Text}
+  deriving (P.Eq, P.Show)
+
 -- ** ResourceGroupName
 
 newtype ResourceGroupName = ResourceGroupName {unResourceGroupName :: Text}
@@ -110,6 +115,73 @@ newtype SubscriptionId = SubscriptionId {unSubscriptionId :: Text}
   deriving (P.Eq, P.Show)
 
 -- * Models
+
+-- ** AppInsightsConfiguration
+
+-- | AppInsightsConfiguration
+-- Configuration of Application Insights
+data AppInsightsConfiguration = AppInsightsConfiguration
+  { appInsightsConfigurationConnectionString :: !(Maybe Text)
+  -- ^ "connectionString" - Application Insights connection string
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AppInsightsConfiguration
+instance A.FromJSON AppInsightsConfiguration where
+  parseJSON = A.withObject "AppInsightsConfiguration" $ \o ->
+    AppInsightsConfiguration
+      <$> (o .:? "connectionString")
+
+-- | ToJSON AppInsightsConfiguration
+instance A.ToJSON AppInsightsConfiguration where
+  toJSON AppInsightsConfiguration{..} =
+    _omitNulls
+      [ "connectionString" .= appInsightsConfigurationConnectionString
+      ]
+
+-- | Construct a value of type 'AppInsightsConfiguration' (by applying it's required fields, if any)
+mkAppInsightsConfiguration
+  :: AppInsightsConfiguration
+mkAppInsightsConfiguration =
+  AppInsightsConfiguration
+    { appInsightsConfigurationConnectionString = Nothing
+    }
+
+-- ** AppLogsConfiguration
+
+-- | AppLogsConfiguration
+-- Configuration of application logs
+data AppLogsConfiguration = AppLogsConfiguration
+  { appLogsConfigurationDestination :: !(Maybe Text)
+  -- ^ "destination" - Logs destination, can be &#39;log-analytics&#39;, &#39;azure-monitor&#39; or &#39;none&#39;
+  , appLogsConfigurationLogAnalyticsConfiguration :: !(Maybe LogAnalyticsConfiguration)
+  -- ^ "logAnalyticsConfiguration"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AppLogsConfiguration
+instance A.FromJSON AppLogsConfiguration where
+  parseJSON = A.withObject "AppLogsConfiguration" $ \o ->
+    AppLogsConfiguration
+      <$> (o .:? "destination")
+      <*> (o .:? "logAnalyticsConfiguration")
+
+-- | ToJSON AppLogsConfiguration
+instance A.ToJSON AppLogsConfiguration where
+  toJSON AppLogsConfiguration{..} =
+    _omitNulls
+      [ "destination" .= appLogsConfigurationDestination
+      , "logAnalyticsConfiguration" .= appLogsConfigurationLogAnalyticsConfiguration
+      ]
+
+-- | Construct a value of type 'AppLogsConfiguration' (by applying it's required fields, if any)
+mkAppLogsConfiguration
+  :: AppLogsConfiguration
+mkAppLogsConfiguration =
+  AppLogsConfiguration
+    { appLogsConfigurationDestination = Nothing
+    , appLogsConfigurationLogAnalyticsConfiguration = Nothing
+    }
 
 -- ** BaseContainer
 
@@ -170,6 +242,136 @@ mkBaseContainer =
     , baseContainerEnv = Nothing
     , baseContainerResources = Nothing
     , baseContainerVolumeMounts = Nothing
+    }
+
+-- ** CertificateKeyVaultProperties
+
+-- | CertificateKeyVaultProperties
+-- Properties for a certificate stored in a Key Vault.
+data CertificateKeyVaultProperties = CertificateKeyVaultProperties
+  { certificateKeyVaultPropertiesIdentity :: !(Maybe Text)
+  -- ^ "identity" - Resource ID of a managed identity to authenticate with Azure Key Vault, or System to use a system-assigned identity.
+  , certificateKeyVaultPropertiesKeyVaultUrl :: !(Maybe Text)
+  -- ^ "keyVaultUrl" - URL pointing to the Azure Key Vault secret that holds the certificate.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CertificateKeyVaultProperties
+instance A.FromJSON CertificateKeyVaultProperties where
+  parseJSON = A.withObject "CertificateKeyVaultProperties" $ \o ->
+    CertificateKeyVaultProperties
+      <$> (o .:? "identity")
+      <*> (o .:? "keyVaultUrl")
+
+-- | ToJSON CertificateKeyVaultProperties
+instance A.ToJSON CertificateKeyVaultProperties where
+  toJSON CertificateKeyVaultProperties{..} =
+    _omitNulls
+      [ "identity" .= certificateKeyVaultPropertiesIdentity
+      , "keyVaultUrl" .= certificateKeyVaultPropertiesKeyVaultUrl
+      ]
+
+-- | Construct a value of type 'CertificateKeyVaultProperties' (by applying it's required fields, if any)
+mkCertificateKeyVaultProperties
+  :: CertificateKeyVaultProperties
+mkCertificateKeyVaultProperties =
+  CertificateKeyVaultProperties
+    { certificateKeyVaultPropertiesIdentity = Nothing
+    , certificateKeyVaultPropertiesKeyVaultUrl = Nothing
+    }
+
+-- ** CheckMigrationEligibilityRequest
+
+-- | CheckMigrationEligibilityRequest
+-- Request body for checking whether a managed environment can migrate to a target mode.
+data CheckMigrationEligibilityRequest = CheckMigrationEligibilityRequest
+  { checkMigrationEligibilityRequestTargetMode :: !(Text)
+  -- ^ /Required/ "targetMode" - The target environment mode to check migration eligibility against.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CheckMigrationEligibilityRequest
+instance A.FromJSON CheckMigrationEligibilityRequest where
+  parseJSON = A.withObject "CheckMigrationEligibilityRequest" $ \o ->
+    CheckMigrationEligibilityRequest
+      <$> (o .: "targetMode")
+
+-- | ToJSON CheckMigrationEligibilityRequest
+instance A.ToJSON CheckMigrationEligibilityRequest where
+  toJSON CheckMigrationEligibilityRequest{..} =
+    _omitNulls
+      [ "targetMode" .= checkMigrationEligibilityRequestTargetMode
+      ]
+
+-- | Construct a value of type 'CheckMigrationEligibilityRequest' (by applying it's required fields, if any)
+mkCheckMigrationEligibilityRequest
+  :: Text
+  -- ^ 'checkMigrationEligibilityRequestTargetMode': The target environment mode to check migration eligibility against.
+  -> CheckMigrationEligibilityRequest
+mkCheckMigrationEligibilityRequest checkMigrationEligibilityRequestTargetMode =
+  CheckMigrationEligibilityRequest
+    { checkMigrationEligibilityRequestTargetMode
+    }
+
+-- ** CheckMigrationEligibilityResponse
+
+-- | CheckMigrationEligibilityResponse
+-- Result of a read-only managed environment migration eligibility check.
+data CheckMigrationEligibilityResponse = CheckMigrationEligibilityResponse
+  { checkMigrationEligibilityResponseIsEligible :: !(Bool)
+  -- ^ /Required/ "isEligible" - Whether the managed environment can migrate to the requested target mode.
+  , checkMigrationEligibilityResponseEnvironmentName :: !(Text)
+  -- ^ /Required/ "environmentName" - The name of the managed environment that was checked.
+  , checkMigrationEligibilityResponseCurrentMode :: !(Text)
+  -- ^ /Required/ "currentMode" - The current mode of the managed environment.
+  , checkMigrationEligibilityResponseTargetMode :: !(Text)
+  -- ^ /Required/ "targetMode" - The requested target mode.
+  , checkMigrationEligibilityResponseFailureReasons :: !([MigrationEligibilityFailureReason])
+  -- ^ /Required/ "failureReasons" - The blocking reasons preventing migration. Empty when the managed environment is eligible.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CheckMigrationEligibilityResponse
+instance A.FromJSON CheckMigrationEligibilityResponse where
+  parseJSON = A.withObject "CheckMigrationEligibilityResponse" $ \o ->
+    CheckMigrationEligibilityResponse
+      <$> (o .: "isEligible")
+      <*> (o .: "environmentName")
+      <*> (o .: "currentMode")
+      <*> (o .: "targetMode")
+      <*> (o .: "failureReasons")
+
+-- | ToJSON CheckMigrationEligibilityResponse
+instance A.ToJSON CheckMigrationEligibilityResponse where
+  toJSON CheckMigrationEligibilityResponse{..} =
+    _omitNulls
+      [ "isEligible" .= checkMigrationEligibilityResponseIsEligible
+      , "environmentName" .= checkMigrationEligibilityResponseEnvironmentName
+      , "currentMode" .= checkMigrationEligibilityResponseCurrentMode
+      , "targetMode" .= checkMigrationEligibilityResponseTargetMode
+      , "failureReasons" .= checkMigrationEligibilityResponseFailureReasons
+      ]
+
+-- | Construct a value of type 'CheckMigrationEligibilityResponse' (by applying it's required fields, if any)
+mkCheckMigrationEligibilityResponse
+  :: Bool
+  -- ^ 'checkMigrationEligibilityResponseIsEligible': Whether the managed environment can migrate to the requested target mode.
+  -> Text
+  -- ^ 'checkMigrationEligibilityResponseEnvironmentName': The name of the managed environment that was checked.
+  -> Text
+  -- ^ 'checkMigrationEligibilityResponseCurrentMode': The current mode of the managed environment.
+  -> Text
+  -- ^ 'checkMigrationEligibilityResponseTargetMode': The requested target mode.
+  -> [MigrationEligibilityFailureReason]
+  -- ^ 'checkMigrationEligibilityResponseFailureReasons': The blocking reasons preventing migration. Empty when the managed environment is eligible.
+  -> CheckMigrationEligibilityResponse
+mkCheckMigrationEligibilityResponse checkMigrationEligibilityResponseIsEligible checkMigrationEligibilityResponseEnvironmentName checkMigrationEligibilityResponseCurrentMode checkMigrationEligibilityResponseTargetMode checkMigrationEligibilityResponseFailureReasons =
+  CheckMigrationEligibilityResponse
+    { checkMigrationEligibilityResponseIsEligible
+    , checkMigrationEligibilityResponseEnvironmentName
+    , checkMigrationEligibilityResponseCurrentMode
+    , checkMigrationEligibilityResponseTargetMode
+    , checkMigrationEligibilityResponseFailureReasons
     }
 
 -- ** Configuration
@@ -1043,6 +1245,73 @@ mkCustomDomain customDomainName =
     , customDomainCertificateId = Nothing
     }
 
+-- ** CustomDomainConfiguration
+
+-- | CustomDomainConfiguration
+-- Configuration properties for apps environment custom domain
+data CustomDomainConfiguration = CustomDomainConfiguration
+  { customDomainConfigurationCustomDomainVerificationId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "customDomainVerificationId" - Id used to verify domain name ownership
+  , customDomainConfigurationDnsSuffix :: !(Maybe Text)
+  -- ^ "dnsSuffix" - Dns suffix for the environment domain
+  , customDomainConfigurationCertificateKeyVaultProperties
+      :: !(Maybe CertificateKeyVaultProperties)
+  -- ^ "certificateKeyVaultProperties"
+  , customDomainConfigurationCertificateValue :: !(Maybe Text)
+  -- ^ "certificateValue" - PFX or PEM blob
+  , customDomainConfigurationCertificatePassword :: !(Maybe Text)
+  -- ^ "certificatePassword" - Certificate password
+  , customDomainConfigurationExpirationDate :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "expirationDate" - Certificate expiration date.
+  , customDomainConfigurationThumbprint :: !(Maybe Text)
+  -- ^ /ReadOnly/ "thumbprint" - Certificate thumbprint.
+  , customDomainConfigurationSubjectName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "subjectName" - Subject name of the certificate.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CustomDomainConfiguration
+instance A.FromJSON CustomDomainConfiguration where
+  parseJSON = A.withObject "CustomDomainConfiguration" $ \o ->
+    CustomDomainConfiguration
+      <$> (o .:? "customDomainVerificationId")
+      <*> (o .:? "dnsSuffix")
+      <*> (o .:? "certificateKeyVaultProperties")
+      <*> (o .:? "certificateValue")
+      <*> (o .:? "certificatePassword")
+      <*> (o .:? "expirationDate")
+      <*> (o .:? "thumbprint")
+      <*> (o .:? "subjectName")
+
+-- | ToJSON CustomDomainConfiguration
+instance A.ToJSON CustomDomainConfiguration where
+  toJSON CustomDomainConfiguration{..} =
+    _omitNulls
+      [ "customDomainVerificationId" .= customDomainConfigurationCustomDomainVerificationId
+      , "dnsSuffix" .= customDomainConfigurationDnsSuffix
+      , "certificateKeyVaultProperties" .= customDomainConfigurationCertificateKeyVaultProperties
+      , "certificateValue" .= customDomainConfigurationCertificateValue
+      , "certificatePassword" .= customDomainConfigurationCertificatePassword
+      , "expirationDate" .= customDomainConfigurationExpirationDate
+      , "thumbprint" .= customDomainConfigurationThumbprint
+      , "subjectName" .= customDomainConfigurationSubjectName
+      ]
+
+-- | Construct a value of type 'CustomDomainConfiguration' (by applying it's required fields, if any)
+mkCustomDomainConfiguration
+  :: CustomDomainConfiguration
+mkCustomDomainConfiguration =
+  CustomDomainConfiguration
+    { customDomainConfigurationCustomDomainVerificationId = Nothing
+    , customDomainConfigurationDnsSuffix = Nothing
+    , customDomainConfigurationCertificateKeyVaultProperties = Nothing
+    , customDomainConfigurationCertificateValue = Nothing
+    , customDomainConfigurationCertificatePassword = Nothing
+    , customDomainConfigurationExpirationDate = Nothing
+    , customDomainConfigurationThumbprint = Nothing
+    , customDomainConfigurationSubjectName = Nothing
+    }
+
 -- ** CustomHostnameAnalysisResult
 
 -- | CustomHostnameAnalysisResult
@@ -1402,6 +1671,330 @@ mkDaprAppHealth =
     , daprAppHealthThreshold = Nothing
     }
 
+-- ** DaprConfiguration
+
+-- | DaprConfiguration
+-- Configuration properties Dapr component
+data DaprConfiguration = DaprConfiguration
+  { daprConfigurationVersion :: !(Maybe Text)
+  -- ^ /ReadOnly/ "version" - The version of Dapr
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DaprConfiguration
+instance A.FromJSON DaprConfiguration where
+  parseJSON = A.withObject "DaprConfiguration" $ \o ->
+    DaprConfiguration
+      <$> (o .:? "version")
+
+-- | ToJSON DaprConfiguration
+instance A.ToJSON DaprConfiguration where
+  toJSON DaprConfiguration{..} =
+    _omitNulls
+      [ "version" .= daprConfigurationVersion
+      ]
+
+-- | Construct a value of type 'DaprConfiguration' (by applying it's required fields, if any)
+mkDaprConfiguration
+  :: DaprConfiguration
+mkDaprConfiguration =
+  DaprConfiguration
+    { daprConfigurationVersion = Nothing
+    }
+
+-- ** DataDogConfiguration
+
+-- | DataDogConfiguration
+-- Configuration of datadog
+data DataDogConfiguration = DataDogConfiguration
+  { dataDogConfigurationSite :: !(Maybe Text)
+  -- ^ "site" - The data dog site
+  , dataDogConfigurationKey :: !(Maybe Text)
+  -- ^ "key" - The data dog api key
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DataDogConfiguration
+instance A.FromJSON DataDogConfiguration where
+  parseJSON = A.withObject "DataDogConfiguration" $ \o ->
+    DataDogConfiguration
+      <$> (o .:? "site")
+      <*> (o .:? "key")
+
+-- | ToJSON DataDogConfiguration
+instance A.ToJSON DataDogConfiguration where
+  toJSON DataDogConfiguration{..} =
+    _omitNulls
+      [ "site" .= dataDogConfigurationSite
+      , "key" .= dataDogConfigurationKey
+      ]
+
+-- | Construct a value of type 'DataDogConfiguration' (by applying it's required fields, if any)
+mkDataDogConfiguration
+  :: DataDogConfiguration
+mkDataDogConfiguration =
+  DataDogConfiguration
+    { dataDogConfigurationSite = Nothing
+    , dataDogConfigurationKey = Nothing
+    }
+
+-- ** DefaultErrorResponse
+
+-- | DefaultErrorResponse
+-- App Service error response.
+data DefaultErrorResponse = DefaultErrorResponse
+  { defaultErrorResponseError :: !(Maybe DefaultErrorResponseError)
+  -- ^ "error"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DefaultErrorResponse
+instance A.FromJSON DefaultErrorResponse where
+  parseJSON = A.withObject "DefaultErrorResponse" $ \o ->
+    DefaultErrorResponse
+      <$> (o .:? "error")
+
+-- | ToJSON DefaultErrorResponse
+instance A.ToJSON DefaultErrorResponse where
+  toJSON DefaultErrorResponse{..} =
+    _omitNulls
+      [ "error" .= defaultErrorResponseError
+      ]
+
+-- | Construct a value of type 'DefaultErrorResponse' (by applying it's required fields, if any)
+mkDefaultErrorResponse
+  :: DefaultErrorResponse
+mkDefaultErrorResponse =
+  DefaultErrorResponse
+    { defaultErrorResponseError = Nothing
+    }
+
+-- ** DefaultErrorResponseError
+
+-- | DefaultErrorResponseError
+-- Error model.
+data DefaultErrorResponseError = DefaultErrorResponseError
+  { defaultErrorResponseErrorCode :: !(Maybe Text)
+  -- ^ /ReadOnly/ "code" - Standardized string to programmatically identify the error.
+  , defaultErrorResponseErrorMessage :: !(Maybe Text)
+  -- ^ /ReadOnly/ "message" - Detailed error description and debugging information.
+  , defaultErrorResponseErrorTarget :: !(Maybe Text)
+  -- ^ /ReadOnly/ "target" - Detailed error description and debugging information.
+  , defaultErrorResponseErrorDetails :: !(Maybe [DefaultErrorResponseErrorDetailsItem])
+  -- ^ "details" - Details or the error
+  , defaultErrorResponseErrorInnererror :: !(Maybe Text)
+  -- ^ /ReadOnly/ "innererror" - More information to debug error.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DefaultErrorResponseError
+instance A.FromJSON DefaultErrorResponseError where
+  parseJSON = A.withObject "DefaultErrorResponseError" $ \o ->
+    DefaultErrorResponseError
+      <$> (o .:? "code")
+      <*> (o .:? "message")
+      <*> (o .:? "target")
+      <*> (o .:? "details")
+      <*> (o .:? "innererror")
+
+-- | ToJSON DefaultErrorResponseError
+instance A.ToJSON DefaultErrorResponseError where
+  toJSON DefaultErrorResponseError{..} =
+    _omitNulls
+      [ "code" .= defaultErrorResponseErrorCode
+      , "message" .= defaultErrorResponseErrorMessage
+      , "target" .= defaultErrorResponseErrorTarget
+      , "details" .= defaultErrorResponseErrorDetails
+      , "innererror" .= defaultErrorResponseErrorInnererror
+      ]
+
+-- | Construct a value of type 'DefaultErrorResponseError' (by applying it's required fields, if any)
+mkDefaultErrorResponseError
+  :: DefaultErrorResponseError
+mkDefaultErrorResponseError =
+  DefaultErrorResponseError
+    { defaultErrorResponseErrorCode = Nothing
+    , defaultErrorResponseErrorMessage = Nothing
+    , defaultErrorResponseErrorTarget = Nothing
+    , defaultErrorResponseErrorDetails = Nothing
+    , defaultErrorResponseErrorInnererror = Nothing
+    }
+
+-- ** DefaultErrorResponseErrorDetailsItem
+
+-- | DefaultErrorResponseErrorDetailsItem
+-- Detailed errors.
+data DefaultErrorResponseErrorDetailsItem = DefaultErrorResponseErrorDetailsItem
+  { defaultErrorResponseErrorDetailsItemCode :: !(Maybe Text)
+  -- ^ /ReadOnly/ "code" - Standardized string to programmatically identify the error.
+  , defaultErrorResponseErrorDetailsItemMessage :: !(Maybe Text)
+  -- ^ /ReadOnly/ "message" - Detailed error description and debugging information.
+  , defaultErrorResponseErrorDetailsItemTarget :: !(Maybe Text)
+  -- ^ /ReadOnly/ "target" - Detailed error description and debugging information.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DefaultErrorResponseErrorDetailsItem
+instance A.FromJSON DefaultErrorResponseErrorDetailsItem where
+  parseJSON = A.withObject "DefaultErrorResponseErrorDetailsItem" $ \o ->
+    DefaultErrorResponseErrorDetailsItem
+      <$> (o .:? "code")
+      <*> (o .:? "message")
+      <*> (o .:? "target")
+
+-- | ToJSON DefaultErrorResponseErrorDetailsItem
+instance A.ToJSON DefaultErrorResponseErrorDetailsItem where
+  toJSON DefaultErrorResponseErrorDetailsItem{..} =
+    _omitNulls
+      [ "code" .= defaultErrorResponseErrorDetailsItemCode
+      , "message" .= defaultErrorResponseErrorDetailsItemMessage
+      , "target" .= defaultErrorResponseErrorDetailsItemTarget
+      ]
+
+-- | Construct a value of type 'DefaultErrorResponseErrorDetailsItem' (by applying it's required fields, if any)
+mkDefaultErrorResponseErrorDetailsItem
+  :: DefaultErrorResponseErrorDetailsItem
+mkDefaultErrorResponseErrorDetailsItem =
+  DefaultErrorResponseErrorDetailsItem
+    { defaultErrorResponseErrorDetailsItemCode = Nothing
+    , defaultErrorResponseErrorDetailsItemMessage = Nothing
+    , defaultErrorResponseErrorDetailsItemTarget = Nothing
+    }
+
+-- ** DestinationsConfiguration
+
+-- | DestinationsConfiguration
+-- Configuration of Open Telemetry destinations
+data DestinationsConfiguration = DestinationsConfiguration
+  { destinationsConfigurationDataDogConfiguration :: !(Maybe DataDogConfiguration)
+  -- ^ "dataDogConfiguration"
+  , destinationsConfigurationOtlpConfigurations :: !(Maybe [OtlpConfiguration])
+  -- ^ "otlpConfigurations" - Open telemetry otlp configurations
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DestinationsConfiguration
+instance A.FromJSON DestinationsConfiguration where
+  parseJSON = A.withObject "DestinationsConfiguration" $ \o ->
+    DestinationsConfiguration
+      <$> (o .:? "dataDogConfiguration")
+      <*> (o .:? "otlpConfigurations")
+
+-- | ToJSON DestinationsConfiguration
+instance A.ToJSON DestinationsConfiguration where
+  toJSON DestinationsConfiguration{..} =
+    _omitNulls
+      [ "dataDogConfiguration" .= destinationsConfigurationDataDogConfiguration
+      , "otlpConfigurations" .= destinationsConfigurationOtlpConfigurations
+      ]
+
+-- | Construct a value of type 'DestinationsConfiguration' (by applying it's required fields, if any)
+mkDestinationsConfiguration
+  :: DestinationsConfiguration
+mkDestinationsConfiguration =
+  DestinationsConfiguration
+    { destinationsConfigurationDataDogConfiguration = Nothing
+    , destinationsConfigurationOtlpConfigurations = Nothing
+    }
+
+-- ** EnvironmentAuthToken
+
+-- | EnvironmentAuthToken
+data EnvironmentAuthToken = EnvironmentAuthToken
+  { environmentAuthTokenId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , environmentAuthTokenName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , environmentAuthTokenType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , environmentAuthTokenSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , environmentAuthTokenTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , environmentAuthTokenLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , environmentAuthTokenProperties :: !(Maybe EnvironmentAuthTokenProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON EnvironmentAuthToken
+instance A.FromJSON EnvironmentAuthToken where
+  parseJSON = A.withObject "EnvironmentAuthToken" $ \o ->
+    EnvironmentAuthToken
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "tags")
+      <*> (o .: "location")
+      <*> (o .:? "properties")
+
+-- | ToJSON EnvironmentAuthToken
+instance A.ToJSON EnvironmentAuthToken where
+  toJSON EnvironmentAuthToken{..} =
+    _omitNulls
+      [ "id" .= environmentAuthTokenId
+      , "name" .= environmentAuthTokenName
+      , "type" .= environmentAuthTokenType
+      , "systemData" .= environmentAuthTokenSystemData
+      , "tags" .= environmentAuthTokenTags
+      , "location" .= environmentAuthTokenLocation
+      , "properties" .= environmentAuthTokenProperties
+      ]
+
+-- | Construct a value of type 'EnvironmentAuthToken' (by applying it's required fields, if any)
+mkEnvironmentAuthToken
+  :: Text
+  -- ^ 'environmentAuthTokenLocation': The geo-location where the resource lives
+  -> EnvironmentAuthToken
+mkEnvironmentAuthToken environmentAuthTokenLocation =
+  EnvironmentAuthToken
+    { environmentAuthTokenId = Nothing
+    , environmentAuthTokenName = Nothing
+    , environmentAuthTokenType = Nothing
+    , environmentAuthTokenSystemData = Nothing
+    , environmentAuthTokenTags = Nothing
+    , environmentAuthTokenLocation
+    , environmentAuthTokenProperties = Nothing
+    }
+
+-- ** EnvironmentAuthTokenProperties
+
+-- | EnvironmentAuthTokenProperties
+-- Environment auth token resource specific properties
+data EnvironmentAuthTokenProperties = EnvironmentAuthTokenProperties
+  { environmentAuthTokenPropertiesToken :: !(Maybe Text)
+  -- ^ /ReadOnly/ "token" - Auth token value.
+  , environmentAuthTokenPropertiesExpires :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "expires" - Token expiration date.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON EnvironmentAuthTokenProperties
+instance A.FromJSON EnvironmentAuthTokenProperties where
+  parseJSON = A.withObject "EnvironmentAuthTokenProperties" $ \o ->
+    EnvironmentAuthTokenProperties
+      <$> (o .:? "token")
+      <*> (o .:? "expires")
+
+-- | ToJSON EnvironmentAuthTokenProperties
+instance A.ToJSON EnvironmentAuthTokenProperties where
+  toJSON EnvironmentAuthTokenProperties{..} =
+    _omitNulls
+      [ "token" .= environmentAuthTokenPropertiesToken
+      , "expires" .= environmentAuthTokenPropertiesExpires
+      ]
+
+-- | Construct a value of type 'EnvironmentAuthTokenProperties' (by applying it's required fields, if any)
+mkEnvironmentAuthTokenProperties
+  :: EnvironmentAuthTokenProperties
+mkEnvironmentAuthTokenProperties =
+  EnvironmentAuthTokenProperties
+    { environmentAuthTokenPropertiesToken = Nothing
+    , environmentAuthTokenPropertiesExpires = Nothing
+    }
+
 -- ** EnvironmentVar
 
 -- | EnvironmentVar
@@ -1599,6 +2192,42 @@ mkExtendedLocation =
     , extendedLocationType = Nothing
     }
 
+-- ** Header
+
+-- | Header
+-- Header of otlp configuration
+data Header = Header
+  { headerKey :: !(Maybe Text)
+  -- ^ "key" - The key of otlp configuration header
+  , headerValue :: !(Maybe Text)
+  -- ^ "value" - The value of otlp configuration header
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON Header
+instance A.FromJSON Header where
+  parseJSON = A.withObject "Header" $ \o ->
+    Header
+      <$> (o .:? "key")
+      <*> (o .:? "value")
+
+-- | ToJSON Header
+instance A.ToJSON Header where
+  toJSON Header{..} =
+    _omitNulls
+      [ "key" .= headerKey
+      , "value" .= headerValue
+      ]
+
+-- | Construct a value of type 'Header' (by applying it's required fields, if any)
+mkHeader
+  :: Header
+mkHeader =
+  Header
+    { headerKey = Nothing
+    , headerValue = Nothing
+    }
+
 -- ** HttpScaleRule
 
 -- | HttpScaleRule
@@ -1767,6 +2396,52 @@ mkIngress =
     , ingressClientCertificateMode = Nothing
     , ingressCorsPolicy = Nothing
     , ingressAdditionalPortMappings = Nothing
+    }
+
+-- ** IngressConfiguration
+
+-- | IngressConfiguration
+-- Settings for the ingress component, including workload profile, scaling, and connection handling.
+data IngressConfiguration = IngressConfiguration
+  { ingressConfigurationWorkloadProfileName :: !(Maybe Text)
+  -- ^ "workloadProfileName" - Name of the workload profile used by the ingress component. Required.
+  , ingressConfigurationTerminationGracePeriodSeconds :: !(Maybe Int)
+  -- ^ "terminationGracePeriodSeconds" - Time (in seconds) to allow active connections to complete on termination. Must be between 0 and 3600. Defaults to 480 seconds.
+  , ingressConfigurationHeaderCountLimit :: !(Maybe Int)
+  -- ^ "headerCountLimit" - Maximum number of headers per request allowed by the ingress. Must be at least 1. Defaults to 100.
+  , ingressConfigurationRequestIdleTimeout :: !(Maybe Int)
+  -- ^ "requestIdleTimeout" - Duration (in minutes) before idle requests are timed out. Must be between 4 and 30 inclusive. Defaults to 4 minutes.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON IngressConfiguration
+instance A.FromJSON IngressConfiguration where
+  parseJSON = A.withObject "IngressConfiguration" $ \o ->
+    IngressConfiguration
+      <$> (o .:? "workloadProfileName")
+      <*> (o .:? "terminationGracePeriodSeconds")
+      <*> (o .:? "headerCountLimit")
+      <*> (o .:? "requestIdleTimeout")
+
+-- | ToJSON IngressConfiguration
+instance A.ToJSON IngressConfiguration where
+  toJSON IngressConfiguration{..} =
+    _omitNulls
+      [ "workloadProfileName" .= ingressConfigurationWorkloadProfileName
+      , "terminationGracePeriodSeconds" .= ingressConfigurationTerminationGracePeriodSeconds
+      , "headerCountLimit" .= ingressConfigurationHeaderCountLimit
+      , "requestIdleTimeout" .= ingressConfigurationRequestIdleTimeout
+      ]
+
+-- | Construct a value of type 'IngressConfiguration' (by applying it's required fields, if any)
+mkIngressConfiguration
+  :: IngressConfiguration
+mkIngressConfiguration =
+  IngressConfiguration
+    { ingressConfigurationWorkloadProfileName = Nothing
+    , ingressConfigurationTerminationGracePeriodSeconds = Nothing
+    , ingressConfigurationHeaderCountLimit = Nothing
+    , ingressConfigurationRequestIdleTimeout = Nothing
     }
 
 -- ** IngressPortMapping
@@ -1958,6 +2633,454 @@ mkIpSecurityRestrictionRule ipSecurityRestrictionRuleName ipSecurityRestrictionR
     , ipSecurityRestrictionRuleAction
     }
 
+-- ** KedaConfiguration
+
+-- | KedaConfiguration
+-- Configuration properties Keda component
+data KedaConfiguration = KedaConfiguration
+  { kedaConfigurationVersion :: !(Maybe Text)
+  -- ^ /ReadOnly/ "version" - The version of Keda
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON KedaConfiguration
+instance A.FromJSON KedaConfiguration where
+  parseJSON = A.withObject "KedaConfiguration" $ \o ->
+    KedaConfiguration
+      <$> (o .:? "version")
+
+-- | ToJSON KedaConfiguration
+instance A.ToJSON KedaConfiguration where
+  toJSON KedaConfiguration{..} =
+    _omitNulls
+      [ "version" .= kedaConfigurationVersion
+      ]
+
+-- | Construct a value of type 'KedaConfiguration' (by applying it's required fields, if any)
+mkKedaConfiguration
+  :: KedaConfiguration
+mkKedaConfiguration =
+  KedaConfiguration
+    { kedaConfigurationVersion = Nothing
+    }
+
+-- ** LogAnalyticsConfiguration
+
+-- | LogAnalyticsConfiguration
+-- Log Analytics configuration, must only be provided when destination is configured as 'log-analytics'
+data LogAnalyticsConfiguration = LogAnalyticsConfiguration
+  { logAnalyticsConfigurationCustomerId :: !(Maybe Text)
+  -- ^ "customerId" - Log analytics customer id
+  , logAnalyticsConfigurationSharedKey :: !(Maybe Text)
+  -- ^ "sharedKey" - Log analytics customer key
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON LogAnalyticsConfiguration
+instance A.FromJSON LogAnalyticsConfiguration where
+  parseJSON = A.withObject "LogAnalyticsConfiguration" $ \o ->
+    LogAnalyticsConfiguration
+      <$> (o .:? "customerId")
+      <*> (o .:? "sharedKey")
+
+-- | ToJSON LogAnalyticsConfiguration
+instance A.ToJSON LogAnalyticsConfiguration where
+  toJSON LogAnalyticsConfiguration{..} =
+    _omitNulls
+      [ "customerId" .= logAnalyticsConfigurationCustomerId
+      , "sharedKey" .= logAnalyticsConfigurationSharedKey
+      ]
+
+-- | Construct a value of type 'LogAnalyticsConfiguration' (by applying it's required fields, if any)
+mkLogAnalyticsConfiguration
+  :: LogAnalyticsConfiguration
+mkLogAnalyticsConfiguration =
+  LogAnalyticsConfiguration
+    { logAnalyticsConfigurationCustomerId = Nothing
+    , logAnalyticsConfigurationSharedKey = Nothing
+    }
+
+-- ** LogsConfiguration
+
+-- | LogsConfiguration
+-- Configuration of Open Telemetry logs
+data LogsConfiguration = LogsConfiguration
+  { logsConfigurationDestinations :: !(Maybe [Text])
+  -- ^ "destinations" - Open telemetry logs destinations
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON LogsConfiguration
+instance A.FromJSON LogsConfiguration where
+  parseJSON = A.withObject "LogsConfiguration" $ \o ->
+    LogsConfiguration
+      <$> (o .:? "destinations")
+
+-- | ToJSON LogsConfiguration
+instance A.ToJSON LogsConfiguration where
+  toJSON LogsConfiguration{..} =
+    _omitNulls
+      [ "destinations" .= logsConfigurationDestinations
+      ]
+
+-- | Construct a value of type 'LogsConfiguration' (by applying it's required fields, if any)
+mkLogsConfiguration
+  :: LogsConfiguration
+mkLogsConfiguration =
+  LogsConfiguration
+    { logsConfigurationDestinations = Nothing
+    }
+
+-- ** ManagedEnvironment
+
+-- | ManagedEnvironment
+data ManagedEnvironment = ManagedEnvironment
+  { managedEnvironmentId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , managedEnvironmentName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , managedEnvironmentType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , managedEnvironmentSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , managedEnvironmentTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , managedEnvironmentLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , managedEnvironmentProperties :: !(Maybe ManagedEnvironmentProperties)
+  -- ^ "properties"
+  , managedEnvironmentKind :: !(Maybe Text)
+  -- ^ "kind" - Kind of the Environment.
+  , managedEnvironmentIdentity :: !(Maybe ManagedServiceIdentity)
+  -- ^ "identity"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ManagedEnvironment
+instance A.FromJSON ManagedEnvironment where
+  parseJSON = A.withObject "ManagedEnvironment" $ \o ->
+    ManagedEnvironment
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "tags")
+      <*> (o .: "location")
+      <*> (o .:? "properties")
+      <*> (o .:? "kind")
+      <*> (o .:? "identity")
+
+-- | ToJSON ManagedEnvironment
+instance A.ToJSON ManagedEnvironment where
+  toJSON ManagedEnvironment{..} =
+    _omitNulls
+      [ "id" .= managedEnvironmentId
+      , "name" .= managedEnvironmentName
+      , "type" .= managedEnvironmentType
+      , "systemData" .= managedEnvironmentSystemData
+      , "tags" .= managedEnvironmentTags
+      , "location" .= managedEnvironmentLocation
+      , "properties" .= managedEnvironmentProperties
+      , "kind" .= managedEnvironmentKind
+      , "identity" .= managedEnvironmentIdentity
+      ]
+
+-- | Construct a value of type 'ManagedEnvironment' (by applying it's required fields, if any)
+mkManagedEnvironment
+  :: Text
+  -- ^ 'managedEnvironmentLocation': The geo-location where the resource lives
+  -> ManagedEnvironment
+mkManagedEnvironment managedEnvironmentLocation =
+  ManagedEnvironment
+    { managedEnvironmentId = Nothing
+    , managedEnvironmentName = Nothing
+    , managedEnvironmentType = Nothing
+    , managedEnvironmentSystemData = Nothing
+    , managedEnvironmentTags = Nothing
+    , managedEnvironmentLocation
+    , managedEnvironmentProperties = Nothing
+    , managedEnvironmentKind = Nothing
+    , managedEnvironmentIdentity = Nothing
+    }
+
+-- ** ManagedEnvironmentProperties
+
+-- | ManagedEnvironmentProperties
+-- Managed environment resource specific properties
+data ManagedEnvironmentProperties = ManagedEnvironmentProperties
+  { managedEnvironmentPropertiesProvisioningState :: !(Maybe EnvironmentProvisioningState)
+  -- ^ "provisioningState"
+  , managedEnvironmentPropertiesDaprAiInstrumentationKey :: !(Maybe Text)
+  -- ^ "daprAIInstrumentationKey" - Azure Monitor instrumentation key used by Dapr to export Service to Service communication telemetry
+  , managedEnvironmentPropertiesDaprAiConnectionString :: !(Maybe Text)
+  -- ^ "daprAIConnectionString" - Application Insights connection string used by Dapr to export Service to Service communication telemetry
+  , managedEnvironmentPropertiesVnetConfiguration :: !(Maybe VnetConfiguration)
+  -- ^ "vnetConfiguration"
+  , managedEnvironmentPropertiesDeploymentErrors :: !(Maybe Text)
+  -- ^ /ReadOnly/ "deploymentErrors" - Any errors that occurred during deployment or deployment validation
+  , managedEnvironmentPropertiesDefaultDomain :: !(Maybe Text)
+  -- ^ /ReadOnly/ "defaultDomain" - Default Domain Name for the cluster
+  , managedEnvironmentPropertiesStaticIp :: !(Maybe Text)
+  -- ^ /ReadOnly/ "staticIp" - Static IP of the Environment
+  , managedEnvironmentPropertiesAppLogsConfiguration :: !(Maybe AppLogsConfiguration)
+  -- ^ "appLogsConfiguration"
+  , managedEnvironmentPropertiesAppInsightsConfiguration :: !(Maybe AppInsightsConfiguration)
+  -- ^ "appInsightsConfiguration"
+  , managedEnvironmentPropertiesOpenTelemetryConfiguration
+      :: !(Maybe OpenTelemetryConfiguration)
+  -- ^ "openTelemetryConfiguration"
+  , managedEnvironmentPropertiesZoneRedundant :: !(Maybe Bool)
+  -- ^ "zoneRedundant" - Whether or not this Managed Environment is zone-redundant.
+  , managedEnvironmentPropertiesCustomDomainConfiguration
+      :: !(Maybe CustomDomainConfiguration)
+  -- ^ "customDomainConfiguration"
+  , managedEnvironmentPropertiesEventStreamEndpoint :: !(Maybe Text)
+  -- ^ /ReadOnly/ "eventStreamEndpoint" - The endpoint of the eventstream of the Environment.
+  , managedEnvironmentPropertiesWorkloadProfiles :: !(Maybe [WorkloadProfile])
+  -- ^ "workloadProfiles" - Workload profiles configured for the Managed Environment.
+  , managedEnvironmentPropertiesKedaConfiguration :: !(Maybe KedaConfiguration)
+  -- ^ "kedaConfiguration"
+  , managedEnvironmentPropertiesDaprConfiguration :: !(Maybe DaprConfiguration)
+  -- ^ "daprConfiguration"
+  , managedEnvironmentPropertiesInfrastructureResourceGroup :: !(Maybe Text)
+  -- ^ "infrastructureResourceGroup" - Name of the platform-managed resource group created for the Managed Environment to host infrastructure resources. If a subnet ID is provided, this resource group will be created in the same subscription as the subnet.
+  , managedEnvironmentPropertiesPeerAuthentication
+      :: !(Maybe ManagedEnvironmentPropertiesPeerAuthentication)
+  -- ^ "peerAuthentication"
+  , managedEnvironmentPropertiesPeerTrafficConfiguration
+      :: !(Maybe ManagedEnvironmentPropertiesPeerTrafficConfiguration)
+  -- ^ "peerTrafficConfiguration"
+  , managedEnvironmentPropertiesIngressConfiguration :: !(Maybe IngressConfiguration)
+  -- ^ "ingressConfiguration"
+  , managedEnvironmentPropertiesEnvironmentMode :: !(Maybe ManagedEnvironmentMode)
+  -- ^ "environmentMode"
+  , managedEnvironmentPropertiesPrivateEndpointConnections
+      :: !(Maybe [PrivateEndpointConnection])
+  -- ^ /ReadOnly/ "privateEndpointConnections" - Private endpoint connections to the resource.
+  , managedEnvironmentPropertiesPublicNetworkAccess :: !(Maybe PublicNetworkAccess)
+  -- ^ "publicNetworkAccess"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ManagedEnvironmentProperties
+instance A.FromJSON ManagedEnvironmentProperties where
+  parseJSON = A.withObject "ManagedEnvironmentProperties" $ \o ->
+    ManagedEnvironmentProperties
+      <$> (o .:? "provisioningState")
+      <*> (o .:? "daprAIInstrumentationKey")
+      <*> (o .:? "daprAIConnectionString")
+      <*> (o .:? "vnetConfiguration")
+      <*> (o .:? "deploymentErrors")
+      <*> (o .:? "defaultDomain")
+      <*> (o .:? "staticIp")
+      <*> (o .:? "appLogsConfiguration")
+      <*> (o .:? "appInsightsConfiguration")
+      <*> (o .:? "openTelemetryConfiguration")
+      <*> (o .:? "zoneRedundant")
+      <*> (o .:? "customDomainConfiguration")
+      <*> (o .:? "eventStreamEndpoint")
+      <*> (o .:? "workloadProfiles")
+      <*> (o .:? "kedaConfiguration")
+      <*> (o .:? "daprConfiguration")
+      <*> (o .:? "infrastructureResourceGroup")
+      <*> (o .:? "peerAuthentication")
+      <*> (o .:? "peerTrafficConfiguration")
+      <*> (o .:? "ingressConfiguration")
+      <*> (o .:? "environmentMode")
+      <*> (o .:? "privateEndpointConnections")
+      <*> (o .:? "publicNetworkAccess")
+
+-- | ToJSON ManagedEnvironmentProperties
+instance A.ToJSON ManagedEnvironmentProperties where
+  toJSON ManagedEnvironmentProperties{..} =
+    _omitNulls
+      [ "provisioningState" .= managedEnvironmentPropertiesProvisioningState
+      , "daprAIInstrumentationKey" .= managedEnvironmentPropertiesDaprAiInstrumentationKey
+      , "daprAIConnectionString" .= managedEnvironmentPropertiesDaprAiConnectionString
+      , "vnetConfiguration" .= managedEnvironmentPropertiesVnetConfiguration
+      , "deploymentErrors" .= managedEnvironmentPropertiesDeploymentErrors
+      , "defaultDomain" .= managedEnvironmentPropertiesDefaultDomain
+      , "staticIp" .= managedEnvironmentPropertiesStaticIp
+      , "appLogsConfiguration" .= managedEnvironmentPropertiesAppLogsConfiguration
+      , "appInsightsConfiguration" .= managedEnvironmentPropertiesAppInsightsConfiguration
+      , "openTelemetryConfiguration" .= managedEnvironmentPropertiesOpenTelemetryConfiguration
+      , "zoneRedundant" .= managedEnvironmentPropertiesZoneRedundant
+      , "customDomainConfiguration" .= managedEnvironmentPropertiesCustomDomainConfiguration
+      , "eventStreamEndpoint" .= managedEnvironmentPropertiesEventStreamEndpoint
+      , "workloadProfiles" .= managedEnvironmentPropertiesWorkloadProfiles
+      , "kedaConfiguration" .= managedEnvironmentPropertiesKedaConfiguration
+      , "daprConfiguration" .= managedEnvironmentPropertiesDaprConfiguration
+      , "infrastructureResourceGroup" .= managedEnvironmentPropertiesInfrastructureResourceGroup
+      , "peerAuthentication" .= managedEnvironmentPropertiesPeerAuthentication
+      , "peerTrafficConfiguration" .= managedEnvironmentPropertiesPeerTrafficConfiguration
+      , "ingressConfiguration" .= managedEnvironmentPropertiesIngressConfiguration
+      , "environmentMode" .= managedEnvironmentPropertiesEnvironmentMode
+      , "privateEndpointConnections" .= managedEnvironmentPropertiesPrivateEndpointConnections
+      , "publicNetworkAccess" .= managedEnvironmentPropertiesPublicNetworkAccess
+      ]
+
+-- | Construct a value of type 'ManagedEnvironmentProperties' (by applying it's required fields, if any)
+mkManagedEnvironmentProperties
+  :: ManagedEnvironmentProperties
+mkManagedEnvironmentProperties =
+  ManagedEnvironmentProperties
+    { managedEnvironmentPropertiesProvisioningState = Nothing
+    , managedEnvironmentPropertiesDaprAiInstrumentationKey = Nothing
+    , managedEnvironmentPropertiesDaprAiConnectionString = Nothing
+    , managedEnvironmentPropertiesVnetConfiguration = Nothing
+    , managedEnvironmentPropertiesDeploymentErrors = Nothing
+    , managedEnvironmentPropertiesDefaultDomain = Nothing
+    , managedEnvironmentPropertiesStaticIp = Nothing
+    , managedEnvironmentPropertiesAppLogsConfiguration = Nothing
+    , managedEnvironmentPropertiesAppInsightsConfiguration = Nothing
+    , managedEnvironmentPropertiesOpenTelemetryConfiguration = Nothing
+    , managedEnvironmentPropertiesZoneRedundant = Nothing
+    , managedEnvironmentPropertiesCustomDomainConfiguration = Nothing
+    , managedEnvironmentPropertiesEventStreamEndpoint = Nothing
+    , managedEnvironmentPropertiesWorkloadProfiles = Nothing
+    , managedEnvironmentPropertiesKedaConfiguration = Nothing
+    , managedEnvironmentPropertiesDaprConfiguration = Nothing
+    , managedEnvironmentPropertiesInfrastructureResourceGroup = Nothing
+    , managedEnvironmentPropertiesPeerAuthentication = Nothing
+    , managedEnvironmentPropertiesPeerTrafficConfiguration = Nothing
+    , managedEnvironmentPropertiesIngressConfiguration = Nothing
+    , managedEnvironmentPropertiesEnvironmentMode = Nothing
+    , managedEnvironmentPropertiesPrivateEndpointConnections = Nothing
+    , managedEnvironmentPropertiesPublicNetworkAccess = Nothing
+    }
+
+-- ** ManagedEnvironmentPropertiesPeerAuthentication
+
+-- | ManagedEnvironmentPropertiesPeerAuthentication
+-- Peer authentication settings for the Managed Environment
+data ManagedEnvironmentPropertiesPeerAuthentication = ManagedEnvironmentPropertiesPeerAuthentication
+  { managedEnvironmentPropertiesPeerAuthenticationMtls :: !(Maybe Mtls)
+  -- ^ "mtls"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ManagedEnvironmentPropertiesPeerAuthentication
+instance A.FromJSON ManagedEnvironmentPropertiesPeerAuthentication where
+  parseJSON = A.withObject "ManagedEnvironmentPropertiesPeerAuthentication" $ \o ->
+    ManagedEnvironmentPropertiesPeerAuthentication
+      <$> (o .:? "mtls")
+
+-- | ToJSON ManagedEnvironmentPropertiesPeerAuthentication
+instance A.ToJSON ManagedEnvironmentPropertiesPeerAuthentication where
+  toJSON ManagedEnvironmentPropertiesPeerAuthentication{..} =
+    _omitNulls
+      [ "mtls" .= managedEnvironmentPropertiesPeerAuthenticationMtls
+      ]
+
+-- | Construct a value of type 'ManagedEnvironmentPropertiesPeerAuthentication' (by applying it's required fields, if any)
+mkManagedEnvironmentPropertiesPeerAuthentication
+  :: ManagedEnvironmentPropertiesPeerAuthentication
+mkManagedEnvironmentPropertiesPeerAuthentication =
+  ManagedEnvironmentPropertiesPeerAuthentication
+    { managedEnvironmentPropertiesPeerAuthenticationMtls = Nothing
+    }
+
+-- ** ManagedEnvironmentPropertiesPeerTrafficConfiguration
+
+-- | ManagedEnvironmentPropertiesPeerTrafficConfiguration
+-- Peer traffic settings for the Managed Environment
+data ManagedEnvironmentPropertiesPeerTrafficConfiguration = ManagedEnvironmentPropertiesPeerTrafficConfiguration
+  { managedEnvironmentPropertiesPeerTrafficConfigurationEncryption
+      :: !(Maybe ManagedEnvironmentPropertiesPeerTrafficConfigurationEncryption)
+  -- ^ "encryption"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ManagedEnvironmentPropertiesPeerTrafficConfiguration
+instance A.FromJSON ManagedEnvironmentPropertiesPeerTrafficConfiguration where
+  parseJSON = A.withObject "ManagedEnvironmentPropertiesPeerTrafficConfiguration" $ \o ->
+    ManagedEnvironmentPropertiesPeerTrafficConfiguration
+      <$> (o .:? "encryption")
+
+-- | ToJSON ManagedEnvironmentPropertiesPeerTrafficConfiguration
+instance A.ToJSON ManagedEnvironmentPropertiesPeerTrafficConfiguration where
+  toJSON ManagedEnvironmentPropertiesPeerTrafficConfiguration{..} =
+    _omitNulls
+      [ "encryption" .= managedEnvironmentPropertiesPeerTrafficConfigurationEncryption
+      ]
+
+-- | Construct a value of type 'ManagedEnvironmentPropertiesPeerTrafficConfiguration' (by applying it's required fields, if any)
+mkManagedEnvironmentPropertiesPeerTrafficConfiguration
+  :: ManagedEnvironmentPropertiesPeerTrafficConfiguration
+mkManagedEnvironmentPropertiesPeerTrafficConfiguration =
+  ManagedEnvironmentPropertiesPeerTrafficConfiguration
+    { managedEnvironmentPropertiesPeerTrafficConfigurationEncryption = Nothing
+    }
+
+-- ** ManagedEnvironmentPropertiesPeerTrafficConfigurationEncryption
+
+-- | ManagedEnvironmentPropertiesPeerTrafficConfigurationEncryption
+-- Peer traffic encryption settings for the Managed Environment
+data ManagedEnvironmentPropertiesPeerTrafficConfigurationEncryption = ManagedEnvironmentPropertiesPeerTrafficConfigurationEncryption
+  { managedEnvironmentPropertiesPeerTrafficConfigurationEncryptionEnabled :: !(Maybe Bool)
+  -- ^ "enabled" - Boolean indicating whether the peer traffic encryption is enabled
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ManagedEnvironmentPropertiesPeerTrafficConfigurationEncryption
+instance A.FromJSON ManagedEnvironmentPropertiesPeerTrafficConfigurationEncryption where
+  parseJSON = A.withObject "ManagedEnvironmentPropertiesPeerTrafficConfigurationEncryption" $ \o ->
+    ManagedEnvironmentPropertiesPeerTrafficConfigurationEncryption
+      <$> (o .:? "enabled")
+
+-- | ToJSON ManagedEnvironmentPropertiesPeerTrafficConfigurationEncryption
+instance A.ToJSON ManagedEnvironmentPropertiesPeerTrafficConfigurationEncryption where
+  toJSON ManagedEnvironmentPropertiesPeerTrafficConfigurationEncryption{..} =
+    _omitNulls
+      [ "enabled" .= managedEnvironmentPropertiesPeerTrafficConfigurationEncryptionEnabled
+      ]
+
+-- | Construct a value of type 'ManagedEnvironmentPropertiesPeerTrafficConfigurationEncryption' (by applying it's required fields, if any)
+mkManagedEnvironmentPropertiesPeerTrafficConfigurationEncryption
+  :: ManagedEnvironmentPropertiesPeerTrafficConfigurationEncryption
+mkManagedEnvironmentPropertiesPeerTrafficConfigurationEncryption =
+  ManagedEnvironmentPropertiesPeerTrafficConfigurationEncryption
+    { managedEnvironmentPropertiesPeerTrafficConfigurationEncryptionEnabled = Nothing
+    }
+
+-- ** ManagedEnvironmentsCollection
+
+-- | ManagedEnvironmentsCollection
+-- Collection of Environments
+data ManagedEnvironmentsCollection = ManagedEnvironmentsCollection
+  { managedEnvironmentsCollectionValue :: !([ManagedEnvironment])
+  -- ^ /Required/ "value" - The ManagedEnvironment items on this page
+  , managedEnvironmentsCollectionNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ManagedEnvironmentsCollection
+instance A.FromJSON ManagedEnvironmentsCollection where
+  parseJSON = A.withObject "ManagedEnvironmentsCollection" $ \o ->
+    ManagedEnvironmentsCollection
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON ManagedEnvironmentsCollection
+instance A.ToJSON ManagedEnvironmentsCollection where
+  toJSON ManagedEnvironmentsCollection{..} =
+    _omitNulls
+      [ "value" .= managedEnvironmentsCollectionValue
+      , "nextLink" .= managedEnvironmentsCollectionNextLink
+      ]
+
+-- | Construct a value of type 'ManagedEnvironmentsCollection' (by applying it's required fields, if any)
+mkManagedEnvironmentsCollection
+  :: [ManagedEnvironment]
+  -- ^ 'managedEnvironmentsCollectionValue': The ManagedEnvironment items on this page
+  -> ManagedEnvironmentsCollection
+mkManagedEnvironmentsCollection managedEnvironmentsCollectionValue =
+  ManagedEnvironmentsCollection
+    { managedEnvironmentsCollectionValue
+    , managedEnvironmentsCollectionNextLink = Nothing
+    }
+
 -- ** ManagedServiceIdentity
 
 -- | ManagedServiceIdentity
@@ -2005,6 +3128,426 @@ mkManagedServiceIdentity managedServiceIdentityType =
     , managedServiceIdentityTenantId = Nothing
     , managedServiceIdentityType
     , managedServiceIdentityUserAssignedIdentities = Nothing
+    }
+
+-- ** MetricsConfiguration
+
+-- | MetricsConfiguration
+-- Configuration of Open Telemetry metrics
+data MetricsConfiguration = MetricsConfiguration
+  { metricsConfigurationIncludeKeda :: !(Maybe Bool)
+  -- ^ "includeKeda" - Boolean indicating if including keda metrics
+  , metricsConfigurationDestinations :: !(Maybe [Text])
+  -- ^ "destinations" - Open telemetry metrics destinations
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON MetricsConfiguration
+instance A.FromJSON MetricsConfiguration where
+  parseJSON = A.withObject "MetricsConfiguration" $ \o ->
+    MetricsConfiguration
+      <$> (o .:? "includeKeda")
+      <*> (o .:? "destinations")
+
+-- | ToJSON MetricsConfiguration
+instance A.ToJSON MetricsConfiguration where
+  toJSON MetricsConfiguration{..} =
+    _omitNulls
+      [ "includeKeda" .= metricsConfigurationIncludeKeda
+      , "destinations" .= metricsConfigurationDestinations
+      ]
+
+-- | Construct a value of type 'MetricsConfiguration' (by applying it's required fields, if any)
+mkMetricsConfiguration
+  :: MetricsConfiguration
+mkMetricsConfiguration =
+  MetricsConfiguration
+    { metricsConfigurationIncludeKeda = Nothing
+    , metricsConfigurationDestinations = Nothing
+    }
+
+-- ** MigrationEligibilityFailureReason
+
+-- | MigrationEligibilityFailureReason
+-- A blocking reason that prevents a managed environment migration.
+data MigrationEligibilityFailureReason = MigrationEligibilityFailureReason
+  { migrationEligibilityFailureReasonCode :: !(Text)
+  -- ^ /Required/ "code" - The error code identifying the blocker.
+  , migrationEligibilityFailureReasonMessage :: !(Text)
+  -- ^ /Required/ "message" - A human-readable description of the blocker.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON MigrationEligibilityFailureReason
+instance A.FromJSON MigrationEligibilityFailureReason where
+  parseJSON = A.withObject "MigrationEligibilityFailureReason" $ \o ->
+    MigrationEligibilityFailureReason
+      <$> (o .: "code")
+      <*> (o .: "message")
+
+-- | ToJSON MigrationEligibilityFailureReason
+instance A.ToJSON MigrationEligibilityFailureReason where
+  toJSON MigrationEligibilityFailureReason{..} =
+    _omitNulls
+      [ "code" .= migrationEligibilityFailureReasonCode
+      , "message" .= migrationEligibilityFailureReasonMessage
+      ]
+
+-- | Construct a value of type 'MigrationEligibilityFailureReason' (by applying it's required fields, if any)
+mkMigrationEligibilityFailureReason
+  :: Text
+  -- ^ 'migrationEligibilityFailureReasonCode': The error code identifying the blocker.
+  -> Text
+  -- ^ 'migrationEligibilityFailureReasonMessage': A human-readable description of the blocker.
+  -> MigrationEligibilityFailureReason
+mkMigrationEligibilityFailureReason migrationEligibilityFailureReasonCode migrationEligibilityFailureReasonMessage =
+  MigrationEligibilityFailureReason
+    { migrationEligibilityFailureReasonCode
+    , migrationEligibilityFailureReasonMessage
+    }
+
+-- ** Mtls
+
+-- | Mtls
+-- Configuration properties for mutual TLS authentication
+data Mtls = Mtls
+  { mtlsEnabled :: !(Maybe Bool)
+  -- ^ "enabled" - Boolean indicating whether the mutual TLS authentication is enabled
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON Mtls
+instance A.FromJSON Mtls where
+  parseJSON = A.withObject "Mtls" $ \o ->
+    Mtls
+      <$> (o .:? "enabled")
+
+-- | ToJSON Mtls
+instance A.ToJSON Mtls where
+  toJSON Mtls{..} =
+    _omitNulls
+      [ "enabled" .= mtlsEnabled
+      ]
+
+-- | Construct a value of type 'Mtls' (by applying it's required fields, if any)
+mkMtls
+  :: Mtls
+mkMtls =
+  Mtls
+    { mtlsEnabled = Nothing
+    }
+
+-- ** OpenTelemetryConfiguration
+
+-- | OpenTelemetryConfiguration
+-- Configuration of Open Telemetry
+data OpenTelemetryConfiguration = OpenTelemetryConfiguration
+  { openTelemetryConfigurationDestinationsConfiguration :: !(Maybe DestinationsConfiguration)
+  -- ^ "destinationsConfiguration"
+  , openTelemetryConfigurationTracesConfiguration :: !(Maybe TracesConfiguration)
+  -- ^ "tracesConfiguration"
+  , openTelemetryConfigurationLogsConfiguration :: !(Maybe LogsConfiguration)
+  -- ^ "logsConfiguration"
+  , openTelemetryConfigurationMetricsConfiguration :: !(Maybe MetricsConfiguration)
+  -- ^ "metricsConfiguration"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON OpenTelemetryConfiguration
+instance A.FromJSON OpenTelemetryConfiguration where
+  parseJSON = A.withObject "OpenTelemetryConfiguration" $ \o ->
+    OpenTelemetryConfiguration
+      <$> (o .:? "destinationsConfiguration")
+      <*> (o .:? "tracesConfiguration")
+      <*> (o .:? "logsConfiguration")
+      <*> (o .:? "metricsConfiguration")
+
+-- | ToJSON OpenTelemetryConfiguration
+instance A.ToJSON OpenTelemetryConfiguration where
+  toJSON OpenTelemetryConfiguration{..} =
+    _omitNulls
+      [ "destinationsConfiguration" .= openTelemetryConfigurationDestinationsConfiguration
+      , "tracesConfiguration" .= openTelemetryConfigurationTracesConfiguration
+      , "logsConfiguration" .= openTelemetryConfigurationLogsConfiguration
+      , "metricsConfiguration" .= openTelemetryConfigurationMetricsConfiguration
+      ]
+
+-- | Construct a value of type 'OpenTelemetryConfiguration' (by applying it's required fields, if any)
+mkOpenTelemetryConfiguration
+  :: OpenTelemetryConfiguration
+mkOpenTelemetryConfiguration =
+  OpenTelemetryConfiguration
+    { openTelemetryConfigurationDestinationsConfiguration = Nothing
+    , openTelemetryConfigurationTracesConfiguration = Nothing
+    , openTelemetryConfigurationLogsConfiguration = Nothing
+    , openTelemetryConfigurationMetricsConfiguration = Nothing
+    }
+
+-- ** OtlpConfiguration
+
+-- | OtlpConfiguration
+-- Configuration of otlp
+data OtlpConfiguration = OtlpConfiguration
+  { otlpConfigurationName :: !(Maybe Text)
+  -- ^ "name" - The name of otlp configuration
+  , otlpConfigurationEndpoint :: !(Maybe Text)
+  -- ^ "endpoint" - The endpoint of otlp configuration
+  , otlpConfigurationInsecure :: !(Maybe Bool)
+  -- ^ "insecure" - Boolean indicating if otlp configuration is insecure
+  , otlpConfigurationHeaders :: !(Maybe [Header])
+  -- ^ "headers" - Headers of otlp configurations
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON OtlpConfiguration
+instance A.FromJSON OtlpConfiguration where
+  parseJSON = A.withObject "OtlpConfiguration" $ \o ->
+    OtlpConfiguration
+      <$> (o .:? "name")
+      <*> (o .:? "endpoint")
+      <*> (o .:? "insecure")
+      <*> (o .:? "headers")
+
+-- | ToJSON OtlpConfiguration
+instance A.ToJSON OtlpConfiguration where
+  toJSON OtlpConfiguration{..} =
+    _omitNulls
+      [ "name" .= otlpConfigurationName
+      , "endpoint" .= otlpConfigurationEndpoint
+      , "insecure" .= otlpConfigurationInsecure
+      , "headers" .= otlpConfigurationHeaders
+      ]
+
+-- | Construct a value of type 'OtlpConfiguration' (by applying it's required fields, if any)
+mkOtlpConfiguration
+  :: OtlpConfiguration
+mkOtlpConfiguration =
+  OtlpConfiguration
+    { otlpConfigurationName = Nothing
+    , otlpConfigurationEndpoint = Nothing
+    , otlpConfigurationInsecure = Nothing
+    , otlpConfigurationHeaders = Nothing
+    }
+
+-- ** PrivateEndpoint
+
+-- | PrivateEndpoint
+-- The Private Endpoint resource.
+data PrivateEndpoint = PrivateEndpoint
+  { privateEndpointId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - The ARM identifier for Private Endpoint
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateEndpoint
+instance A.FromJSON PrivateEndpoint where
+  parseJSON = A.withObject "PrivateEndpoint" $ \o ->
+    PrivateEndpoint
+      <$> (o .:? "id")
+
+-- | ToJSON PrivateEndpoint
+instance A.ToJSON PrivateEndpoint where
+  toJSON PrivateEndpoint{..} =
+    _omitNulls
+      [ "id" .= privateEndpointId
+      ]
+
+-- | Construct a value of type 'PrivateEndpoint' (by applying it's required fields, if any)
+mkPrivateEndpoint
+  :: PrivateEndpoint
+mkPrivateEndpoint =
+  PrivateEndpoint
+    { privateEndpointId = Nothing
+    }
+
+-- ** PrivateEndpointConnection
+
+-- | PrivateEndpointConnection
+data PrivateEndpointConnection = PrivateEndpointConnection
+  { privateEndpointConnectionId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , privateEndpointConnectionName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , privateEndpointConnectionType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , privateEndpointConnectionSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , privateEndpointConnectionProperties :: !(Maybe PrivateEndpointConnectionProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateEndpointConnection
+instance A.FromJSON PrivateEndpointConnection where
+  parseJSON = A.withObject "PrivateEndpointConnection" $ \o ->
+    PrivateEndpointConnection
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "properties")
+
+-- | ToJSON PrivateEndpointConnection
+instance A.ToJSON PrivateEndpointConnection where
+  toJSON PrivateEndpointConnection{..} =
+    _omitNulls
+      [ "id" .= privateEndpointConnectionId
+      , "name" .= privateEndpointConnectionName
+      , "type" .= privateEndpointConnectionType
+      , "systemData" .= privateEndpointConnectionSystemData
+      , "properties" .= privateEndpointConnectionProperties
+      ]
+
+-- | Construct a value of type 'PrivateEndpointConnection' (by applying it's required fields, if any)
+mkPrivateEndpointConnection
+  :: PrivateEndpointConnection
+mkPrivateEndpointConnection =
+  PrivateEndpointConnection
+    { privateEndpointConnectionId = Nothing
+    , privateEndpointConnectionName = Nothing
+    , privateEndpointConnectionType = Nothing
+    , privateEndpointConnectionSystemData = Nothing
+    , privateEndpointConnectionProperties = Nothing
+    }
+
+-- ** PrivateEndpointConnectionProperties
+
+-- | PrivateEndpointConnectionProperties
+-- Properties of the private endpoint connection.
+data PrivateEndpointConnectionProperties = PrivateEndpointConnectionProperties
+  { privateEndpointConnectionPropertiesGroupIds :: !(Maybe [Text])
+  -- ^ /ReadOnly/ "groupIds" - The group ids for the private endpoint resource.
+  , privateEndpointConnectionPropertiesPrivateEndpoint :: !(Maybe PrivateEndpoint)
+  -- ^ "privateEndpoint"
+  , privateEndpointConnectionPropertiesPrivateLinkServiceConnectionState
+      :: !(PrivateLinkServiceConnectionState)
+  -- ^ /Required/ "privateLinkServiceConnectionState"
+  , privateEndpointConnectionPropertiesProvisioningState
+      :: !(Maybe PrivateEndpointConnectionProvisioningState)
+  -- ^ "provisioningState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateEndpointConnectionProperties
+instance A.FromJSON PrivateEndpointConnectionProperties where
+  parseJSON = A.withObject "PrivateEndpointConnectionProperties" $ \o ->
+    PrivateEndpointConnectionProperties
+      <$> (o .:? "groupIds")
+      <*> (o .:? "privateEndpoint")
+      <*> (o .: "privateLinkServiceConnectionState")
+      <*> (o .:? "provisioningState")
+
+-- | ToJSON PrivateEndpointConnectionProperties
+instance A.ToJSON PrivateEndpointConnectionProperties where
+  toJSON PrivateEndpointConnectionProperties{..} =
+    _omitNulls
+      [ "groupIds" .= privateEndpointConnectionPropertiesGroupIds
+      , "privateEndpoint" .= privateEndpointConnectionPropertiesPrivateEndpoint
+      , "privateLinkServiceConnectionState"
+          .= privateEndpointConnectionPropertiesPrivateLinkServiceConnectionState
+      , "provisioningState" .= privateEndpointConnectionPropertiesProvisioningState
+      ]
+
+-- | Construct a value of type 'PrivateEndpointConnectionProperties' (by applying it's required fields, if any)
+mkPrivateEndpointConnectionProperties
+  :: PrivateLinkServiceConnectionState
+  -- ^ 'privateEndpointConnectionPropertiesPrivateLinkServiceConnectionState'
+  -> PrivateEndpointConnectionProperties
+mkPrivateEndpointConnectionProperties privateEndpointConnectionPropertiesPrivateLinkServiceConnectionState =
+  PrivateEndpointConnectionProperties
+    { privateEndpointConnectionPropertiesGroupIds = Nothing
+    , privateEndpointConnectionPropertiesPrivateEndpoint = Nothing
+    , privateEndpointConnectionPropertiesPrivateLinkServiceConnectionState
+    , privateEndpointConnectionPropertiesProvisioningState = Nothing
+    }
+
+-- ** PrivateLinkServiceConnectionState
+
+-- | PrivateLinkServiceConnectionState
+-- A collection of information about the state of the connection between service consumer and provider.
+data PrivateLinkServiceConnectionState = PrivateLinkServiceConnectionState
+  { privateLinkServiceConnectionStateStatus :: !(Maybe PrivateEndpointServiceConnectionStatus)
+  -- ^ "status"
+  , privateLinkServiceConnectionStateDescription :: !(Maybe Text)
+  -- ^ "description" - The reason for approval/rejection of the connection.
+  , privateLinkServiceConnectionStateActionsRequired :: !(Maybe Text)
+  -- ^ "actionsRequired" - A message indicating if changes on the service provider require any updates on the consumer.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateLinkServiceConnectionState
+instance A.FromJSON PrivateLinkServiceConnectionState where
+  parseJSON = A.withObject "PrivateLinkServiceConnectionState" $ \o ->
+    PrivateLinkServiceConnectionState
+      <$> (o .:? "status")
+      <*> (o .:? "description")
+      <*> (o .:? "actionsRequired")
+
+-- | ToJSON PrivateLinkServiceConnectionState
+instance A.ToJSON PrivateLinkServiceConnectionState where
+  toJSON PrivateLinkServiceConnectionState{..} =
+    _omitNulls
+      [ "status" .= privateLinkServiceConnectionStateStatus
+      , "description" .= privateLinkServiceConnectionStateDescription
+      , "actionsRequired" .= privateLinkServiceConnectionStateActionsRequired
+      ]
+
+-- | Construct a value of type 'PrivateLinkServiceConnectionState' (by applying it's required fields, if any)
+mkPrivateLinkServiceConnectionState
+  :: PrivateLinkServiceConnectionState
+mkPrivateLinkServiceConnectionState =
+  PrivateLinkServiceConnectionState
+    { privateLinkServiceConnectionStateStatus = Nothing
+    , privateLinkServiceConnectionStateDescription = Nothing
+    , privateLinkServiceConnectionStateActionsRequired = Nothing
+    }
+
+-- ** ProxyResource
+
+-- | ProxyResource
+-- Proxy Resource
+--
+-- The resource model definition for a Azure Resource Manager proxy resource. It will not have tags and a location
+data ProxyResource = ProxyResource
+  { proxyResourceId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , proxyResourceName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , proxyResourceType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , proxyResourceSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ProxyResource
+instance A.FromJSON ProxyResource where
+  parseJSON = A.withObject "ProxyResource" $ \o ->
+    ProxyResource
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+
+-- | ToJSON ProxyResource
+instance A.ToJSON ProxyResource where
+  toJSON ProxyResource{..} =
+    _omitNulls
+      [ "id" .= proxyResourceId
+      , "name" .= proxyResourceName
+      , "type" .= proxyResourceType
+      , "systemData" .= proxyResourceSystemData
+      ]
+
+-- | Construct a value of type 'ProxyResource' (by applying it's required fields, if any)
+mkProxyResource
+  :: ProxyResource
+mkProxyResource =
+  ProxyResource
+    { proxyResourceId = Nothing
+    , proxyResourceName = Nothing
+    , proxyResourceType = Nothing
+    , proxyResourceSystemData = Nothing
     }
 
 -- ** QueueScaleRule
@@ -2699,6 +4242,42 @@ mkTemplate =
     , templateServiceBinds = Nothing
     }
 
+-- ** TracesConfiguration
+
+-- | TracesConfiguration
+-- Configuration of Open Telemetry traces
+data TracesConfiguration = TracesConfiguration
+  { tracesConfigurationIncludeDapr :: !(Maybe Bool)
+  -- ^ "includeDapr" - Boolean indicating if including dapr traces
+  , tracesConfigurationDestinations :: !(Maybe [Text])
+  -- ^ "destinations" - Open telemetry traces destinations
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON TracesConfiguration
+instance A.FromJSON TracesConfiguration where
+  parseJSON = A.withObject "TracesConfiguration" $ \o ->
+    TracesConfiguration
+      <$> (o .:? "includeDapr")
+      <*> (o .:? "destinations")
+
+-- | ToJSON TracesConfiguration
+instance A.ToJSON TracesConfiguration where
+  toJSON TracesConfiguration{..} =
+    _omitNulls
+      [ "includeDapr" .= tracesConfigurationIncludeDapr
+      , "destinations" .= tracesConfigurationDestinations
+      ]
+
+-- | Construct a value of type 'TracesConfiguration' (by applying it's required fields, if any)
+mkTracesConfiguration
+  :: TracesConfiguration
+mkTracesConfiguration =
+  TracesConfiguration
+    { tracesConfigurationIncludeDapr = Nothing
+    , tracesConfigurationDestinations = Nothing
+    }
+
 -- ** TrackedResource
 
 -- | TrackedResource
@@ -2838,6 +4417,57 @@ mkUserAssignedIdentity =
     , userAssignedIdentityClientId = Nothing
     }
 
+-- ** VnetConfiguration
+
+-- | VnetConfiguration
+-- Configuration properties for apps environment to join a Virtual Network
+data VnetConfiguration = VnetConfiguration
+  { vnetConfigurationInternal :: !(Maybe Bool)
+  -- ^ "internal" - Boolean indicating the environment only has an internal load balancer. These environments do not have a public static IP resource. They must provide infrastructureSubnetId if enabling this property
+  , vnetConfigurationInfrastructureSubnetId :: !(Maybe Text)
+  -- ^ "infrastructureSubnetId" - Resource ID of a subnet for infrastructure components. Must not overlap with any other provided IP ranges.
+  , vnetConfigurationDockerBridgeCidr :: !(Maybe Text)
+  -- ^ "dockerBridgeCidr" - CIDR notation IP range assigned to the Docker bridge, network. Must not overlap with any other provided IP ranges.
+  , vnetConfigurationPlatformReservedCidr :: !(Maybe Text)
+  -- ^ "platformReservedCidr" - IP range in CIDR notation that can be reserved for environment infrastructure IP addresses. Must not overlap with any other provided IP ranges.
+  , vnetConfigurationPlatformReservedDnsIp :: !(Maybe Text)
+  -- ^ "platformReservedDnsIP" - An IP address from the IP range defined by platformReservedCidr that will be reserved for the internal DNS server.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VnetConfiguration
+instance A.FromJSON VnetConfiguration where
+  parseJSON = A.withObject "VnetConfiguration" $ \o ->
+    VnetConfiguration
+      <$> (o .:? "internal")
+      <*> (o .:? "infrastructureSubnetId")
+      <*> (o .:? "dockerBridgeCidr")
+      <*> (o .:? "platformReservedCidr")
+      <*> (o .:? "platformReservedDnsIP")
+
+-- | ToJSON VnetConfiguration
+instance A.ToJSON VnetConfiguration where
+  toJSON VnetConfiguration{..} =
+    _omitNulls
+      [ "internal" .= vnetConfigurationInternal
+      , "infrastructureSubnetId" .= vnetConfigurationInfrastructureSubnetId
+      , "dockerBridgeCidr" .= vnetConfigurationDockerBridgeCidr
+      , "platformReservedCidr" .= vnetConfigurationPlatformReservedCidr
+      , "platformReservedDnsIP" .= vnetConfigurationPlatformReservedDnsIp
+      ]
+
+-- | Construct a value of type 'VnetConfiguration' (by applying it's required fields, if any)
+mkVnetConfiguration
+  :: VnetConfiguration
+mkVnetConfiguration =
+  VnetConfiguration
+    { vnetConfigurationInternal = Nothing
+    , vnetConfigurationInfrastructureSubnetId = Nothing
+    , vnetConfigurationDockerBridgeCidr = Nothing
+    , vnetConfigurationPlatformReservedCidr = Nothing
+    , vnetConfigurationPlatformReservedDnsIp = Nothing
+    }
+
 -- ** Volume
 
 -- | Volume
@@ -2928,6 +4558,185 @@ mkVolumeMount =
     { volumeMountVolumeName = Nothing
     , volumeMountMountPath = Nothing
     , volumeMountSubPath = Nothing
+    }
+
+-- ** WorkloadProfile
+
+-- | WorkloadProfile
+-- Workload profile to scope container app execution.
+data WorkloadProfile = WorkloadProfile
+  { workloadProfileName :: !(Text)
+  -- ^ /Required/ "name" - Workload profile type for the workloads to run on.
+  , workloadProfileWorkloadProfileType :: !(Text)
+  -- ^ /Required/ "workloadProfileType" - Workload profile type for the workloads to run on.
+  , workloadProfileMinimumCount :: !(Maybe Int)
+  -- ^ "minimumCount" - The minimum capacity.
+  , workloadProfileMaximumCount :: !(Maybe Int)
+  -- ^ "maximumCount" - The maximum capacity.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON WorkloadProfile
+instance A.FromJSON WorkloadProfile where
+  parseJSON = A.withObject "WorkloadProfile" $ \o ->
+    WorkloadProfile
+      <$> (o .: "name")
+      <*> (o .: "workloadProfileType")
+      <*> (o .:? "minimumCount")
+      <*> (o .:? "maximumCount")
+
+-- | ToJSON WorkloadProfile
+instance A.ToJSON WorkloadProfile where
+  toJSON WorkloadProfile{..} =
+    _omitNulls
+      [ "name" .= workloadProfileName
+      , "workloadProfileType" .= workloadProfileWorkloadProfileType
+      , "minimumCount" .= workloadProfileMinimumCount
+      , "maximumCount" .= workloadProfileMaximumCount
+      ]
+
+-- | Construct a value of type 'WorkloadProfile' (by applying it's required fields, if any)
+mkWorkloadProfile
+  :: Text
+  -- ^ 'workloadProfileName': Workload profile type for the workloads to run on.
+  -> Text
+  -- ^ 'workloadProfileWorkloadProfileType': Workload profile type for the workloads to run on.
+  -> WorkloadProfile
+mkWorkloadProfile workloadProfileName workloadProfileWorkloadProfileType =
+  WorkloadProfile
+    { workloadProfileName
+    , workloadProfileWorkloadProfileType
+    , workloadProfileMinimumCount = Nothing
+    , workloadProfileMaximumCount = Nothing
+    }
+
+-- ** WorkloadProfileStates
+
+-- | WorkloadProfileStates
+data WorkloadProfileStates = WorkloadProfileStates
+  { workloadProfileStatesId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , workloadProfileStatesName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , workloadProfileStatesType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , workloadProfileStatesSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , workloadProfileStatesProperties :: !(Maybe WorkloadProfileStatesProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON WorkloadProfileStates
+instance A.FromJSON WorkloadProfileStates where
+  parseJSON = A.withObject "WorkloadProfileStates" $ \o ->
+    WorkloadProfileStates
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "properties")
+
+-- | ToJSON WorkloadProfileStates
+instance A.ToJSON WorkloadProfileStates where
+  toJSON WorkloadProfileStates{..} =
+    _omitNulls
+      [ "id" .= workloadProfileStatesId
+      , "name" .= workloadProfileStatesName
+      , "type" .= workloadProfileStatesType
+      , "systemData" .= workloadProfileStatesSystemData
+      , "properties" .= workloadProfileStatesProperties
+      ]
+
+-- | Construct a value of type 'WorkloadProfileStates' (by applying it's required fields, if any)
+mkWorkloadProfileStates
+  :: WorkloadProfileStates
+mkWorkloadProfileStates =
+  WorkloadProfileStates
+    { workloadProfileStatesId = Nothing
+    , workloadProfileStatesName = Nothing
+    , workloadProfileStatesType = Nothing
+    , workloadProfileStatesSystemData = Nothing
+    , workloadProfileStatesProperties = Nothing
+    }
+
+-- ** WorkloadProfileStatesCollection
+
+-- | WorkloadProfileStatesCollection
+-- Collection of workloadProfileStates
+data WorkloadProfileStatesCollection = WorkloadProfileStatesCollection
+  { workloadProfileStatesCollectionValue :: !([WorkloadProfileStates])
+  -- ^ /Required/ "value" - The workloadProfileStates items on this page
+  , workloadProfileStatesCollectionNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON WorkloadProfileStatesCollection
+instance A.FromJSON WorkloadProfileStatesCollection where
+  parseJSON = A.withObject "WorkloadProfileStatesCollection" $ \o ->
+    WorkloadProfileStatesCollection
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON WorkloadProfileStatesCollection
+instance A.ToJSON WorkloadProfileStatesCollection where
+  toJSON WorkloadProfileStatesCollection{..} =
+    _omitNulls
+      [ "value" .= workloadProfileStatesCollectionValue
+      , "nextLink" .= workloadProfileStatesCollectionNextLink
+      ]
+
+-- | Construct a value of type 'WorkloadProfileStatesCollection' (by applying it's required fields, if any)
+mkWorkloadProfileStatesCollection
+  :: [WorkloadProfileStates]
+  -- ^ 'workloadProfileStatesCollectionValue': The workloadProfileStates items on this page
+  -> WorkloadProfileStatesCollection
+mkWorkloadProfileStatesCollection workloadProfileStatesCollectionValue =
+  WorkloadProfileStatesCollection
+    { workloadProfileStatesCollectionValue
+    , workloadProfileStatesCollectionNextLink = Nothing
+    }
+
+-- ** WorkloadProfileStatesProperties
+
+-- | WorkloadProfileStatesProperties
+-- Workload Profile resource specific properties.
+data WorkloadProfileStatesProperties = WorkloadProfileStatesProperties
+  { workloadProfileStatesPropertiesMinimumCount :: !(Maybe Int)
+  -- ^ "minimumCount" - Minimum count of instances.
+  , workloadProfileStatesPropertiesMaximumCount :: !(Maybe Int)
+  -- ^ "maximumCount" - Maximum count of nodes.
+  , workloadProfileStatesPropertiesCurrentCount :: !(Maybe Int)
+  -- ^ "currentCount" - Current count of nodes.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON WorkloadProfileStatesProperties
+instance A.FromJSON WorkloadProfileStatesProperties where
+  parseJSON = A.withObject "WorkloadProfileStatesProperties" $ \o ->
+    WorkloadProfileStatesProperties
+      <$> (o .:? "minimumCount")
+      <*> (o .:? "maximumCount")
+      <*> (o .:? "currentCount")
+
+-- | ToJSON WorkloadProfileStatesProperties
+instance A.ToJSON WorkloadProfileStatesProperties where
+  toJSON WorkloadProfileStatesProperties{..} =
+    _omitNulls
+      [ "minimumCount" .= workloadProfileStatesPropertiesMinimumCount
+      , "maximumCount" .= workloadProfileStatesPropertiesMaximumCount
+      , "currentCount" .= workloadProfileStatesPropertiesCurrentCount
+      ]
+
+-- | Construct a value of type 'WorkloadProfileStatesProperties' (by applying it's required fields, if any)
+mkWorkloadProfileStatesProperties
+  :: WorkloadProfileStatesProperties
+mkWorkloadProfileStatesProperties =
+  WorkloadProfileStatesProperties
+    { workloadProfileStatesPropertiesMinimumCount = Nothing
+    , workloadProfileStatesPropertiesMaximumCount = Nothing
+    , workloadProfileStatesPropertiesCurrentCount = Nothing
     }
 
 -- * Enums
@@ -3454,6 +5263,77 @@ toE'Transport = \case
   "tcp" -> P.Right E'Transport'Tcp
   s -> P.Left $ "toE'Transport: enum parse failure: " P.++ P.show s
 
+-- ** EnvironmentProvisioningState
+
+-- | Enum of 'Text' .
+-- Provisioning state of the Environment.
+data EnvironmentProvisioningState
+  = -- | @"Succeeded"@
+    EnvironmentProvisioningState'Succeeded
+  | -- | @"Failed"@
+    EnvironmentProvisioningState'Failed
+  | -- | @"Canceled"@
+    EnvironmentProvisioningState'Canceled
+  | -- | @"Waiting"@
+    EnvironmentProvisioningState'Waiting
+  | -- | @"InitializationInProgress"@
+    EnvironmentProvisioningState'InitializationInProgress
+  | -- | @"InfrastructureSetupInProgress"@
+    EnvironmentProvisioningState'InfrastructureSetupInProgress
+  | -- | @"InfrastructureSetupComplete"@
+    EnvironmentProvisioningState'InfrastructureSetupComplete
+  | -- | @"ScheduledForDelete"@
+    EnvironmentProvisioningState'ScheduledForDelete
+  | -- | @"UpgradeRequested"@
+    EnvironmentProvisioningState'UpgradeRequested
+  | -- | @"UpgradeFailed"@
+    EnvironmentProvisioningState'UpgradeFailed
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON EnvironmentProvisioningState where
+  toJSON = A.toJSON . fromEnvironmentProvisioningState
+
+instance A.FromJSON EnvironmentProvisioningState where
+  parseJSON o = P.either P.fail (pure . P.id) . toEnvironmentProvisioningState =<< A.parseJSON o
+
+instance WH.ToHttpApiData EnvironmentProvisioningState where
+  toQueryParam = WH.toQueryParam . fromEnvironmentProvisioningState
+
+instance WH.FromHttpApiData EnvironmentProvisioningState where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toEnvironmentProvisioningState
+
+instance MimeRender MimeMultipartFormData EnvironmentProvisioningState where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'EnvironmentProvisioningState' enum
+fromEnvironmentProvisioningState :: EnvironmentProvisioningState -> Text
+fromEnvironmentProvisioningState = \case
+  EnvironmentProvisioningState'Succeeded -> "Succeeded"
+  EnvironmentProvisioningState'Failed -> "Failed"
+  EnvironmentProvisioningState'Canceled -> "Canceled"
+  EnvironmentProvisioningState'Waiting -> "Waiting"
+  EnvironmentProvisioningState'InitializationInProgress -> "InitializationInProgress"
+  EnvironmentProvisioningState'InfrastructureSetupInProgress -> "InfrastructureSetupInProgress"
+  EnvironmentProvisioningState'InfrastructureSetupComplete -> "InfrastructureSetupComplete"
+  EnvironmentProvisioningState'ScheduledForDelete -> "ScheduledForDelete"
+  EnvironmentProvisioningState'UpgradeRequested -> "UpgradeRequested"
+  EnvironmentProvisioningState'UpgradeFailed -> "UpgradeFailed"
+
+-- | parse 'EnvironmentProvisioningState' enum
+toEnvironmentProvisioningState :: Text -> P.Either String EnvironmentProvisioningState
+toEnvironmentProvisioningState = \case
+  "Succeeded" -> P.Right EnvironmentProvisioningState'Succeeded
+  "Failed" -> P.Right EnvironmentProvisioningState'Failed
+  "Canceled" -> P.Right EnvironmentProvisioningState'Canceled
+  "Waiting" -> P.Right EnvironmentProvisioningState'Waiting
+  "InitializationInProgress" -> P.Right EnvironmentProvisioningState'InitializationInProgress
+  "InfrastructureSetupInProgress" -> P.Right EnvironmentProvisioningState'InfrastructureSetupInProgress
+  "InfrastructureSetupComplete" -> P.Right EnvironmentProvisioningState'InfrastructureSetupComplete
+  "ScheduledForDelete" -> P.Right EnvironmentProvisioningState'ScheduledForDelete
+  "UpgradeRequested" -> P.Right EnvironmentProvisioningState'UpgradeRequested
+  "UpgradeFailed" -> P.Right EnvironmentProvisioningState'UpgradeFailed
+  s -> P.Left $ "toEnvironmentProvisioningState: enum parse failure: " P.++ P.show s
+
 -- ** ExtendedLocationTypes
 
 -- | Enum of 'Text' .
@@ -3569,6 +5449,53 @@ toKind = \case
   "functionapp" -> P.Right Kind'Functionapp
   s -> P.Left $ "toKind: enum parse failure: " P.++ P.show s
 
+-- ** ManagedEnvironmentMode
+
+-- | Enum of 'Text' .
+-- Mode of the managed environment.
+data ManagedEnvironmentMode
+  = -- | @"ConsumptionOnly"@
+    ManagedEnvironmentMode'ConsumptionOnly
+  | -- | @"WorkloadProfiles"@
+    ManagedEnvironmentMode'WorkloadProfiles
+  | -- | @"Express"@
+    ManagedEnvironmentMode'Express
+  | -- | @"Archived"@
+    ManagedEnvironmentMode'Archived
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON ManagedEnvironmentMode where
+  toJSON = A.toJSON . fromManagedEnvironmentMode
+
+instance A.FromJSON ManagedEnvironmentMode where
+  parseJSON o = P.either P.fail (pure . P.id) . toManagedEnvironmentMode =<< A.parseJSON o
+
+instance WH.ToHttpApiData ManagedEnvironmentMode where
+  toQueryParam = WH.toQueryParam . fromManagedEnvironmentMode
+
+instance WH.FromHttpApiData ManagedEnvironmentMode where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toManagedEnvironmentMode
+
+instance MimeRender MimeMultipartFormData ManagedEnvironmentMode where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'ManagedEnvironmentMode' enum
+fromManagedEnvironmentMode :: ManagedEnvironmentMode -> Text
+fromManagedEnvironmentMode = \case
+  ManagedEnvironmentMode'ConsumptionOnly -> "ConsumptionOnly"
+  ManagedEnvironmentMode'WorkloadProfiles -> "WorkloadProfiles"
+  ManagedEnvironmentMode'Express -> "Express"
+  ManagedEnvironmentMode'Archived -> "Archived"
+
+-- | parse 'ManagedEnvironmentMode' enum
+toManagedEnvironmentMode :: Text -> P.Either String ManagedEnvironmentMode
+toManagedEnvironmentMode = \case
+  "ConsumptionOnly" -> P.Right ManagedEnvironmentMode'ConsumptionOnly
+  "WorkloadProfiles" -> P.Right ManagedEnvironmentMode'WorkloadProfiles
+  "Express" -> P.Right ManagedEnvironmentMode'Express
+  "Archived" -> P.Right ManagedEnvironmentMode'Archived
+  s -> P.Left $ "toManagedEnvironmentMode: enum parse failure: " P.++ P.show s
+
 -- ** ManagedServiceIdentityType
 
 -- | Enum of 'Text' .
@@ -3656,6 +5583,160 @@ toModelType = \case
   "Readiness" -> P.Right ModelType'Readiness
   "Startup" -> P.Right ModelType'Startup
   s -> P.Left $ "toModelType: enum parse failure: " P.++ P.show s
+
+-- ** PrivateEndpointConnectionProvisioningState
+
+-- | Enum of 'Text' .
+-- The current provisioning state.
+data PrivateEndpointConnectionProvisioningState
+  = -- | @"Succeeded"@
+    PrivateEndpointConnectionProvisioningState'Succeeded
+  | -- | @"Failed"@
+    PrivateEndpointConnectionProvisioningState'Failed
+  | -- | @"Canceled"@
+    PrivateEndpointConnectionProvisioningState'Canceled
+  | -- | @"Waiting"@
+    PrivateEndpointConnectionProvisioningState'Waiting
+  | -- | @"Updating"@
+    PrivateEndpointConnectionProvisioningState'Updating
+  | -- | @"Deleting"@
+    PrivateEndpointConnectionProvisioningState'Deleting
+  | -- | @"Pending"@
+    PrivateEndpointConnectionProvisioningState'Pending
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON PrivateEndpointConnectionProvisioningState where
+  toJSON = A.toJSON . fromPrivateEndpointConnectionProvisioningState
+
+instance A.FromJSON PrivateEndpointConnectionProvisioningState where
+  parseJSON o =
+    P.either P.fail (pure . P.id) . toPrivateEndpointConnectionProvisioningState
+      =<< A.parseJSON o
+
+instance WH.ToHttpApiData PrivateEndpointConnectionProvisioningState where
+  toQueryParam = WH.toQueryParam . fromPrivateEndpointConnectionProvisioningState
+
+instance WH.FromHttpApiData PrivateEndpointConnectionProvisioningState where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toPrivateEndpointConnectionProvisioningState
+
+instance MimeRender MimeMultipartFormData PrivateEndpointConnectionProvisioningState where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'PrivateEndpointConnectionProvisioningState' enum
+fromPrivateEndpointConnectionProvisioningState
+  :: PrivateEndpointConnectionProvisioningState -> Text
+fromPrivateEndpointConnectionProvisioningState = \case
+  PrivateEndpointConnectionProvisioningState'Succeeded -> "Succeeded"
+  PrivateEndpointConnectionProvisioningState'Failed -> "Failed"
+  PrivateEndpointConnectionProvisioningState'Canceled -> "Canceled"
+  PrivateEndpointConnectionProvisioningState'Waiting -> "Waiting"
+  PrivateEndpointConnectionProvisioningState'Updating -> "Updating"
+  PrivateEndpointConnectionProvisioningState'Deleting -> "Deleting"
+  PrivateEndpointConnectionProvisioningState'Pending -> "Pending"
+
+-- | parse 'PrivateEndpointConnectionProvisioningState' enum
+toPrivateEndpointConnectionProvisioningState
+  :: Text -> P.Either String PrivateEndpointConnectionProvisioningState
+toPrivateEndpointConnectionProvisioningState = \case
+  "Succeeded" -> P.Right PrivateEndpointConnectionProvisioningState'Succeeded
+  "Failed" -> P.Right PrivateEndpointConnectionProvisioningState'Failed
+  "Canceled" -> P.Right PrivateEndpointConnectionProvisioningState'Canceled
+  "Waiting" -> P.Right PrivateEndpointConnectionProvisioningState'Waiting
+  "Updating" -> P.Right PrivateEndpointConnectionProvisioningState'Updating
+  "Deleting" -> P.Right PrivateEndpointConnectionProvisioningState'Deleting
+  "Pending" -> P.Right PrivateEndpointConnectionProvisioningState'Pending
+  s ->
+    P.Left $
+      "toPrivateEndpointConnectionProvisioningState: enum parse failure: " P.++ P.show s
+
+-- ** PrivateEndpointServiceConnectionStatus
+
+-- | Enum of 'Text' .
+-- The private endpoint connection status.
+data PrivateEndpointServiceConnectionStatus
+  = -- | @"Pending"@
+    PrivateEndpointServiceConnectionStatus'Pending
+  | -- | @"Approved"@
+    PrivateEndpointServiceConnectionStatus'Approved
+  | -- | @"Rejected"@
+    PrivateEndpointServiceConnectionStatus'Rejected
+  | -- | @"Disconnected"@
+    PrivateEndpointServiceConnectionStatus'Disconnected
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON PrivateEndpointServiceConnectionStatus where
+  toJSON = A.toJSON . fromPrivateEndpointServiceConnectionStatus
+
+instance A.FromJSON PrivateEndpointServiceConnectionStatus where
+  parseJSON o =
+    P.either P.fail (pure . P.id) . toPrivateEndpointServiceConnectionStatus =<< A.parseJSON o
+
+instance WH.ToHttpApiData PrivateEndpointServiceConnectionStatus where
+  toQueryParam = WH.toQueryParam . fromPrivateEndpointServiceConnectionStatus
+
+instance WH.FromHttpApiData PrivateEndpointServiceConnectionStatus where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toPrivateEndpointServiceConnectionStatus
+
+instance MimeRender MimeMultipartFormData PrivateEndpointServiceConnectionStatus where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'PrivateEndpointServiceConnectionStatus' enum
+fromPrivateEndpointServiceConnectionStatus
+  :: PrivateEndpointServiceConnectionStatus -> Text
+fromPrivateEndpointServiceConnectionStatus = \case
+  PrivateEndpointServiceConnectionStatus'Pending -> "Pending"
+  PrivateEndpointServiceConnectionStatus'Approved -> "Approved"
+  PrivateEndpointServiceConnectionStatus'Rejected -> "Rejected"
+  PrivateEndpointServiceConnectionStatus'Disconnected -> "Disconnected"
+
+-- | parse 'PrivateEndpointServiceConnectionStatus' enum
+toPrivateEndpointServiceConnectionStatus
+  :: Text -> P.Either String PrivateEndpointServiceConnectionStatus
+toPrivateEndpointServiceConnectionStatus = \case
+  "Pending" -> P.Right PrivateEndpointServiceConnectionStatus'Pending
+  "Approved" -> P.Right PrivateEndpointServiceConnectionStatus'Approved
+  "Rejected" -> P.Right PrivateEndpointServiceConnectionStatus'Rejected
+  "Disconnected" -> P.Right PrivateEndpointServiceConnectionStatus'Disconnected
+  s ->
+    P.Left $ "toPrivateEndpointServiceConnectionStatus: enum parse failure: " P.++ P.show s
+
+-- ** PublicNetworkAccess
+
+-- | Enum of 'Text' .
+-- Property to allow or block all public traffic. Allowed Values: 'Enabled', 'Disabled'.
+data PublicNetworkAccess
+  = -- | @"Enabled"@
+    PublicNetworkAccess'Enabled
+  | -- | @"Disabled"@
+    PublicNetworkAccess'Disabled
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON PublicNetworkAccess where toJSON = A.toJSON . fromPublicNetworkAccess
+
+instance A.FromJSON PublicNetworkAccess where
+  parseJSON o = P.either P.fail (pure . P.id) . toPublicNetworkAccess =<< A.parseJSON o
+
+instance WH.ToHttpApiData PublicNetworkAccess where
+  toQueryParam = WH.toQueryParam . fromPublicNetworkAccess
+
+instance WH.FromHttpApiData PublicNetworkAccess where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toPublicNetworkAccess
+
+instance MimeRender MimeMultipartFormData PublicNetworkAccess where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'PublicNetworkAccess' enum
+fromPublicNetworkAccess :: PublicNetworkAccess -> Text
+fromPublicNetworkAccess = \case
+  PublicNetworkAccess'Enabled -> "Enabled"
+  PublicNetworkAccess'Disabled -> "Disabled"
+
+-- | parse 'PublicNetworkAccess' enum
+toPublicNetworkAccess :: Text -> P.Either String PublicNetworkAccess
+toPublicNetworkAccess = \case
+  "Enabled" -> P.Right PublicNetworkAccess'Enabled
+  "Disabled" -> P.Right PublicNetworkAccess'Disabled
+  s -> P.Left $ "toPublicNetworkAccess: enum parse failure: " P.++ P.show s
 
 -- ** Scheme
 

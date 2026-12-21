@@ -98,15 +98,40 @@ newtype AuthorizationRuleName = AuthorizationRuleName {unAuthorizationRuleName :
 
 newtype NamespaceName = NamespaceName {unNamespaceName :: Text} deriving (P.Eq, P.Show)
 
+-- ** QueueName
+
+newtype QueueName = QueueName {unQueueName :: Text} deriving (P.Eq, P.Show)
+
 -- ** ResourceGroupName
 
 newtype ResourceGroupName = ResourceGroupName {unResourceGroupName :: Text}
   deriving (P.Eq, P.Show)
 
+-- ** RuleName
+
+newtype RuleName = RuleName {unRuleName :: Text} deriving (P.Eq, P.Show)
+
+-- ** Skip
+
+newtype Skip = Skip {unSkip :: Int} deriving (P.Eq, P.Show)
+
 -- ** SubscriptionId
 
 newtype SubscriptionId = SubscriptionId {unSubscriptionId :: Text}
   deriving (P.Eq, P.Show)
+
+-- ** SubscriptionName
+
+newtype SubscriptionName = SubscriptionName {unSubscriptionName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** Top
+
+newtype Top = Top {unTop :: Int} deriving (P.Eq, P.Show)
+
+-- ** TopicName
+
+newtype TopicName = TopicName {unTopicName :: Text} deriving (P.Eq, P.Show)
 
 -- * Models
 
@@ -169,6 +194,47 @@ mkAccessKeys =
     , accessKeysPrimaryKey = Nothing
     , accessKeysSecondaryKey = Nothing
     , accessKeysKeyName = Nothing
+    }
+
+-- ** Action
+
+-- | Action
+-- Represents the filter actions which are allowed for the transformation of a message that have been matched by a filter expression.
+data Action = Action
+  { actionSqlExpression :: !(Maybe Text)
+  -- ^ "sqlExpression" - SQL expression. e.g. MyProperty&#x3D;&#39;ABC&#39;
+  , actionCompatibilityLevel :: !(Maybe Int)
+  -- ^ "compatibilityLevel" - This property is reserved for future use. An integer value showing the compatibility level, currently hard-coded to 20.
+  , actionRequiresPreprocessing :: !(Maybe Bool)
+  -- ^ "requiresPreprocessing" - Value that indicates whether the rule action requires preprocessing.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON Action
+instance A.FromJSON Action where
+  parseJSON = A.withObject "Action" $ \o ->
+    Action
+      <$> (o .:? "sqlExpression")
+      <*> (o .:? "compatibilityLevel")
+      <*> (o .:? "requiresPreprocessing")
+
+-- | ToJSON Action
+instance A.ToJSON Action where
+  toJSON Action{..} =
+    _omitNulls
+      [ "sqlExpression" .= actionSqlExpression
+      , "compatibilityLevel" .= actionCompatibilityLevel
+      , "requiresPreprocessing" .= actionRequiresPreprocessing
+      ]
+
+-- | Construct a value of type 'Action' (by applying it's required fields, if any)
+mkAction
+  :: Action
+mkAction =
+  Action
+    { actionSqlExpression = Nothing
+    , actionCompatibilityLevel = Nothing
+    , actionRequiresPreprocessing = Nothing
     }
 
 -- ** CheckNameAvailability
@@ -309,6 +375,82 @@ mkConnectionState =
   ConnectionState
     { connectionStateStatus = Nothing
     , connectionStateDescription = Nothing
+    }
+
+-- ** CorrelationFilter
+
+-- | CorrelationFilter
+-- Represents the correlation filter expression.
+data CorrelationFilter = CorrelationFilter
+  { correlationFilterProperties :: !(Maybe (Map.Map String Text))
+  -- ^ "properties" - dictionary object for custom filters
+  , correlationFilterCorrelationId :: !(Maybe Text)
+  -- ^ "correlationId" - Identifier of the correlation.
+  , correlationFilterMessageId :: !(Maybe Text)
+  -- ^ "messageId" - Identifier of the message.
+  , correlationFilterTo :: !(Maybe Text)
+  -- ^ "to" - Address to send to.
+  , correlationFilterReplyTo :: !(Maybe Text)
+  -- ^ "replyTo" - Address of the queue to reply to.
+  , correlationFilterLabel :: !(Maybe Text)
+  -- ^ "label" - Application specific label.
+  , correlationFilterSessionId :: !(Maybe Text)
+  -- ^ "sessionId" - Session identifier.
+  , correlationFilterReplyToSessionId :: !(Maybe Text)
+  -- ^ "replyToSessionId" - Session identifier to reply to.
+  , correlationFilterContentType :: !(Maybe Text)
+  -- ^ "contentType" - Content type of the message.
+  , correlationFilterRequiresPreprocessing :: !(Maybe Bool)
+  -- ^ "requiresPreprocessing" - Value that indicates whether the rule action requires preprocessing.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CorrelationFilter
+instance A.FromJSON CorrelationFilter where
+  parseJSON = A.withObject "CorrelationFilter" $ \o ->
+    CorrelationFilter
+      <$> (o .:? "properties")
+      <*> (o .:? "correlationId")
+      <*> (o .:? "messageId")
+      <*> (o .:? "to")
+      <*> (o .:? "replyTo")
+      <*> (o .:? "label")
+      <*> (o .:? "sessionId")
+      <*> (o .:? "replyToSessionId")
+      <*> (o .:? "contentType")
+      <*> (o .:? "requiresPreprocessing")
+
+-- | ToJSON CorrelationFilter
+instance A.ToJSON CorrelationFilter where
+  toJSON CorrelationFilter{..} =
+    _omitNulls
+      [ "properties" .= correlationFilterProperties
+      , "correlationId" .= correlationFilterCorrelationId
+      , "messageId" .= correlationFilterMessageId
+      , "to" .= correlationFilterTo
+      , "replyTo" .= correlationFilterReplyTo
+      , "label" .= correlationFilterLabel
+      , "sessionId" .= correlationFilterSessionId
+      , "replyToSessionId" .= correlationFilterReplyToSessionId
+      , "contentType" .= correlationFilterContentType
+      , "requiresPreprocessing" .= correlationFilterRequiresPreprocessing
+      ]
+
+-- | Construct a value of type 'CorrelationFilter' (by applying it's required fields, if any)
+mkCorrelationFilter
+  :: CorrelationFilter
+mkCorrelationFilter =
+  CorrelationFilter
+    { correlationFilterProperties = Nothing
+    , correlationFilterCorrelationId = Nothing
+    , correlationFilterMessageId = Nothing
+    , correlationFilterTo = Nothing
+    , correlationFilterReplyTo = Nothing
+    , correlationFilterLabel = Nothing
+    , correlationFilterSessionId = Nothing
+    , correlationFilterReplyToSessionId = Nothing
+    , correlationFilterContentType = Nothing
+    , correlationFilterRequiresPreprocessing = Nothing
     }
 
 -- ** Encryption
@@ -662,6 +804,57 @@ mkKeyVaultProperties =
     , keyVaultPropertiesKeyVaultUri = Nothing
     , keyVaultPropertiesKeyVersion = Nothing
     , keyVaultPropertiesIdentity = Nothing
+    }
+
+-- ** MessageCountDetails
+
+-- | MessageCountDetails
+-- Message Count Details.
+data MessageCountDetails = MessageCountDetails
+  { messageCountDetailsActiveMessageCount :: !(Maybe Integer)
+  -- ^ /ReadOnly/ "activeMessageCount" - Number of active messages in the queue, topic, or subscription.
+  , messageCountDetailsDeadLetterMessageCount :: !(Maybe Integer)
+  -- ^ /ReadOnly/ "deadLetterMessageCount" - Number of messages that are dead lettered.
+  , messageCountDetailsScheduledMessageCount :: !(Maybe Integer)
+  -- ^ /ReadOnly/ "scheduledMessageCount" - Number of scheduled messages.
+  , messageCountDetailsTransferMessageCount :: !(Maybe Integer)
+  -- ^ /ReadOnly/ "transferMessageCount" - Number of messages transferred to another queue, topic, or subscription.
+  , messageCountDetailsTransferDeadLetterMessageCount :: !(Maybe Integer)
+  -- ^ /ReadOnly/ "transferDeadLetterMessageCount" - Number of messages transferred into dead letters.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON MessageCountDetails
+instance A.FromJSON MessageCountDetails where
+  parseJSON = A.withObject "MessageCountDetails" $ \o ->
+    MessageCountDetails
+      <$> (o .:? "activeMessageCount")
+      <*> (o .:? "deadLetterMessageCount")
+      <*> (o .:? "scheduledMessageCount")
+      <*> (o .:? "transferMessageCount")
+      <*> (o .:? "transferDeadLetterMessageCount")
+
+-- | ToJSON MessageCountDetails
+instance A.ToJSON MessageCountDetails where
+  toJSON MessageCountDetails{..} =
+    _omitNulls
+      [ "activeMessageCount" .= messageCountDetailsActiveMessageCount
+      , "deadLetterMessageCount" .= messageCountDetailsDeadLetterMessageCount
+      , "scheduledMessageCount" .= messageCountDetailsScheduledMessageCount
+      , "transferMessageCount" .= messageCountDetailsTransferMessageCount
+      , "transferDeadLetterMessageCount" .= messageCountDetailsTransferDeadLetterMessageCount
+      ]
+
+-- | Construct a value of type 'MessageCountDetails' (by applying it's required fields, if any)
+mkMessageCountDetails
+  :: MessageCountDetails
+mkMessageCountDetails =
+  MessageCountDetails
+    { messageCountDetailsActiveMessageCount = Nothing
+    , messageCountDetailsDeadLetterMessageCount = Nothing
+    , messageCountDetailsScheduledMessageCount = Nothing
+    , messageCountDetailsTransferMessageCount = Nothing
+    , messageCountDetailsTransferDeadLetterMessageCount = Nothing
     }
 
 -- ** NWRuleSetIpRules
@@ -1265,6 +1458,145 @@ mkResourceNamespacePatch =
     , resourceNamespacePatchTags = Nothing
     }
 
+-- ** Rule
+
+-- | Rule
+data Rule = Rule
+  { ruleId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , ruleName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , ruleType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , ruleSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , ruleProperties :: !(Maybe Ruleproperties)
+  -- ^ "properties"
+  , ruleLocation :: !(Maybe Text)
+  -- ^ /ReadOnly/ "location" - The geo-location where the resource lives
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON Rule
+instance A.FromJSON Rule where
+  parseJSON = A.withObject "Rule" $ \o ->
+    Rule
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "properties")
+      <*> (o .:? "location")
+
+-- | ToJSON Rule
+instance A.ToJSON Rule where
+  toJSON Rule{..} =
+    _omitNulls
+      [ "id" .= ruleId
+      , "name" .= ruleName
+      , "type" .= ruleType
+      , "systemData" .= ruleSystemData
+      , "properties" .= ruleProperties
+      , "location" .= ruleLocation
+      ]
+
+-- | Construct a value of type 'Rule' (by applying it's required fields, if any)
+mkRule
+  :: Rule
+mkRule =
+  Rule
+    { ruleId = Nothing
+    , ruleName = Nothing
+    , ruleType = Nothing
+    , ruleSystemData = Nothing
+    , ruleProperties = Nothing
+    , ruleLocation = Nothing
+    }
+
+-- ** RuleListResult
+
+-- | RuleListResult
+-- The response of a Rule list operation.
+data RuleListResult = RuleListResult
+  { ruleListResultValue :: !([Rule])
+  -- ^ /Required/ "value" - The Rule items on this page
+  , ruleListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RuleListResult
+instance A.FromJSON RuleListResult where
+  parseJSON = A.withObject "RuleListResult" $ \o ->
+    RuleListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON RuleListResult
+instance A.ToJSON RuleListResult where
+  toJSON RuleListResult{..} =
+    _omitNulls
+      [ "value" .= ruleListResultValue
+      , "nextLink" .= ruleListResultNextLink
+      ]
+
+-- | Construct a value of type 'RuleListResult' (by applying it's required fields, if any)
+mkRuleListResult
+  :: [Rule]
+  -- ^ 'ruleListResultValue': The Rule items on this page
+  -> RuleListResult
+mkRuleListResult ruleListResultValue =
+  RuleListResult
+    { ruleListResultValue
+    , ruleListResultNextLink = Nothing
+    }
+
+-- ** Ruleproperties
+
+-- | Ruleproperties
+-- Description of Rule Resource.
+data Ruleproperties = Ruleproperties
+  { rulepropertiesAction :: !(Maybe Action)
+  -- ^ "action"
+  , rulepropertiesFilterType :: !(Maybe FilterType)
+  -- ^ "filterType"
+  , rulepropertiesSqlFilter :: !(Maybe SqlFilter)
+  -- ^ "sqlFilter"
+  , rulepropertiesCorrelationFilter :: !(Maybe CorrelationFilter)
+  -- ^ "correlationFilter"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON Ruleproperties
+instance A.FromJSON Ruleproperties where
+  parseJSON = A.withObject "Ruleproperties" $ \o ->
+    Ruleproperties
+      <$> (o .:? "action")
+      <*> (o .:? "filterType")
+      <*> (o .:? "sqlFilter")
+      <*> (o .:? "correlationFilter")
+
+-- | ToJSON Ruleproperties
+instance A.ToJSON Ruleproperties where
+  toJSON Ruleproperties{..} =
+    _omitNulls
+      [ "action" .= rulepropertiesAction
+      , "filterType" .= rulepropertiesFilterType
+      , "sqlFilter" .= rulepropertiesSqlFilter
+      , "correlationFilter" .= rulepropertiesCorrelationFilter
+      ]
+
+-- | Construct a value of type 'Ruleproperties' (by applying it's required fields, if any)
+mkRuleproperties
+  :: Ruleproperties
+mkRuleproperties =
+  Ruleproperties
+    { rulepropertiesAction = Nothing
+    , rulepropertiesFilterType = Nothing
+    , rulepropertiesSqlFilter = Nothing
+    , rulepropertiesCorrelationFilter = Nothing
+    }
+
 -- ** SBAuthorizationRule
 
 -- | SBAuthorizationRule
@@ -1389,6 +1721,47 @@ mkSBAuthorizationRuleProperties
 mkSBAuthorizationRuleProperties sBAuthorizationRulePropertiesRights =
   SBAuthorizationRuleProperties
     { sBAuthorizationRulePropertiesRights
+    }
+
+-- ** SBClientAffineProperties
+
+-- | SBClientAffineProperties
+-- Properties specific to client affine subscriptions.
+data SBClientAffineProperties = SBClientAffineProperties
+  { sBClientAffinePropertiesClientId :: !(Maybe Text)
+  -- ^ "clientId" - Indicates the Client ID of the application that created the client-affine subscription.
+  , sBClientAffinePropertiesIsDurable :: !(Maybe Bool)
+  -- ^ "isDurable" - For client-affine subscriptions, this value indicates whether the subscription is durable or not.
+  , sBClientAffinePropertiesIsShared :: !(Maybe Bool)
+  -- ^ "isShared" - For client-affine subscriptions, this value indicates whether the subscription is shared or not.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SBClientAffineProperties
+instance A.FromJSON SBClientAffineProperties where
+  parseJSON = A.withObject "SBClientAffineProperties" $ \o ->
+    SBClientAffineProperties
+      <$> (o .:? "clientId")
+      <*> (o .:? "isDurable")
+      <*> (o .:? "isShared")
+
+-- | ToJSON SBClientAffineProperties
+instance A.ToJSON SBClientAffineProperties where
+  toJSON SBClientAffineProperties{..} =
+    _omitNulls
+      [ "clientId" .= sBClientAffinePropertiesClientId
+      , "isDurable" .= sBClientAffinePropertiesIsDurable
+      , "isShared" .= sBClientAffinePropertiesIsShared
+      ]
+
+-- | Construct a value of type 'SBClientAffineProperties' (by applying it's required fields, if any)
+mkSBClientAffineProperties
+  :: SBClientAffineProperties
+mkSBClientAffineProperties =
+  SBClientAffineProperties
+    { sBClientAffinePropertiesClientId = Nothing
+    , sBClientAffinePropertiesIsDurable = Nothing
+    , sBClientAffinePropertiesIsShared = Nothing
     }
 
 -- ** SBNamespace
@@ -1759,6 +2132,241 @@ mkSBNamespaceUpdateProperties =
     , sBNamespaceUpdatePropertiesAlternateName = Nothing
     }
 
+-- ** SBQueue
+
+-- | SBQueue
+data SBQueue = SBQueue
+  { sBQueueId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , sBQueueName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , sBQueueType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , sBQueueSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , sBQueueProperties :: !(Maybe SBQueueProperties)
+  -- ^ "properties"
+  , sBQueueLocation :: !(Maybe Text)
+  -- ^ /ReadOnly/ "location" - The geo-location where the resource lives
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SBQueue
+instance A.FromJSON SBQueue where
+  parseJSON = A.withObject "SBQueue" $ \o ->
+    SBQueue
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "properties")
+      <*> (o .:? "location")
+
+-- | ToJSON SBQueue
+instance A.ToJSON SBQueue where
+  toJSON SBQueue{..} =
+    _omitNulls
+      [ "id" .= sBQueueId
+      , "name" .= sBQueueName
+      , "type" .= sBQueueType
+      , "systemData" .= sBQueueSystemData
+      , "properties" .= sBQueueProperties
+      , "location" .= sBQueueLocation
+      ]
+
+-- | Construct a value of type 'SBQueue' (by applying it's required fields, if any)
+mkSBQueue
+  :: SBQueue
+mkSBQueue =
+  SBQueue
+    { sBQueueId = Nothing
+    , sBQueueName = Nothing
+    , sBQueueType = Nothing
+    , sBQueueSystemData = Nothing
+    , sBQueueProperties = Nothing
+    , sBQueueLocation = Nothing
+    }
+
+-- ** SBQueueListResult
+
+-- | SBQueueListResult
+-- The response of a SBQueue list operation.
+data SBQueueListResult = SBQueueListResult
+  { sBQueueListResultValue :: !([SBQueue])
+  -- ^ /Required/ "value" - The SBQueue items on this page
+  , sBQueueListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SBQueueListResult
+instance A.FromJSON SBQueueListResult where
+  parseJSON = A.withObject "SBQueueListResult" $ \o ->
+    SBQueueListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON SBQueueListResult
+instance A.ToJSON SBQueueListResult where
+  toJSON SBQueueListResult{..} =
+    _omitNulls
+      [ "value" .= sBQueueListResultValue
+      , "nextLink" .= sBQueueListResultNextLink
+      ]
+
+-- | Construct a value of type 'SBQueueListResult' (by applying it's required fields, if any)
+mkSBQueueListResult
+  :: [SBQueue]
+  -- ^ 'sBQueueListResultValue': The SBQueue items on this page
+  -> SBQueueListResult
+mkSBQueueListResult sBQueueListResultValue =
+  SBQueueListResult
+    { sBQueueListResultValue
+    , sBQueueListResultNextLink = Nothing
+    }
+
+-- ** SBQueueProperties
+
+-- | SBQueueProperties
+-- The Queue Properties definition.
+data SBQueueProperties = SBQueueProperties
+  { sBQueuePropertiesCountDetails :: !(Maybe MessageCountDetails)
+  -- ^ "countDetails"
+  , sBQueuePropertiesCreatedAt :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "createdAt" - The exact time the message was created.
+  , sBQueuePropertiesUpdatedAt :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "updatedAt" - The exact time the message was updated.
+  , sBQueuePropertiesAccessedAt :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "accessedAt" - Last time a message was sent, or the last time there was a receive request to this queue.
+  , sBQueuePropertiesSizeInBytes :: !(Maybe Integer)
+  -- ^ /ReadOnly/ "sizeInBytes" - The size of the queue, in bytes.
+  , sBQueuePropertiesMessageCount :: !(Maybe Integer)
+  -- ^ /ReadOnly/ "messageCount" - The number of messages in the queue.
+  , sBQueuePropertiesLockDuration :: !(Maybe Text)
+  -- ^ "lockDuration" - ISO 8601 timespan duration of a peek-lock; that is, the amount of time that the message is locked for other receivers. The maximum value for LockDuration is 5 minutes; the default value is 1 minute.
+  , sBQueuePropertiesMaxSizeInMegabytes :: !(Maybe Int)
+  -- ^ "maxSizeInMegabytes" - The maximum size of the queue in megabytes, which is the size of memory allocated for the queue. Default is 1024.
+  , sBQueuePropertiesMaxMessageSizeInKilobytes :: !(Maybe Integer)
+  -- ^ "maxMessageSizeInKilobytes" - Maximum size (in KB) of the message payload that can be accepted by the queue. This property is only used in Premium today and default is 1024.
+  , sBQueuePropertiesRequiresDuplicateDetection :: !(Maybe Bool)
+  -- ^ "requiresDuplicateDetection" - A value indicating if this queue requires duplicate detection.
+  , sBQueuePropertiesRequiresSession :: !(Maybe Bool)
+  -- ^ "requiresSession" - A value that indicates whether the queue supports the concept of sessions.
+  , sBQueuePropertiesDefaultMessageTimeToLive :: !(Maybe Text)
+  -- ^ "defaultMessageTimeToLive" - ISO 8601 default message timespan to live value. This is the duration after which the message expires, starting from when the message is sent to Service Bus. This is the default value used when TimeToLive is not set on a message itself.
+  , sBQueuePropertiesDeadLetteringOnMessageExpiration :: !(Maybe Bool)
+  -- ^ "deadLetteringOnMessageExpiration" - A value that indicates whether this queue has dead letter support when a message expires.
+  , sBQueuePropertiesDuplicateDetectionHistoryTimeWindow :: !(Maybe Text)
+  -- ^ "duplicateDetectionHistoryTimeWindow" - ISO 8601 timeSpan structure that defines the duration of the duplicate detection history. The default value is 10 minutes.
+  , sBQueuePropertiesMaxDeliveryCount :: !(Maybe Int)
+  -- ^ "maxDeliveryCount" - The maximum delivery count. A message is automatically deadlettered after this number of deliveries. default value is 10.
+  , sBQueuePropertiesStatus :: !(Maybe EntityStatus)
+  -- ^ "status"
+  , sBQueuePropertiesEnableBatchedOperations :: !(Maybe Bool)
+  -- ^ "enableBatchedOperations" - Value that indicates whether server-side batched operations are enabled.
+  , sBQueuePropertiesAutoDeleteOnIdle :: !(Maybe Text)
+  -- ^ "autoDeleteOnIdle" - ISO 8061 timeSpan idle interval after which the queue is automatically deleted. The minimum duration is 5 minutes.
+  , sBQueuePropertiesEnablePartitioning :: !(Maybe Bool)
+  -- ^ "enablePartitioning" - A value that indicates whether the queue is to be partitioned across multiple message brokers.
+  , sBQueuePropertiesEnableExpress :: !(Maybe Bool)
+  -- ^ "enableExpress" - A value that indicates whether Express Entities are enabled. An express queue holds a message in memory temporarily before writing it to persistent storage.
+  , sBQueuePropertiesForwardTo :: !(Maybe Text)
+  -- ^ "forwardTo" - Queue/Topic name to forward the messages
+  , sBQueuePropertiesForwardDeadLetteredMessagesTo :: !(Maybe Text)
+  -- ^ "forwardDeadLetteredMessagesTo" - Queue/Topic name to forward the Dead Letter message
+  , sBQueuePropertiesUserMetadata :: !(Maybe Text)
+  -- ^ "userMetadata" - Gets and Sets Metadata of User.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SBQueueProperties
+instance A.FromJSON SBQueueProperties where
+  parseJSON = A.withObject "SBQueueProperties" $ \o ->
+    SBQueueProperties
+      <$> (o .:? "countDetails")
+      <*> (o .:? "createdAt")
+      <*> (o .:? "updatedAt")
+      <*> (o .:? "accessedAt")
+      <*> (o .:? "sizeInBytes")
+      <*> (o .:? "messageCount")
+      <*> (o .:? "lockDuration")
+      <*> (o .:? "maxSizeInMegabytes")
+      <*> (o .:? "maxMessageSizeInKilobytes")
+      <*> (o .:? "requiresDuplicateDetection")
+      <*> (o .:? "requiresSession")
+      <*> (o .:? "defaultMessageTimeToLive")
+      <*> (o .:? "deadLetteringOnMessageExpiration")
+      <*> (o .:? "duplicateDetectionHistoryTimeWindow")
+      <*> (o .:? "maxDeliveryCount")
+      <*> (o .:? "status")
+      <*> (o .:? "enableBatchedOperations")
+      <*> (o .:? "autoDeleteOnIdle")
+      <*> (o .:? "enablePartitioning")
+      <*> (o .:? "enableExpress")
+      <*> (o .:? "forwardTo")
+      <*> (o .:? "forwardDeadLetteredMessagesTo")
+      <*> (o .:? "userMetadata")
+
+-- | ToJSON SBQueueProperties
+instance A.ToJSON SBQueueProperties where
+  toJSON SBQueueProperties{..} =
+    _omitNulls
+      [ "countDetails" .= sBQueuePropertiesCountDetails
+      , "createdAt" .= sBQueuePropertiesCreatedAt
+      , "updatedAt" .= sBQueuePropertiesUpdatedAt
+      , "accessedAt" .= sBQueuePropertiesAccessedAt
+      , "sizeInBytes" .= sBQueuePropertiesSizeInBytes
+      , "messageCount" .= sBQueuePropertiesMessageCount
+      , "lockDuration" .= sBQueuePropertiesLockDuration
+      , "maxSizeInMegabytes" .= sBQueuePropertiesMaxSizeInMegabytes
+      , "maxMessageSizeInKilobytes" .= sBQueuePropertiesMaxMessageSizeInKilobytes
+      , "requiresDuplicateDetection" .= sBQueuePropertiesRequiresDuplicateDetection
+      , "requiresSession" .= sBQueuePropertiesRequiresSession
+      , "defaultMessageTimeToLive" .= sBQueuePropertiesDefaultMessageTimeToLive
+      , "deadLetteringOnMessageExpiration" .= sBQueuePropertiesDeadLetteringOnMessageExpiration
+      , "duplicateDetectionHistoryTimeWindow"
+          .= sBQueuePropertiesDuplicateDetectionHistoryTimeWindow
+      , "maxDeliveryCount" .= sBQueuePropertiesMaxDeliveryCount
+      , "status" .= sBQueuePropertiesStatus
+      , "enableBatchedOperations" .= sBQueuePropertiesEnableBatchedOperations
+      , "autoDeleteOnIdle" .= sBQueuePropertiesAutoDeleteOnIdle
+      , "enablePartitioning" .= sBQueuePropertiesEnablePartitioning
+      , "enableExpress" .= sBQueuePropertiesEnableExpress
+      , "forwardTo" .= sBQueuePropertiesForwardTo
+      , "forwardDeadLetteredMessagesTo" .= sBQueuePropertiesForwardDeadLetteredMessagesTo
+      , "userMetadata" .= sBQueuePropertiesUserMetadata
+      ]
+
+-- | Construct a value of type 'SBQueueProperties' (by applying it's required fields, if any)
+mkSBQueueProperties
+  :: SBQueueProperties
+mkSBQueueProperties =
+  SBQueueProperties
+    { sBQueuePropertiesCountDetails = Nothing
+    , sBQueuePropertiesCreatedAt = Nothing
+    , sBQueuePropertiesUpdatedAt = Nothing
+    , sBQueuePropertiesAccessedAt = Nothing
+    , sBQueuePropertiesSizeInBytes = Nothing
+    , sBQueuePropertiesMessageCount = Nothing
+    , sBQueuePropertiesLockDuration = Nothing
+    , sBQueuePropertiesMaxSizeInMegabytes = Nothing
+    , sBQueuePropertiesMaxMessageSizeInKilobytes = Nothing
+    , sBQueuePropertiesRequiresDuplicateDetection = Nothing
+    , sBQueuePropertiesRequiresSession = Nothing
+    , sBQueuePropertiesDefaultMessageTimeToLive = Nothing
+    , sBQueuePropertiesDeadLetteringOnMessageExpiration = Nothing
+    , sBQueuePropertiesDuplicateDetectionHistoryTimeWindow = Nothing
+    , sBQueuePropertiesMaxDeliveryCount = Nothing
+    , sBQueuePropertiesStatus = Nothing
+    , sBQueuePropertiesEnableBatchedOperations = Nothing
+    , sBQueuePropertiesAutoDeleteOnIdle = Nothing
+    , sBQueuePropertiesEnablePartitioning = Nothing
+    , sBQueuePropertiesEnableExpress = Nothing
+    , sBQueuePropertiesForwardTo = Nothing
+    , sBQueuePropertiesForwardDeadLetteredMessagesTo = Nothing
+    , sBQueuePropertiesUserMetadata = Nothing
+    }
+
 -- ** SBSku
 
 -- | SBSku
@@ -1800,6 +2408,479 @@ mkSBSku sBSkuName =
     { sBSkuName
     , sBSkuTier = Nothing
     , sBSkuCapacity = Nothing
+    }
+
+-- ** SBSubscription
+
+-- | SBSubscription
+data SBSubscription = SBSubscription
+  { sBSubscriptionId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , sBSubscriptionName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , sBSubscriptionType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , sBSubscriptionSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , sBSubscriptionProperties :: !(Maybe SBSubscriptionProperties)
+  -- ^ "properties"
+  , sBSubscriptionLocation :: !(Maybe Text)
+  -- ^ /ReadOnly/ "location" - The geo-location where the resource lives
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SBSubscription
+instance A.FromJSON SBSubscription where
+  parseJSON = A.withObject "SBSubscription" $ \o ->
+    SBSubscription
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "properties")
+      <*> (o .:? "location")
+
+-- | ToJSON SBSubscription
+instance A.ToJSON SBSubscription where
+  toJSON SBSubscription{..} =
+    _omitNulls
+      [ "id" .= sBSubscriptionId
+      , "name" .= sBSubscriptionName
+      , "type" .= sBSubscriptionType
+      , "systemData" .= sBSubscriptionSystemData
+      , "properties" .= sBSubscriptionProperties
+      , "location" .= sBSubscriptionLocation
+      ]
+
+-- | Construct a value of type 'SBSubscription' (by applying it's required fields, if any)
+mkSBSubscription
+  :: SBSubscription
+mkSBSubscription =
+  SBSubscription
+    { sBSubscriptionId = Nothing
+    , sBSubscriptionName = Nothing
+    , sBSubscriptionType = Nothing
+    , sBSubscriptionSystemData = Nothing
+    , sBSubscriptionProperties = Nothing
+    , sBSubscriptionLocation = Nothing
+    }
+
+-- ** SBSubscriptionListResult
+
+-- | SBSubscriptionListResult
+-- The response of a SBSubscription list operation.
+data SBSubscriptionListResult = SBSubscriptionListResult
+  { sBSubscriptionListResultValue :: !([SBSubscription])
+  -- ^ /Required/ "value" - The SBSubscription items on this page
+  , sBSubscriptionListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SBSubscriptionListResult
+instance A.FromJSON SBSubscriptionListResult where
+  parseJSON = A.withObject "SBSubscriptionListResult" $ \o ->
+    SBSubscriptionListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON SBSubscriptionListResult
+instance A.ToJSON SBSubscriptionListResult where
+  toJSON SBSubscriptionListResult{..} =
+    _omitNulls
+      [ "value" .= sBSubscriptionListResultValue
+      , "nextLink" .= sBSubscriptionListResultNextLink
+      ]
+
+-- | Construct a value of type 'SBSubscriptionListResult' (by applying it's required fields, if any)
+mkSBSubscriptionListResult
+  :: [SBSubscription]
+  -- ^ 'sBSubscriptionListResultValue': The SBSubscription items on this page
+  -> SBSubscriptionListResult
+mkSBSubscriptionListResult sBSubscriptionListResultValue =
+  SBSubscriptionListResult
+    { sBSubscriptionListResultValue
+    , sBSubscriptionListResultNextLink = Nothing
+    }
+
+-- ** SBSubscriptionProperties
+
+-- | SBSubscriptionProperties
+-- Description of Subscription Resource.
+data SBSubscriptionProperties = SBSubscriptionProperties
+  { sBSubscriptionPropertiesMessageCount :: !(Maybe Integer)
+  -- ^ /ReadOnly/ "messageCount" - Number of messages.
+  , sBSubscriptionPropertiesCreatedAt :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "createdAt" - Exact time the message was created.
+  , sBSubscriptionPropertiesAccessedAt :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "accessedAt" - Last time there was a receive request to this subscription.
+  , sBSubscriptionPropertiesUpdatedAt :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "updatedAt" - The exact time the message was updated.
+  , sBSubscriptionPropertiesCountDetails :: !(Maybe MessageCountDetails)
+  -- ^ "countDetails"
+  , sBSubscriptionPropertiesLockDuration :: !(Maybe Text)
+  -- ^ "lockDuration" - ISO 8061 lock duration timespan for the subscription. The default value is 1 minute.
+  , sBSubscriptionPropertiesRequiresSession :: !(Maybe Bool)
+  -- ^ "requiresSession" - Value indicating if a subscription supports the concept of sessions.
+  , sBSubscriptionPropertiesDefaultMessageTimeToLive :: !(Maybe Text)
+  -- ^ "defaultMessageTimeToLive" - ISO 8061 Default message timespan to live value. This is the duration after which the message expires, starting from when the message is sent to Service Bus. This is the default value used when TimeToLive is not set on a message itself.
+  , sBSubscriptionPropertiesDeadLetteringOnFilterEvaluationExceptions :: !(Maybe Bool)
+  -- ^ "deadLetteringOnFilterEvaluationExceptions" - Value that indicates whether a subscription has dead letter support on filter evaluation exceptions.
+  , sBSubscriptionPropertiesDeadLetteringOnMessageExpiration :: !(Maybe Bool)
+  -- ^ "deadLetteringOnMessageExpiration" - Value that indicates whether a subscription has dead letter support when a message expires.
+  , sBSubscriptionPropertiesDuplicateDetectionHistoryTimeWindow :: !(Maybe Text)
+  -- ^ "duplicateDetectionHistoryTimeWindow" - ISO 8601 timeSpan structure that defines the duration of the duplicate detection history. The default value is 10 minutes.
+  , sBSubscriptionPropertiesMaxDeliveryCount :: !(Maybe Int)
+  -- ^ "maxDeliveryCount" - Number of maximum deliveries.
+  , sBSubscriptionPropertiesStatus :: !(Maybe EntityStatus)
+  -- ^ "status"
+  , sBSubscriptionPropertiesEnableBatchedOperations :: !(Maybe Bool)
+  -- ^ "enableBatchedOperations" - Value that indicates whether server-side batched operations are enabled.
+  , sBSubscriptionPropertiesAutoDeleteOnIdle :: !(Maybe Text)
+  -- ^ "autoDeleteOnIdle" - ISO 8061 timeSpan idle interval after which the topic is automatically deleted. The minimum duration is 5 minutes.
+  , sBSubscriptionPropertiesForwardTo :: !(Maybe Text)
+  -- ^ "forwardTo" - Queue/Topic name to forward the messages
+  , sBSubscriptionPropertiesForwardDeadLetteredMessagesTo :: !(Maybe Text)
+  -- ^ "forwardDeadLetteredMessagesTo" - Queue/Topic name to forward the Dead Letter message
+  , sBSubscriptionPropertiesIsClientAffine :: !(Maybe Bool)
+  -- ^ "isClientAffine" - Value that indicates whether the subscription has an affinity to the client id.
+  , sBSubscriptionPropertiesUserMetadata :: !(Maybe Text)
+  -- ^ "userMetadata" - Gets and Sets Metadata of User.
+  , sBSubscriptionPropertiesClientAffineProperties :: !(Maybe SBClientAffineProperties)
+  -- ^ "clientAffineProperties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SBSubscriptionProperties
+instance A.FromJSON SBSubscriptionProperties where
+  parseJSON = A.withObject "SBSubscriptionProperties" $ \o ->
+    SBSubscriptionProperties
+      <$> (o .:? "messageCount")
+      <*> (o .:? "createdAt")
+      <*> (o .:? "accessedAt")
+      <*> (o .:? "updatedAt")
+      <*> (o .:? "countDetails")
+      <*> (o .:? "lockDuration")
+      <*> (o .:? "requiresSession")
+      <*> (o .:? "defaultMessageTimeToLive")
+      <*> (o .:? "deadLetteringOnFilterEvaluationExceptions")
+      <*> (o .:? "deadLetteringOnMessageExpiration")
+      <*> (o .:? "duplicateDetectionHistoryTimeWindow")
+      <*> (o .:? "maxDeliveryCount")
+      <*> (o .:? "status")
+      <*> (o .:? "enableBatchedOperations")
+      <*> (o .:? "autoDeleteOnIdle")
+      <*> (o .:? "forwardTo")
+      <*> (o .:? "forwardDeadLetteredMessagesTo")
+      <*> (o .:? "isClientAffine")
+      <*> (o .:? "userMetadata")
+      <*> (o .:? "clientAffineProperties")
+
+-- | ToJSON SBSubscriptionProperties
+instance A.ToJSON SBSubscriptionProperties where
+  toJSON SBSubscriptionProperties{..} =
+    _omitNulls
+      [ "messageCount" .= sBSubscriptionPropertiesMessageCount
+      , "createdAt" .= sBSubscriptionPropertiesCreatedAt
+      , "accessedAt" .= sBSubscriptionPropertiesAccessedAt
+      , "updatedAt" .= sBSubscriptionPropertiesUpdatedAt
+      , "countDetails" .= sBSubscriptionPropertiesCountDetails
+      , "lockDuration" .= sBSubscriptionPropertiesLockDuration
+      , "requiresSession" .= sBSubscriptionPropertiesRequiresSession
+      , "defaultMessageTimeToLive" .= sBSubscriptionPropertiesDefaultMessageTimeToLive
+      , "deadLetteringOnFilterEvaluationExceptions"
+          .= sBSubscriptionPropertiesDeadLetteringOnFilterEvaluationExceptions
+      , "deadLetteringOnMessageExpiration"
+          .= sBSubscriptionPropertiesDeadLetteringOnMessageExpiration
+      , "duplicateDetectionHistoryTimeWindow"
+          .= sBSubscriptionPropertiesDuplicateDetectionHistoryTimeWindow
+      , "maxDeliveryCount" .= sBSubscriptionPropertiesMaxDeliveryCount
+      , "status" .= sBSubscriptionPropertiesStatus
+      , "enableBatchedOperations" .= sBSubscriptionPropertiesEnableBatchedOperations
+      , "autoDeleteOnIdle" .= sBSubscriptionPropertiesAutoDeleteOnIdle
+      , "forwardTo" .= sBSubscriptionPropertiesForwardTo
+      , "forwardDeadLetteredMessagesTo" .= sBSubscriptionPropertiesForwardDeadLetteredMessagesTo
+      , "isClientAffine" .= sBSubscriptionPropertiesIsClientAffine
+      , "userMetadata" .= sBSubscriptionPropertiesUserMetadata
+      , "clientAffineProperties" .= sBSubscriptionPropertiesClientAffineProperties
+      ]
+
+-- | Construct a value of type 'SBSubscriptionProperties' (by applying it's required fields, if any)
+mkSBSubscriptionProperties
+  :: SBSubscriptionProperties
+mkSBSubscriptionProperties =
+  SBSubscriptionProperties
+    { sBSubscriptionPropertiesMessageCount = Nothing
+    , sBSubscriptionPropertiesCreatedAt = Nothing
+    , sBSubscriptionPropertiesAccessedAt = Nothing
+    , sBSubscriptionPropertiesUpdatedAt = Nothing
+    , sBSubscriptionPropertiesCountDetails = Nothing
+    , sBSubscriptionPropertiesLockDuration = Nothing
+    , sBSubscriptionPropertiesRequiresSession = Nothing
+    , sBSubscriptionPropertiesDefaultMessageTimeToLive = Nothing
+    , sBSubscriptionPropertiesDeadLetteringOnFilterEvaluationExceptions = Nothing
+    , sBSubscriptionPropertiesDeadLetteringOnMessageExpiration = Nothing
+    , sBSubscriptionPropertiesDuplicateDetectionHistoryTimeWindow = Nothing
+    , sBSubscriptionPropertiesMaxDeliveryCount = Nothing
+    , sBSubscriptionPropertiesStatus = Nothing
+    , sBSubscriptionPropertiesEnableBatchedOperations = Nothing
+    , sBSubscriptionPropertiesAutoDeleteOnIdle = Nothing
+    , sBSubscriptionPropertiesForwardTo = Nothing
+    , sBSubscriptionPropertiesForwardDeadLetteredMessagesTo = Nothing
+    , sBSubscriptionPropertiesIsClientAffine = Nothing
+    , sBSubscriptionPropertiesUserMetadata = Nothing
+    , sBSubscriptionPropertiesClientAffineProperties = Nothing
+    }
+
+-- ** SBTopic
+
+-- | SBTopic
+data SBTopic = SBTopic
+  { sBTopicId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , sBTopicName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , sBTopicType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , sBTopicSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , sBTopicProperties :: !(Maybe SBTopicProperties)
+  -- ^ "properties"
+  , sBTopicLocation :: !(Maybe Text)
+  -- ^ /ReadOnly/ "location" - The geo-location where the resource lives
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SBTopic
+instance A.FromJSON SBTopic where
+  parseJSON = A.withObject "SBTopic" $ \o ->
+    SBTopic
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "properties")
+      <*> (o .:? "location")
+
+-- | ToJSON SBTopic
+instance A.ToJSON SBTopic where
+  toJSON SBTopic{..} =
+    _omitNulls
+      [ "id" .= sBTopicId
+      , "name" .= sBTopicName
+      , "type" .= sBTopicType
+      , "systemData" .= sBTopicSystemData
+      , "properties" .= sBTopicProperties
+      , "location" .= sBTopicLocation
+      ]
+
+-- | Construct a value of type 'SBTopic' (by applying it's required fields, if any)
+mkSBTopic
+  :: SBTopic
+mkSBTopic =
+  SBTopic
+    { sBTopicId = Nothing
+    , sBTopicName = Nothing
+    , sBTopicType = Nothing
+    , sBTopicSystemData = Nothing
+    , sBTopicProperties = Nothing
+    , sBTopicLocation = Nothing
+    }
+
+-- ** SBTopicListResult
+
+-- | SBTopicListResult
+-- The response of a SBTopic list operation.
+data SBTopicListResult = SBTopicListResult
+  { sBTopicListResultValue :: !([SBTopic])
+  -- ^ /Required/ "value" - The SBTopic items on this page
+  , sBTopicListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SBTopicListResult
+instance A.FromJSON SBTopicListResult where
+  parseJSON = A.withObject "SBTopicListResult" $ \o ->
+    SBTopicListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON SBTopicListResult
+instance A.ToJSON SBTopicListResult where
+  toJSON SBTopicListResult{..} =
+    _omitNulls
+      [ "value" .= sBTopicListResultValue
+      , "nextLink" .= sBTopicListResultNextLink
+      ]
+
+-- | Construct a value of type 'SBTopicListResult' (by applying it's required fields, if any)
+mkSBTopicListResult
+  :: [SBTopic]
+  -- ^ 'sBTopicListResultValue': The SBTopic items on this page
+  -> SBTopicListResult
+mkSBTopicListResult sBTopicListResultValue =
+  SBTopicListResult
+    { sBTopicListResultValue
+    , sBTopicListResultNextLink = Nothing
+    }
+
+-- ** SBTopicProperties
+
+-- | SBTopicProperties
+-- The Topic Properties definition.
+data SBTopicProperties = SBTopicProperties
+  { sBTopicPropertiesSizeInBytes :: !(Maybe Integer)
+  -- ^ /ReadOnly/ "sizeInBytes" - Size of the topic, in bytes.
+  , sBTopicPropertiesCreatedAt :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "createdAt" - Exact time the message was created.
+  , sBTopicPropertiesUpdatedAt :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "updatedAt" - The exact time the message was updated.
+  , sBTopicPropertiesAccessedAt :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "accessedAt" - Last time the message was sent, or a request was received, for this topic.
+  , sBTopicPropertiesSubscriptionCount :: !(Maybe Int)
+  -- ^ /ReadOnly/ "subscriptionCount" - Number of subscriptions.
+  , sBTopicPropertiesCountDetails :: !(Maybe MessageCountDetails)
+  -- ^ "countDetails"
+  , sBTopicPropertiesDefaultMessageTimeToLive :: !(Maybe Text)
+  -- ^ "defaultMessageTimeToLive" - ISO 8601 Default message timespan to live value. This is the duration after which the message expires, starting from when the message is sent to Service Bus. This is the default value used when TimeToLive is not set on a message itself.
+  , sBTopicPropertiesMaxSizeInMegabytes :: !(Maybe Int)
+  -- ^ "maxSizeInMegabytes" - Maximum size of the topic in megabytes, which is the size of the memory allocated for the topic. Default is 1024.
+  , sBTopicPropertiesMaxMessageSizeInKilobytes :: !(Maybe Integer)
+  -- ^ "maxMessageSizeInKilobytes" - Maximum size (in KB) of the message payload that can be accepted by the topic. This property is only used in Premium today and default is 1024.
+  , sBTopicPropertiesRequiresDuplicateDetection :: !(Maybe Bool)
+  -- ^ "requiresDuplicateDetection" - Value indicating if this topic requires duplicate detection.
+  , sBTopicPropertiesDuplicateDetectionHistoryTimeWindow :: !(Maybe Text)
+  -- ^ "duplicateDetectionHistoryTimeWindow" - ISO8601 timespan structure that defines the duration of the duplicate detection history. The default value is 10 minutes.
+  , sBTopicPropertiesEnableBatchedOperations :: !(Maybe Bool)
+  -- ^ "enableBatchedOperations" - Value that indicates whether server-side batched operations are enabled.
+  , sBTopicPropertiesStatus :: !(Maybe EntityStatus)
+  -- ^ "status"
+  , sBTopicPropertiesSupportOrdering :: !(Maybe Bool)
+  -- ^ "supportOrdering" - Value that indicates whether the topic supports ordering.
+  , sBTopicPropertiesAutoDeleteOnIdle :: !(Maybe Text)
+  -- ^ "autoDeleteOnIdle" - ISO 8601 timespan idle interval after which the topic is automatically deleted. The minimum duration is 5 minutes.
+  , sBTopicPropertiesEnablePartitioning :: !(Maybe Bool)
+  -- ^ "enablePartitioning" - Value that indicates whether the topic to be partitioned across multiple message brokers is enabled.
+  , sBTopicPropertiesEnableExpress :: !(Maybe Bool)
+  -- ^ "enableExpress" - Value that indicates whether Express Entities are enabled. An express topic holds a message in memory temporarily before writing it to persistent storage.
+  , sBTopicPropertiesUserMetadata :: !(Maybe Text)
+  -- ^ "userMetadata" - Gets and Sets Metadata of User.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SBTopicProperties
+instance A.FromJSON SBTopicProperties where
+  parseJSON = A.withObject "SBTopicProperties" $ \o ->
+    SBTopicProperties
+      <$> (o .:? "sizeInBytes")
+      <*> (o .:? "createdAt")
+      <*> (o .:? "updatedAt")
+      <*> (o .:? "accessedAt")
+      <*> (o .:? "subscriptionCount")
+      <*> (o .:? "countDetails")
+      <*> (o .:? "defaultMessageTimeToLive")
+      <*> (o .:? "maxSizeInMegabytes")
+      <*> (o .:? "maxMessageSizeInKilobytes")
+      <*> (o .:? "requiresDuplicateDetection")
+      <*> (o .:? "duplicateDetectionHistoryTimeWindow")
+      <*> (o .:? "enableBatchedOperations")
+      <*> (o .:? "status")
+      <*> (o .:? "supportOrdering")
+      <*> (o .:? "autoDeleteOnIdle")
+      <*> (o .:? "enablePartitioning")
+      <*> (o .:? "enableExpress")
+      <*> (o .:? "userMetadata")
+
+-- | ToJSON SBTopicProperties
+instance A.ToJSON SBTopicProperties where
+  toJSON SBTopicProperties{..} =
+    _omitNulls
+      [ "sizeInBytes" .= sBTopicPropertiesSizeInBytes
+      , "createdAt" .= sBTopicPropertiesCreatedAt
+      , "updatedAt" .= sBTopicPropertiesUpdatedAt
+      , "accessedAt" .= sBTopicPropertiesAccessedAt
+      , "subscriptionCount" .= sBTopicPropertiesSubscriptionCount
+      , "countDetails" .= sBTopicPropertiesCountDetails
+      , "defaultMessageTimeToLive" .= sBTopicPropertiesDefaultMessageTimeToLive
+      , "maxSizeInMegabytes" .= sBTopicPropertiesMaxSizeInMegabytes
+      , "maxMessageSizeInKilobytes" .= sBTopicPropertiesMaxMessageSizeInKilobytes
+      , "requiresDuplicateDetection" .= sBTopicPropertiesRequiresDuplicateDetection
+      , "duplicateDetectionHistoryTimeWindow"
+          .= sBTopicPropertiesDuplicateDetectionHistoryTimeWindow
+      , "enableBatchedOperations" .= sBTopicPropertiesEnableBatchedOperations
+      , "status" .= sBTopicPropertiesStatus
+      , "supportOrdering" .= sBTopicPropertiesSupportOrdering
+      , "autoDeleteOnIdle" .= sBTopicPropertiesAutoDeleteOnIdle
+      , "enablePartitioning" .= sBTopicPropertiesEnablePartitioning
+      , "enableExpress" .= sBTopicPropertiesEnableExpress
+      , "userMetadata" .= sBTopicPropertiesUserMetadata
+      ]
+
+-- | Construct a value of type 'SBTopicProperties' (by applying it's required fields, if any)
+mkSBTopicProperties
+  :: SBTopicProperties
+mkSBTopicProperties =
+  SBTopicProperties
+    { sBTopicPropertiesSizeInBytes = Nothing
+    , sBTopicPropertiesCreatedAt = Nothing
+    , sBTopicPropertiesUpdatedAt = Nothing
+    , sBTopicPropertiesAccessedAt = Nothing
+    , sBTopicPropertiesSubscriptionCount = Nothing
+    , sBTopicPropertiesCountDetails = Nothing
+    , sBTopicPropertiesDefaultMessageTimeToLive = Nothing
+    , sBTopicPropertiesMaxSizeInMegabytes = Nothing
+    , sBTopicPropertiesMaxMessageSizeInKilobytes = Nothing
+    , sBTopicPropertiesRequiresDuplicateDetection = Nothing
+    , sBTopicPropertiesDuplicateDetectionHistoryTimeWindow = Nothing
+    , sBTopicPropertiesEnableBatchedOperations = Nothing
+    , sBTopicPropertiesStatus = Nothing
+    , sBTopicPropertiesSupportOrdering = Nothing
+    , sBTopicPropertiesAutoDeleteOnIdle = Nothing
+    , sBTopicPropertiesEnablePartitioning = Nothing
+    , sBTopicPropertiesEnableExpress = Nothing
+    , sBTopicPropertiesUserMetadata = Nothing
+    }
+
+-- ** SqlFilter
+
+-- | SqlFilter
+-- Represents a filter which is a composition of an expression and an action that is executed in the pub/sub pipeline.
+data SqlFilter = SqlFilter
+  { sqlFilterSqlExpression :: !(Maybe Text)
+  -- ^ "sqlExpression" - The SQL expression. e.g. MyProperty&#x3D;&#39;ABC&#39;
+  , sqlFilterCompatibilityLevel :: !(Maybe Int)
+  -- ^ "compatibilityLevel" - This property is reserved for future use. An integer value showing the compatibility level, currently hard-coded to 20.
+  , sqlFilterRequiresPreprocessing :: !(Maybe Bool)
+  -- ^ "requiresPreprocessing" - Value that indicates whether the rule action requires preprocessing.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SqlFilter
+instance A.FromJSON SqlFilter where
+  parseJSON = A.withObject "SqlFilter" $ \o ->
+    SqlFilter
+      <$> (o .:? "sqlExpression")
+      <*> (o .:? "compatibilityLevel")
+      <*> (o .:? "requiresPreprocessing")
+
+-- | ToJSON SqlFilter
+instance A.ToJSON SqlFilter where
+  toJSON SqlFilter{..} =
+    _omitNulls
+      [ "sqlExpression" .= sqlFilterSqlExpression
+      , "compatibilityLevel" .= sqlFilterCompatibilityLevel
+      , "requiresPreprocessing" .= sqlFilterRequiresPreprocessing
+      ]
+
+-- | Construct a value of type 'SqlFilter' (by applying it's required fields, if any)
+mkSqlFilter
+  :: SqlFilter
+mkSqlFilter =
+  SqlFilter
+    { sqlFilterSqlExpression = Nothing
+    , sqlFilterCompatibilityLevel = Nothing
+    , sqlFilterRequiresPreprocessing = Nothing
     }
 
 -- ** Subnet
@@ -2344,6 +3425,109 @@ toEndPointProvisioningState = \case
   "Canceled" -> P.Right EndPointProvisioningState'Canceled
   "Failed" -> P.Right EndPointProvisioningState'Failed
   s -> P.Left $ "toEndPointProvisioningState: enum parse failure: " P.++ P.show s
+
+-- ** EntityStatus
+
+-- | Enum of 'Text' .
+-- Entity status.
+data EntityStatus
+  = -- | @"Active"@
+    EntityStatus'Active
+  | -- | @"Disabled"@
+    EntityStatus'Disabled
+  | -- | @"Restoring"@
+    EntityStatus'Restoring
+  | -- | @"SendDisabled"@
+    EntityStatus'SendDisabled
+  | -- | @"ReceiveDisabled"@
+    EntityStatus'ReceiveDisabled
+  | -- | @"Creating"@
+    EntityStatus'Creating
+  | -- | @"Deleting"@
+    EntityStatus'Deleting
+  | -- | @"Renaming"@
+    EntityStatus'Renaming
+  | -- | @"Unknown"@
+    EntityStatus'Unknown
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON EntityStatus where toJSON = A.toJSON . fromEntityStatus
+
+instance A.FromJSON EntityStatus where
+  parseJSON o = P.either P.fail (pure . P.id) . toEntityStatus =<< A.parseJSON o
+
+instance WH.ToHttpApiData EntityStatus where
+  toQueryParam = WH.toQueryParam . fromEntityStatus
+
+instance WH.FromHttpApiData EntityStatus where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toEntityStatus
+
+instance MimeRender MimeMultipartFormData EntityStatus where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'EntityStatus' enum
+fromEntityStatus :: EntityStatus -> Text
+fromEntityStatus = \case
+  EntityStatus'Active -> "Active"
+  EntityStatus'Disabled -> "Disabled"
+  EntityStatus'Restoring -> "Restoring"
+  EntityStatus'SendDisabled -> "SendDisabled"
+  EntityStatus'ReceiveDisabled -> "ReceiveDisabled"
+  EntityStatus'Creating -> "Creating"
+  EntityStatus'Deleting -> "Deleting"
+  EntityStatus'Renaming -> "Renaming"
+  EntityStatus'Unknown -> "Unknown"
+
+-- | parse 'EntityStatus' enum
+toEntityStatus :: Text -> P.Either String EntityStatus
+toEntityStatus = \case
+  "Active" -> P.Right EntityStatus'Active
+  "Disabled" -> P.Right EntityStatus'Disabled
+  "Restoring" -> P.Right EntityStatus'Restoring
+  "SendDisabled" -> P.Right EntityStatus'SendDisabled
+  "ReceiveDisabled" -> P.Right EntityStatus'ReceiveDisabled
+  "Creating" -> P.Right EntityStatus'Creating
+  "Deleting" -> P.Right EntityStatus'Deleting
+  "Renaming" -> P.Right EntityStatus'Renaming
+  "Unknown" -> P.Right EntityStatus'Unknown
+  s -> P.Left $ "toEntityStatus: enum parse failure: " P.++ P.show s
+
+-- ** FilterType
+
+-- | Enum of 'Text' .
+-- Rule filter types
+data FilterType
+  = -- | @"SqlFilter"@
+    FilterType'SqlFilter
+  | -- | @"CorrelationFilter"@
+    FilterType'CorrelationFilter
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON FilterType where toJSON = A.toJSON . fromFilterType
+
+instance A.FromJSON FilterType where
+  parseJSON o = P.either P.fail (pure . P.id) . toFilterType =<< A.parseJSON o
+
+instance WH.ToHttpApiData FilterType where toQueryParam = WH.toQueryParam . fromFilterType
+
+instance WH.FromHttpApiData FilterType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toFilterType
+
+instance MimeRender MimeMultipartFormData FilterType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'FilterType' enum
+fromFilterType :: FilterType -> Text
+fromFilterType = \case
+  FilterType'SqlFilter -> "SqlFilter"
+  FilterType'CorrelationFilter -> "CorrelationFilter"
+
+-- | parse 'FilterType' enum
+toFilterType :: Text -> P.Either String FilterType
+toFilterType = \case
+  "SqlFilter" -> P.Right FilterType'SqlFilter
+  "CorrelationFilter" -> P.Right FilterType'CorrelationFilter
+  s -> P.Left $ "toFilterType: enum parse failure: " P.++ P.show s
 
 -- ** GeoDRRoleType
 

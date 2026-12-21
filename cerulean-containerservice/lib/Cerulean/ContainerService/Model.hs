@@ -85,6 +85,10 @@ import qualified Prelude as P
 
 -- * Parameter newtypes
 
+-- ** AgentPoolName
+
+newtype AgentPoolName = AgentPoolName {unAgentPoolName :: Text} deriving (P.Eq, P.Show)
+
 -- ** ApiVersion
 
 newtype ApiVersion = ApiVersion {unApiVersion :: Text} deriving (P.Eq, P.Show)
@@ -104,6 +108,11 @@ newtype IfMatch = IfMatch {unIfMatch :: Text} deriving (P.Eq, P.Show)
 -- ** IfNoneMatch
 
 newtype IfNoneMatch = IfNoneMatch {unIfNoneMatch :: Text} deriving (P.Eq, P.Show)
+
+-- ** IgnorePodDisruptionBudget
+
+newtype IgnorePodDisruptionBudget = IgnorePodDisruptionBudget {unIgnorePodDisruptionBudget :: Bool}
+  deriving (P.Eq, P.Show)
 
 -- ** Location
 
@@ -349,6 +358,56 @@ mkAdvancedNetworkingSecurityTransitEncryption =
     { advancedNetworkingSecurityTransitEncryptionType = Nothing
     }
 
+-- ** AgentPool
+
+-- | AgentPool
+data AgentPool = AgentPool
+  { agentPoolId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , agentPoolName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , agentPoolType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , agentPoolSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , agentPoolProperties :: !(Maybe ManagedClusterAgentPoolProfileProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AgentPool
+instance A.FromJSON AgentPool where
+  parseJSON = A.withObject "AgentPool" $ \o ->
+    AgentPool
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "properties")
+
+-- | ToJSON AgentPool
+instance A.ToJSON AgentPool where
+  toJSON AgentPool{..} =
+    _omitNulls
+      [ "id" .= agentPoolId
+      , "name" .= agentPoolName
+      , "type" .= agentPoolType
+      , "systemData" .= agentPoolSystemData
+      , "properties" .= agentPoolProperties
+      ]
+
+-- | Construct a value of type 'AgentPool' (by applying it's required fields, if any)
+mkAgentPool
+  :: AgentPool
+mkAgentPool =
+  AgentPool
+    { agentPoolId = Nothing
+    , agentPoolName = Nothing
+    , agentPoolType = Nothing
+    , agentPoolSystemData = Nothing
+    , agentPoolProperties = Nothing
+    }
+
 -- ** AgentPoolArtifactStreamingProfile
 
 -- | AgentPoolArtifactStreamingProfile
@@ -380,6 +439,162 @@ mkAgentPoolArtifactStreamingProfile =
     { agentPoolArtifactStreamingProfileEnabled = Nothing
     }
 
+-- ** AgentPoolAvailableVersions
+
+-- | AgentPoolAvailableVersions
+-- The list of available versions for an agent pool.
+data AgentPoolAvailableVersions = AgentPoolAvailableVersions
+  { agentPoolAvailableVersionsId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - The ID of the agent pool version list.
+  , agentPoolAvailableVersionsName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the agent pool version list.
+  , agentPoolAvailableVersionsType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Type of the agent pool version list.
+  , agentPoolAvailableVersionsProperties :: !(AgentPoolAvailableVersionsProperties)
+  -- ^ /Required/ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AgentPoolAvailableVersions
+instance A.FromJSON AgentPoolAvailableVersions where
+  parseJSON = A.withObject "AgentPoolAvailableVersions" $ \o ->
+    AgentPoolAvailableVersions
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "properties")
+
+-- | ToJSON AgentPoolAvailableVersions
+instance A.ToJSON AgentPoolAvailableVersions where
+  toJSON AgentPoolAvailableVersions{..} =
+    _omitNulls
+      [ "id" .= agentPoolAvailableVersionsId
+      , "name" .= agentPoolAvailableVersionsName
+      , "type" .= agentPoolAvailableVersionsType
+      , "properties" .= agentPoolAvailableVersionsProperties
+      ]
+
+-- | Construct a value of type 'AgentPoolAvailableVersions' (by applying it's required fields, if any)
+mkAgentPoolAvailableVersions
+  :: AgentPoolAvailableVersionsProperties
+  -- ^ 'agentPoolAvailableVersionsProperties'
+  -> AgentPoolAvailableVersions
+mkAgentPoolAvailableVersions agentPoolAvailableVersionsProperties =
+  AgentPoolAvailableVersions
+    { agentPoolAvailableVersionsId = Nothing
+    , agentPoolAvailableVersionsName = Nothing
+    , agentPoolAvailableVersionsType = Nothing
+    , agentPoolAvailableVersionsProperties
+    }
+
+-- ** AgentPoolAvailableVersionsProperties
+
+-- | AgentPoolAvailableVersionsProperties
+-- The list of available agent pool versions.
+data AgentPoolAvailableVersionsProperties = AgentPoolAvailableVersionsProperties
+  { agentPoolAvailableVersionsPropertiesAgentPoolVersions
+      :: !(Maybe [AgentPoolAvailableVersionsPropertiesAgentPoolVersionsItem])
+  -- ^ "agentPoolVersions" - List of versions available for agent pool.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AgentPoolAvailableVersionsProperties
+instance A.FromJSON AgentPoolAvailableVersionsProperties where
+  parseJSON = A.withObject "AgentPoolAvailableVersionsProperties" $ \o ->
+    AgentPoolAvailableVersionsProperties
+      <$> (o .:? "agentPoolVersions")
+
+-- | ToJSON AgentPoolAvailableVersionsProperties
+instance A.ToJSON AgentPoolAvailableVersionsProperties where
+  toJSON AgentPoolAvailableVersionsProperties{..} =
+    _omitNulls
+      [ "agentPoolVersions" .= agentPoolAvailableVersionsPropertiesAgentPoolVersions
+      ]
+
+-- | Construct a value of type 'AgentPoolAvailableVersionsProperties' (by applying it's required fields, if any)
+mkAgentPoolAvailableVersionsProperties
+  :: AgentPoolAvailableVersionsProperties
+mkAgentPoolAvailableVersionsProperties =
+  AgentPoolAvailableVersionsProperties
+    { agentPoolAvailableVersionsPropertiesAgentPoolVersions = Nothing
+    }
+
+-- ** AgentPoolAvailableVersionsPropertiesAgentPoolVersionsItem
+
+-- | AgentPoolAvailableVersionsPropertiesAgentPoolVersionsItem
+-- Available version information for an agent pool.
+data AgentPoolAvailableVersionsPropertiesAgentPoolVersionsItem = AgentPoolAvailableVersionsPropertiesAgentPoolVersionsItem
+  { agentPoolAvailableVersionsPropertiesAgentPoolVersionsItemDefault :: !(Maybe Bool)
+  -- ^ "default" - Whether this version is the default agent pool version.
+  , agentPoolAvailableVersionsPropertiesAgentPoolVersionsItemKubernetesVersion
+      :: !(Maybe Text)
+  -- ^ "kubernetesVersion" - The Kubernetes version (major.minor.patch).
+  , agentPoolAvailableVersionsPropertiesAgentPoolVersionsItemIsPreview :: !(Maybe Bool)
+  -- ^ "isPreview" - Whether Kubernetes version is currently in preview.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AgentPoolAvailableVersionsPropertiesAgentPoolVersionsItem
+instance A.FromJSON AgentPoolAvailableVersionsPropertiesAgentPoolVersionsItem where
+  parseJSON = A.withObject "AgentPoolAvailableVersionsPropertiesAgentPoolVersionsItem" $ \o ->
+    AgentPoolAvailableVersionsPropertiesAgentPoolVersionsItem
+      <$> (o .:? "default")
+      <*> (o .:? "kubernetesVersion")
+      <*> (o .:? "isPreview")
+
+-- | ToJSON AgentPoolAvailableVersionsPropertiesAgentPoolVersionsItem
+instance A.ToJSON AgentPoolAvailableVersionsPropertiesAgentPoolVersionsItem where
+  toJSON AgentPoolAvailableVersionsPropertiesAgentPoolVersionsItem{..} =
+    _omitNulls
+      [ "default" .= agentPoolAvailableVersionsPropertiesAgentPoolVersionsItemDefault
+      , "kubernetesVersion"
+          .= agentPoolAvailableVersionsPropertiesAgentPoolVersionsItemKubernetesVersion
+      , "isPreview" .= agentPoolAvailableVersionsPropertiesAgentPoolVersionsItemIsPreview
+      ]
+
+-- | Construct a value of type 'AgentPoolAvailableVersionsPropertiesAgentPoolVersionsItem' (by applying it's required fields, if any)
+mkAgentPoolAvailableVersionsPropertiesAgentPoolVersionsItem
+  :: AgentPoolAvailableVersionsPropertiesAgentPoolVersionsItem
+mkAgentPoolAvailableVersionsPropertiesAgentPoolVersionsItem =
+  AgentPoolAvailableVersionsPropertiesAgentPoolVersionsItem
+    { agentPoolAvailableVersionsPropertiesAgentPoolVersionsItemDefault = Nothing
+    , agentPoolAvailableVersionsPropertiesAgentPoolVersionsItemKubernetesVersion = Nothing
+    , agentPoolAvailableVersionsPropertiesAgentPoolVersionsItemIsPreview = Nothing
+    }
+
+-- ** AgentPoolDeleteMachinesParameter
+
+-- | AgentPoolDeleteMachinesParameter
+-- Specifies a list of machine names from the agent pool to be deleted.
+data AgentPoolDeleteMachinesParameter = AgentPoolDeleteMachinesParameter
+  { agentPoolDeleteMachinesParameterMachineNames :: !([Text])
+  -- ^ /Required/ "machineNames" - The agent pool machine names.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AgentPoolDeleteMachinesParameter
+instance A.FromJSON AgentPoolDeleteMachinesParameter where
+  parseJSON = A.withObject "AgentPoolDeleteMachinesParameter" $ \o ->
+    AgentPoolDeleteMachinesParameter
+      <$> (o .: "machineNames")
+
+-- | ToJSON AgentPoolDeleteMachinesParameter
+instance A.ToJSON AgentPoolDeleteMachinesParameter where
+  toJSON AgentPoolDeleteMachinesParameter{..} =
+    _omitNulls
+      [ "machineNames" .= agentPoolDeleteMachinesParameterMachineNames
+      ]
+
+-- | Construct a value of type 'AgentPoolDeleteMachinesParameter' (by applying it's required fields, if any)
+mkAgentPoolDeleteMachinesParameter
+  :: [Text]
+  -- ^ 'agentPoolDeleteMachinesParameterMachineNames': The agent pool machine names.
+  -> AgentPoolDeleteMachinesParameter
+mkAgentPoolDeleteMachinesParameter agentPoolDeleteMachinesParameterMachineNames =
+  AgentPoolDeleteMachinesParameter
+    { agentPoolDeleteMachinesParameterMachineNames
+    }
+
 -- ** AgentPoolGatewayProfile
 
 -- | AgentPoolGatewayProfile
@@ -409,6 +624,44 @@ mkAgentPoolGatewayProfile
 mkAgentPoolGatewayProfile =
   AgentPoolGatewayProfile
     { agentPoolGatewayProfilePublicIpPrefixSize = Nothing
+    }
+
+-- ** AgentPoolListResult
+
+-- | AgentPoolListResult
+-- The response of a AgentPool list operation.
+data AgentPoolListResult = AgentPoolListResult
+  { agentPoolListResultValue :: !([AgentPool])
+  -- ^ /Required/ "value" - The AgentPool items on this page
+  , agentPoolListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AgentPoolListResult
+instance A.FromJSON AgentPoolListResult where
+  parseJSON = A.withObject "AgentPoolListResult" $ \o ->
+    AgentPoolListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON AgentPoolListResult
+instance A.ToJSON AgentPoolListResult where
+  toJSON AgentPoolListResult{..} =
+    _omitNulls
+      [ "value" .= agentPoolListResultValue
+      , "nextLink" .= agentPoolListResultNextLink
+      ]
+
+-- | Construct a value of type 'AgentPoolListResult' (by applying it's required fields, if any)
+mkAgentPoolListResult
+  :: [AgentPool]
+  -- ^ 'agentPoolListResultValue': The AgentPool items on this page
+  -> AgentPoolListResult
+mkAgentPoolListResult agentPoolListResultValue =
+  AgentPoolListResult
+    { agentPoolListResultValue
+    , agentPoolListResultNextLink = Nothing
     }
 
 -- ** AgentPoolNetworkProfile
@@ -455,6 +708,47 @@ mkAgentPoolNetworkProfile =
     , agentPoolNetworkProfileAllowedHostPorts = Nothing
     , agentPoolNetworkProfileApplicationSecurityGroups = Nothing
     , agentPoolNetworkProfileDranet = Nothing
+    }
+
+-- ** AgentPoolRecentlyUsedVersion
+
+-- | AgentPoolRecentlyUsedVersion
+-- A historical version that can be used for rollback operations.
+data AgentPoolRecentlyUsedVersion = AgentPoolRecentlyUsedVersion
+  { agentPoolRecentlyUsedVersionOrchestratorVersion :: !(Maybe Text)
+  -- ^ "orchestratorVersion" - The Kubernetes version (major.minor.patch) available for rollback.
+  , agentPoolRecentlyUsedVersionNodeImageVersion :: !(Maybe Text)
+  -- ^ "nodeImageVersion" - The node image version available for rollback.
+  , agentPoolRecentlyUsedVersionTimestamp :: !(Maybe DateTime)
+  -- ^ "timestamp" - The timestamp when this version was last used.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AgentPoolRecentlyUsedVersion
+instance A.FromJSON AgentPoolRecentlyUsedVersion where
+  parseJSON = A.withObject "AgentPoolRecentlyUsedVersion" $ \o ->
+    AgentPoolRecentlyUsedVersion
+      <$> (o .:? "orchestratorVersion")
+      <*> (o .:? "nodeImageVersion")
+      <*> (o .:? "timestamp")
+
+-- | ToJSON AgentPoolRecentlyUsedVersion
+instance A.ToJSON AgentPoolRecentlyUsedVersion where
+  toJSON AgentPoolRecentlyUsedVersion{..} =
+    _omitNulls
+      [ "orchestratorVersion" .= agentPoolRecentlyUsedVersionOrchestratorVersion
+      , "nodeImageVersion" .= agentPoolRecentlyUsedVersionNodeImageVersion
+      , "timestamp" .= agentPoolRecentlyUsedVersionTimestamp
+      ]
+
+-- | Construct a value of type 'AgentPoolRecentlyUsedVersion' (by applying it's required fields, if any)
+mkAgentPoolRecentlyUsedVersion
+  :: AgentPoolRecentlyUsedVersion
+mkAgentPoolRecentlyUsedVersion =
+  AgentPoolRecentlyUsedVersion
+    { agentPoolRecentlyUsedVersionOrchestratorVersion = Nothing
+    , agentPoolRecentlyUsedVersionNodeImageVersion = Nothing
+    , agentPoolRecentlyUsedVersionTimestamp = Nothing
     }
 
 -- ** AgentPoolSecurityProfile
@@ -527,6 +821,151 @@ mkAgentPoolStatus
 mkAgentPoolStatus =
   AgentPoolStatus
     { agentPoolStatusProvisioningError = Nothing
+    }
+
+-- ** AgentPoolUpgradeProfile
+
+-- | AgentPoolUpgradeProfile
+data AgentPoolUpgradeProfile = AgentPoolUpgradeProfile
+  { agentPoolUpgradeProfileId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , agentPoolUpgradeProfileName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , agentPoolUpgradeProfileType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , agentPoolUpgradeProfileSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , agentPoolUpgradeProfileProperties :: !(AgentPoolUpgradeProfileProperties)
+  -- ^ /Required/ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AgentPoolUpgradeProfile
+instance A.FromJSON AgentPoolUpgradeProfile where
+  parseJSON = A.withObject "AgentPoolUpgradeProfile" $ \o ->
+    AgentPoolUpgradeProfile
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .: "properties")
+
+-- | ToJSON AgentPoolUpgradeProfile
+instance A.ToJSON AgentPoolUpgradeProfile where
+  toJSON AgentPoolUpgradeProfile{..} =
+    _omitNulls
+      [ "id" .= agentPoolUpgradeProfileId
+      , "name" .= agentPoolUpgradeProfileName
+      , "type" .= agentPoolUpgradeProfileType
+      , "systemData" .= agentPoolUpgradeProfileSystemData
+      , "properties" .= agentPoolUpgradeProfileProperties
+      ]
+
+-- | Construct a value of type 'AgentPoolUpgradeProfile' (by applying it's required fields, if any)
+mkAgentPoolUpgradeProfile
+  :: AgentPoolUpgradeProfileProperties
+  -- ^ 'agentPoolUpgradeProfileProperties'
+  -> AgentPoolUpgradeProfile
+mkAgentPoolUpgradeProfile agentPoolUpgradeProfileProperties =
+  AgentPoolUpgradeProfile
+    { agentPoolUpgradeProfileId = Nothing
+    , agentPoolUpgradeProfileName = Nothing
+    , agentPoolUpgradeProfileType = Nothing
+    , agentPoolUpgradeProfileSystemData = Nothing
+    , agentPoolUpgradeProfileProperties
+    }
+
+-- ** AgentPoolUpgradeProfileProperties
+
+-- | AgentPoolUpgradeProfileProperties
+-- The list of available upgrade versions.
+data AgentPoolUpgradeProfileProperties = AgentPoolUpgradeProfileProperties
+  { agentPoolUpgradeProfilePropertiesKubernetesVersion :: !(Text)
+  -- ^ /Required/ "kubernetesVersion" - The Kubernetes version (major.minor.patch).
+  , agentPoolUpgradeProfilePropertiesOsType :: !(E'OsType)
+  -- ^ /Required/ "osType" - The operating system type. The default is Linux.
+  , agentPoolUpgradeProfilePropertiesUpgrades
+      :: !(Maybe [AgentPoolUpgradeProfilePropertiesUpgradesItem])
+  -- ^ "upgrades" - List of orchestrator types and versions available for upgrade.
+  , agentPoolUpgradeProfilePropertiesRecentlyUsedVersions
+      :: !(Maybe [AgentPoolRecentlyUsedVersion])
+  -- ^ /ReadOnly/ "recentlyUsedVersions" - List of historical good versions for rollback operations.
+  , agentPoolUpgradeProfilePropertiesLatestNodeImageVersion :: !(Maybe Text)
+  -- ^ "latestNodeImageVersion" - The latest AKS supported node image version.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AgentPoolUpgradeProfileProperties
+instance A.FromJSON AgentPoolUpgradeProfileProperties where
+  parseJSON = A.withObject "AgentPoolUpgradeProfileProperties" $ \o ->
+    AgentPoolUpgradeProfileProperties
+      <$> (o .: "kubernetesVersion")
+      <*> (o .: "osType")
+      <*> (o .:? "upgrades")
+      <*> (o .:? "recentlyUsedVersions")
+      <*> (o .:? "latestNodeImageVersion")
+
+-- | ToJSON AgentPoolUpgradeProfileProperties
+instance A.ToJSON AgentPoolUpgradeProfileProperties where
+  toJSON AgentPoolUpgradeProfileProperties{..} =
+    _omitNulls
+      [ "kubernetesVersion" .= agentPoolUpgradeProfilePropertiesKubernetesVersion
+      , "osType" .= agentPoolUpgradeProfilePropertiesOsType
+      , "upgrades" .= agentPoolUpgradeProfilePropertiesUpgrades
+      , "recentlyUsedVersions" .= agentPoolUpgradeProfilePropertiesRecentlyUsedVersions
+      , "latestNodeImageVersion" .= agentPoolUpgradeProfilePropertiesLatestNodeImageVersion
+      ]
+
+-- | Construct a value of type 'AgentPoolUpgradeProfileProperties' (by applying it's required fields, if any)
+mkAgentPoolUpgradeProfileProperties
+  :: Text
+  -- ^ 'agentPoolUpgradeProfilePropertiesKubernetesVersion': The Kubernetes version (major.minor.patch).
+  -> E'OsType
+  -- ^ 'agentPoolUpgradeProfilePropertiesOsType': The operating system type. The default is Linux.
+  -> AgentPoolUpgradeProfileProperties
+mkAgentPoolUpgradeProfileProperties agentPoolUpgradeProfilePropertiesKubernetesVersion agentPoolUpgradeProfilePropertiesOsType =
+  AgentPoolUpgradeProfileProperties
+    { agentPoolUpgradeProfilePropertiesKubernetesVersion
+    , agentPoolUpgradeProfilePropertiesOsType
+    , agentPoolUpgradeProfilePropertiesUpgrades = Nothing
+    , agentPoolUpgradeProfilePropertiesRecentlyUsedVersions = Nothing
+    , agentPoolUpgradeProfilePropertiesLatestNodeImageVersion = Nothing
+    }
+
+-- ** AgentPoolUpgradeProfilePropertiesUpgradesItem
+
+-- | AgentPoolUpgradeProfilePropertiesUpgradesItem
+-- Available upgrades for an AgentPool.
+data AgentPoolUpgradeProfilePropertiesUpgradesItem = AgentPoolUpgradeProfilePropertiesUpgradesItem
+  { agentPoolUpgradeProfilePropertiesUpgradesItemKubernetesVersion :: !(Maybe Text)
+  -- ^ "kubernetesVersion" - The Kubernetes version (major.minor.patch).
+  , agentPoolUpgradeProfilePropertiesUpgradesItemIsPreview :: !(Maybe Bool)
+  -- ^ "isPreview" - Whether the Kubernetes version is currently in preview.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AgentPoolUpgradeProfilePropertiesUpgradesItem
+instance A.FromJSON AgentPoolUpgradeProfilePropertiesUpgradesItem where
+  parseJSON = A.withObject "AgentPoolUpgradeProfilePropertiesUpgradesItem" $ \o ->
+    AgentPoolUpgradeProfilePropertiesUpgradesItem
+      <$> (o .:? "kubernetesVersion")
+      <*> (o .:? "isPreview")
+
+-- | ToJSON AgentPoolUpgradeProfilePropertiesUpgradesItem
+instance A.ToJSON AgentPoolUpgradeProfilePropertiesUpgradesItem where
+  toJSON AgentPoolUpgradeProfilePropertiesUpgradesItem{..} =
+    _omitNulls
+      [ "kubernetesVersion" .= agentPoolUpgradeProfilePropertiesUpgradesItemKubernetesVersion
+      , "isPreview" .= agentPoolUpgradeProfilePropertiesUpgradesItemIsPreview
+      ]
+
+-- | Construct a value of type 'AgentPoolUpgradeProfilePropertiesUpgradesItem' (by applying it's required fields, if any)
+mkAgentPoolUpgradeProfilePropertiesUpgradesItem
+  :: AgentPoolUpgradeProfilePropertiesUpgradesItem
+mkAgentPoolUpgradeProfilePropertiesUpgradesItem =
+  AgentPoolUpgradeProfilePropertiesUpgradesItem
+    { agentPoolUpgradeProfilePropertiesUpgradesItemKubernetesVersion = Nothing
+    , agentPoolUpgradeProfilePropertiesUpgradesItemIsPreview = Nothing
     }
 
 -- ** AgentPoolUpgradeSettings

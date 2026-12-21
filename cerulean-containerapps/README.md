@@ -15,9 +15,11 @@ same version.
 | Package | Module | Contents |
 |---|---|---|
 | `cerulean-core` | `Cerulean.Core` | Request/config types, MIME types, logging shared by all clients |
-| `cerulean-compute` | `Cerulean.Compute` | Azure Compute (virtual machines) |
+| `cerulean-compute` | `Cerulean.Compute` | Azure Compute (VMs, scale sets, images, availability sets, disks, snapshots) |
 | `cerulean-containerservice` | `Cerulean.ContainerService` | Azure Kubernetes Service |
 | `cerulean-sql` | `Cerulean.Sql` | Azure SQL servers |
 | `cerulean-storage` | `Cerulean.Storage` | Storage accounts |
 | `cerulean-containerapps` | `Cerulean.ContainerApps` | Container Apps |
 | `cerulean-servicebus` | `Cerulean.ServiceBus` | Service Bus namespaces |
+| `cerulean-network` | `Cerulean.Network` | Virtual networks, subnets, NSGs, public IPs, NICs, load balancers |
+| `cerulean-resources` | `Cerulean.Resources` | Resource groups, generic resources, tags, deployments |

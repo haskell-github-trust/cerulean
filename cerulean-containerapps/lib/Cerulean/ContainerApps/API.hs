@@ -12,6 +12,8 @@
 -- Module : Cerulean.ContainerApps.API
 module Cerulean.ContainerApps.API (
   module Cerulean.ContainerApps.API.ContainerApps,
+  module Cerulean.ContainerApps.API.ManagedEnvironments,
 ) where
 
 import Cerulean.ContainerApps.API.ContainerApps
+import Cerulean.ContainerApps.API.ManagedEnvironments

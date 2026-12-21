@@ -13,15 +13,17 @@ jar="$cache_dir/openapi-generator-cli-$generator_version.jar"
 mkdir -p "$cache_dir"
 
 # The one place services are listed; compute must stay first (its runtime modules seed cerulean-core).
-# key|spec_file (path under specification/)|ops (regexes over operationIds to keep: only these paths and the
+# key|spec_files (comma-separated paths under specification/)|ops (regexes over operationIds to keep: only these paths and the
 # schemas they reach are generated, to keep Model.hs small)|module suffix
 services=(
-	'compute|compute/resource-manager/Microsoft.Compute/Compute/stable/2026-04-01/ComputeRP.json|["^VirtualMachines_"]|Compute'
-	'containerservice|containerservice/resource-manager/Microsoft.ContainerService/aks/stable/2026-09-01/managedClusters.json|["^ManagedClusters_"]|ContainerService'
-	'sql|sql/resource-manager/Microsoft.Sql/SQL/stable/2025-01-01/servers.json|["^Servers_"]|Sql'
-	'storage|storage/resource-manager/Microsoft.Storage/Storage/stable/2026-09-01/openapi.json|["^StorageAccounts_"]|Storage'
-	'containerapps|app/resource-manager/Microsoft.App/ContainerApps/stable/2026-07-01/openapi.json|["^ContainerApps_"]|ContainerApps'
-	'servicebus|servicebus/resource-manager/Microsoft.ServiceBus/ServiceBus/stable/2026-01-01/servicebus.json|["^Namespaces_"]|ServiceBus'
+	'compute|compute/resource-manager/Microsoft.Compute/Compute/stable/2026-04-01/ComputeRP.json,compute/resource-manager/Microsoft.Compute/Compute/stable/2026-03-02/DiskRP.json|["^VirtualMachines_", "^VirtualMachineScaleSets_", "^VirtualMachineScaleSetVMs_", "^Images_", "^AvailabilitySets_", "^Disks_", "^Snapshots_"]|Compute'
+	'containerservice|containerservice/resource-manager/Microsoft.ContainerService/aks/stable/2026-09-01/managedClusters.json|["^ManagedClusters_", "^AgentPools_"]|ContainerService'
+	'sql|sql/resource-manager/Microsoft.Sql/SQL/stable/2025-01-01/servers.json,sql/resource-manager/Microsoft.Sql/SQL/stable/2025-01-01/databases.json,sql/resource-manager/Microsoft.Sql/SQL/stable/2025-01-01/firewallRules.json|["^Servers_", "^Databases_", "^FirewallRules_"]|Sql'
+	'storage|storage/resource-manager/Microsoft.Storage/Storage/stable/2026-09-01/openapi.json|["^StorageAccounts_", "^BlobContainers_", "^BlobServices_"]|Storage'
+	'containerapps|app/resource-manager/Microsoft.App/ContainerApps/stable/2026-07-01/openapi.json|["^ContainerApps_", "^ManagedEnvironments_"]|ContainerApps'
+	'servicebus|servicebus/resource-manager/Microsoft.ServiceBus/ServiceBus/stable/2026-01-01/servicebus.json|["^Namespaces_", "^Queues_", "^Topics_", "^Subscriptions_", "^Rules_"]|ServiceBus'
+	'network|network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/virtualNetwork.json,network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/loadBalancer.json|["^VirtualNetworks_", "^Subnets_", "^NetworkSecurityGroups_", "^SecurityRules_", "^PublicIPAddresses_", "^NetworkInterfaces_", "^LoadBalancers_"]|Network'
+	'resources|resources/resource-manager/Microsoft.Resources/resources/stable/2025-04-01/resources.json,resources/resource-manager/Microsoft.Resources/deployments/stable/2026-06-01/deployments.json|["^ResourceGroups_", "^Resources_", "^Tags_", "^Deployments_"]|Resources'
 )
 
 if test "$#" -eq 0; then
@@ -59,11 +61,18 @@ fetch() { # path under specification/
 	curl -fsSL -o "$work/$1" "$raw_base/$1"
 }
 
-fetch "$spec_file"
+IFS=, read -ra spec_files <<<"$spec_file"
+for f in "${spec_files[@]}"; do fetch "$f"; done
+# Several spec files are merged into the first one (a name clash with different content, descriptions
+# aside, is an error; the first file's version is kept).
+main="$work/main.json"
+(cd "$work" && jq -s 'def nodesc: walk(if type == "object" and (.description | type) == "string" then del(.description) else . end);
+  reduce .[1:][] as $d (.[0]; reduce ("paths", "definitions", "parameters") as $k (.; reduce (($d[$k] // {}) | to_entries[]) as $e (.; if .[$k][$e.key] == null then .[$k][$e.key] = $e.value elif (.[$k][$e.key] | nodesc) != ($e.value | nodesc) then error("clash: \($e.key)") else . end)))' "${spec_files[@]}") >"$main"
 # Relative $ref targets (common-types, sibling files), resolved against the referring
-# file's directory and fetched transitively.
+# file's directory and fetched transitively. Main files are included so cross-refs between them resolve.
 ext_files=()
-queue=("$spec_file")
+for f in "${spec_files[@]}"; do ext_files+=("$work/$f"); done
+queue=("${spec_files[@]}")
 while test "${#queue[@]}" -gt 0; do
 	cur="${queue[0]}"
 	queue=("${queue[@]:1}")
@@ -94,7 +103,7 @@ jq --argjson ops "$ops" --slurpfile ext "$ext_json" '
   def refs($p): [.. | objects | .["$ref"]? // empty | select(startswith("#/\($p)/")) | ltrimstr("#/\($p)/")];
   def ext_refs($p): [.. | objects | .["$ref"]? // empty | select(test("^[^#]+#/\($p)/")) | sub("^[^#]*#/\($p)/"; "")] | unique;
   def closure($all; $seed): {seen: $seed, todo: $seed} | until(.todo == []; . as $s | ([$s.todo[] | $all[.] | refs("definitions")[]] | unique - $s.seen) as $new | .seen += $new | .todo = $new) | .seen;
-  def merge($k; $names): . as $m | reduce $names[] as $n (.; if ($m[$k][$n] // $ext_all[$k][$n]) != $ext_all[$k][$n] then error("clash: \($n)") else .[$k][$n] = $ext_all[$k][$n] end);
+  def merge($k; $names): . as $m | reduce $names[] as $n (.; if ($m[$k][$n] // $ext_all[$k][$n] | walk(if type == "object" and has("$ref") then .["$ref"] |= sub("^[^#]*#"; "#") else . end)) != $ext_all[$k][$n] then error("clash: \($n)") else .[$k][$n] = $ext_all[$k][$n] end);
   .info.version = "0" |
   walk(if type == "object" then del(.["x-ms-examples"]) else . end) |
   .paths |= (map_values(with_entries(select((.value | type == "object") and (.value.operationId? // "" | . as $id | any($ops[]; . as $r | $id | test($r))))))
@@ -111,7 +120,7 @@ jq --argjson ops "$ops" --slurpfile ext "$ext_json" '
   (["LogContext", "LogLevel", "LogExec", "LogExecWithContext"]) as $clash |
   .definitions |= with_entries(if .key | IN($clash[]) then .key = "Azure" + .key else . end) |
   walk(if type == "object" and has("$ref") and (.["$ref"] | startswith("#/definitions/")) and (.["$ref"] | ltrimstr("#/definitions/") | IN($clash[])) then .["$ref"] |= sub("#/definitions/"; "#/definitions/Azure") else . end)
-' "$work/$spec_file" >"$spec"
+' "$main" >"$spec"
 
 if ! test -f "$jar"; then
 	curl -fsSL -o "$jar" \

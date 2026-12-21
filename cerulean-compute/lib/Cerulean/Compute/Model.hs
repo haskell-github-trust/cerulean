@@ -89,13 +89,30 @@ import qualified Prelude as P
 
 newtype ApiVersion = ApiVersion {unApiVersion :: Text} deriving (P.Eq, P.Show)
 
+-- ** AvailabilitySetName
+
+newtype AvailabilitySetName = AvailabilitySetName {unAvailabilitySetName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** DiskName
+
+newtype DiskName = DiskName {unDiskName :: Text} deriving (P.Eq, P.Show)
+
 -- ** Expand
 
-newtype Expand = Expand {unExpand :: E'Expand} deriving (P.Eq, P.Show)
+newtype Expand = Expand {unExpand :: Text} deriving (P.Eq, P.Show)
 
 -- ** Expand2
 
-newtype Expand2 = Expand2 {unExpand2 :: E'Expand2} deriving (P.Eq, P.Show)
+newtype Expand2 = Expand2 {unExpand2 :: E'Expand} deriving (P.Eq, P.Show)
+
+-- ** Expand3
+
+newtype Expand3 = Expand3 {unExpand3 :: E'Expand2} deriving (P.Eq, P.Show)
+
+-- ** Expand4
+
+newtype Expand4 = Expand4 {unExpand4 :: E'Expand3} deriving (P.Eq, P.Show)
 
 -- ** Filter
 
@@ -122,9 +139,27 @@ newtype IfMatch = IfMatch {unIfMatch :: Text} deriving (P.Eq, P.Show)
 
 newtype IfNoneMatch = IfNoneMatch {unIfNoneMatch :: Text} deriving (P.Eq, P.Show)
 
+-- ** ImageName
+
+newtype ImageName = ImageName {unImageName :: Text} deriving (P.Eq, P.Show)
+
+-- ** InstanceId
+
+newtype InstanceId = InstanceId {unInstanceId :: Text} deriving (P.Eq, P.Show)
+
 -- ** Location
 
 newtype Location = Location {unLocation :: Text} deriving (P.Eq, P.Show)
+
+-- ** PlacementGroupId
+
+newtype PlacementGroupId = PlacementGroupId {unPlacementGroupId :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** PlatformUpdateDomain
+
+newtype PlatformUpdateDomain = PlatformUpdateDomain {unPlatformUpdateDomain :: Int}
+  deriving (P.Eq, P.Show)
 
 -- ** ResourceGroupName
 
@@ -136,9 +171,17 @@ newtype ResourceGroupName = ResourceGroupName {unResourceGroupName :: Text}
 newtype SasUriExpirationTimeInMinutes = SasUriExpirationTimeInMinutes {unSasUriExpirationTimeInMinutes :: Int}
   deriving (P.Eq, P.Show)
 
+-- ** Select
+
+newtype Select = Select {unSelect :: Text} deriving (P.Eq, P.Show)
+
 -- ** SkipShutdown
 
 newtype SkipShutdown = SkipShutdown {unSkipShutdown :: Bool} deriving (P.Eq, P.Show)
+
+-- ** SnapshotName
+
+newtype SnapshotName = SnapshotName {unSnapshotName :: Text} deriving (P.Eq, P.Show)
 
 -- ** StatusOnly
 
@@ -149,11 +192,66 @@ newtype StatusOnly = StatusOnly {unStatusOnly :: Text} deriving (P.Eq, P.Show)
 newtype SubscriptionId = SubscriptionId {unSubscriptionId :: Text}
   deriving (P.Eq, P.Show)
 
+-- ** VirtualMachineScaleSetName
+
+newtype VirtualMachineScaleSetName = VirtualMachineScaleSetName {unVirtualMachineScaleSetName :: Text}
+  deriving (P.Eq, P.Show)
+
 -- ** VmName
 
 newtype VmName = VmName {unVmName :: Text} deriving (P.Eq, P.Show)
 
+-- ** VmScaleSetName
+
+newtype VmScaleSetName = VmScaleSetName {unVmScaleSetName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** Zone
+
+newtype Zone = Zone {unZone :: Text} deriving (P.Eq, P.Show)
+
 -- * Models
+
+-- ** AccessUri
+
+-- | AccessUri
+-- A disk access SAS uri.
+data AccessUri = AccessUri
+  { accessUriAccessSas :: !(Maybe Text)
+  -- ^ /ReadOnly/ "accessSAS" - A SAS uri for accessing a disk.
+  , accessUriSecurityDataAccessSas :: !(Maybe Text)
+  -- ^ /ReadOnly/ "securityDataAccessSAS" - A SAS uri for accessing a VM guest state.
+  , accessUriSecurityMetadataAccessSas :: !(Maybe Text)
+  -- ^ /ReadOnly/ "securityMetadataAccessSAS" - A SAS uri for accessing a VM metadata.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AccessUri
+instance A.FromJSON AccessUri where
+  parseJSON = A.withObject "AccessUri" $ \o ->
+    AccessUri
+      <$> (o .:? "accessSAS")
+      <*> (o .:? "securityDataAccessSAS")
+      <*> (o .:? "securityMetadataAccessSAS")
+
+-- | ToJSON AccessUri
+instance A.ToJSON AccessUri where
+  toJSON AccessUri{..} =
+    _omitNulls
+      [ "accessSAS" .= accessUriAccessSas
+      , "securityDataAccessSAS" .= accessUriSecurityDataAccessSas
+      , "securityMetadataAccessSAS" .= accessUriSecurityMetadataAccessSas
+      ]
+
+-- | Construct a value of type 'AccessUri' (by applying it's required fields, if any)
+mkAccessUri
+  :: AccessUri
+mkAccessUri =
+  AccessUri
+    { accessUriAccessSas = Nothing
+    , accessUriSecurityDataAccessSas = Nothing
+    , accessUriSecurityMetadataAccessSas = Nothing
+    }
 
 -- ** AdditionalCapabilities
 
@@ -494,6 +592,399 @@ mkAttachDetachDataDisksRequest =
     , attachDetachDataDisksRequestDataDisksToDetach = Nothing
     }
 
+-- ** AutomaticOSUpgradePolicy
+
+-- | AutomaticOSUpgradePolicy
+-- The configuration parameters used for performing automatic OS upgrade.
+data AutomaticOSUpgradePolicy = AutomaticOSUpgradePolicy
+  { automaticOSUpgradePolicyEnableAutomaticOsUpgrade :: !(Maybe Bool)
+  -- ^ "enableAutomaticOSUpgrade" - Indicates whether OS upgrades should automatically be applied to scale set instances in a rolling fashion when a newer version of the OS image becomes available. Default value is false. If this is set to true for Windows based scale sets, [enableAutomaticUpdates](https://docs.microsoft.com/dotnet/api/microsoft.azure.management.compute.models.windowsconfiguration.enableautomaticupdates?view&#x3D;azure-dotnet) is automatically set to false and cannot be set to true.
+  , automaticOSUpgradePolicyDisableAutomaticRollback :: !(Maybe Bool)
+  -- ^ "disableAutomaticRollback" - Whether OS image rollback feature should be disabled. Default value is false.
+  , automaticOSUpgradePolicyUseRollingUpgradePolicy :: !(Maybe Bool)
+  -- ^ "useRollingUpgradePolicy" - Indicates whether rolling upgrade policy should be used during Auto OS Upgrade. Default value is false. Auto OS Upgrade will fallback to the default policy if no policy is defined on the VMSS.
+  , automaticOSUpgradePolicyOsRollingUpgradeDeferral :: !(Maybe Bool)
+  -- ^ "osRollingUpgradeDeferral" - Indicates whether Auto OS Upgrade should undergo deferral. Deferred OS upgrades will send advanced notifications on a per-VM basis that an OS upgrade from rolling upgrades is incoming, via the IMDS tag &#39;Platform.PendingOSUpgrade&#39;. The upgrade then defers until the upgrade is approved via an ApproveRollingUpgrade call.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AutomaticOSUpgradePolicy
+instance A.FromJSON AutomaticOSUpgradePolicy where
+  parseJSON = A.withObject "AutomaticOSUpgradePolicy" $ \o ->
+    AutomaticOSUpgradePolicy
+      <$> (o .:? "enableAutomaticOSUpgrade")
+      <*> (o .:? "disableAutomaticRollback")
+      <*> (o .:? "useRollingUpgradePolicy")
+      <*> (o .:? "osRollingUpgradeDeferral")
+
+-- | ToJSON AutomaticOSUpgradePolicy
+instance A.ToJSON AutomaticOSUpgradePolicy where
+  toJSON AutomaticOSUpgradePolicy{..} =
+    _omitNulls
+      [ "enableAutomaticOSUpgrade" .= automaticOSUpgradePolicyEnableAutomaticOsUpgrade
+      , "disableAutomaticRollback" .= automaticOSUpgradePolicyDisableAutomaticRollback
+      , "useRollingUpgradePolicy" .= automaticOSUpgradePolicyUseRollingUpgradePolicy
+      , "osRollingUpgradeDeferral" .= automaticOSUpgradePolicyOsRollingUpgradeDeferral
+      ]
+
+-- | Construct a value of type 'AutomaticOSUpgradePolicy' (by applying it's required fields, if any)
+mkAutomaticOSUpgradePolicy
+  :: AutomaticOSUpgradePolicy
+mkAutomaticOSUpgradePolicy =
+  AutomaticOSUpgradePolicy
+    { automaticOSUpgradePolicyEnableAutomaticOsUpgrade = Nothing
+    , automaticOSUpgradePolicyDisableAutomaticRollback = Nothing
+    , automaticOSUpgradePolicyUseRollingUpgradePolicy = Nothing
+    , automaticOSUpgradePolicyOsRollingUpgradeDeferral = Nothing
+    }
+
+-- ** AutomaticRepairsPolicy
+
+-- | AutomaticRepairsPolicy
+-- Specifies the configuration parameters for automatic repairs on the virtual machine scale set.
+data AutomaticRepairsPolicy = AutomaticRepairsPolicy
+  { automaticRepairsPolicyEnabled :: !(Maybe Bool)
+  -- ^ "enabled" - Specifies whether automatic repairs should be enabled on the virtual machine scale set. The default value is false.
+  , automaticRepairsPolicyGracePeriod :: !(Maybe Text)
+  -- ^ "gracePeriod" - The amount of time for which automatic repairs are suspended due to a state change on VM. The grace time starts after the state change has completed. This helps avoid premature or accidental repairs. The time duration should be specified in ISO 8601 format. The minimum allowed grace period is 10 minutes (PT10M), which is also the default value. The maximum allowed grace period is 90 minutes (PT90M).
+  , automaticRepairsPolicyRepairAction :: !(Maybe RepairAction)
+  -- ^ "repairAction"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AutomaticRepairsPolicy
+instance A.FromJSON AutomaticRepairsPolicy where
+  parseJSON = A.withObject "AutomaticRepairsPolicy" $ \o ->
+    AutomaticRepairsPolicy
+      <$> (o .:? "enabled")
+      <*> (o .:? "gracePeriod")
+      <*> (o .:? "repairAction")
+
+-- | ToJSON AutomaticRepairsPolicy
+instance A.ToJSON AutomaticRepairsPolicy where
+  toJSON AutomaticRepairsPolicy{..} =
+    _omitNulls
+      [ "enabled" .= automaticRepairsPolicyEnabled
+      , "gracePeriod" .= automaticRepairsPolicyGracePeriod
+      , "repairAction" .= automaticRepairsPolicyRepairAction
+      ]
+
+-- | Construct a value of type 'AutomaticRepairsPolicy' (by applying it's required fields, if any)
+mkAutomaticRepairsPolicy
+  :: AutomaticRepairsPolicy
+mkAutomaticRepairsPolicy =
+  AutomaticRepairsPolicy
+    { automaticRepairsPolicyEnabled = Nothing
+    , automaticRepairsPolicyGracePeriod = Nothing
+    , automaticRepairsPolicyRepairAction = Nothing
+    }
+
+-- ** AutomaticSkuMigrationPolicy
+
+-- | AutomaticSkuMigrationPolicy
+-- Specifies the configuration parameters used to control automatic SKU migration for the virtual machine scale set. When enabled, the platform may migrate instances to a different VM size from the SKU profile depending on platform demands.
+data AutomaticSkuMigrationPolicy = AutomaticSkuMigrationPolicy
+  { automaticSkuMigrationPolicyEnabled :: !(Maybe Bool)
+  -- ^ "enabled" - Specifies whether automatic SKU migration should be enabled on the virtual machine scale set. The default value is false.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AutomaticSkuMigrationPolicy
+instance A.FromJSON AutomaticSkuMigrationPolicy where
+  parseJSON = A.withObject "AutomaticSkuMigrationPolicy" $ \o ->
+    AutomaticSkuMigrationPolicy
+      <$> (o .:? "enabled")
+
+-- | ToJSON AutomaticSkuMigrationPolicy
+instance A.ToJSON AutomaticSkuMigrationPolicy where
+  toJSON AutomaticSkuMigrationPolicy{..} =
+    _omitNulls
+      [ "enabled" .= automaticSkuMigrationPolicyEnabled
+      ]
+
+-- | Construct a value of type 'AutomaticSkuMigrationPolicy' (by applying it's required fields, if any)
+mkAutomaticSkuMigrationPolicy
+  :: AutomaticSkuMigrationPolicy
+mkAutomaticSkuMigrationPolicy =
+  AutomaticSkuMigrationPolicy
+    { automaticSkuMigrationPolicyEnabled = Nothing
+    }
+
+-- ** AutomaticZoneRebalancingPolicy
+
+-- | AutomaticZoneRebalancingPolicy
+-- The configuration parameters used while performing automatic AZ balancing.
+data AutomaticZoneRebalancingPolicy = AutomaticZoneRebalancingPolicy
+  { automaticZoneRebalancingPolicyEnabled :: !(Maybe Bool)
+  -- ^ "enabled" - Specifies whether Automatic AZ Balancing should be enabled on the virtual machine scale set. The default value is false.
+  , automaticZoneRebalancingPolicyRebalanceStrategy :: !(Maybe RebalanceStrategy)
+  -- ^ "rebalanceStrategy"
+  , automaticZoneRebalancingPolicyRebalanceBehavior :: !(Maybe RebalanceBehavior)
+  -- ^ "rebalanceBehavior"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AutomaticZoneRebalancingPolicy
+instance A.FromJSON AutomaticZoneRebalancingPolicy where
+  parseJSON = A.withObject "AutomaticZoneRebalancingPolicy" $ \o ->
+    AutomaticZoneRebalancingPolicy
+      <$> (o .:? "enabled")
+      <*> (o .:? "rebalanceStrategy")
+      <*> (o .:? "rebalanceBehavior")
+
+-- | ToJSON AutomaticZoneRebalancingPolicy
+instance A.ToJSON AutomaticZoneRebalancingPolicy where
+  toJSON AutomaticZoneRebalancingPolicy{..} =
+    _omitNulls
+      [ "enabled" .= automaticZoneRebalancingPolicyEnabled
+      , "rebalanceStrategy" .= automaticZoneRebalancingPolicyRebalanceStrategy
+      , "rebalanceBehavior" .= automaticZoneRebalancingPolicyRebalanceBehavior
+      ]
+
+-- | Construct a value of type 'AutomaticZoneRebalancingPolicy' (by applying it's required fields, if any)
+mkAutomaticZoneRebalancingPolicy
+  :: AutomaticZoneRebalancingPolicy
+mkAutomaticZoneRebalancingPolicy =
+  AutomaticZoneRebalancingPolicy
+    { automaticZoneRebalancingPolicyEnabled = Nothing
+    , automaticZoneRebalancingPolicyRebalanceStrategy = Nothing
+    , automaticZoneRebalancingPolicyRebalanceBehavior = Nothing
+    }
+
+-- ** AvailabilityPolicy
+
+-- | AvailabilityPolicy
+-- In the case of an availability or connectivity issue with the data disk, specify the behavior of your VM
+data AvailabilityPolicy = AvailabilityPolicy
+  { availabilityPolicyActionOnDiskDelay :: !(Maybe AvailabilityPolicyDiskDelay)
+  -- ^ "actionOnDiskDelay"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AvailabilityPolicy
+instance A.FromJSON AvailabilityPolicy where
+  parseJSON = A.withObject "AvailabilityPolicy" $ \o ->
+    AvailabilityPolicy
+      <$> (o .:? "actionOnDiskDelay")
+
+-- | ToJSON AvailabilityPolicy
+instance A.ToJSON AvailabilityPolicy where
+  toJSON AvailabilityPolicy{..} =
+    _omitNulls
+      [ "actionOnDiskDelay" .= availabilityPolicyActionOnDiskDelay
+      ]
+
+-- | Construct a value of type 'AvailabilityPolicy' (by applying it's required fields, if any)
+mkAvailabilityPolicy
+  :: AvailabilityPolicy
+mkAvailabilityPolicy =
+  AvailabilityPolicy
+    { availabilityPolicyActionOnDiskDelay = Nothing
+    }
+
+-- ** AvailabilitySet
+
+-- | AvailabilitySet
+data AvailabilitySet = AvailabilitySet
+  { availabilitySetId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , availabilitySetName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  , availabilitySetType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , availabilitySetLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , availabilitySetTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , availabilitySetProperties :: !(Maybe AvailabilitySetProperties)
+  -- ^ "properties"
+  , availabilitySetSku :: !(Maybe Sku)
+  -- ^ "sku"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AvailabilitySet
+instance A.FromJSON AvailabilitySet where
+  parseJSON = A.withObject "AvailabilitySet" $ \o ->
+    AvailabilitySet
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "sku")
+
+-- | ToJSON AvailabilitySet
+instance A.ToJSON AvailabilitySet where
+  toJSON AvailabilitySet{..} =
+    _omitNulls
+      [ "id" .= availabilitySetId
+      , "name" .= availabilitySetName
+      , "type" .= availabilitySetType
+      , "location" .= availabilitySetLocation
+      , "tags" .= availabilitySetTags
+      , "properties" .= availabilitySetProperties
+      , "sku" .= availabilitySetSku
+      ]
+
+-- | Construct a value of type 'AvailabilitySet' (by applying it's required fields, if any)
+mkAvailabilitySet
+  :: Text
+  -- ^ 'availabilitySetLocation': The geo-location where the resource lives
+  -> AvailabilitySet
+mkAvailabilitySet availabilitySetLocation =
+  AvailabilitySet
+    { availabilitySetId = Nothing
+    , availabilitySetName = Nothing
+    , availabilitySetType = Nothing
+    , availabilitySetLocation
+    , availabilitySetTags = Nothing
+    , availabilitySetProperties = Nothing
+    , availabilitySetSku = Nothing
+    }
+
+-- ** AvailabilitySetListResult
+
+-- | AvailabilitySetListResult
+-- The List Availability Set operation response.
+data AvailabilitySetListResult = AvailabilitySetListResult
+  { availabilitySetListResultValue :: !([AvailabilitySet])
+  -- ^ /Required/ "value" - The list of availability sets.
+  , availabilitySetListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The URI to fetch the next page of AvailabilitySets. Call ListNext() with this URI to fetch the next page of AvailabilitySets.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AvailabilitySetListResult
+instance A.FromJSON AvailabilitySetListResult where
+  parseJSON = A.withObject "AvailabilitySetListResult" $ \o ->
+    AvailabilitySetListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON AvailabilitySetListResult
+instance A.ToJSON AvailabilitySetListResult where
+  toJSON AvailabilitySetListResult{..} =
+    _omitNulls
+      [ "value" .= availabilitySetListResultValue
+      , "nextLink" .= availabilitySetListResultNextLink
+      ]
+
+-- | Construct a value of type 'AvailabilitySetListResult' (by applying it's required fields, if any)
+mkAvailabilitySetListResult
+  :: [AvailabilitySet]
+  -- ^ 'availabilitySetListResultValue': The list of availability sets.
+  -> AvailabilitySetListResult
+mkAvailabilitySetListResult availabilitySetListResultValue =
+  AvailabilitySetListResult
+    { availabilitySetListResultValue
+    , availabilitySetListResultNextLink = Nothing
+    }
+
+-- ** AvailabilitySetProperties
+
+-- | AvailabilitySetProperties
+-- The instance view of a resource.
+data AvailabilitySetProperties = AvailabilitySetProperties
+  { availabilitySetPropertiesPlatformUpdateDomainCount :: !(Maybe Int)
+  -- ^ "platformUpdateDomainCount" - Update Domain count.
+  , availabilitySetPropertiesPlatformFaultDomainCount :: !(Maybe Int)
+  -- ^ "platformFaultDomainCount" - Fault Domain count.
+  , availabilitySetPropertiesVirtualMachines :: !(Maybe [SubResource])
+  -- ^ "virtualMachines" - A list of references to all virtual machines in the availability set.
+  , availabilitySetPropertiesProximityPlacementGroup :: !(Maybe SubResource)
+  -- ^ "proximityPlacementGroup"
+  , availabilitySetPropertiesStatuses :: !(Maybe [InstanceViewStatus])
+  -- ^ /ReadOnly/ "statuses" - The resource status information.
+  , availabilitySetPropertiesScheduledEventsPolicy :: !(Maybe ScheduledEventsPolicy)
+  -- ^ "scheduledEventsPolicy"
+  , availabilitySetPropertiesVirtualMachineScaleSetMigrationInfo
+      :: !(Maybe VirtualMachineScaleSetMigrationInfo)
+  -- ^ "virtualMachineScaleSetMigrationInfo"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AvailabilitySetProperties
+instance A.FromJSON AvailabilitySetProperties where
+  parseJSON = A.withObject "AvailabilitySetProperties" $ \o ->
+    AvailabilitySetProperties
+      <$> (o .:? "platformUpdateDomainCount")
+      <*> (o .:? "platformFaultDomainCount")
+      <*> (o .:? "virtualMachines")
+      <*> (o .:? "proximityPlacementGroup")
+      <*> (o .:? "statuses")
+      <*> (o .:? "scheduledEventsPolicy")
+      <*> (o .:? "virtualMachineScaleSetMigrationInfo")
+
+-- | ToJSON AvailabilitySetProperties
+instance A.ToJSON AvailabilitySetProperties where
+  toJSON AvailabilitySetProperties{..} =
+    _omitNulls
+      [ "platformUpdateDomainCount" .= availabilitySetPropertiesPlatformUpdateDomainCount
+      , "platformFaultDomainCount" .= availabilitySetPropertiesPlatformFaultDomainCount
+      , "virtualMachines" .= availabilitySetPropertiesVirtualMachines
+      , "proximityPlacementGroup" .= availabilitySetPropertiesProximityPlacementGroup
+      , "statuses" .= availabilitySetPropertiesStatuses
+      , "scheduledEventsPolicy" .= availabilitySetPropertiesScheduledEventsPolicy
+      , "virtualMachineScaleSetMigrationInfo"
+          .= availabilitySetPropertiesVirtualMachineScaleSetMigrationInfo
+      ]
+
+-- | Construct a value of type 'AvailabilitySetProperties' (by applying it's required fields, if any)
+mkAvailabilitySetProperties
+  :: AvailabilitySetProperties
+mkAvailabilitySetProperties =
+  AvailabilitySetProperties
+    { availabilitySetPropertiesPlatformUpdateDomainCount = Nothing
+    , availabilitySetPropertiesPlatformFaultDomainCount = Nothing
+    , availabilitySetPropertiesVirtualMachines = Nothing
+    , availabilitySetPropertiesProximityPlacementGroup = Nothing
+    , availabilitySetPropertiesStatuses = Nothing
+    , availabilitySetPropertiesScheduledEventsPolicy = Nothing
+    , availabilitySetPropertiesVirtualMachineScaleSetMigrationInfo = Nothing
+    }
+
+-- ** AvailabilitySetUpdate
+
+-- | AvailabilitySetUpdate
+data AvailabilitySetUpdate = AvailabilitySetUpdate
+  { availabilitySetUpdateTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  , availabilitySetUpdateProperties :: !(Maybe AvailabilitySetProperties)
+  -- ^ "properties"
+  , availabilitySetUpdateSku :: !(Maybe Sku)
+  -- ^ "sku"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AvailabilitySetUpdate
+instance A.FromJSON AvailabilitySetUpdate where
+  parseJSON = A.withObject "AvailabilitySetUpdate" $ \o ->
+    AvailabilitySetUpdate
+      <$> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "sku")
+
+-- | ToJSON AvailabilitySetUpdate
+instance A.ToJSON AvailabilitySetUpdate where
+  toJSON AvailabilitySetUpdate{..} =
+    _omitNulls
+      [ "tags" .= availabilitySetUpdateTags
+      , "properties" .= availabilitySetUpdateProperties
+      , "sku" .= availabilitySetUpdateSku
+      ]
+
+-- | Construct a value of type 'AvailabilitySetUpdate' (by applying it's required fields, if any)
+mkAvailabilitySetUpdate
+  :: AvailabilitySetUpdate
+mkAvailabilitySetUpdate =
+  AvailabilitySetUpdate
+    { availabilitySetUpdateTags = Nothing
+    , availabilitySetUpdateProperties = Nothing
+    , availabilitySetUpdateSku = Nothing
+    }
+
 -- ** AvailablePatchSummary
 
 -- | AvailablePatchSummary
@@ -771,6 +1262,181 @@ mkCommonUserAssignedIdentitiesValue =
     , commonUserAssignedIdentitiesValueClientId = Nothing
     }
 
+-- ** ConvertToVirtualMachineScaleSetInput
+
+-- | ConvertToVirtualMachineScaleSetInput
+-- Describes the Virtual Machine Scale Set to convert from Availability Set.
+data ConvertToVirtualMachineScaleSetInput = ConvertToVirtualMachineScaleSetInput
+  { convertToVirtualMachineScaleSetInputVirtualMachineScaleSetName :: !(Maybe Text)
+  -- ^ "virtualMachineScaleSetName" - Specifies information about the Virtual Machine Scale Set that the Availability Set should be converted to.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ConvertToVirtualMachineScaleSetInput
+instance A.FromJSON ConvertToVirtualMachineScaleSetInput where
+  parseJSON = A.withObject "ConvertToVirtualMachineScaleSetInput" $ \o ->
+    ConvertToVirtualMachineScaleSetInput
+      <$> (o .:? "virtualMachineScaleSetName")
+
+-- | ToJSON ConvertToVirtualMachineScaleSetInput
+instance A.ToJSON ConvertToVirtualMachineScaleSetInput where
+  toJSON ConvertToVirtualMachineScaleSetInput{..} =
+    _omitNulls
+      [ "virtualMachineScaleSetName"
+          .= convertToVirtualMachineScaleSetInputVirtualMachineScaleSetName
+      ]
+
+-- | Construct a value of type 'ConvertToVirtualMachineScaleSetInput' (by applying it's required fields, if any)
+mkConvertToVirtualMachineScaleSetInput
+  :: ConvertToVirtualMachineScaleSetInput
+mkConvertToVirtualMachineScaleSetInput =
+  ConvertToVirtualMachineScaleSetInput
+    { convertToVirtualMachineScaleSetInputVirtualMachineScaleSetName = Nothing
+    }
+
+-- ** CopyCompletionError
+
+-- | CopyCompletionError
+-- Indicates the error details if the background copy of a resource created via the CopyStart operation fails.
+data CopyCompletionError = CopyCompletionError
+  { copyCompletionErrorErrorCode :: !(CopyCompletionErrorReason)
+  -- ^ /Required/ "errorCode"
+  , copyCompletionErrorErrorMessage :: !(Text)
+  -- ^ /Required/ "errorMessage" - Indicates the error message if the background copy of a resource created via the CopyStart operation fails.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CopyCompletionError
+instance A.FromJSON CopyCompletionError where
+  parseJSON = A.withObject "CopyCompletionError" $ \o ->
+    CopyCompletionError
+      <$> (o .: "errorCode")
+      <*> (o .: "errorMessage")
+
+-- | ToJSON CopyCompletionError
+instance A.ToJSON CopyCompletionError where
+  toJSON CopyCompletionError{..} =
+    _omitNulls
+      [ "errorCode" .= copyCompletionErrorErrorCode
+      , "errorMessage" .= copyCompletionErrorErrorMessage
+      ]
+
+-- | Construct a value of type 'CopyCompletionError' (by applying it's required fields, if any)
+mkCopyCompletionError
+  :: CopyCompletionErrorReason
+  -- ^ 'copyCompletionErrorErrorCode'
+  -> Text
+  -- ^ 'copyCompletionErrorErrorMessage': Indicates the error message if the background copy of a resource created via the CopyStart operation fails.
+  -> CopyCompletionError
+mkCopyCompletionError copyCompletionErrorErrorCode copyCompletionErrorErrorMessage =
+  CopyCompletionError
+    { copyCompletionErrorErrorCode
+    , copyCompletionErrorErrorMessage
+    }
+
+-- ** CreationData
+
+-- | CreationData
+-- Data used when creating a disk.
+data CreationData = CreationData
+  { creationDataCreateOption :: !(DiskCreateOption)
+  -- ^ /Required/ "createOption"
+  , creationDataStorageAccountId :: !(Maybe Text)
+  -- ^ "storageAccountId" - Required if createOption is Import. The Azure Resource Manager identifier of the storage account containing the blob to import as a disk.
+  , creationDataImageReference :: !(Maybe ImageDiskReference)
+  -- ^ "imageReference"
+  , creationDataGalleryImageReference :: !(Maybe ImageDiskReference)
+  -- ^ "galleryImageReference"
+  , creationDataSourceUri :: !(Maybe Text)
+  -- ^ "sourceUri" - If createOption is Import, this is the URI of a blob to be imported into a managed disk.
+  , creationDataSourceResourceId :: !(Maybe Text)
+  -- ^ "sourceResourceId" - If createOption is Copy, this is the ARM id of the source snapshot or disk.
+  , creationDataSourceUniqueId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "sourceUniqueId" - If this field is set, this is the unique id identifying the source of this resource.
+  , creationDataUploadSizeBytes :: !(Maybe Integer)
+  -- ^ "uploadSizeBytes" - If createOption is Upload, this is the size of the contents of the upload including the VHD footer. This value should be between 20972032 (20 MiB + 512 bytes for the VHD footer) and 35183298347520 bytes (32 TiB + 512 bytes for the VHD footer).
+  , creationDataLogicalSectorSize :: !(Maybe Int)
+  -- ^ "logicalSectorSize" - Logical sector size in bytes for Ultra disks. Supported values are 512 ad 4096. 4096 is the default.
+  , creationDataSecurityDataUri :: !(Maybe Text)
+  -- ^ "securityDataUri" - If createOption is ImportSecure, this is the URI of a blob to be imported into VM guest state.
+  , creationDataSecurityMetadataUri :: !(Maybe Text)
+  -- ^ "securityMetadataUri" - If createOption is ImportSecure, this is the URI of a blob to be imported into VM metadata for Confidential VM.
+  , creationDataPerformancePlus :: !(Maybe Bool)
+  -- ^ "performancePlus" - Set this flag to true to get a boost on the performance target of the disk deployed, see here on the respective performance target. This flag can only be set on disk creation time and cannot be disabled after enabled.
+  , creationDataElasticSanResourceId :: !(Maybe Text)
+  -- ^ "elasticSanResourceId" - Required if createOption is CopyFromSanSnapshot. This is the ARM id of the source elastic san volume snapshot.
+  , creationDataProvisionedBandwidthCopySpeed :: !(Maybe ProvisionedBandwidthCopyOption)
+  -- ^ "provisionedBandwidthCopySpeed"
+  , creationDataInstantAccessDurationMinutes :: !(Maybe Integer)
+  -- ^ "instantAccessDurationMinutes" - For snapshots created from Premium SSD v2 or Ultra disk, this property determines the time in minutes the snapshot is retained for instant access to enable faster restore.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CreationData
+instance A.FromJSON CreationData where
+  parseJSON = A.withObject "CreationData" $ \o ->
+    CreationData
+      <$> (o .: "createOption")
+      <*> (o .:? "storageAccountId")
+      <*> (o .:? "imageReference")
+      <*> (o .:? "galleryImageReference")
+      <*> (o .:? "sourceUri")
+      <*> (o .:? "sourceResourceId")
+      <*> (o .:? "sourceUniqueId")
+      <*> (o .:? "uploadSizeBytes")
+      <*> (o .:? "logicalSectorSize")
+      <*> (o .:? "securityDataUri")
+      <*> (o .:? "securityMetadataUri")
+      <*> (o .:? "performancePlus")
+      <*> (o .:? "elasticSanResourceId")
+      <*> (o .:? "provisionedBandwidthCopySpeed")
+      <*> (o .:? "instantAccessDurationMinutes")
+
+-- | ToJSON CreationData
+instance A.ToJSON CreationData where
+  toJSON CreationData{..} =
+    _omitNulls
+      [ "createOption" .= creationDataCreateOption
+      , "storageAccountId" .= creationDataStorageAccountId
+      , "imageReference" .= creationDataImageReference
+      , "galleryImageReference" .= creationDataGalleryImageReference
+      , "sourceUri" .= creationDataSourceUri
+      , "sourceResourceId" .= creationDataSourceResourceId
+      , "sourceUniqueId" .= creationDataSourceUniqueId
+      , "uploadSizeBytes" .= creationDataUploadSizeBytes
+      , "logicalSectorSize" .= creationDataLogicalSectorSize
+      , "securityDataUri" .= creationDataSecurityDataUri
+      , "securityMetadataUri" .= creationDataSecurityMetadataUri
+      , "performancePlus" .= creationDataPerformancePlus
+      , "elasticSanResourceId" .= creationDataElasticSanResourceId
+      , "provisionedBandwidthCopySpeed" .= creationDataProvisionedBandwidthCopySpeed
+      , "instantAccessDurationMinutes" .= creationDataInstantAccessDurationMinutes
+      ]
+
+-- | Construct a value of type 'CreationData' (by applying it's required fields, if any)
+mkCreationData
+  :: DiskCreateOption
+  -- ^ 'creationDataCreateOption'
+  -> CreationData
+mkCreationData creationDataCreateOption =
+  CreationData
+    { creationDataCreateOption
+    , creationDataStorageAccountId = Nothing
+    , creationDataImageReference = Nothing
+    , creationDataGalleryImageReference = Nothing
+    , creationDataSourceUri = Nothing
+    , creationDataSourceResourceId = Nothing
+    , creationDataSourceUniqueId = Nothing
+    , creationDataUploadSizeBytes = Nothing
+    , creationDataLogicalSectorSize = Nothing
+    , creationDataSecurityDataUri = Nothing
+    , creationDataSecurityMetadataUri = Nothing
+    , creationDataPerformancePlus = Nothing
+    , creationDataElasticSanResourceId = Nothing
+    , creationDataProvisionedBandwidthCopySpeed = Nothing
+    , creationDataInstantAccessDurationMinutes = Nothing
+    }
+
 -- ** DataDisk
 
 -- | DataDisk
@@ -977,6 +1643,44 @@ mkDataDisksToDetach dataDisksToDetachDiskId =
     , dataDisksToDetachDetachOption = Nothing
     }
 
+-- ** DefaultVirtualMachineScaleSetInfo
+
+-- | DefaultVirtualMachineScaleSetInfo
+-- Indicates the target Virtual Machine ScaleSet properties upon triggering a seamless migration without downtime of the VMs via the ConvertToVirtualMachineScaleSet API.
+data DefaultVirtualMachineScaleSetInfo = DefaultVirtualMachineScaleSetInfo
+  { defaultVirtualMachineScaleSetInfoConstrainedMaximumCapacity :: !(Maybe Bool)
+  -- ^ /ReadOnly/ "constrainedMaximumCapacity" - Indicates if the the maximum capacity of the default migrated Virtual Machine Scale Set after its migration will be constrained to a limited number of VMs.
+  , defaultVirtualMachineScaleSetInfoDefaultVirtualMachineScaleSet :: !(Maybe SubResource)
+  -- ^ "defaultVirtualMachineScaleSet"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DefaultVirtualMachineScaleSetInfo
+instance A.FromJSON DefaultVirtualMachineScaleSetInfo where
+  parseJSON = A.withObject "DefaultVirtualMachineScaleSetInfo" $ \o ->
+    DefaultVirtualMachineScaleSetInfo
+      <$> (o .:? "constrainedMaximumCapacity")
+      <*> (o .:? "defaultVirtualMachineScaleSet")
+
+-- | ToJSON DefaultVirtualMachineScaleSetInfo
+instance A.ToJSON DefaultVirtualMachineScaleSetInfo where
+  toJSON DefaultVirtualMachineScaleSetInfo{..} =
+    _omitNulls
+      [ "constrainedMaximumCapacity"
+          .= defaultVirtualMachineScaleSetInfoConstrainedMaximumCapacity
+      , "defaultVirtualMachineScaleSet"
+          .= defaultVirtualMachineScaleSetInfoDefaultVirtualMachineScaleSet
+      ]
+
+-- | Construct a value of type 'DefaultVirtualMachineScaleSetInfo' (by applying it's required fields, if any)
+mkDefaultVirtualMachineScaleSetInfo
+  :: DefaultVirtualMachineScaleSetInfo
+mkDefaultVirtualMachineScaleSetInfo =
+  DefaultVirtualMachineScaleSetInfo
+    { defaultVirtualMachineScaleSetInfoConstrainedMaximumCapacity = Nothing
+    , defaultVirtualMachineScaleSetInfoDefaultVirtualMachineScaleSet = Nothing
+    }
+
 -- ** DiagnosticsProfile
 
 -- | DiagnosticsProfile
@@ -1047,6 +1751,88 @@ mkDiffDiskSettings =
     { diffDiskSettingsOption = Nothing
     , diffDiskSettingsPlacement = Nothing
     , diffDiskSettingsEnableFullCaching = Nothing
+    }
+
+-- ** Disk
+
+-- | Disk
+data Disk = Disk
+  { diskId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , diskName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  , diskType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , diskLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , diskTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , diskProperties :: !(Maybe DiskProperties)
+  -- ^ "properties"
+  , diskManagedBy :: !(Maybe Text)
+  -- ^ /ReadOnly/ "managedBy" - A relative URI containing the ID of the VM that has the disk attached.
+  , diskManagedByExtended :: !(Maybe [Text])
+  -- ^ /ReadOnly/ "managedByExtended" - List of relative URIs containing the IDs of the VMs that have the disk attached. maxShares should be set to a value greater than one for disks to allow attaching them to multiple VMs.
+  , diskSku :: !(Maybe DiskSku)
+  -- ^ "sku"
+  , diskZones :: !(Maybe [Text])
+  -- ^ "zones" - The Logical zone list for Disk.
+  , diskExtendedLocation :: !(Maybe ExtendedLocation)
+  -- ^ "extendedLocation"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON Disk
+instance A.FromJSON Disk where
+  parseJSON = A.withObject "Disk" $ \o ->
+    Disk
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "managedBy")
+      <*> (o .:? "managedByExtended")
+      <*> (o .:? "sku")
+      <*> (o .:? "zones")
+      <*> (o .:? "extendedLocation")
+
+-- | ToJSON Disk
+instance A.ToJSON Disk where
+  toJSON Disk{..} =
+    _omitNulls
+      [ "id" .= diskId
+      , "name" .= diskName
+      , "type" .= diskType
+      , "location" .= diskLocation
+      , "tags" .= diskTags
+      , "properties" .= diskProperties
+      , "managedBy" .= diskManagedBy
+      , "managedByExtended" .= diskManagedByExtended
+      , "sku" .= diskSku
+      , "zones" .= diskZones
+      , "extendedLocation" .= diskExtendedLocation
+      ]
+
+-- | Construct a value of type 'Disk' (by applying it's required fields, if any)
+mkDisk
+  :: Text
+  -- ^ 'diskLocation': The geo-location where the resource lives
+  -> Disk
+mkDisk diskLocation =
+  Disk
+    { diskId = Nothing
+    , diskName = Nothing
+    , diskType = Nothing
+    , diskLocation
+    , diskTags = Nothing
+    , diskProperties = Nothing
+    , diskManagedBy = Nothing
+    , diskManagedByExtended = Nothing
+    , diskSku = Nothing
+    , diskZones = Nothing
+    , diskExtendedLocation = Nothing
     }
 
 -- ** DiskAvailabilityPolicy
@@ -1198,6 +1984,574 @@ mkDiskInstanceView =
     , diskInstanceViewStorageAlignmentStatus = Nothing
     }
 
+-- ** DiskList
+
+-- | DiskList
+-- The List Disks operation response.
+data DiskList = DiskList
+  { diskListValue :: !([Disk])
+  -- ^ /Required/ "value" - The Disk items on this page
+  , diskListNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DiskList
+instance A.FromJSON DiskList where
+  parseJSON = A.withObject "DiskList" $ \o ->
+    DiskList
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON DiskList
+instance A.ToJSON DiskList where
+  toJSON DiskList{..} =
+    _omitNulls
+      [ "value" .= diskListValue
+      , "nextLink" .= diskListNextLink
+      ]
+
+-- | Construct a value of type 'DiskList' (by applying it's required fields, if any)
+mkDiskList
+  :: [Disk]
+  -- ^ 'diskListValue': The Disk items on this page
+  -> DiskList
+mkDiskList diskListValue =
+  DiskList
+    { diskListValue
+    , diskListNextLink = Nothing
+    }
+
+-- ** DiskProperties
+
+-- | DiskProperties
+-- Disk resource properties.
+data DiskProperties = DiskProperties
+  { diskPropertiesTimeCreated :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "timeCreated" - The time when the disk was created.
+  , diskPropertiesOsType :: !(Maybe CommonOperatingSystemTypes)
+  -- ^ "osType"
+  , diskPropertiesHyperVGeneration :: !(Maybe CommonHyperVGeneration)
+  -- ^ "hyperVGeneration"
+  , diskPropertiesPurchasePlan :: !(Maybe DiskPurchasePlan)
+  -- ^ "purchasePlan"
+  , diskPropertiesSupportedCapabilities :: !(Maybe SupportedCapabilities)
+  -- ^ "supportedCapabilities"
+  , diskPropertiesCreationData :: !(CreationData)
+  -- ^ /Required/ "creationData"
+  , diskPropertiesDiskSizeGb :: !(Maybe Int)
+  -- ^ "diskSizeGB" - If creationData.createOption is Empty, this field is mandatory and it indicates the size of the disk to create. If this field is present for updates or creation with other options, it indicates a resize. Resizes are only allowed if the disk is not attached to a running VM, and can only increase the disk&#39;s size.
+  , diskPropertiesDiskSizeBytes :: !(Maybe Integer)
+  -- ^ /ReadOnly/ "diskSizeBytes" - The size of the disk in bytes. This field is read only.
+  , diskPropertiesUniqueId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "uniqueId" - Unique Guid identifying the resource.
+  , diskPropertiesEncryptionSettingsCollection :: !(Maybe EncryptionSettingsCollection)
+  -- ^ "encryptionSettingsCollection"
+  , diskPropertiesProvisioningState :: !(Maybe Text)
+  -- ^ /ReadOnly/ "provisioningState" - The disk provisioning state.
+  , diskPropertiesDiskIopsReadWrite :: !(Maybe Integer)
+  -- ^ "diskIOPSReadWrite" - The number of IOPS allowed for this disk; only settable for UltraSSD disks. One operation can transfer between 4k and 256k bytes.
+  , diskPropertiesDiskMBpsReadWrite :: !(Maybe Integer)
+  -- ^ "diskMBpsReadWrite" - The bandwidth allowed for this disk; only settable for UltraSSD disks. MBps means millions of bytes per second - MB here uses the ISO notation, of powers of 10.
+  , diskPropertiesDiskIopsReadOnly :: !(Maybe Integer)
+  -- ^ "diskIOPSReadOnly" - The total number of IOPS that will be allowed across all VMs mounting the shared disk as ReadOnly. One operation can transfer between 4k and 256k bytes.
+  , diskPropertiesDiskMBpsReadOnly :: !(Maybe Integer)
+  -- ^ "diskMBpsReadOnly" - The total throughput (MBps) that will be allowed across all VMs mounting the shared disk as ReadOnly. MBps means millions of bytes per second - MB here uses the ISO notation, of powers of 10.
+  , diskPropertiesDiskState :: !(Maybe DiskState)
+  -- ^ "diskState"
+  , diskPropertiesEncryption :: !(Maybe Encryption)
+  -- ^ "encryption"
+  , diskPropertiesMaxShares :: !(Maybe Int)
+  -- ^ "maxShares" - The maximum number of VMs that can attach to the disk at the same time. Value greater than one indicates a disk that can be mounted on multiple VMs at the same time.
+  , diskPropertiesShareInfo :: !(Maybe [ShareInfoElement])
+  -- ^ /ReadOnly/ "shareInfo" - Details of the list of all VMs that have the disk attached. maxShares should be set to a value greater than one for disks to allow attaching them to multiple VMs.
+  , diskPropertiesNetworkAccessPolicy :: !(Maybe NetworkAccessPolicy)
+  -- ^ "networkAccessPolicy"
+  , diskPropertiesDiskAccessId :: !(Maybe Text)
+  -- ^ "diskAccessId" - ARM id of the DiskAccess resource for using private endpoints on disks.
+  , diskPropertiesBurstingEnabledTime :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "burstingEnabledTime" - Latest time when bursting was last enabled on a disk.
+  , diskPropertiesTier :: !(Maybe Text)
+  -- ^ "tier" - Performance tier of the disk (e.g, P4, S10) as described here: https://azure.microsoft.com/en-us/pricing/details/managed-disks/. Does not apply to Ultra disks.
+  , diskPropertiesBurstingEnabled :: !(Maybe Bool)
+  -- ^ "burstingEnabled" - Set to true to enable bursting beyond the provisioned performance target of the disk. Bursting is disabled by default. Does not apply to Ultra disks.
+  , diskPropertiesPropertyUpdatesInProgress :: !(Maybe PropertyUpdatesInProgress)
+  -- ^ "propertyUpdatesInProgress"
+  , diskPropertiesSupportsHibernation :: !(Maybe Bool)
+  -- ^ "supportsHibernation" - Indicates the OS on a disk supports hibernation.
+  , diskPropertiesSecurityProfile :: !(Maybe DiskSecurityProfile)
+  -- ^ "securityProfile"
+  , diskPropertiesCompletionPercent :: !(Maybe Float)
+  -- ^ "completionPercent" - Percentage complete for the background copy when a resource is created via the CopyStart operation.
+  , diskPropertiesPublicNetworkAccess :: !(Maybe PublicNetworkAccess)
+  -- ^ "publicNetworkAccess"
+  , diskPropertiesDataAccessAuthMode :: !(Maybe DataAccessAuthMode)
+  -- ^ "dataAccessAuthMode"
+  , diskPropertiesOptimizedForFrequentAttach :: !(Maybe Bool)
+  -- ^ "optimizedForFrequentAttach" - Setting this property to true improves reliability and performance of data disks that are frequently (more than 5 times a day) by detached from one virtual machine and attached to another. This property should not be set for disks that are not detached and attached frequently as it causes the disks to not align with the fault domain of the virtual machine.
+  , diskPropertiesLastOwnershipUpdateTime :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "LastOwnershipUpdateTime" - The UTC time when the ownership state of the disk was last changed i.e., the time the disk was last attached or detached from a VM or the time when the VM to which the disk was attached was deallocated or started.
+  , diskPropertiesAvailabilityPolicy :: !(Maybe AvailabilityPolicy)
+  -- ^ "availabilityPolicy"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DiskProperties
+instance A.FromJSON DiskProperties where
+  parseJSON = A.withObject "DiskProperties" $ \o ->
+    DiskProperties
+      <$> (o .:? "timeCreated")
+      <*> (o .:? "osType")
+      <*> (o .:? "hyperVGeneration")
+      <*> (o .:? "purchasePlan")
+      <*> (o .:? "supportedCapabilities")
+      <*> (o .: "creationData")
+      <*> (o .:? "diskSizeGB")
+      <*> (o .:? "diskSizeBytes")
+      <*> (o .:? "uniqueId")
+      <*> (o .:? "encryptionSettingsCollection")
+      <*> (o .:? "provisioningState")
+      <*> (o .:? "diskIOPSReadWrite")
+      <*> (o .:? "diskMBpsReadWrite")
+      <*> (o .:? "diskIOPSReadOnly")
+      <*> (o .:? "diskMBpsReadOnly")
+      <*> (o .:? "diskState")
+      <*> (o .:? "encryption")
+      <*> (o .:? "maxShares")
+      <*> (o .:? "shareInfo")
+      <*> (o .:? "networkAccessPolicy")
+      <*> (o .:? "diskAccessId")
+      <*> (o .:? "burstingEnabledTime")
+      <*> (o .:? "tier")
+      <*> (o .:? "burstingEnabled")
+      <*> (o .:? "propertyUpdatesInProgress")
+      <*> (o .:? "supportsHibernation")
+      <*> (o .:? "securityProfile")
+      <*> (o .:? "completionPercent")
+      <*> (o .:? "publicNetworkAccess")
+      <*> (o .:? "dataAccessAuthMode")
+      <*> (o .:? "optimizedForFrequentAttach")
+      <*> (o .:? "LastOwnershipUpdateTime")
+      <*> (o .:? "availabilityPolicy")
+
+-- | ToJSON DiskProperties
+instance A.ToJSON DiskProperties where
+  toJSON DiskProperties{..} =
+    _omitNulls
+      [ "timeCreated" .= diskPropertiesTimeCreated
+      , "osType" .= diskPropertiesOsType
+      , "hyperVGeneration" .= diskPropertiesHyperVGeneration
+      , "purchasePlan" .= diskPropertiesPurchasePlan
+      , "supportedCapabilities" .= diskPropertiesSupportedCapabilities
+      , "creationData" .= diskPropertiesCreationData
+      , "diskSizeGB" .= diskPropertiesDiskSizeGb
+      , "diskSizeBytes" .= diskPropertiesDiskSizeBytes
+      , "uniqueId" .= diskPropertiesUniqueId
+      , "encryptionSettingsCollection" .= diskPropertiesEncryptionSettingsCollection
+      , "provisioningState" .= diskPropertiesProvisioningState
+      , "diskIOPSReadWrite" .= diskPropertiesDiskIopsReadWrite
+      , "diskMBpsReadWrite" .= diskPropertiesDiskMBpsReadWrite
+      , "diskIOPSReadOnly" .= diskPropertiesDiskIopsReadOnly
+      , "diskMBpsReadOnly" .= diskPropertiesDiskMBpsReadOnly
+      , "diskState" .= diskPropertiesDiskState
+      , "encryption" .= diskPropertiesEncryption
+      , "maxShares" .= diskPropertiesMaxShares
+      , "shareInfo" .= diskPropertiesShareInfo
+      , "networkAccessPolicy" .= diskPropertiesNetworkAccessPolicy
+      , "diskAccessId" .= diskPropertiesDiskAccessId
+      , "burstingEnabledTime" .= diskPropertiesBurstingEnabledTime
+      , "tier" .= diskPropertiesTier
+      , "burstingEnabled" .= diskPropertiesBurstingEnabled
+      , "propertyUpdatesInProgress" .= diskPropertiesPropertyUpdatesInProgress
+      , "supportsHibernation" .= diskPropertiesSupportsHibernation
+      , "securityProfile" .= diskPropertiesSecurityProfile
+      , "completionPercent" .= diskPropertiesCompletionPercent
+      , "publicNetworkAccess" .= diskPropertiesPublicNetworkAccess
+      , "dataAccessAuthMode" .= diskPropertiesDataAccessAuthMode
+      , "optimizedForFrequentAttach" .= diskPropertiesOptimizedForFrequentAttach
+      , "LastOwnershipUpdateTime" .= diskPropertiesLastOwnershipUpdateTime
+      , "availabilityPolicy" .= diskPropertiesAvailabilityPolicy
+      ]
+
+-- | Construct a value of type 'DiskProperties' (by applying it's required fields, if any)
+mkDiskProperties
+  :: CreationData
+  -- ^ 'diskPropertiesCreationData'
+  -> DiskProperties
+mkDiskProperties diskPropertiesCreationData =
+  DiskProperties
+    { diskPropertiesTimeCreated = Nothing
+    , diskPropertiesOsType = Nothing
+    , diskPropertiesHyperVGeneration = Nothing
+    , diskPropertiesPurchasePlan = Nothing
+    , diskPropertiesSupportedCapabilities = Nothing
+    , diskPropertiesCreationData
+    , diskPropertiesDiskSizeGb = Nothing
+    , diskPropertiesDiskSizeBytes = Nothing
+    , diskPropertiesUniqueId = Nothing
+    , diskPropertiesEncryptionSettingsCollection = Nothing
+    , diskPropertiesProvisioningState = Nothing
+    , diskPropertiesDiskIopsReadWrite = Nothing
+    , diskPropertiesDiskMBpsReadWrite = Nothing
+    , diskPropertiesDiskIopsReadOnly = Nothing
+    , diskPropertiesDiskMBpsReadOnly = Nothing
+    , diskPropertiesDiskState = Nothing
+    , diskPropertiesEncryption = Nothing
+    , diskPropertiesMaxShares = Nothing
+    , diskPropertiesShareInfo = Nothing
+    , diskPropertiesNetworkAccessPolicy = Nothing
+    , diskPropertiesDiskAccessId = Nothing
+    , diskPropertiesBurstingEnabledTime = Nothing
+    , diskPropertiesTier = Nothing
+    , diskPropertiesBurstingEnabled = Nothing
+    , diskPropertiesPropertyUpdatesInProgress = Nothing
+    , diskPropertiesSupportsHibernation = Nothing
+    , diskPropertiesSecurityProfile = Nothing
+    , diskPropertiesCompletionPercent = Nothing
+    , diskPropertiesPublicNetworkAccess = Nothing
+    , diskPropertiesDataAccessAuthMode = Nothing
+    , diskPropertiesOptimizedForFrequentAttach = Nothing
+    , diskPropertiesLastOwnershipUpdateTime = Nothing
+    , diskPropertiesAvailabilityPolicy = Nothing
+    }
+
+-- ** DiskPurchasePlan
+
+-- | DiskPurchasePlan
+-- Used for establishing the purchase context of any 3rd Party artifact through MarketPlace.
+data DiskPurchasePlan = DiskPurchasePlan
+  { diskPurchasePlanName :: !(Text)
+  -- ^ /Required/ "name" - The plan ID.
+  , diskPurchasePlanPublisher :: !(Text)
+  -- ^ /Required/ "publisher" - The publisher ID.
+  , diskPurchasePlanProduct :: !(Text)
+  -- ^ /Required/ "product" - Specifies the product of the image from the marketplace. This is the same value as Offer under the imageReference element.
+  , diskPurchasePlanPromotionCode :: !(Maybe Text)
+  -- ^ "promotionCode" - The Offer Promotion Code.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DiskPurchasePlan
+instance A.FromJSON DiskPurchasePlan where
+  parseJSON = A.withObject "DiskPurchasePlan" $ \o ->
+    DiskPurchasePlan
+      <$> (o .: "name")
+      <*> (o .: "publisher")
+      <*> (o .: "product")
+      <*> (o .:? "promotionCode")
+
+-- | ToJSON DiskPurchasePlan
+instance A.ToJSON DiskPurchasePlan where
+  toJSON DiskPurchasePlan{..} =
+    _omitNulls
+      [ "name" .= diskPurchasePlanName
+      , "publisher" .= diskPurchasePlanPublisher
+      , "product" .= diskPurchasePlanProduct
+      , "promotionCode" .= diskPurchasePlanPromotionCode
+      ]
+
+-- | Construct a value of type 'DiskPurchasePlan' (by applying it's required fields, if any)
+mkDiskPurchasePlan
+  :: Text
+  -- ^ 'diskPurchasePlanName': The plan ID.
+  -> Text
+  -- ^ 'diskPurchasePlanPublisher': The publisher ID.
+  -> Text
+  -- ^ 'diskPurchasePlanProduct': Specifies the product of the image from the marketplace. This is the same value as Offer under the imageReference element.
+  -> DiskPurchasePlan
+mkDiskPurchasePlan diskPurchasePlanName diskPurchasePlanPublisher diskPurchasePlanProduct =
+  DiskPurchasePlan
+    { diskPurchasePlanName
+    , diskPurchasePlanPublisher
+    , diskPurchasePlanProduct
+    , diskPurchasePlanPromotionCode = Nothing
+    }
+
+-- ** DiskSecurityProfile
+
+-- | DiskSecurityProfile
+-- Contains the security related information for the resource.
+data DiskSecurityProfile = DiskSecurityProfile
+  { diskSecurityProfileSecurityType :: !(Maybe DiskSecurityTypes)
+  -- ^ "securityType"
+  , diskSecurityProfileSecureVmDiskEncryptionSetId :: !(Maybe Text)
+  -- ^ "secureVMDiskEncryptionSetId" - ResourceId of the disk encryption set associated to Confidential VM supported disk encrypted with customer managed key
+  , diskSecurityProfileConfidentialVmVersion :: !(Maybe ConfidentialVMVersion)
+  -- ^ "confidentialVMVersion"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DiskSecurityProfile
+instance A.FromJSON DiskSecurityProfile where
+  parseJSON = A.withObject "DiskSecurityProfile" $ \o ->
+    DiskSecurityProfile
+      <$> (o .:? "securityType")
+      <*> (o .:? "secureVMDiskEncryptionSetId")
+      <*> (o .:? "confidentialVMVersion")
+
+-- | ToJSON DiskSecurityProfile
+instance A.ToJSON DiskSecurityProfile where
+  toJSON DiskSecurityProfile{..} =
+    _omitNulls
+      [ "securityType" .= diskSecurityProfileSecurityType
+      , "secureVMDiskEncryptionSetId" .= diskSecurityProfileSecureVmDiskEncryptionSetId
+      , "confidentialVMVersion" .= diskSecurityProfileConfidentialVmVersion
+      ]
+
+-- | Construct a value of type 'DiskSecurityProfile' (by applying it's required fields, if any)
+mkDiskSecurityProfile
+  :: DiskSecurityProfile
+mkDiskSecurityProfile =
+  DiskSecurityProfile
+    { diskSecurityProfileSecurityType = Nothing
+    , diskSecurityProfileSecureVmDiskEncryptionSetId = Nothing
+    , diskSecurityProfileConfidentialVmVersion = Nothing
+    }
+
+-- ** DiskSku
+
+-- | DiskSku
+-- The disks sku name. Can be Standard_LRS, Premium_LRS, StandardSSD_LRS, UltraSSD_LRS, Premium_ZRS, StandardSSD_ZRS, or PremiumV2_LRS.
+data DiskSku = DiskSku
+  { diskSkuName :: !(Maybe DiskStorageAccountTypes)
+  -- ^ "name"
+  , diskSkuTier :: !(Maybe Text)
+  -- ^ /ReadOnly/ "tier" - The sku tier.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DiskSku
+instance A.FromJSON DiskSku where
+  parseJSON = A.withObject "DiskSku" $ \o ->
+    DiskSku
+      <$> (o .:? "name")
+      <*> (o .:? "tier")
+
+-- | ToJSON DiskSku
+instance A.ToJSON DiskSku where
+  toJSON DiskSku{..} =
+    _omitNulls
+      [ "name" .= diskSkuName
+      , "tier" .= diskSkuTier
+      ]
+
+-- | Construct a value of type 'DiskSku' (by applying it's required fields, if any)
+mkDiskSku
+  :: DiskSku
+mkDiskSku =
+  DiskSku
+    { diskSkuName = Nothing
+    , diskSkuTier = Nothing
+    }
+
+-- ** DiskUpdate
+
+-- | DiskUpdate
+-- Disk update resource.
+data DiskUpdate = DiskUpdate
+  { diskUpdateProperties :: !(Maybe DiskUpdateProperties)
+  -- ^ "properties"
+  , diskUpdateTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  , diskUpdateSku :: !(Maybe DiskSku)
+  -- ^ "sku"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DiskUpdate
+instance A.FromJSON DiskUpdate where
+  parseJSON = A.withObject "DiskUpdate" $ \o ->
+    DiskUpdate
+      <$> (o .:? "properties")
+      <*> (o .:? "tags")
+      <*> (o .:? "sku")
+
+-- | ToJSON DiskUpdate
+instance A.ToJSON DiskUpdate where
+  toJSON DiskUpdate{..} =
+    _omitNulls
+      [ "properties" .= diskUpdateProperties
+      , "tags" .= diskUpdateTags
+      , "sku" .= diskUpdateSku
+      ]
+
+-- | Construct a value of type 'DiskUpdate' (by applying it's required fields, if any)
+mkDiskUpdate
+  :: DiskUpdate
+mkDiskUpdate =
+  DiskUpdate
+    { diskUpdateProperties = Nothing
+    , diskUpdateTags = Nothing
+    , diskUpdateSku = Nothing
+    }
+
+-- ** DiskUpdateProperties
+
+-- | DiskUpdateProperties
+-- Disk resource update properties.
+data DiskUpdateProperties = DiskUpdateProperties
+  { diskUpdatePropertiesOsType :: !(Maybe CommonOperatingSystemTypes)
+  -- ^ "osType"
+  , diskUpdatePropertiesDiskSizeGb :: !(Maybe Int)
+  -- ^ "diskSizeGB" - If creationData.createOption is Empty, this field is mandatory and it indicates the size of the disk to create. If this field is present for updates or creation with other options, it indicates a resize. Resizes are only allowed if the disk is not attached to a running VM, and can only increase the disk&#39;s size.
+  , diskUpdatePropertiesEncryptionSettingsCollection :: !(Maybe EncryptionSettingsCollection)
+  -- ^ "encryptionSettingsCollection"
+  , diskUpdatePropertiesDiskIopsReadWrite :: !(Maybe Integer)
+  -- ^ "diskIOPSReadWrite" - The number of IOPS allowed for this disk; only settable for UltraSSD disks. One operation can transfer between 4k and 256k bytes.
+  , diskUpdatePropertiesDiskMBpsReadWrite :: !(Maybe Integer)
+  -- ^ "diskMBpsReadWrite" - The bandwidth allowed for this disk; only settable for UltraSSD disks. MBps means millions of bytes per second - MB here uses the ISO notation, of powers of 10.
+  , diskUpdatePropertiesDiskIopsReadOnly :: !(Maybe Integer)
+  -- ^ "diskIOPSReadOnly" - The total number of IOPS that will be allowed across all VMs mounting the shared disk as ReadOnly. One operation can transfer between 4k and 256k bytes.
+  , diskUpdatePropertiesDiskMBpsReadOnly :: !(Maybe Integer)
+  -- ^ "diskMBpsReadOnly" - The total throughput (MBps) that will be allowed across all VMs mounting the shared disk as ReadOnly. MBps means millions of bytes per second - MB here uses the ISO notation, of powers of 10.
+  , diskUpdatePropertiesMaxShares :: !(Maybe Int)
+  -- ^ "maxShares" - The maximum number of VMs that can attach to the disk at the same time. Value greater than one indicates a disk that can be mounted on multiple VMs at the same time.
+  , diskUpdatePropertiesEncryption :: !(Maybe Encryption)
+  -- ^ "encryption"
+  , diskUpdatePropertiesNetworkAccessPolicy :: !(Maybe NetworkAccessPolicy)
+  -- ^ "networkAccessPolicy"
+  , diskUpdatePropertiesDiskAccessId :: !(Maybe Text)
+  -- ^ "diskAccessId" - ARM id of the DiskAccess resource for using private endpoints on disks.
+  , diskUpdatePropertiesTier :: !(Maybe Text)
+  -- ^ "tier" - Performance tier of the disk (e.g, P4, S10) as described here: https://azure.microsoft.com/en-us/pricing/details/managed-disks/. Does not apply to Ultra disks.
+  , diskUpdatePropertiesBurstingEnabled :: !(Maybe Bool)
+  -- ^ "burstingEnabled" - Set to true to enable bursting beyond the provisioned performance target of the disk. Bursting is disabled by default. Does not apply to Ultra disks.
+  , diskUpdatePropertiesPurchasePlan :: !(Maybe DiskPurchasePlan)
+  -- ^ "purchasePlan"
+  , diskUpdatePropertiesSupportedCapabilities :: !(Maybe SupportedCapabilities)
+  -- ^ "supportedCapabilities"
+  , diskUpdatePropertiesPropertyUpdatesInProgress :: !(Maybe PropertyUpdatesInProgress)
+  -- ^ "propertyUpdatesInProgress"
+  , diskUpdatePropertiesSupportsHibernation :: !(Maybe Bool)
+  -- ^ "supportsHibernation" - Indicates the OS on a disk supports hibernation.
+  , diskUpdatePropertiesPublicNetworkAccess :: !(Maybe PublicNetworkAccess)
+  -- ^ "publicNetworkAccess"
+  , diskUpdatePropertiesDataAccessAuthMode :: !(Maybe DataAccessAuthMode)
+  -- ^ "dataAccessAuthMode"
+  , diskUpdatePropertiesOptimizedForFrequentAttach :: !(Maybe Bool)
+  -- ^ "optimizedForFrequentAttach" - Setting this property to true improves reliability and performance of data disks that are frequently (more than 5 times a day) by detached from one virtual machine and attached to another. This property should not be set for disks that are not detached and attached frequently as it causes the disks to not align with the fault domain of the virtual machine.
+  , diskUpdatePropertiesAvailabilityPolicy :: !(Maybe AvailabilityPolicy)
+  -- ^ "availabilityPolicy"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DiskUpdateProperties
+instance A.FromJSON DiskUpdateProperties where
+  parseJSON = A.withObject "DiskUpdateProperties" $ \o ->
+    DiskUpdateProperties
+      <$> (o .:? "osType")
+      <*> (o .:? "diskSizeGB")
+      <*> (o .:? "encryptionSettingsCollection")
+      <*> (o .:? "diskIOPSReadWrite")
+      <*> (o .:? "diskMBpsReadWrite")
+      <*> (o .:? "diskIOPSReadOnly")
+      <*> (o .:? "diskMBpsReadOnly")
+      <*> (o .:? "maxShares")
+      <*> (o .:? "encryption")
+      <*> (o .:? "networkAccessPolicy")
+      <*> (o .:? "diskAccessId")
+      <*> (o .:? "tier")
+      <*> (o .:? "burstingEnabled")
+      <*> (o .:? "purchasePlan")
+      <*> (o .:? "supportedCapabilities")
+      <*> (o .:? "propertyUpdatesInProgress")
+      <*> (o .:? "supportsHibernation")
+      <*> (o .:? "publicNetworkAccess")
+      <*> (o .:? "dataAccessAuthMode")
+      <*> (o .:? "optimizedForFrequentAttach")
+      <*> (o .:? "availabilityPolicy")
+
+-- | ToJSON DiskUpdateProperties
+instance A.ToJSON DiskUpdateProperties where
+  toJSON DiskUpdateProperties{..} =
+    _omitNulls
+      [ "osType" .= diskUpdatePropertiesOsType
+      , "diskSizeGB" .= diskUpdatePropertiesDiskSizeGb
+      , "encryptionSettingsCollection" .= diskUpdatePropertiesEncryptionSettingsCollection
+      , "diskIOPSReadWrite" .= diskUpdatePropertiesDiskIopsReadWrite
+      , "diskMBpsReadWrite" .= diskUpdatePropertiesDiskMBpsReadWrite
+      , "diskIOPSReadOnly" .= diskUpdatePropertiesDiskIopsReadOnly
+      , "diskMBpsReadOnly" .= diskUpdatePropertiesDiskMBpsReadOnly
+      , "maxShares" .= diskUpdatePropertiesMaxShares
+      , "encryption" .= diskUpdatePropertiesEncryption
+      , "networkAccessPolicy" .= diskUpdatePropertiesNetworkAccessPolicy
+      , "diskAccessId" .= diskUpdatePropertiesDiskAccessId
+      , "tier" .= diskUpdatePropertiesTier
+      , "burstingEnabled" .= diskUpdatePropertiesBurstingEnabled
+      , "purchasePlan" .= diskUpdatePropertiesPurchasePlan
+      , "supportedCapabilities" .= diskUpdatePropertiesSupportedCapabilities
+      , "propertyUpdatesInProgress" .= diskUpdatePropertiesPropertyUpdatesInProgress
+      , "supportsHibernation" .= diskUpdatePropertiesSupportsHibernation
+      , "publicNetworkAccess" .= diskUpdatePropertiesPublicNetworkAccess
+      , "dataAccessAuthMode" .= diskUpdatePropertiesDataAccessAuthMode
+      , "optimizedForFrequentAttach" .= diskUpdatePropertiesOptimizedForFrequentAttach
+      , "availabilityPolicy" .= diskUpdatePropertiesAvailabilityPolicy
+      ]
+
+-- | Construct a value of type 'DiskUpdateProperties' (by applying it's required fields, if any)
+mkDiskUpdateProperties
+  :: DiskUpdateProperties
+mkDiskUpdateProperties =
+  DiskUpdateProperties
+    { diskUpdatePropertiesOsType = Nothing
+    , diskUpdatePropertiesDiskSizeGb = Nothing
+    , diskUpdatePropertiesEncryptionSettingsCollection = Nothing
+    , diskUpdatePropertiesDiskIopsReadWrite = Nothing
+    , diskUpdatePropertiesDiskMBpsReadWrite = Nothing
+    , diskUpdatePropertiesDiskIopsReadOnly = Nothing
+    , diskUpdatePropertiesDiskMBpsReadOnly = Nothing
+    , diskUpdatePropertiesMaxShares = Nothing
+    , diskUpdatePropertiesEncryption = Nothing
+    , diskUpdatePropertiesNetworkAccessPolicy = Nothing
+    , diskUpdatePropertiesDiskAccessId = Nothing
+    , diskUpdatePropertiesTier = Nothing
+    , diskUpdatePropertiesBurstingEnabled = Nothing
+    , diskUpdatePropertiesPurchasePlan = Nothing
+    , diskUpdatePropertiesSupportedCapabilities = Nothing
+    , diskUpdatePropertiesPropertyUpdatesInProgress = Nothing
+    , diskUpdatePropertiesSupportsHibernation = Nothing
+    , diskUpdatePropertiesPublicNetworkAccess = Nothing
+    , diskUpdatePropertiesDataAccessAuthMode = Nothing
+    , diskUpdatePropertiesOptimizedForFrequentAttach = Nothing
+    , diskUpdatePropertiesAvailabilityPolicy = Nothing
+    }
+
+-- ** Encryption
+
+-- | Encryption
+-- Encryption at rest settings for disk or snapshot
+data Encryption = Encryption
+  { encryptionDiskEncryptionSetId :: !(Maybe Text)
+  -- ^ "diskEncryptionSetId" - ResourceId of the disk encryption set to use for enabling encryption at rest.
+  , encryptionType :: !(Maybe EncryptionType)
+  -- ^ "type"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON Encryption
+instance A.FromJSON Encryption where
+  parseJSON = A.withObject "Encryption" $ \o ->
+    Encryption
+      <$> (o .:? "diskEncryptionSetId")
+      <*> (o .:? "type")
+
+-- | ToJSON Encryption
+instance A.ToJSON Encryption where
+  toJSON Encryption{..} =
+    _omitNulls
+      [ "diskEncryptionSetId" .= encryptionDiskEncryptionSetId
+      , "type" .= encryptionType
+      ]
+
+-- | Construct a value of type 'Encryption' (by applying it's required fields, if any)
+mkEncryption
+  :: Encryption
+mkEncryption =
+  Encryption
+    { encryptionDiskEncryptionSetId = Nothing
+    , encryptionType = Nothing
+    }
+
 -- ** EncryptionIdentity
 
 -- | EncryptionIdentity
@@ -1227,6 +2581,85 @@ mkEncryptionIdentity
 mkEncryptionIdentity =
   EncryptionIdentity
     { encryptionIdentityUserAssignedIdentityResourceId = Nothing
+    }
+
+-- ** EncryptionSettingsCollection
+
+-- | EncryptionSettingsCollection
+-- Encryption settings for disk or snapshot
+data EncryptionSettingsCollection = EncryptionSettingsCollection
+  { encryptionSettingsCollectionEnabled :: !(Bool)
+  -- ^ /Required/ "enabled" - Set this flag to true and provide DiskEncryptionKey and optional KeyEncryptionKey to enable encryption. Set this flag to false and remove DiskEncryptionKey and KeyEncryptionKey to disable encryption. If EncryptionSettings is null in the request object, the existing settings remain unchanged.
+  , encryptionSettingsCollectionEncryptionSettings :: !(Maybe [EncryptionSettingsElement])
+  -- ^ "encryptionSettings" - A collection of encryption settings, one for each disk volume.
+  , encryptionSettingsCollectionEncryptionSettingsVersion :: !(Maybe Text)
+  -- ^ "encryptionSettingsVersion" - Describes what type of encryption is used for the disks. Once this field is set, it cannot be overwritten. &#39;1.0&#39; corresponds to Azure Disk Encryption with AAD app.&#39;1.1&#39; corresponds to Azure Disk Encryption.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON EncryptionSettingsCollection
+instance A.FromJSON EncryptionSettingsCollection where
+  parseJSON = A.withObject "EncryptionSettingsCollection" $ \o ->
+    EncryptionSettingsCollection
+      <$> (o .: "enabled")
+      <*> (o .:? "encryptionSettings")
+      <*> (o .:? "encryptionSettingsVersion")
+
+-- | ToJSON EncryptionSettingsCollection
+instance A.ToJSON EncryptionSettingsCollection where
+  toJSON EncryptionSettingsCollection{..} =
+    _omitNulls
+      [ "enabled" .= encryptionSettingsCollectionEnabled
+      , "encryptionSettings" .= encryptionSettingsCollectionEncryptionSettings
+      , "encryptionSettingsVersion" .= encryptionSettingsCollectionEncryptionSettingsVersion
+      ]
+
+-- | Construct a value of type 'EncryptionSettingsCollection' (by applying it's required fields, if any)
+mkEncryptionSettingsCollection
+  :: Bool
+  -- ^ 'encryptionSettingsCollectionEnabled': Set this flag to true and provide DiskEncryptionKey and optional KeyEncryptionKey to enable encryption. Set this flag to false and remove DiskEncryptionKey and KeyEncryptionKey to disable encryption. If EncryptionSettings is null in the request object, the existing settings remain unchanged.
+  -> EncryptionSettingsCollection
+mkEncryptionSettingsCollection encryptionSettingsCollectionEnabled =
+  EncryptionSettingsCollection
+    { encryptionSettingsCollectionEnabled
+    , encryptionSettingsCollectionEncryptionSettings = Nothing
+    , encryptionSettingsCollectionEncryptionSettingsVersion = Nothing
+    }
+
+-- ** EncryptionSettingsElement
+
+-- | EncryptionSettingsElement
+-- Encryption settings for one disk volume.
+data EncryptionSettingsElement = EncryptionSettingsElement
+  { encryptionSettingsElementDiskEncryptionKey :: !(Maybe KeyVaultAndSecretReference)
+  -- ^ "diskEncryptionKey"
+  , encryptionSettingsElementKeyEncryptionKey :: !(Maybe KeyVaultAndKeyReference)
+  -- ^ "keyEncryptionKey"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON EncryptionSettingsElement
+instance A.FromJSON EncryptionSettingsElement where
+  parseJSON = A.withObject "EncryptionSettingsElement" $ \o ->
+    EncryptionSettingsElement
+      <$> (o .:? "diskEncryptionKey")
+      <*> (o .:? "keyEncryptionKey")
+
+-- | ToJSON EncryptionSettingsElement
+instance A.ToJSON EncryptionSettingsElement where
+  toJSON EncryptionSettingsElement{..} =
+    _omitNulls
+      [ "diskEncryptionKey" .= encryptionSettingsElementDiskEncryptionKey
+      , "keyEncryptionKey" .= encryptionSettingsElementKeyEncryptionKey
+      ]
+
+-- | Construct a value of type 'EncryptionSettingsElement' (by applying it's required fields, if any)
+mkEncryptionSettingsElement
+  :: EncryptionSettingsElement
+mkEncryptionSettingsElement =
+  EncryptionSettingsElement
+    { encryptionSettingsElementDiskEncryptionKey = Nothing
+    , encryptionSettingsElementKeyEncryptionKey = Nothing
     }
 
 -- ** EventGridAndResourceGraph
@@ -1301,6 +2734,47 @@ mkExtendedLocation =
     , extendedLocationType = Nothing
     }
 
+-- ** ExternalHealthPolicy
+
+-- | ExternalHealthPolicy
+-- Specifies the external health policy for the virtual machine scale set.
+data ExternalHealthPolicy = ExternalHealthPolicy
+  { externalHealthPolicyEnabled :: !(Maybe Bool)
+  -- ^ "enabled" - If true, external health is enabled for this scale set. Cannot be set to true on instances where another health monitoring source is active (ApplicationHealth extension or SLB). Defaults to false.
+  , externalHealthPolicyExpiryDuration :: !(Maybe Text)
+  -- ^ "expiryDuration" - Defines how long the health status set by External Health API will last on the VM. If a signal is not received/updated within this time, the VM Health will be marked as \&quot;unknown\&quot;. Uses the ISO 8601 format. Minimum: 5 minutes (PT5M), Maximum: 3 hours (PT3H).
+  , externalHealthPolicyGracePeriod :: !(Maybe Text)
+  -- ^ "gracePeriod" - Grace period for newly created VMs or when the External Health policy is first applied on VMSS. Uses the ISO 8601 format. Minimum: 5 minutes (PT5M), Maximum: 4 hours (PT4H).
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ExternalHealthPolicy
+instance A.FromJSON ExternalHealthPolicy where
+  parseJSON = A.withObject "ExternalHealthPolicy" $ \o ->
+    ExternalHealthPolicy
+      <$> (o .:? "enabled")
+      <*> (o .:? "expiryDuration")
+      <*> (o .:? "gracePeriod")
+
+-- | ToJSON ExternalHealthPolicy
+instance A.ToJSON ExternalHealthPolicy where
+  toJSON ExternalHealthPolicy{..} =
+    _omitNulls
+      [ "enabled" .= externalHealthPolicyEnabled
+      , "expiryDuration" .= externalHealthPolicyExpiryDuration
+      , "gracePeriod" .= externalHealthPolicyGracePeriod
+      ]
+
+-- | Construct a value of type 'ExternalHealthPolicy' (by applying it's required fields, if any)
+mkExternalHealthPolicy
+  :: ExternalHealthPolicy
+mkExternalHealthPolicy =
+  ExternalHealthPolicy
+    { externalHealthPolicyEnabled = Nothing
+    , externalHealthPolicyExpiryDuration = Nothing
+    , externalHealthPolicyGracePeriod = Nothing
+    }
+
 -- ** FlexProfile
 
 -- | FlexProfile
@@ -1332,6 +2806,56 @@ mkFlexProfile
 mkFlexProfile flexProfilePreferredVmSize =
   FlexProfile
     { flexProfilePreferredVmSize
+    }
+
+-- ** GrantAccessData
+
+-- | GrantAccessData
+-- Data used for requesting a SAS.
+data GrantAccessData = GrantAccessData
+  { grantAccessDataAccess :: !(AccessLevel)
+  -- ^ /Required/ "access"
+  , grantAccessDataDurationInSeconds :: !(Int)
+  -- ^ /Required/ "durationInSeconds" - Time duration in seconds until the SAS access expires.
+  , grantAccessDataGetSecureVmGuestStateSas :: !(Maybe Bool)
+  -- ^ "getSecureVMGuestStateSAS" - Set this flag to true to get additional SAS for VM guest state
+  , grantAccessDataFileFormat :: !(Maybe FileFormat)
+  -- ^ "fileFormat"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON GrantAccessData
+instance A.FromJSON GrantAccessData where
+  parseJSON = A.withObject "GrantAccessData" $ \o ->
+    GrantAccessData
+      <$> (o .: "access")
+      <*> (o .: "durationInSeconds")
+      <*> (o .:? "getSecureVMGuestStateSAS")
+      <*> (o .:? "fileFormat")
+
+-- | ToJSON GrantAccessData
+instance A.ToJSON GrantAccessData where
+  toJSON GrantAccessData{..} =
+    _omitNulls
+      [ "access" .= grantAccessDataAccess
+      , "durationInSeconds" .= grantAccessDataDurationInSeconds
+      , "getSecureVMGuestStateSAS" .= grantAccessDataGetSecureVmGuestStateSas
+      , "fileFormat" .= grantAccessDataFileFormat
+      ]
+
+-- | Construct a value of type 'GrantAccessData' (by applying it's required fields, if any)
+mkGrantAccessData
+  :: AccessLevel
+  -- ^ 'grantAccessDataAccess'
+  -> Int
+  -- ^ 'grantAccessDataDurationInSeconds': Time duration in seconds until the SAS access expires.
+  -> GrantAccessData
+mkGrantAccessData grantAccessDataAccess grantAccessDataDurationInSeconds =
+  GrantAccessData
+    { grantAccessDataAccess
+    , grantAccessDataDurationInSeconds
+    , grantAccessDataGetSecureVmGuestStateSas = Nothing
+    , grantAccessDataFileFormat = Nothing
     }
 
 -- ** HardwareProfile
@@ -1417,6 +2941,400 @@ mkHostEndpointSettings =
     , hostEndpointSettingsUseLocalFileRules = Nothing
     }
 
+-- ** Image
+
+-- | Image
+data Image = Image
+  { imageId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , imageName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  , imageType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , imageLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , imageTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , imageProperties :: !(Maybe ImageProperties)
+  -- ^ "properties"
+  , imageExtendedLocation :: !(Maybe ExtendedLocation)
+  -- ^ "extendedLocation"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON Image
+instance A.FromJSON Image where
+  parseJSON = A.withObject "Image" $ \o ->
+    Image
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "extendedLocation")
+
+-- | ToJSON Image
+instance A.ToJSON Image where
+  toJSON Image{..} =
+    _omitNulls
+      [ "id" .= imageId
+      , "name" .= imageName
+      , "type" .= imageType
+      , "location" .= imageLocation
+      , "tags" .= imageTags
+      , "properties" .= imageProperties
+      , "extendedLocation" .= imageExtendedLocation
+      ]
+
+-- | Construct a value of type 'Image' (by applying it's required fields, if any)
+mkImage
+  :: Text
+  -- ^ 'imageLocation': The geo-location where the resource lives
+  -> Image
+mkImage imageLocation =
+  Image
+    { imageId = Nothing
+    , imageName = Nothing
+    , imageType = Nothing
+    , imageLocation
+    , imageTags = Nothing
+    , imageProperties = Nothing
+    , imageExtendedLocation = Nothing
+    }
+
+-- ** ImageDataDisk
+
+-- | ImageDataDisk
+data ImageDataDisk = ImageDataDisk
+  { imageDataDiskSnapshot :: !(Maybe SubResource)
+  -- ^ "snapshot"
+  , imageDataDiskManagedDisk :: !(Maybe SubResource)
+  -- ^ "managedDisk"
+  , imageDataDiskBlobUri :: !(Maybe Text)
+  -- ^ "blobUri" - The Virtual Hard Disk.
+  , imageDataDiskCaching :: !(Maybe CachingTypes)
+  -- ^ "caching"
+  , imageDataDiskDiskSizeGb :: !(Maybe Int)
+  -- ^ "diskSizeGB" - Specifies the size of empty data disks in gigabytes. This element can be used to overwrite the name of the disk in a virtual machine image. This value cannot be larger than 1023 GB.
+  , imageDataDiskStorageAccountType :: !(Maybe StorageAccountTypes)
+  -- ^ "storageAccountType"
+  , imageDataDiskDiskEncryptionSet :: !(Maybe DiskEncryptionSetParameters)
+  -- ^ "diskEncryptionSet"
+  , imageDataDiskLun :: !(Int)
+  -- ^ /Required/ "lun" - Specifies the logical unit number of the data disk. This value is used to identify data disks within the VM and therefore must be unique for each data disk attached to a VM.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ImageDataDisk
+instance A.FromJSON ImageDataDisk where
+  parseJSON = A.withObject "ImageDataDisk" $ \o ->
+    ImageDataDisk
+      <$> (o .:? "snapshot")
+      <*> (o .:? "managedDisk")
+      <*> (o .:? "blobUri")
+      <*> (o .:? "caching")
+      <*> (o .:? "diskSizeGB")
+      <*> (o .:? "storageAccountType")
+      <*> (o .:? "diskEncryptionSet")
+      <*> (o .: "lun")
+
+-- | ToJSON ImageDataDisk
+instance A.ToJSON ImageDataDisk where
+  toJSON ImageDataDisk{..} =
+    _omitNulls
+      [ "snapshot" .= imageDataDiskSnapshot
+      , "managedDisk" .= imageDataDiskManagedDisk
+      , "blobUri" .= imageDataDiskBlobUri
+      , "caching" .= imageDataDiskCaching
+      , "diskSizeGB" .= imageDataDiskDiskSizeGb
+      , "storageAccountType" .= imageDataDiskStorageAccountType
+      , "diskEncryptionSet" .= imageDataDiskDiskEncryptionSet
+      , "lun" .= imageDataDiskLun
+      ]
+
+-- | Construct a value of type 'ImageDataDisk' (by applying it's required fields, if any)
+mkImageDataDisk
+  :: Int
+  -- ^ 'imageDataDiskLun': Specifies the logical unit number of the data disk. This value is used to identify data disks within the VM and therefore must be unique for each data disk attached to a VM.
+  -> ImageDataDisk
+mkImageDataDisk imageDataDiskLun =
+  ImageDataDisk
+    { imageDataDiskSnapshot = Nothing
+    , imageDataDiskManagedDisk = Nothing
+    , imageDataDiskBlobUri = Nothing
+    , imageDataDiskCaching = Nothing
+    , imageDataDiskDiskSizeGb = Nothing
+    , imageDataDiskStorageAccountType = Nothing
+    , imageDataDiskDiskEncryptionSet = Nothing
+    , imageDataDiskLun
+    }
+
+-- ** ImageDisk
+
+-- | ImageDisk
+-- Describes a image disk.
+data ImageDisk = ImageDisk
+  { imageDiskSnapshot :: !(Maybe SubResource)
+  -- ^ "snapshot"
+  , imageDiskManagedDisk :: !(Maybe SubResource)
+  -- ^ "managedDisk"
+  , imageDiskBlobUri :: !(Maybe Text)
+  -- ^ "blobUri" - The Virtual Hard Disk.
+  , imageDiskCaching :: !(Maybe CachingTypes)
+  -- ^ "caching"
+  , imageDiskDiskSizeGb :: !(Maybe Int)
+  -- ^ "diskSizeGB" - Specifies the size of empty data disks in gigabytes. This element can be used to overwrite the name of the disk in a virtual machine image. This value cannot be larger than 1023 GB.
+  , imageDiskStorageAccountType :: !(Maybe StorageAccountTypes)
+  -- ^ "storageAccountType"
+  , imageDiskDiskEncryptionSet :: !(Maybe DiskEncryptionSetParameters)
+  -- ^ "diskEncryptionSet"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ImageDisk
+instance A.FromJSON ImageDisk where
+  parseJSON = A.withObject "ImageDisk" $ \o ->
+    ImageDisk
+      <$> (o .:? "snapshot")
+      <*> (o .:? "managedDisk")
+      <*> (o .:? "blobUri")
+      <*> (o .:? "caching")
+      <*> (o .:? "diskSizeGB")
+      <*> (o .:? "storageAccountType")
+      <*> (o .:? "diskEncryptionSet")
+
+-- | ToJSON ImageDisk
+instance A.ToJSON ImageDisk where
+  toJSON ImageDisk{..} =
+    _omitNulls
+      [ "snapshot" .= imageDiskSnapshot
+      , "managedDisk" .= imageDiskManagedDisk
+      , "blobUri" .= imageDiskBlobUri
+      , "caching" .= imageDiskCaching
+      , "diskSizeGB" .= imageDiskDiskSizeGb
+      , "storageAccountType" .= imageDiskStorageAccountType
+      , "diskEncryptionSet" .= imageDiskDiskEncryptionSet
+      ]
+
+-- | Construct a value of type 'ImageDisk' (by applying it's required fields, if any)
+mkImageDisk
+  :: ImageDisk
+mkImageDisk =
+  ImageDisk
+    { imageDiskSnapshot = Nothing
+    , imageDiskManagedDisk = Nothing
+    , imageDiskBlobUri = Nothing
+    , imageDiskCaching = Nothing
+    , imageDiskDiskSizeGb = Nothing
+    , imageDiskStorageAccountType = Nothing
+    , imageDiskDiskEncryptionSet = Nothing
+    }
+
+-- ** ImageDiskReference
+
+-- | ImageDiskReference
+-- The source image used for creating the disk.
+data ImageDiskReference = ImageDiskReference
+  { imageDiskReferenceId :: !(Maybe Text)
+  -- ^ "id" - A relative uri containing either a Platform Image Repository, user image, or Azure Compute Gallery image reference.
+  , imageDiskReferenceSharedGalleryImageId :: !(Maybe Text)
+  -- ^ "sharedGalleryImageId" - A relative uri containing a direct shared Azure Compute Gallery image reference.
+  , imageDiskReferenceCommunityGalleryImageId :: !(Maybe Text)
+  -- ^ "communityGalleryImageId" - A relative uri containing a community Azure Compute Gallery image reference.
+  , imageDiskReferenceLun :: !(Maybe Int)
+  -- ^ "lun" - If the disk is created from an image&#39;s data disk, this is an index that indicates which of the data disks in the image to use. For OS disks, this field is null.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ImageDiskReference
+instance A.FromJSON ImageDiskReference where
+  parseJSON = A.withObject "ImageDiskReference" $ \o ->
+    ImageDiskReference
+      <$> (o .:? "id")
+      <*> (o .:? "sharedGalleryImageId")
+      <*> (o .:? "communityGalleryImageId")
+      <*> (o .:? "lun")
+
+-- | ToJSON ImageDiskReference
+instance A.ToJSON ImageDiskReference where
+  toJSON ImageDiskReference{..} =
+    _omitNulls
+      [ "id" .= imageDiskReferenceId
+      , "sharedGalleryImageId" .= imageDiskReferenceSharedGalleryImageId
+      , "communityGalleryImageId" .= imageDiskReferenceCommunityGalleryImageId
+      , "lun" .= imageDiskReferenceLun
+      ]
+
+-- | Construct a value of type 'ImageDiskReference' (by applying it's required fields, if any)
+mkImageDiskReference
+  :: ImageDiskReference
+mkImageDiskReference =
+  ImageDiskReference
+    { imageDiskReferenceId = Nothing
+    , imageDiskReferenceSharedGalleryImageId = Nothing
+    , imageDiskReferenceCommunityGalleryImageId = Nothing
+    , imageDiskReferenceLun = Nothing
+    }
+
+-- ** ImageListResult
+
+-- | ImageListResult
+-- The List Image operation response.
+data ImageListResult = ImageListResult
+  { imageListResultValue :: !([Image])
+  -- ^ /Required/ "value" - The list of Images
+  , imageListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The uri to fetch the next page of Images. Call ListNext() with this to fetch the next page of Images.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ImageListResult
+instance A.FromJSON ImageListResult where
+  parseJSON = A.withObject "ImageListResult" $ \o ->
+    ImageListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON ImageListResult
+instance A.ToJSON ImageListResult where
+  toJSON ImageListResult{..} =
+    _omitNulls
+      [ "value" .= imageListResultValue
+      , "nextLink" .= imageListResultNextLink
+      ]
+
+-- | Construct a value of type 'ImageListResult' (by applying it's required fields, if any)
+mkImageListResult
+  :: [Image]
+  -- ^ 'imageListResultValue': The list of Images
+  -> ImageListResult
+mkImageListResult imageListResultValue =
+  ImageListResult
+    { imageListResultValue
+    , imageListResultNextLink = Nothing
+    }
+
+-- ** ImageOSDisk
+
+-- | ImageOSDisk
+data ImageOSDisk = ImageOSDisk
+  { imageOSDiskSnapshot :: !(Maybe SubResource)
+  -- ^ "snapshot"
+  , imageOSDiskManagedDisk :: !(Maybe SubResource)
+  -- ^ "managedDisk"
+  , imageOSDiskBlobUri :: !(Maybe Text)
+  -- ^ "blobUri" - The Virtual Hard Disk.
+  , imageOSDiskCaching :: !(Maybe CachingTypes)
+  -- ^ "caching"
+  , imageOSDiskDiskSizeGb :: !(Maybe Int)
+  -- ^ "diskSizeGB" - Specifies the size of empty data disks in gigabytes. This element can be used to overwrite the name of the disk in a virtual machine image. This value cannot be larger than 1023 GB.
+  , imageOSDiskStorageAccountType :: !(Maybe StorageAccountTypes)
+  -- ^ "storageAccountType"
+  , imageOSDiskDiskEncryptionSet :: !(Maybe DiskEncryptionSetParameters)
+  -- ^ "diskEncryptionSet"
+  , imageOSDiskOsType :: !(CommonOperatingSystemTypes)
+  -- ^ /Required/ "osType"
+  , imageOSDiskOsState :: !(CommonOperatingSystemStateTypes)
+  -- ^ /Required/ "osState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ImageOSDisk
+instance A.FromJSON ImageOSDisk where
+  parseJSON = A.withObject "ImageOSDisk" $ \o ->
+    ImageOSDisk
+      <$> (o .:? "snapshot")
+      <*> (o .:? "managedDisk")
+      <*> (o .:? "blobUri")
+      <*> (o .:? "caching")
+      <*> (o .:? "diskSizeGB")
+      <*> (o .:? "storageAccountType")
+      <*> (o .:? "diskEncryptionSet")
+      <*> (o .: "osType")
+      <*> (o .: "osState")
+
+-- | ToJSON ImageOSDisk
+instance A.ToJSON ImageOSDisk where
+  toJSON ImageOSDisk{..} =
+    _omitNulls
+      [ "snapshot" .= imageOSDiskSnapshot
+      , "managedDisk" .= imageOSDiskManagedDisk
+      , "blobUri" .= imageOSDiskBlobUri
+      , "caching" .= imageOSDiskCaching
+      , "diskSizeGB" .= imageOSDiskDiskSizeGb
+      , "storageAccountType" .= imageOSDiskStorageAccountType
+      , "diskEncryptionSet" .= imageOSDiskDiskEncryptionSet
+      , "osType" .= imageOSDiskOsType
+      , "osState" .= imageOSDiskOsState
+      ]
+
+-- | Construct a value of type 'ImageOSDisk' (by applying it's required fields, if any)
+mkImageOSDisk
+  :: CommonOperatingSystemTypes
+  -- ^ 'imageOSDiskOsType'
+  -> CommonOperatingSystemStateTypes
+  -- ^ 'imageOSDiskOsState'
+  -> ImageOSDisk
+mkImageOSDisk imageOSDiskOsType imageOSDiskOsState =
+  ImageOSDisk
+    { imageOSDiskSnapshot = Nothing
+    , imageOSDiskManagedDisk = Nothing
+    , imageOSDiskBlobUri = Nothing
+    , imageOSDiskCaching = Nothing
+    , imageOSDiskDiskSizeGb = Nothing
+    , imageOSDiskStorageAccountType = Nothing
+    , imageOSDiskDiskEncryptionSet = Nothing
+    , imageOSDiskOsType
+    , imageOSDiskOsState
+    }
+
+-- ** ImageProperties
+
+-- | ImageProperties
+-- Describes the properties of an Image.
+data ImageProperties = ImageProperties
+  { imagePropertiesSourceVirtualMachine :: !(Maybe SubResource)
+  -- ^ "sourceVirtualMachine"
+  , imagePropertiesStorageProfile :: !(Maybe ImageStorageProfile)
+  -- ^ "storageProfile"
+  , imagePropertiesProvisioningState :: !(Maybe Text)
+  -- ^ /ReadOnly/ "provisioningState" - The provisioning state.
+  , imagePropertiesHyperVGeneration :: !(Maybe HyperVGenerationTypes)
+  -- ^ "hyperVGeneration"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ImageProperties
+instance A.FromJSON ImageProperties where
+  parseJSON = A.withObject "ImageProperties" $ \o ->
+    ImageProperties
+      <$> (o .:? "sourceVirtualMachine")
+      <*> (o .:? "storageProfile")
+      <*> (o .:? "provisioningState")
+      <*> (o .:? "hyperVGeneration")
+
+-- | ToJSON ImageProperties
+instance A.ToJSON ImageProperties where
+  toJSON ImageProperties{..} =
+    _omitNulls
+      [ "sourceVirtualMachine" .= imagePropertiesSourceVirtualMachine
+      , "storageProfile" .= imagePropertiesStorageProfile
+      , "provisioningState" .= imagePropertiesProvisioningState
+      , "hyperVGeneration" .= imagePropertiesHyperVGeneration
+      ]
+
+-- | Construct a value of type 'ImageProperties' (by applying it's required fields, if any)
+mkImageProperties
+  :: ImageProperties
+mkImageProperties =
+  ImageProperties
+    { imagePropertiesSourceVirtualMachine = Nothing
+    , imagePropertiesStorageProfile = Nothing
+    , imagePropertiesProvisioningState = Nothing
+    , imagePropertiesHyperVGeneration = Nothing
+    }
+
 -- ** ImageReference
 
 -- | ImageReference
@@ -1480,6 +3398,213 @@ mkImageReference =
     , imageReferenceExactVersion = Nothing
     , imageReferenceSharedGalleryImageId = Nothing
     , imageReferenceCommunityGalleryImageId = Nothing
+    }
+
+-- ** ImageStorageProfile
+
+-- | ImageStorageProfile
+-- Describes a storage profile.
+data ImageStorageProfile = ImageStorageProfile
+  { imageStorageProfileOsDisk :: !(Maybe ImageOSDisk)
+  -- ^ "osDisk"
+  , imageStorageProfileDataDisks :: !(Maybe [ImageDataDisk])
+  -- ^ "dataDisks" - Specifies the parameters that are used to add a data disk to a virtual machine. &lt;br&gt;&lt;br&gt; For more information about disks, see [About disks and VHDs for Azure virtual machines](https://docs.microsoft.com/azure/virtual-machines/managed-disks-overview).
+  , imageStorageProfileZoneResilient :: !(Maybe Bool)
+  -- ^ "zoneResilient" - Specifies whether an image is zone resilient or not. Default is false. Zone resilient images can be created only in regions that provide Zone Redundant Storage (ZRS).
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ImageStorageProfile
+instance A.FromJSON ImageStorageProfile where
+  parseJSON = A.withObject "ImageStorageProfile" $ \o ->
+    ImageStorageProfile
+      <$> (o .:? "osDisk")
+      <*> (o .:? "dataDisks")
+      <*> (o .:? "zoneResilient")
+
+-- | ToJSON ImageStorageProfile
+instance A.ToJSON ImageStorageProfile where
+  toJSON ImageStorageProfile{..} =
+    _omitNulls
+      [ "osDisk" .= imageStorageProfileOsDisk
+      , "dataDisks" .= imageStorageProfileDataDisks
+      , "zoneResilient" .= imageStorageProfileZoneResilient
+      ]
+
+-- | Construct a value of type 'ImageStorageProfile' (by applying it's required fields, if any)
+mkImageStorageProfile
+  :: ImageStorageProfile
+mkImageStorageProfile =
+  ImageStorageProfile
+    { imageStorageProfileOsDisk = Nothing
+    , imageStorageProfileDataDisks = Nothing
+    , imageStorageProfileZoneResilient = Nothing
+    }
+
+-- ** ImageUpdate
+
+-- | ImageUpdate
+data ImageUpdate = ImageUpdate
+  { imageUpdateTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  , imageUpdateProperties :: !(Maybe ImageProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ImageUpdate
+instance A.FromJSON ImageUpdate where
+  parseJSON = A.withObject "ImageUpdate" $ \o ->
+    ImageUpdate
+      <$> (o .:? "tags")
+      <*> (o .:? "properties")
+
+-- | ToJSON ImageUpdate
+instance A.ToJSON ImageUpdate where
+  toJSON ImageUpdate{..} =
+    _omitNulls
+      [ "tags" .= imageUpdateTags
+      , "properties" .= imageUpdateProperties
+      ]
+
+-- | Construct a value of type 'ImageUpdate' (by applying it's required fields, if any)
+mkImageUpdate
+  :: ImageUpdate
+mkImageUpdate =
+  ImageUpdate
+    { imageUpdateTags = Nothing
+    , imageUpdateProperties = Nothing
+    }
+
+-- ** ImmutabilityPolicy
+
+-- | ImmutabilityPolicy
+-- The immutability policy currently applied to a snapshot.
+data ImmutabilityPolicy = ImmutabilityPolicy
+  { immutabilityPolicyImmutabilityDurationDays :: !(Maybe Int)
+  -- ^ /ReadOnly/ "immutabilityDurationDays" - The immutability duration for the snapshot, in number of days.
+  , immutabilityPolicyType :: !(Maybe ImmutabilityPolicyType)
+  -- ^ "type"
+  , immutabilityPolicyPolicyStartTime :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "policyStartTime" - The time when the immutability policy was set on the snapshot.
+  , immutabilityPolicyPolicyExpirationTime :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "policyExpirationTime" - The time when the immutability policy will expire on the snapshot.
+  , immutabilityPolicyIsPolicyExpired :: !(Maybe Bool)
+  -- ^ /ReadOnly/ "isPolicyExpired" - Indicates whether the immutability policy has expired.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ImmutabilityPolicy
+instance A.FromJSON ImmutabilityPolicy where
+  parseJSON = A.withObject "ImmutabilityPolicy" $ \o ->
+    ImmutabilityPolicy
+      <$> (o .:? "immutabilityDurationDays")
+      <*> (o .:? "type")
+      <*> (o .:? "policyStartTime")
+      <*> (o .:? "policyExpirationTime")
+      <*> (o .:? "isPolicyExpired")
+
+-- | ToJSON ImmutabilityPolicy
+instance A.ToJSON ImmutabilityPolicy where
+  toJSON ImmutabilityPolicy{..} =
+    _omitNulls
+      [ "immutabilityDurationDays" .= immutabilityPolicyImmutabilityDurationDays
+      , "type" .= immutabilityPolicyType
+      , "policyStartTime" .= immutabilityPolicyPolicyStartTime
+      , "policyExpirationTime" .= immutabilityPolicyPolicyExpirationTime
+      , "isPolicyExpired" .= immutabilityPolicyIsPolicyExpired
+      ]
+
+-- | Construct a value of type 'ImmutabilityPolicy' (by applying it's required fields, if any)
+mkImmutabilityPolicy
+  :: ImmutabilityPolicy
+mkImmutabilityPolicy =
+  ImmutabilityPolicy
+    { immutabilityPolicyImmutabilityDurationDays = Nothing
+    , immutabilityPolicyType = Nothing
+    , immutabilityPolicyPolicyStartTime = Nothing
+    , immutabilityPolicyPolicyExpirationTime = Nothing
+    , immutabilityPolicyIsPolicyExpired = Nothing
+    }
+
+-- ** ImmutabilityPolicyData
+
+-- | ImmutabilityPolicyData
+-- Data used for updating the immutability policy of a snapshot.
+data ImmutabilityPolicyData = ImmutabilityPolicyData
+  { immutabilityPolicyDataImmutabilityDurationDays :: !(Int)
+  -- ^ /Required/ "immutabilityDurationDays" - The immutability duration for the snapshot, in number of days.
+  , immutabilityPolicyDataType :: !(ImmutabilityPolicyType)
+  -- ^ /Required/ "type"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ImmutabilityPolicyData
+instance A.FromJSON ImmutabilityPolicyData where
+  parseJSON = A.withObject "ImmutabilityPolicyData" $ \o ->
+    ImmutabilityPolicyData
+      <$> (o .: "immutabilityDurationDays")
+      <*> (o .: "type")
+
+-- | ToJSON ImmutabilityPolicyData
+instance A.ToJSON ImmutabilityPolicyData where
+  toJSON ImmutabilityPolicyData{..} =
+    _omitNulls
+      [ "immutabilityDurationDays" .= immutabilityPolicyDataImmutabilityDurationDays
+      , "type" .= immutabilityPolicyDataType
+      ]
+
+-- | Construct a value of type 'ImmutabilityPolicyData' (by applying it's required fields, if any)
+mkImmutabilityPolicyData
+  :: Int
+  -- ^ 'immutabilityPolicyDataImmutabilityDurationDays': The immutability duration for the snapshot, in number of days.
+  -> ImmutabilityPolicyType
+  -- ^ 'immutabilityPolicyDataType'
+  -> ImmutabilityPolicyData
+mkImmutabilityPolicyData immutabilityPolicyDataImmutabilityDurationDays immutabilityPolicyDataType =
+  ImmutabilityPolicyData
+    { immutabilityPolicyDataImmutabilityDurationDays
+    , immutabilityPolicyDataType
+    }
+
+-- ** ImmutabilityPolicyLockData
+
+-- | ImmutabilityPolicyLockData
+-- Data used for locking the immutability policy of a snapshot.
+data ImmutabilityPolicyLockData = ImmutabilityPolicyLockData
+  { immutabilityPolicyLockDataImmutabilityDurationDays :: !(Int)
+  -- ^ /Required/ "immutabilityDurationDays" - The immutability duration for the snapshot, in number of days.
+  , immutabilityPolicyLockDataType :: !(ImmutabilityPolicyType)
+  -- ^ /Required/ "type"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ImmutabilityPolicyLockData
+instance A.FromJSON ImmutabilityPolicyLockData where
+  parseJSON = A.withObject "ImmutabilityPolicyLockData" $ \o ->
+    ImmutabilityPolicyLockData
+      <$> (o .: "immutabilityDurationDays")
+      <*> (o .: "type")
+
+-- | ToJSON ImmutabilityPolicyLockData
+instance A.ToJSON ImmutabilityPolicyLockData where
+  toJSON ImmutabilityPolicyLockData{..} =
+    _omitNulls
+      [ "immutabilityDurationDays" .= immutabilityPolicyLockDataImmutabilityDurationDays
+      , "type" .= immutabilityPolicyLockDataType
+      ]
+
+-- | Construct a value of type 'ImmutabilityPolicyLockData' (by applying it's required fields, if any)
+mkImmutabilityPolicyLockData
+  :: Int
+  -- ^ 'immutabilityPolicyLockDataImmutabilityDurationDays': The immutability duration for the snapshot, in number of days.
+  -> ImmutabilityPolicyType
+  -- ^ 'immutabilityPolicyLockDataType'
+  -> ImmutabilityPolicyLockData
+mkImmutabilityPolicyLockData immutabilityPolicyLockDataImmutabilityDurationDays immutabilityPolicyLockDataType =
+  ImmutabilityPolicyLockData
+    { immutabilityPolicyLockDataImmutabilityDurationDays
+    , immutabilityPolicyLockDataType
     }
 
 -- ** InnerError
@@ -1667,6 +3792,86 @@ mkInterconnectInstanceView =
     { interconnectInstanceViewInterconnectSubgroupId = Nothing
     }
 
+-- ** KeyVaultAndKeyReference
+
+-- | KeyVaultAndKeyReference
+-- Key Vault Key Url and vault id of KeK, KeK is optional and when provided is used to unwrap the encryptionKey
+data KeyVaultAndKeyReference = KeyVaultAndKeyReference
+  { keyVaultAndKeyReferenceSourceVault :: !(SourceVault)
+  -- ^ /Required/ "sourceVault"
+  , keyVaultAndKeyReferenceKeyUrl :: !(Text)
+  -- ^ /Required/ "keyUrl" - Url pointing to a key or secret in KeyVault
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON KeyVaultAndKeyReference
+instance A.FromJSON KeyVaultAndKeyReference where
+  parseJSON = A.withObject "KeyVaultAndKeyReference" $ \o ->
+    KeyVaultAndKeyReference
+      <$> (o .: "sourceVault")
+      <*> (o .: "keyUrl")
+
+-- | ToJSON KeyVaultAndKeyReference
+instance A.ToJSON KeyVaultAndKeyReference where
+  toJSON KeyVaultAndKeyReference{..} =
+    _omitNulls
+      [ "sourceVault" .= keyVaultAndKeyReferenceSourceVault
+      , "keyUrl" .= keyVaultAndKeyReferenceKeyUrl
+      ]
+
+-- | Construct a value of type 'KeyVaultAndKeyReference' (by applying it's required fields, if any)
+mkKeyVaultAndKeyReference
+  :: SourceVault
+  -- ^ 'keyVaultAndKeyReferenceSourceVault'
+  -> Text
+  -- ^ 'keyVaultAndKeyReferenceKeyUrl': Url pointing to a key or secret in KeyVault
+  -> KeyVaultAndKeyReference
+mkKeyVaultAndKeyReference keyVaultAndKeyReferenceSourceVault keyVaultAndKeyReferenceKeyUrl =
+  KeyVaultAndKeyReference
+    { keyVaultAndKeyReferenceSourceVault
+    , keyVaultAndKeyReferenceKeyUrl
+    }
+
+-- ** KeyVaultAndSecretReference
+
+-- | KeyVaultAndSecretReference
+-- Key Vault Secret Url and vault id of the encryption key
+data KeyVaultAndSecretReference = KeyVaultAndSecretReference
+  { keyVaultAndSecretReferenceSourceVault :: !(SourceVault)
+  -- ^ /Required/ "sourceVault"
+  , keyVaultAndSecretReferenceSecretUrl :: !(Text)
+  -- ^ /Required/ "secretUrl" - Url pointing to a key or secret in KeyVault
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON KeyVaultAndSecretReference
+instance A.FromJSON KeyVaultAndSecretReference where
+  parseJSON = A.withObject "KeyVaultAndSecretReference" $ \o ->
+    KeyVaultAndSecretReference
+      <$> (o .: "sourceVault")
+      <*> (o .: "secretUrl")
+
+-- | ToJSON KeyVaultAndSecretReference
+instance A.ToJSON KeyVaultAndSecretReference where
+  toJSON KeyVaultAndSecretReference{..} =
+    _omitNulls
+      [ "sourceVault" .= keyVaultAndSecretReferenceSourceVault
+      , "secretUrl" .= keyVaultAndSecretReferenceSecretUrl
+      ]
+
+-- | Construct a value of type 'KeyVaultAndSecretReference' (by applying it's required fields, if any)
+mkKeyVaultAndSecretReference
+  :: SourceVault
+  -- ^ 'keyVaultAndSecretReferenceSourceVault'
+  -> Text
+  -- ^ 'keyVaultAndSecretReferenceSecretUrl': Url pointing to a key or secret in KeyVault
+  -> KeyVaultAndSecretReference
+mkKeyVaultAndSecretReference keyVaultAndSecretReferenceSourceVault keyVaultAndSecretReferenceSecretUrl =
+  KeyVaultAndSecretReference
+    { keyVaultAndSecretReferenceSourceVault
+    , keyVaultAndSecretReferenceSecretUrl
+    }
+
 -- ** KeyVaultKeyReference
 
 -- | KeyVaultKeyReference
@@ -1826,6 +4031,78 @@ mkLastPatchInstallationSummary =
     , lastPatchInstallationSummaryStartTime = Nothing
     , lastPatchInstallationSummaryLastModifiedTime = Nothing
     , lastPatchInstallationSummaryError = Nothing
+    }
+
+-- ** LifecycleHook
+
+-- | LifecycleHook
+-- Describes a lifecycle hook.
+data LifecycleHook = LifecycleHook
+  { lifecycleHookType :: !(Maybe VMScaleSetLifecycleHookEventType)
+  -- ^ "type"
+  , lifecycleHookWaitDuration :: !(Maybe Text)
+  -- ^ "waitDuration" - Specifies the time duration a virtual machine scale set lifecycle hook event sent to the customer waits for a response from the customer. It should be in ISO 8601 format.
+  , lifecycleHookDefaultAction :: !(Maybe LifecycleHookAction)
+  -- ^ "defaultAction"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON LifecycleHook
+instance A.FromJSON LifecycleHook where
+  parseJSON = A.withObject "LifecycleHook" $ \o ->
+    LifecycleHook
+      <$> (o .:? "type")
+      <*> (o .:? "waitDuration")
+      <*> (o .:? "defaultAction")
+
+-- | ToJSON LifecycleHook
+instance A.ToJSON LifecycleHook where
+  toJSON LifecycleHook{..} =
+    _omitNulls
+      [ "type" .= lifecycleHookType
+      , "waitDuration" .= lifecycleHookWaitDuration
+      , "defaultAction" .= lifecycleHookDefaultAction
+      ]
+
+-- | Construct a value of type 'LifecycleHook' (by applying it's required fields, if any)
+mkLifecycleHook
+  :: LifecycleHook
+mkLifecycleHook =
+  LifecycleHook
+    { lifecycleHookType = Nothing
+    , lifecycleHookWaitDuration = Nothing
+    , lifecycleHookDefaultAction = Nothing
+    }
+
+-- ** LifecycleHooksProfile
+
+-- | LifecycleHooksProfile
+-- Specifies the lifecycle hooks profile for the virtual machine scale set.
+data LifecycleHooksProfile = LifecycleHooksProfile
+  { lifecycleHooksProfileLifecycleHooks :: !(Maybe [LifecycleHook])
+  -- ^ "lifecycleHooks" - Specifies the lifecycle hooks configured for the virtual machine scale set.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON LifecycleHooksProfile
+instance A.FromJSON LifecycleHooksProfile where
+  parseJSON = A.withObject "LifecycleHooksProfile" $ \o ->
+    LifecycleHooksProfile
+      <$> (o .:? "lifecycleHooks")
+
+-- | ToJSON LifecycleHooksProfile
+instance A.ToJSON LifecycleHooksProfile where
+  toJSON LifecycleHooksProfile{..} =
+    _omitNulls
+      [ "lifecycleHooks" .= lifecycleHooksProfileLifecycleHooks
+      ]
+
+-- | Construct a value of type 'LifecycleHooksProfile' (by applying it's required fields, if any)
+mkLifecycleHooksProfile
+  :: LifecycleHooksProfile
+mkLifecycleHooksProfile =
+  LifecycleHooksProfile
+    { lifecycleHooksProfileLifecycleHooks = Nothing
     }
 
 -- ** LinuxConfiguration
@@ -2199,6 +4476,114 @@ mkManagedDiskProperties =
     , managedDiskPropertiesDiskIopsReadOnly = Nothing
     , managedDiskPropertiesDiskMBpsReadOnly = Nothing
     , managedDiskPropertiesLogicalSectorSize = Nothing
+    }
+
+-- ** MaxInstancePercentPerZonePolicy
+
+-- | MaxInstancePercentPerZonePolicy
+-- The configuration parameters used to limit the number of virtual machines per availability zone in the virtual machine scale set.
+data MaxInstancePercentPerZonePolicy = MaxInstancePercentPerZonePolicy
+  { maxInstancePercentPerZonePolicyEnabled :: !(Maybe Bool)
+  -- ^ "enabled" - Specifies whether maxInstancePercentPerZonePolicy should be enabled on the virtual machine scale set.
+  , maxInstancePercentPerZonePolicyValue :: !(Maybe Int)
+  -- ^ "value" - Limit on the number of instances in each zone as a percentage of the total capacity of the virtual machine scale set.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON MaxInstancePercentPerZonePolicy
+instance A.FromJSON MaxInstancePercentPerZonePolicy where
+  parseJSON = A.withObject "MaxInstancePercentPerZonePolicy" $ \o ->
+    MaxInstancePercentPerZonePolicy
+      <$> (o .:? "enabled")
+      <*> (o .:? "value")
+
+-- | ToJSON MaxInstancePercentPerZonePolicy
+instance A.ToJSON MaxInstancePercentPerZonePolicy where
+  toJSON MaxInstancePercentPerZonePolicy{..} =
+    _omitNulls
+      [ "enabled" .= maxInstancePercentPerZonePolicyEnabled
+      , "value" .= maxInstancePercentPerZonePolicyValue
+      ]
+
+-- | Construct a value of type 'MaxInstancePercentPerZonePolicy' (by applying it's required fields, if any)
+mkMaxInstancePercentPerZonePolicy
+  :: MaxInstancePercentPerZonePolicy
+mkMaxInstancePercentPerZonePolicy =
+  MaxInstancePercentPerZonePolicy
+    { maxInstancePercentPerZonePolicyEnabled = Nothing
+    , maxInstancePercentPerZonePolicyValue = Nothing
+    }
+
+-- ** MigrateToVirtualMachineScaleSetInput
+
+-- | MigrateToVirtualMachineScaleSetInput
+-- Describes the Virtual Machine Scale Set to migrate from Availability Set.
+data MigrateToVirtualMachineScaleSetInput = MigrateToVirtualMachineScaleSetInput
+  { migrateToVirtualMachineScaleSetInputVirtualMachineScaleSetFlexible :: !(SubResource)
+  -- ^ /Required/ "virtualMachineScaleSetFlexible"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON MigrateToVirtualMachineScaleSetInput
+instance A.FromJSON MigrateToVirtualMachineScaleSetInput where
+  parseJSON = A.withObject "MigrateToVirtualMachineScaleSetInput" $ \o ->
+    MigrateToVirtualMachineScaleSetInput
+      <$> (o .: "virtualMachineScaleSetFlexible")
+
+-- | ToJSON MigrateToVirtualMachineScaleSetInput
+instance A.ToJSON MigrateToVirtualMachineScaleSetInput where
+  toJSON MigrateToVirtualMachineScaleSetInput{..} =
+    _omitNulls
+      [ "virtualMachineScaleSetFlexible"
+          .= migrateToVirtualMachineScaleSetInputVirtualMachineScaleSetFlexible
+      ]
+
+-- | Construct a value of type 'MigrateToVirtualMachineScaleSetInput' (by applying it's required fields, if any)
+mkMigrateToVirtualMachineScaleSetInput
+  :: SubResource
+  -- ^ 'migrateToVirtualMachineScaleSetInputVirtualMachineScaleSetFlexible'
+  -> MigrateToVirtualMachineScaleSetInput
+mkMigrateToVirtualMachineScaleSetInput migrateToVirtualMachineScaleSetInputVirtualMachineScaleSetFlexible =
+  MigrateToVirtualMachineScaleSetInput
+    { migrateToVirtualMachineScaleSetInputVirtualMachineScaleSetFlexible
+    }
+
+-- ** MigrateVMAvailabilityZoneInput
+
+-- | MigrateVMAvailabilityZoneInput
+-- The input for MigrateVMAvailabilityZone.
+data MigrateVMAvailabilityZoneInput = MigrateVMAvailabilityZoneInput
+  { migrateVMAvailabilityZoneInputInstanceIds :: !([Text])
+  -- ^ /Required/ "instanceIds" - The virtual machine scale set instance ids to be migrated to the target availability zone.
+  , migrateVMAvailabilityZoneInputTargetZone :: !(Maybe Text)
+  -- ^ "targetZone" - The target logical availability zone (\&quot;1\&quot;, \&quot;2\&quot; or \&quot;3\&quot;) to migrate the virtual machine scale set instances to. If omitted, the platform selects the target zone.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON MigrateVMAvailabilityZoneInput
+instance A.FromJSON MigrateVMAvailabilityZoneInput where
+  parseJSON = A.withObject "MigrateVMAvailabilityZoneInput" $ \o ->
+    MigrateVMAvailabilityZoneInput
+      <$> (o .: "instanceIds")
+      <*> (o .:? "targetZone")
+
+-- | ToJSON MigrateVMAvailabilityZoneInput
+instance A.ToJSON MigrateVMAvailabilityZoneInput where
+  toJSON MigrateVMAvailabilityZoneInput{..} =
+    _omitNulls
+      [ "instanceIds" .= migrateVMAvailabilityZoneInputInstanceIds
+      , "targetZone" .= migrateVMAvailabilityZoneInputTargetZone
+      ]
+
+-- | Construct a value of type 'MigrateVMAvailabilityZoneInput' (by applying it's required fields, if any)
+mkMigrateVMAvailabilityZoneInput
+  :: [Text]
+  -- ^ 'migrateVMAvailabilityZoneInputInstanceIds': The virtual machine scale set instance ids to be migrated to the target availability zone.
+  -> MigrateVMAvailabilityZoneInput
+mkMigrateVMAvailabilityZoneInput migrateVMAvailabilityZoneInputInstanceIds =
+  MigrateVMAvailabilityZoneInput
+    { migrateVMAvailabilityZoneInputInstanceIds
+    , migrateVMAvailabilityZoneInputTargetZone = Nothing
     }
 
 -- ** MigrateVMToVirtualMachineScaleSetInput
@@ -2595,6 +4980,134 @@ mkOSProfileProvisioningData =
     , oSProfileProvisioningDataCustomData = Nothing
     }
 
+-- ** OperationRecoverySettings
+
+-- | OperationRecoverySettings
+-- The configuration parameters used for operation recovery settings on a virtual machine scale set.
+data OperationRecoverySettings = OperationRecoverySettings
+  { operationRecoverySettingsRestartRecoveryPolicy :: !(Maybe RestartRecoveryPolicy)
+  -- ^ "restartRecoveryPolicy"
+  , operationRecoverySettingsStartRecoveryPolicy :: !(Maybe StartRecoveryPolicy)
+  -- ^ "startRecoveryPolicy"
+  , operationRecoverySettingsReimageRecoveryPolicy :: !(Maybe ReimageRecoveryPolicy)
+  -- ^ "reimageRecoveryPolicy"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON OperationRecoverySettings
+instance A.FromJSON OperationRecoverySettings where
+  parseJSON = A.withObject "OperationRecoverySettings" $ \o ->
+    OperationRecoverySettings
+      <$> (o .:? "restartRecoveryPolicy")
+      <*> (o .:? "startRecoveryPolicy")
+      <*> (o .:? "reimageRecoveryPolicy")
+
+-- | ToJSON OperationRecoverySettings
+instance A.ToJSON OperationRecoverySettings where
+  toJSON OperationRecoverySettings{..} =
+    _omitNulls
+      [ "restartRecoveryPolicy" .= operationRecoverySettingsRestartRecoveryPolicy
+      , "startRecoveryPolicy" .= operationRecoverySettingsStartRecoveryPolicy
+      , "reimageRecoveryPolicy" .= operationRecoverySettingsReimageRecoveryPolicy
+      ]
+
+-- | Construct a value of type 'OperationRecoverySettings' (by applying it's required fields, if any)
+mkOperationRecoverySettings
+  :: OperationRecoverySettings
+mkOperationRecoverySettings =
+  OperationRecoverySettings
+    { operationRecoverySettingsRestartRecoveryPolicy = Nothing
+    , operationRecoverySettingsStartRecoveryPolicy = Nothing
+    , operationRecoverySettingsReimageRecoveryPolicy = Nothing
+    }
+
+-- ** OrchestrationServiceStateInput
+
+-- | OrchestrationServiceStateInput
+-- The input for OrchestrationServiceState
+data OrchestrationServiceStateInput = OrchestrationServiceStateInput
+  { orchestrationServiceStateInputServiceName :: !(OrchestrationServiceNames)
+  -- ^ /Required/ "serviceName"
+  , orchestrationServiceStateInputAction :: !(OrchestrationServiceStateAction)
+  -- ^ /Required/ "action"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON OrchestrationServiceStateInput
+instance A.FromJSON OrchestrationServiceStateInput where
+  parseJSON = A.withObject "OrchestrationServiceStateInput" $ \o ->
+    OrchestrationServiceStateInput
+      <$> (o .: "serviceName")
+      <*> (o .: "action")
+
+-- | ToJSON OrchestrationServiceStateInput
+instance A.ToJSON OrchestrationServiceStateInput where
+  toJSON OrchestrationServiceStateInput{..} =
+    _omitNulls
+      [ "serviceName" .= orchestrationServiceStateInputServiceName
+      , "action" .= orchestrationServiceStateInputAction
+      ]
+
+-- | Construct a value of type 'OrchestrationServiceStateInput' (by applying it's required fields, if any)
+mkOrchestrationServiceStateInput
+  :: OrchestrationServiceNames
+  -- ^ 'orchestrationServiceStateInputServiceName'
+  -> OrchestrationServiceStateAction
+  -- ^ 'orchestrationServiceStateInputAction'
+  -> OrchestrationServiceStateInput
+mkOrchestrationServiceStateInput orchestrationServiceStateInputServiceName orchestrationServiceStateInputAction =
+  OrchestrationServiceStateInput
+    { orchestrationServiceStateInputServiceName
+    , orchestrationServiceStateInputAction
+    }
+
+-- ** OrchestrationServiceSummary
+
+-- | OrchestrationServiceSummary
+-- Summary for an orchestration service of a virtual machine scale set.
+data OrchestrationServiceSummary = OrchestrationServiceSummary
+  { orchestrationServiceSummaryServiceName :: !(Maybe OrchestrationServiceNames)
+  -- ^ "serviceName"
+  , orchestrationServiceSummaryServiceState :: !(Maybe OrchestrationServiceState)
+  -- ^ "serviceState"
+  , orchestrationServiceSummaryLatestOperationStatus
+      :: !(Maybe OrchestrationServiceOperationStatus)
+  -- ^ "latestOperationStatus"
+  , orchestrationServiceSummaryLastStatusChangeTime :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "lastStatusChangeTime" - The last UTC time when the operation status changed. Minimum API version for this property is 2025-04-01.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON OrchestrationServiceSummary
+instance A.FromJSON OrchestrationServiceSummary where
+  parseJSON = A.withObject "OrchestrationServiceSummary" $ \o ->
+    OrchestrationServiceSummary
+      <$> (o .:? "serviceName")
+      <*> (o .:? "serviceState")
+      <*> (o .:? "latestOperationStatus")
+      <*> (o .:? "lastStatusChangeTime")
+
+-- | ToJSON OrchestrationServiceSummary
+instance A.ToJSON OrchestrationServiceSummary where
+  toJSON OrchestrationServiceSummary{..} =
+    _omitNulls
+      [ "serviceName" .= orchestrationServiceSummaryServiceName
+      , "serviceState" .= orchestrationServiceSummaryServiceState
+      , "latestOperationStatus" .= orchestrationServiceSummaryLatestOperationStatus
+      , "lastStatusChangeTime" .= orchestrationServiceSummaryLastStatusChangeTime
+      ]
+
+-- | Construct a value of type 'OrchestrationServiceSummary' (by applying it's required fields, if any)
+mkOrchestrationServiceSummary
+  :: OrchestrationServiceSummary
+mkOrchestrationServiceSummary =
+  OrchestrationServiceSummary
+    { orchestrationServiceSummaryServiceName = Nothing
+    , orchestrationServiceSummaryServiceState = Nothing
+    , orchestrationServiceSummaryLatestOperationStatus = Nothing
+    , orchestrationServiceSummaryLastStatusChangeTime = Nothing
+    }
+
 -- ** PatchInstallationDetail
 
 -- | PatchInstallationDetail
@@ -2785,6 +5298,74 @@ mkPlan =
     , planPromotionCode = Nothing
     }
 
+-- ** PriorityMixPolicy
+
+-- | PriorityMixPolicy
+-- Specifies the target splits for Spot and Regular priority VMs within a scale set with flexible orchestration mode. With this property the customer is able to specify the base number of regular priority VMs created as the VMSS flex instance scales out and the split between Spot and Regular priority VMs after this base target has been reached.
+data PriorityMixPolicy = PriorityMixPolicy
+  { priorityMixPolicyBaseRegularPriorityCount :: !(Maybe Int)
+  -- ^ "baseRegularPriorityCount" - The base number of regular priority VMs that will be created in this scale set as it scales out.
+  , priorityMixPolicyRegularPriorityPercentageAboveBase :: !(Maybe Int)
+  -- ^ "regularPriorityPercentageAboveBase" - The percentage of VM instances, after the base regular priority count has been reached, that are expected to use regular priority.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PriorityMixPolicy
+instance A.FromJSON PriorityMixPolicy where
+  parseJSON = A.withObject "PriorityMixPolicy" $ \o ->
+    PriorityMixPolicy
+      <$> (o .:? "baseRegularPriorityCount")
+      <*> (o .:? "regularPriorityPercentageAboveBase")
+
+-- | ToJSON PriorityMixPolicy
+instance A.ToJSON PriorityMixPolicy where
+  toJSON PriorityMixPolicy{..} =
+    _omitNulls
+      [ "baseRegularPriorityCount" .= priorityMixPolicyBaseRegularPriorityCount
+      , "regularPriorityPercentageAboveBase"
+          .= priorityMixPolicyRegularPriorityPercentageAboveBase
+      ]
+
+-- | Construct a value of type 'PriorityMixPolicy' (by applying it's required fields, if any)
+mkPriorityMixPolicy
+  :: PriorityMixPolicy
+mkPriorityMixPolicy =
+  PriorityMixPolicy
+    { priorityMixPolicyBaseRegularPriorityCount = Nothing
+    , priorityMixPolicyRegularPriorityPercentageAboveBase = Nothing
+    }
+
+-- ** PropertyUpdatesInProgress
+
+-- | PropertyUpdatesInProgress
+-- Properties of the disk for which update is pending.
+data PropertyUpdatesInProgress = PropertyUpdatesInProgress
+  { propertyUpdatesInProgressTargetTier :: !(Maybe Text)
+  -- ^ "targetTier" - The target performance tier of the disk if a tier change operation is in progress.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PropertyUpdatesInProgress
+instance A.FromJSON PropertyUpdatesInProgress where
+  parseJSON = A.withObject "PropertyUpdatesInProgress" $ \o ->
+    PropertyUpdatesInProgress
+      <$> (o .:? "targetTier")
+
+-- | ToJSON PropertyUpdatesInProgress
+instance A.ToJSON PropertyUpdatesInProgress where
+  toJSON PropertyUpdatesInProgress{..} =
+    _omitNulls
+      [ "targetTier" .= propertyUpdatesInProgressTargetTier
+      ]
+
+-- | Construct a value of type 'PropertyUpdatesInProgress' (by applying it's required fields, if any)
+mkPropertyUpdatesInProgress
+  :: PropertyUpdatesInProgress
+mkPropertyUpdatesInProgress =
+  PropertyUpdatesInProgress
+    { propertyUpdatesInProgressTargetTier = Nothing
+    }
+
 -- ** ProxyAgentSettings
 
 -- | ProxyAgentSettings
@@ -2877,6 +5458,124 @@ mkPublicIPAddressSku =
     , publicIPAddressSkuTier = Nothing
     }
 
+-- ** RecoveryWalkResponse
+
+-- | RecoveryWalkResponse
+-- Response after calling a manual recovery walk
+data RecoveryWalkResponse = RecoveryWalkResponse
+  { recoveryWalkResponseWalkPerformed :: !(Maybe Bool)
+  -- ^ /ReadOnly/ "walkPerformed" - Whether the recovery walk was performed
+  , recoveryWalkResponseNextPlatformUpdateDomain :: !(Maybe Int)
+  -- ^ /ReadOnly/ "nextPlatformUpdateDomain" - The next update domain that needs to be walked. Null means walk spanning all update domains has been completed
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RecoveryWalkResponse
+instance A.FromJSON RecoveryWalkResponse where
+  parseJSON = A.withObject "RecoveryWalkResponse" $ \o ->
+    RecoveryWalkResponse
+      <$> (o .:? "walkPerformed")
+      <*> (o .:? "nextPlatformUpdateDomain")
+
+-- | ToJSON RecoveryWalkResponse
+instance A.ToJSON RecoveryWalkResponse where
+  toJSON RecoveryWalkResponse{..} =
+    _omitNulls
+      [ "walkPerformed" .= recoveryWalkResponseWalkPerformed
+      , "nextPlatformUpdateDomain" .= recoveryWalkResponseNextPlatformUpdateDomain
+      ]
+
+-- | Construct a value of type 'RecoveryWalkResponse' (by applying it's required fields, if any)
+mkRecoveryWalkResponse
+  :: RecoveryWalkResponse
+mkRecoveryWalkResponse =
+  RecoveryWalkResponse
+    { recoveryWalkResponseWalkPerformed = Nothing
+    , recoveryWalkResponseNextPlatformUpdateDomain = Nothing
+    }
+
+-- ** ReimageRecoveryPolicy
+
+-- | ReimageRecoveryPolicy
+-- The configuration parameters used while performing reimage recovery.
+data ReimageRecoveryPolicy = ReimageRecoveryPolicy
+  { reimageRecoveryPolicyEnabled :: !(Maybe Bool)
+  -- ^ "enabled" - Specifies whether reimage recovery should be enabled. The default value is false.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ReimageRecoveryPolicy
+instance A.FromJSON ReimageRecoveryPolicy where
+  parseJSON = A.withObject "ReimageRecoveryPolicy" $ \o ->
+    ReimageRecoveryPolicy
+      <$> (o .:? "enabled")
+
+-- | ToJSON ReimageRecoveryPolicy
+instance A.ToJSON ReimageRecoveryPolicy where
+  toJSON ReimageRecoveryPolicy{..} =
+    _omitNulls
+      [ "enabled" .= reimageRecoveryPolicyEnabled
+      ]
+
+-- | Construct a value of type 'ReimageRecoveryPolicy' (by applying it's required fields, if any)
+mkReimageRecoveryPolicy
+  :: ReimageRecoveryPolicy
+mkReimageRecoveryPolicy =
+  ReimageRecoveryPolicy
+    { reimageRecoveryPolicyEnabled = Nothing
+    }
+
+-- ** ResiliencyPolicy
+
+-- | ResiliencyPolicy
+-- Describes an resiliency policy - AutomaticZoneRebalancingPolicy, ResilientVMCreationPolicy, ResilientVMDeletionPolicy and OperationRecoverySettings (version > 2025-11-01).
+data ResiliencyPolicy = ResiliencyPolicy
+  { resiliencyPolicyResilientVmCreationPolicy :: !(Maybe ResilientVMCreationPolicy)
+  -- ^ "resilientVMCreationPolicy"
+  , resiliencyPolicyResilientVmDeletionPolicy :: !(Maybe ResilientVMDeletionPolicy)
+  -- ^ "resilientVMDeletionPolicy"
+  , resiliencyPolicyAutomaticZoneRebalancingPolicy :: !(Maybe AutomaticZoneRebalancingPolicy)
+  -- ^ "automaticZoneRebalancingPolicy"
+  , resiliencyPolicyZoneAllocationPolicy :: !(Maybe ZoneAllocationPolicy)
+  -- ^ "zoneAllocationPolicy"
+  , resiliencyPolicyOperationRecoverySettings :: !(Maybe OperationRecoverySettings)
+  -- ^ "operationRecoverySettings"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ResiliencyPolicy
+instance A.FromJSON ResiliencyPolicy where
+  parseJSON = A.withObject "ResiliencyPolicy" $ \o ->
+    ResiliencyPolicy
+      <$> (o .:? "resilientVMCreationPolicy")
+      <*> (o .:? "resilientVMDeletionPolicy")
+      <*> (o .:? "automaticZoneRebalancingPolicy")
+      <*> (o .:? "zoneAllocationPolicy")
+      <*> (o .:? "operationRecoverySettings")
+
+-- | ToJSON ResiliencyPolicy
+instance A.ToJSON ResiliencyPolicy where
+  toJSON ResiliencyPolicy{..} =
+    _omitNulls
+      [ "resilientVMCreationPolicy" .= resiliencyPolicyResilientVmCreationPolicy
+      , "resilientVMDeletionPolicy" .= resiliencyPolicyResilientVmDeletionPolicy
+      , "automaticZoneRebalancingPolicy" .= resiliencyPolicyAutomaticZoneRebalancingPolicy
+      , "zoneAllocationPolicy" .= resiliencyPolicyZoneAllocationPolicy
+      , "operationRecoverySettings" .= resiliencyPolicyOperationRecoverySettings
+      ]
+
+-- | Construct a value of type 'ResiliencyPolicy' (by applying it's required fields, if any)
+mkResiliencyPolicy
+  :: ResiliencyPolicy
+mkResiliencyPolicy =
+  ResiliencyPolicy
+    { resiliencyPolicyResilientVmCreationPolicy = Nothing
+    , resiliencyPolicyResilientVmDeletionPolicy = Nothing
+    , resiliencyPolicyAutomaticZoneRebalancingPolicy = Nothing
+    , resiliencyPolicyZoneAllocationPolicy = Nothing
+    , resiliencyPolicyOperationRecoverySettings = Nothing
+    }
+
 -- ** ResiliencyProfile
 
 -- | ResiliencyProfile
@@ -2906,6 +5605,68 @@ mkResiliencyProfile
 mkResiliencyProfile =
   ResiliencyProfile
     { resiliencyProfileZoneMovement = Nothing
+    }
+
+-- ** ResilientVMCreationPolicy
+
+-- | ResilientVMCreationPolicy
+-- The configuration parameters used while performing resilient VM creation.
+data ResilientVMCreationPolicy = ResilientVMCreationPolicy
+  { resilientVMCreationPolicyEnabled :: !(Maybe Bool)
+  -- ^ "enabled" - Specifies whether resilient VM creation should be enabled on the virtual machine scale set. The default value is false.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ResilientVMCreationPolicy
+instance A.FromJSON ResilientVMCreationPolicy where
+  parseJSON = A.withObject "ResilientVMCreationPolicy" $ \o ->
+    ResilientVMCreationPolicy
+      <$> (o .:? "enabled")
+
+-- | ToJSON ResilientVMCreationPolicy
+instance A.ToJSON ResilientVMCreationPolicy where
+  toJSON ResilientVMCreationPolicy{..} =
+    _omitNulls
+      [ "enabled" .= resilientVMCreationPolicyEnabled
+      ]
+
+-- | Construct a value of type 'ResilientVMCreationPolicy' (by applying it's required fields, if any)
+mkResilientVMCreationPolicy
+  :: ResilientVMCreationPolicy
+mkResilientVMCreationPolicy =
+  ResilientVMCreationPolicy
+    { resilientVMCreationPolicyEnabled = Nothing
+    }
+
+-- ** ResilientVMDeletionPolicy
+
+-- | ResilientVMDeletionPolicy
+-- The configuration parameters used while performing resilient VM deletion.
+data ResilientVMDeletionPolicy = ResilientVMDeletionPolicy
+  { resilientVMDeletionPolicyEnabled :: !(Maybe Bool)
+  -- ^ "enabled" - Specifies whether resilient VM deletion should be enabled on the virtual machine scale set. The default value is false.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ResilientVMDeletionPolicy
+instance A.FromJSON ResilientVMDeletionPolicy where
+  parseJSON = A.withObject "ResilientVMDeletionPolicy" $ \o ->
+    ResilientVMDeletionPolicy
+      <$> (o .:? "enabled")
+
+-- | ToJSON ResilientVMDeletionPolicy
+instance A.ToJSON ResilientVMDeletionPolicy where
+  toJSON ResilientVMDeletionPolicy{..} =
+    _omitNulls
+      [ "enabled" .= resilientVMDeletionPolicyEnabled
+      ]
+
+-- | Construct a value of type 'ResilientVMDeletionPolicy' (by applying it's required fields, if any)
+mkResilientVMDeletionPolicy
+  :: ResilientVMDeletionPolicy
+mkResilientVMDeletionPolicy =
+  ResilientVMDeletionPolicy
+    { resilientVMDeletionPolicyEnabled = Nothing
     }
 
 -- ** Resource
@@ -2961,6 +5722,37 @@ mkResource resourceLocation =
     , resourceTags = Nothing
     }
 
+-- ** RestartRecoveryPolicy
+
+-- | RestartRecoveryPolicy
+-- The configuration parameters used while performing restart recovery.
+data RestartRecoveryPolicy = RestartRecoveryPolicy
+  { restartRecoveryPolicyEnabled :: !(Maybe Bool)
+  -- ^ "enabled" - Specifies whether restart recovery should be enabled. The default value is false.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RestartRecoveryPolicy
+instance A.FromJSON RestartRecoveryPolicy where
+  parseJSON = A.withObject "RestartRecoveryPolicy" $ \o ->
+    RestartRecoveryPolicy
+      <$> (o .:? "enabled")
+
+-- | ToJSON RestartRecoveryPolicy
+instance A.ToJSON RestartRecoveryPolicy where
+  toJSON RestartRecoveryPolicy{..} =
+    _omitNulls
+      [ "enabled" .= restartRecoveryPolicyEnabled
+      ]
+
+-- | Construct a value of type 'RestartRecoveryPolicy' (by applying it's required fields, if any)
+mkRestartRecoveryPolicy
+  :: RestartRecoveryPolicy
+mkRestartRecoveryPolicy =
+  RestartRecoveryPolicy
+    { restartRecoveryPolicyEnabled = Nothing
+    }
+
 -- ** RetrieveBootDiagnosticsDataResult
 
 -- | RetrieveBootDiagnosticsDataResult
@@ -2995,6 +5787,162 @@ mkRetrieveBootDiagnosticsDataResult =
   RetrieveBootDiagnosticsDataResult
     { retrieveBootDiagnosticsDataResultConsoleScreenshotBlobUri = Nothing
     , retrieveBootDiagnosticsDataResultSerialConsoleLogBlobUri = Nothing
+    }
+
+-- ** RollbackStatusInfo
+
+-- | RollbackStatusInfo
+-- Information about rollback on failed VM instances after a OS Upgrade operation.
+data RollbackStatusInfo = RollbackStatusInfo
+  { rollbackStatusInfoSuccessfullyRolledbackInstanceCount :: !(Maybe Int)
+  -- ^ /ReadOnly/ "successfullyRolledbackInstanceCount" - The number of instances which have been successfully rolled back.
+  , rollbackStatusInfoFailedRolledbackInstanceCount :: !(Maybe Int)
+  -- ^ /ReadOnly/ "failedRolledbackInstanceCount" - The number of instances which failed to rollback.
+  , rollbackStatusInfoRollbackError :: !(Maybe ApiError)
+  -- ^ "rollbackError"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RollbackStatusInfo
+instance A.FromJSON RollbackStatusInfo where
+  parseJSON = A.withObject "RollbackStatusInfo" $ \o ->
+    RollbackStatusInfo
+      <$> (o .:? "successfullyRolledbackInstanceCount")
+      <*> (o .:? "failedRolledbackInstanceCount")
+      <*> (o .:? "rollbackError")
+
+-- | ToJSON RollbackStatusInfo
+instance A.ToJSON RollbackStatusInfo where
+  toJSON RollbackStatusInfo{..} =
+    _omitNulls
+      [ "successfullyRolledbackInstanceCount"
+          .= rollbackStatusInfoSuccessfullyRolledbackInstanceCount
+      , "failedRolledbackInstanceCount" .= rollbackStatusInfoFailedRolledbackInstanceCount
+      , "rollbackError" .= rollbackStatusInfoRollbackError
+      ]
+
+-- | Construct a value of type 'RollbackStatusInfo' (by applying it's required fields, if any)
+mkRollbackStatusInfo
+  :: RollbackStatusInfo
+mkRollbackStatusInfo =
+  RollbackStatusInfo
+    { rollbackStatusInfoSuccessfullyRolledbackInstanceCount = Nothing
+    , rollbackStatusInfoFailedRolledbackInstanceCount = Nothing
+    , rollbackStatusInfoRollbackError = Nothing
+    }
+
+-- ** RollingUpgradePolicy
+
+-- | RollingUpgradePolicy
+-- The configuration parameters used while performing a rolling upgrade.
+data RollingUpgradePolicy = RollingUpgradePolicy
+  { rollingUpgradePolicyMaxBatchInstancePercent :: !(Maybe Int)
+  -- ^ "maxBatchInstancePercent" - The maximum percent of total virtual machine instances that will be upgraded simultaneously by the rolling upgrade in one batch. As this is a maximum, unhealthy instances in previous or future batches can cause the percentage of instances in a batch to decrease to ensure higher reliability. The default value for this parameter is 20%.
+  , rollingUpgradePolicyMaxUnhealthyInstancePercent :: !(Maybe Int)
+  -- ^ "maxUnhealthyInstancePercent" - The maximum percentage of the total virtual machine instances in the scale set that can be simultaneously unhealthy, either as a result of being upgraded, or by being found in an unhealthy state by the virtual machine health checks before the rolling upgrade aborts. This constraint will be checked prior to starting any batch. The default value for this parameter is 20%.
+  , rollingUpgradePolicyMaxUnhealthyUpgradedInstancePercent :: !(Maybe Int)
+  -- ^ "maxUnhealthyUpgradedInstancePercent" - The maximum percentage of upgraded virtual machine instances that can be found to be in an unhealthy state. This check will happen after each batch is upgraded. If this percentage is ever exceeded, the rolling update aborts. The default value for this parameter is 20%.
+  , rollingUpgradePolicyPauseTimeBetweenBatches :: !(Maybe Text)
+  -- ^ "pauseTimeBetweenBatches" - The wait time between completing the update for all virtual machines in one batch and starting the next batch. The time duration should be specified in ISO 8601 format. The default value is 0 seconds (PT0S).
+  , rollingUpgradePolicyEnableCrossZoneUpgrade :: !(Maybe Bool)
+  -- ^ "enableCrossZoneUpgrade" - Allow VMSS to ignore AZ boundaries when constructing upgrade batches. Take into consideration the Update Domain and maxBatchInstancePercent to determine the batch size.
+  , rollingUpgradePolicyPrioritizeUnhealthyInstances :: !(Maybe Bool)
+  -- ^ "prioritizeUnhealthyInstances" - Upgrade all unhealthy instances in a scale set before any healthy instances.
+  , rollingUpgradePolicyRollbackFailedInstancesOnPolicyBreach :: !(Maybe Bool)
+  -- ^ "rollbackFailedInstancesOnPolicyBreach" - Rollback failed instances to previous model if the Rolling Upgrade policy is violated.
+  , rollingUpgradePolicyMaxSurge :: !(Maybe Bool)
+  -- ^ "maxSurge" - Create new virtual machines to upgrade the scale set, rather than updating the existing virtual machines. Existing virtual machines will be deleted once the new virtual machines are created for each batch.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RollingUpgradePolicy
+instance A.FromJSON RollingUpgradePolicy where
+  parseJSON = A.withObject "RollingUpgradePolicy" $ \o ->
+    RollingUpgradePolicy
+      <$> (o .:? "maxBatchInstancePercent")
+      <*> (o .:? "maxUnhealthyInstancePercent")
+      <*> (o .:? "maxUnhealthyUpgradedInstancePercent")
+      <*> (o .:? "pauseTimeBetweenBatches")
+      <*> (o .:? "enableCrossZoneUpgrade")
+      <*> (o .:? "prioritizeUnhealthyInstances")
+      <*> (o .:? "rollbackFailedInstancesOnPolicyBreach")
+      <*> (o .:? "maxSurge")
+
+-- | ToJSON RollingUpgradePolicy
+instance A.ToJSON RollingUpgradePolicy where
+  toJSON RollingUpgradePolicy{..} =
+    _omitNulls
+      [ "maxBatchInstancePercent" .= rollingUpgradePolicyMaxBatchInstancePercent
+      , "maxUnhealthyInstancePercent" .= rollingUpgradePolicyMaxUnhealthyInstancePercent
+      , "maxUnhealthyUpgradedInstancePercent"
+          .= rollingUpgradePolicyMaxUnhealthyUpgradedInstancePercent
+      , "pauseTimeBetweenBatches" .= rollingUpgradePolicyPauseTimeBetweenBatches
+      , "enableCrossZoneUpgrade" .= rollingUpgradePolicyEnableCrossZoneUpgrade
+      , "prioritizeUnhealthyInstances" .= rollingUpgradePolicyPrioritizeUnhealthyInstances
+      , "rollbackFailedInstancesOnPolicyBreach"
+          .= rollingUpgradePolicyRollbackFailedInstancesOnPolicyBreach
+      , "maxSurge" .= rollingUpgradePolicyMaxSurge
+      ]
+
+-- | Construct a value of type 'RollingUpgradePolicy' (by applying it's required fields, if any)
+mkRollingUpgradePolicy
+  :: RollingUpgradePolicy
+mkRollingUpgradePolicy =
+  RollingUpgradePolicy
+    { rollingUpgradePolicyMaxBatchInstancePercent = Nothing
+    , rollingUpgradePolicyMaxUnhealthyInstancePercent = Nothing
+    , rollingUpgradePolicyMaxUnhealthyUpgradedInstancePercent = Nothing
+    , rollingUpgradePolicyPauseTimeBetweenBatches = Nothing
+    , rollingUpgradePolicyEnableCrossZoneUpgrade = Nothing
+    , rollingUpgradePolicyPrioritizeUnhealthyInstances = Nothing
+    , rollingUpgradePolicyRollbackFailedInstancesOnPolicyBreach = Nothing
+    , rollingUpgradePolicyMaxSurge = Nothing
+    }
+
+-- ** RollingUpgradeProgressInfo
+
+-- | RollingUpgradeProgressInfo
+-- Information about the number of virtual machine instances in each upgrade state.
+data RollingUpgradeProgressInfo = RollingUpgradeProgressInfo
+  { rollingUpgradeProgressInfoSuccessfulInstanceCount :: !(Maybe Int)
+  -- ^ /ReadOnly/ "successfulInstanceCount" - The number of instances that have been successfully upgraded.
+  , rollingUpgradeProgressInfoFailedInstanceCount :: !(Maybe Int)
+  -- ^ /ReadOnly/ "failedInstanceCount" - The number of instances that have failed to be upgraded successfully.
+  , rollingUpgradeProgressInfoInProgressInstanceCount :: !(Maybe Int)
+  -- ^ /ReadOnly/ "inProgressInstanceCount" - The number of instances that are currently being upgraded.
+  , rollingUpgradeProgressInfoPendingInstanceCount :: !(Maybe Int)
+  -- ^ /ReadOnly/ "pendingInstanceCount" - The number of instances that have not yet begun to be upgraded.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RollingUpgradeProgressInfo
+instance A.FromJSON RollingUpgradeProgressInfo where
+  parseJSON = A.withObject "RollingUpgradeProgressInfo" $ \o ->
+    RollingUpgradeProgressInfo
+      <$> (o .:? "successfulInstanceCount")
+      <*> (o .:? "failedInstanceCount")
+      <*> (o .:? "inProgressInstanceCount")
+      <*> (o .:? "pendingInstanceCount")
+
+-- | ToJSON RollingUpgradeProgressInfo
+instance A.ToJSON RollingUpgradeProgressInfo where
+  toJSON RollingUpgradeProgressInfo{..} =
+    _omitNulls
+      [ "successfulInstanceCount" .= rollingUpgradeProgressInfoSuccessfulInstanceCount
+      , "failedInstanceCount" .= rollingUpgradeProgressInfoFailedInstanceCount
+      , "inProgressInstanceCount" .= rollingUpgradeProgressInfoInProgressInstanceCount
+      , "pendingInstanceCount" .= rollingUpgradeProgressInfoPendingInstanceCount
+      ]
+
+-- | Construct a value of type 'RollingUpgradeProgressInfo' (by applying it's required fields, if any)
+mkRollingUpgradeProgressInfo
+  :: RollingUpgradeProgressInfo
+mkRollingUpgradeProgressInfo =
+  RollingUpgradeProgressInfo
+    { rollingUpgradeProgressInfoSuccessfulInstanceCount = Nothing
+    , rollingUpgradeProgressInfoFailedInstanceCount = Nothing
+    , rollingUpgradeProgressInfoInProgressInstanceCount = Nothing
+    , rollingUpgradeProgressInfoPendingInstanceCount = Nothing
     }
 
 -- ** RunCommandInput
@@ -3108,6 +6056,47 @@ mkRunCommandResult
 mkRunCommandResult =
   RunCommandResult
     { runCommandResultValue = Nothing
+    }
+
+-- ** ScaleInPolicy
+
+-- | ScaleInPolicy
+-- Describes a scale-in policy for a virtual machine scale set.
+data ScaleInPolicy = ScaleInPolicy
+  { scaleInPolicyRules :: !(Maybe [VirtualMachineScaleSetScaleInRules])
+  -- ^ "rules" - The rules to be followed when scaling-in a virtual machine scale set. &lt;br&gt;&lt;br&gt; Possible values are: &lt;br&gt;&lt;br&gt; **Default** When a virtual machine scale set is scaled in, the scale set will first be balanced across zones if it is a zonal scale set. Then, it will be balanced across Fault Domains as far as possible. Within each Fault Domain, the virtual machines chosen for removal will be the newest ones that are not protected from scale-in. &lt;br&gt;&lt;br&gt; **OldestVM** When a virtual machine scale set is being scaled-in, the oldest virtual machines that are not protected from scale-in will be chosen for removal. For zonal virtual machine scale sets, the scale set will first be balanced across zones. Within each zone, the oldest virtual machines that are not protected will be chosen for removal. &lt;br&gt;&lt;br&gt; **NewestVM** When a virtual machine scale set is being scaled-in, the newest virtual machines that are not protected from scale-in will be chosen for removal. For zonal virtual machine scale sets, the scale set will first be balanced across zones. Within each zone, the newest virtual machines that are not protected will be chosen for removal. &lt;br&gt;&lt;br&gt;
+  , scaleInPolicyForceDeletion :: !(Maybe Bool)
+  -- ^ "forceDeletion" - This property allows you to specify if virtual machines chosen for removal have to be force deleted when a virtual machine scale set is being scaled-in.(Feature in Preview)
+  , scaleInPolicyPrioritizeUnhealthyVms :: !(Maybe Bool)
+  -- ^ "prioritizeUnhealthyVMs" - This property allows you to prioritize the deletion of unhealthy and inactive VMs when a virtual machine scale set is being scaled-in.(Feature in Preview)
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ScaleInPolicy
+instance A.FromJSON ScaleInPolicy where
+  parseJSON = A.withObject "ScaleInPolicy" $ \o ->
+    ScaleInPolicy
+      <$> (o .:? "rules")
+      <*> (o .:? "forceDeletion")
+      <*> (o .:? "prioritizeUnhealthyVMs")
+
+-- | ToJSON ScaleInPolicy
+instance A.ToJSON ScaleInPolicy where
+  toJSON ScaleInPolicy{..} =
+    _omitNulls
+      [ "rules" .= scaleInPolicyRules
+      , "forceDeletion" .= scaleInPolicyForceDeletion
+      , "prioritizeUnhealthyVMs" .= scaleInPolicyPrioritizeUnhealthyVms
+      ]
+
+-- | Construct a value of type 'ScaleInPolicy' (by applying it's required fields, if any)
+mkScaleInPolicy
+  :: ScaleInPolicy
+mkScaleInPolicy =
+  ScaleInPolicy
+    { scaleInPolicyRules = Nothing
+    , scaleInPolicyForceDeletion = Nothing
+    , scaleInPolicyPrioritizeUnhealthyVms = Nothing
     }
 
 -- ** ScheduledEventsAdditionalPublishingTargets
@@ -3226,6 +6215,90 @@ mkScheduledEventsProfile =
     , scheduledEventsProfileOsImageNotificationProfile = Nothing
     }
 
+-- ** SecurityPostureReference
+
+-- | SecurityPostureReference
+-- Specifies the security posture to be used in the scale set. Minimum api-version: 2023-03-01
+data SecurityPostureReference = SecurityPostureReference
+  { securityPostureReferenceId :: !(Text)
+  -- ^ /Required/ "id" - The security posture reference id in the form of /CommunityGalleries/{communityGalleryName}/securityPostures/{securityPostureName}/versions/{major.minor.patch}|latest
+  , securityPostureReferenceExcludeExtensions :: !(Maybe [Text])
+  -- ^ "excludeExtensions" - The list of virtual machine extension names to exclude when applying the security posture.
+  , securityPostureReferenceIsOverridable :: !(Maybe Bool)
+  -- ^ "isOverridable" - Whether the security posture can be overridden by the user.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SecurityPostureReference
+instance A.FromJSON SecurityPostureReference where
+  parseJSON = A.withObject "SecurityPostureReference" $ \o ->
+    SecurityPostureReference
+      <$> (o .: "id")
+      <*> (o .:? "excludeExtensions")
+      <*> (o .:? "isOverridable")
+
+-- | ToJSON SecurityPostureReference
+instance A.ToJSON SecurityPostureReference where
+  toJSON SecurityPostureReference{..} =
+    _omitNulls
+      [ "id" .= securityPostureReferenceId
+      , "excludeExtensions" .= securityPostureReferenceExcludeExtensions
+      , "isOverridable" .= securityPostureReferenceIsOverridable
+      ]
+
+-- | Construct a value of type 'SecurityPostureReference' (by applying it's required fields, if any)
+mkSecurityPostureReference
+  :: Text
+  -- ^ 'securityPostureReferenceId': The security posture reference id in the form of /CommunityGalleries/{communityGalleryName}/securityPostures/{securityPostureName}/versions/{major.minor.patch}|latest
+  -> SecurityPostureReference
+mkSecurityPostureReference securityPostureReferenceId =
+  SecurityPostureReference
+    { securityPostureReferenceId
+    , securityPostureReferenceExcludeExtensions = Nothing
+    , securityPostureReferenceIsOverridable = Nothing
+    }
+
+-- ** SecurityPostureReferenceUpdate
+
+-- | SecurityPostureReferenceUpdate
+-- Specifies the security posture to be used in the scale set. Minimum api-version: 2023-03-01
+data SecurityPostureReferenceUpdate = SecurityPostureReferenceUpdate
+  { securityPostureReferenceUpdateId :: !(Maybe Text)
+  -- ^ "id" - The security posture reference id in the form of /CommunityGalleries/{communityGalleryName}/securityPostures/{securityPostureName}/versions/{major.minor.patch}|latest
+  , securityPostureReferenceUpdateExcludeExtensions :: !(Maybe [Text])
+  -- ^ "excludeExtensions" - The list of virtual machine extension names to exclude when applying the security posture.
+  , securityPostureReferenceUpdateIsOverridable :: !(Maybe Bool)
+  -- ^ "isOverridable" - Whether the security posture can be overridden by the user.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SecurityPostureReferenceUpdate
+instance A.FromJSON SecurityPostureReferenceUpdate where
+  parseJSON = A.withObject "SecurityPostureReferenceUpdate" $ \o ->
+    SecurityPostureReferenceUpdate
+      <$> (o .:? "id")
+      <*> (o .:? "excludeExtensions")
+      <*> (o .:? "isOverridable")
+
+-- | ToJSON SecurityPostureReferenceUpdate
+instance A.ToJSON SecurityPostureReferenceUpdate where
+  toJSON SecurityPostureReferenceUpdate{..} =
+    _omitNulls
+      [ "id" .= securityPostureReferenceUpdateId
+      , "excludeExtensions" .= securityPostureReferenceUpdateExcludeExtensions
+      , "isOverridable" .= securityPostureReferenceUpdateIsOverridable
+      ]
+
+-- | Construct a value of type 'SecurityPostureReferenceUpdate' (by applying it's required fields, if any)
+mkSecurityPostureReferenceUpdate
+  :: SecurityPostureReferenceUpdate
+mkSecurityPostureReferenceUpdate =
+  SecurityPostureReferenceUpdate
+    { securityPostureReferenceUpdateId = Nothing
+    , securityPostureReferenceUpdateExcludeExtensions = Nothing
+    , securityPostureReferenceUpdateIsOverridable = Nothing
+    }
+
 -- ** SecurityProfile
 
 -- | SecurityProfile
@@ -3275,6 +6348,674 @@ mkSecurityProfile =
     , securityProfileSecurityType = Nothing
     , securityProfileEncryptionIdentity = Nothing
     , securityProfileProxyAgentSettings = Nothing
+    }
+
+-- ** ServiceArtifactReference
+
+-- | ServiceArtifactReference
+-- Specifies the service artifact reference id used to set same image version for all virtual machines in the scale set when using 'latest' image version. Minimum api-version: 2022-11-01
+data ServiceArtifactReference = ServiceArtifactReference
+  { serviceArtifactReferenceId :: !(Maybe Text)
+  -- ^ "id" - The service artifact reference id in the form of /subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Compute/galleries/{galleryName}/serviceArtifacts/{serviceArtifactName}/vmArtifactsProfiles/{vmArtifactsProfilesName}
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ServiceArtifactReference
+instance A.FromJSON ServiceArtifactReference where
+  parseJSON = A.withObject "ServiceArtifactReference" $ \o ->
+    ServiceArtifactReference
+      <$> (o .:? "id")
+
+-- | ToJSON ServiceArtifactReference
+instance A.ToJSON ServiceArtifactReference where
+  toJSON ServiceArtifactReference{..} =
+    _omitNulls
+      [ "id" .= serviceArtifactReferenceId
+      ]
+
+-- | Construct a value of type 'ServiceArtifactReference' (by applying it's required fields, if any)
+mkServiceArtifactReference
+  :: ServiceArtifactReference
+mkServiceArtifactReference =
+  ServiceArtifactReference
+    { serviceArtifactReferenceId = Nothing
+    }
+
+-- ** ShareInfoElement
+
+-- | ShareInfoElement
+data ShareInfoElement = ShareInfoElement
+  { shareInfoElementVmUri :: !(Maybe Text)
+  -- ^ /ReadOnly/ "vmUri" - A relative URI containing the ID of the VM that has the disk attached.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ShareInfoElement
+instance A.FromJSON ShareInfoElement where
+  parseJSON = A.withObject "ShareInfoElement" $ \o ->
+    ShareInfoElement
+      <$> (o .:? "vmUri")
+
+-- | ToJSON ShareInfoElement
+instance A.ToJSON ShareInfoElement where
+  toJSON ShareInfoElement{..} =
+    _omitNulls
+      [ "vmUri" .= shareInfoElementVmUri
+      ]
+
+-- | Construct a value of type 'ShareInfoElement' (by applying it's required fields, if any)
+mkShareInfoElement
+  :: ShareInfoElement
+mkShareInfoElement =
+  ShareInfoElement
+    { shareInfoElementVmUri = Nothing
+    }
+
+-- ** Sku
+
+-- | Sku
+-- Describes a virtual machine scale set sku. NOTE: If the new VM SKU is not supported on the hardware the scale set is currently on, you need to deallocate the VMs in the scale set before you modify the SKU name.
+data Sku = Sku
+  { skuName :: !(Maybe Text)
+  -- ^ "name" - The sku name.
+  , skuTier :: !(Maybe Text)
+  -- ^ "tier" - Specifies the tier of virtual machines in a scale set.&lt;br /&gt;&lt;br /&gt; Possible Values:&lt;br /&gt;&lt;br /&gt; **Standard**&lt;br /&gt;&lt;br /&gt; **Basic**
+  , skuCapacity :: !(Maybe Integer)
+  -- ^ "capacity" - Specifies the number of virtual machines in the scale set.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON Sku
+instance A.FromJSON Sku where
+  parseJSON = A.withObject "Sku" $ \o ->
+    Sku
+      <$> (o .:? "name")
+      <*> (o .:? "tier")
+      <*> (o .:? "capacity")
+
+-- | ToJSON Sku
+instance A.ToJSON Sku where
+  toJSON Sku{..} =
+    _omitNulls
+      [ "name" .= skuName
+      , "tier" .= skuTier
+      , "capacity" .= skuCapacity
+      ]
+
+-- | Construct a value of type 'Sku' (by applying it's required fields, if any)
+mkSku
+  :: Sku
+mkSku =
+  Sku
+    { skuName = Nothing
+    , skuTier = Nothing
+    , skuCapacity = Nothing
+    }
+
+-- ** SkuProfile
+
+-- | SkuProfile
+-- Specifies the sku profile for the virtual machine scale set. With this property the customer is able to specify a list of VM sizes and an allocation strategy.
+data SkuProfile = SkuProfile
+  { skuProfileVmSizes :: !(Maybe [SkuProfileVMSize])
+  -- ^ "vmSizes" - Specifies the VM sizes for the virtual machine scale set.
+  , skuProfileAllocationStrategy :: !(Maybe AllocationStrategy)
+  -- ^ "allocationStrategy"
+  , skuProfileAutomaticSkuMigrationPolicy :: !(Maybe AutomaticSkuMigrationPolicy)
+  -- ^ "automaticSkuMigrationPolicy"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SkuProfile
+instance A.FromJSON SkuProfile where
+  parseJSON = A.withObject "SkuProfile" $ \o ->
+    SkuProfile
+      <$> (o .:? "vmSizes")
+      <*> (o .:? "allocationStrategy")
+      <*> (o .:? "automaticSkuMigrationPolicy")
+
+-- | ToJSON SkuProfile
+instance A.ToJSON SkuProfile where
+  toJSON SkuProfile{..} =
+    _omitNulls
+      [ "vmSizes" .= skuProfileVmSizes
+      , "allocationStrategy" .= skuProfileAllocationStrategy
+      , "automaticSkuMigrationPolicy" .= skuProfileAutomaticSkuMigrationPolicy
+      ]
+
+-- | Construct a value of type 'SkuProfile' (by applying it's required fields, if any)
+mkSkuProfile
+  :: SkuProfile
+mkSkuProfile =
+  SkuProfile
+    { skuProfileVmSizes = Nothing
+    , skuProfileAllocationStrategy = Nothing
+    , skuProfileAutomaticSkuMigrationPolicy = Nothing
+    }
+
+-- ** SkuProfileVMSize
+
+-- | SkuProfileVMSize
+-- Specifies the VM Size.
+data SkuProfileVMSize = SkuProfileVMSize
+  { skuProfileVMSizeName :: !(Maybe Text)
+  -- ^ "name" - Specifies the name of the VM Size.
+  , skuProfileVMSizeRank :: !(Maybe Int)
+  -- ^ "rank" - Specifies the rank (a.k.a priority) associated with the VM Size.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SkuProfileVMSize
+instance A.FromJSON SkuProfileVMSize where
+  parseJSON = A.withObject "SkuProfileVMSize" $ \o ->
+    SkuProfileVMSize
+      <$> (o .:? "name")
+      <*> (o .:? "rank")
+
+-- | ToJSON SkuProfileVMSize
+instance A.ToJSON SkuProfileVMSize where
+  toJSON SkuProfileVMSize{..} =
+    _omitNulls
+      [ "name" .= skuProfileVMSizeName
+      , "rank" .= skuProfileVMSizeRank
+      ]
+
+-- | Construct a value of type 'SkuProfileVMSize' (by applying it's required fields, if any)
+mkSkuProfileVMSize
+  :: SkuProfileVMSize
+mkSkuProfileVMSize =
+  SkuProfileVMSize
+    { skuProfileVMSizeName = Nothing
+    , skuProfileVMSizeRank = Nothing
+    }
+
+-- ** Snapshot
+
+-- | Snapshot
+data Snapshot = Snapshot
+  { snapshotId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , snapshotName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  , snapshotType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , snapshotLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , snapshotTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , snapshotProperties :: !(Maybe SnapshotProperties)
+  -- ^ "properties"
+  , snapshotManagedBy :: !(Maybe Text)
+  -- ^ /ReadOnly/ "managedBy" - Unused. Always Null.
+  , snapshotSku :: !(Maybe SnapshotSku)
+  -- ^ "sku"
+  , snapshotExtendedLocation :: !(Maybe ExtendedLocation)
+  -- ^ "extendedLocation"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON Snapshot
+instance A.FromJSON Snapshot where
+  parseJSON = A.withObject "Snapshot" $ \o ->
+    Snapshot
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "managedBy")
+      <*> (o .:? "sku")
+      <*> (o .:? "extendedLocation")
+
+-- | ToJSON Snapshot
+instance A.ToJSON Snapshot where
+  toJSON Snapshot{..} =
+    _omitNulls
+      [ "id" .= snapshotId
+      , "name" .= snapshotName
+      , "type" .= snapshotType
+      , "location" .= snapshotLocation
+      , "tags" .= snapshotTags
+      , "properties" .= snapshotProperties
+      , "managedBy" .= snapshotManagedBy
+      , "sku" .= snapshotSku
+      , "extendedLocation" .= snapshotExtendedLocation
+      ]
+
+-- | Construct a value of type 'Snapshot' (by applying it's required fields, if any)
+mkSnapshot
+  :: Text
+  -- ^ 'snapshotLocation': The geo-location where the resource lives
+  -> Snapshot
+mkSnapshot snapshotLocation =
+  Snapshot
+    { snapshotId = Nothing
+    , snapshotName = Nothing
+    , snapshotType = Nothing
+    , snapshotLocation
+    , snapshotTags = Nothing
+    , snapshotProperties = Nothing
+    , snapshotManagedBy = Nothing
+    , snapshotSku = Nothing
+    , snapshotExtendedLocation = Nothing
+    }
+
+-- ** SnapshotList
+
+-- | SnapshotList
+-- The List Snapshots operation response.
+data SnapshotList = SnapshotList
+  { snapshotListValue :: !([Snapshot])
+  -- ^ /Required/ "value" - A list of snapshots.
+  , snapshotListNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SnapshotList
+instance A.FromJSON SnapshotList where
+  parseJSON = A.withObject "SnapshotList" $ \o ->
+    SnapshotList
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON SnapshotList
+instance A.ToJSON SnapshotList where
+  toJSON SnapshotList{..} =
+    _omitNulls
+      [ "value" .= snapshotListValue
+      , "nextLink" .= snapshotListNextLink
+      ]
+
+-- | Construct a value of type 'SnapshotList' (by applying it's required fields, if any)
+mkSnapshotList
+  :: [Snapshot]
+  -- ^ 'snapshotListValue': A list of snapshots.
+  -> SnapshotList
+mkSnapshotList snapshotListValue =
+  SnapshotList
+    { snapshotListValue
+    , snapshotListNextLink = Nothing
+    }
+
+-- ** SnapshotProperties
+
+-- | SnapshotProperties
+-- Snapshot resource properties.
+data SnapshotProperties = SnapshotProperties
+  { snapshotPropertiesTimeCreated :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "timeCreated" - The time when the snapshot was created.
+  , snapshotPropertiesOsType :: !(Maybe CommonOperatingSystemTypes)
+  -- ^ "osType"
+  , snapshotPropertiesHyperVGeneration :: !(Maybe CommonHyperVGeneration)
+  -- ^ "hyperVGeneration"
+  , snapshotPropertiesPurchasePlan :: !(Maybe DiskPurchasePlan)
+  -- ^ "purchasePlan"
+  , snapshotPropertiesSupportedCapabilities :: !(Maybe SupportedCapabilities)
+  -- ^ "supportedCapabilities"
+  , snapshotPropertiesCreationData :: !(CreationData)
+  -- ^ /Required/ "creationData"
+  , snapshotPropertiesDiskSizeGb :: !(Maybe Int)
+  -- ^ "diskSizeGB" - If creationData.createOption is Empty, this field is mandatory and it indicates the size of the disk to create. If this field is present for updates or creation with other options, it indicates a resize. Resizes are only allowed if the disk is not attached to a running VM, and can only increase the disk&#39;s size.
+  , snapshotPropertiesDiskSizeBytes :: !(Maybe Integer)
+  -- ^ /ReadOnly/ "diskSizeBytes" - The size of the disk in bytes. This field is read only.
+  , snapshotPropertiesDiskState :: !(Maybe DiskState)
+  -- ^ "diskState"
+  , snapshotPropertiesUniqueId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "uniqueId" - Unique Guid identifying the resource.
+  , snapshotPropertiesEncryptionSettingsCollection :: !(Maybe EncryptionSettingsCollection)
+  -- ^ "encryptionSettingsCollection"
+  , snapshotPropertiesProvisioningState :: !(Maybe Text)
+  -- ^ /ReadOnly/ "provisioningState" - The disk provisioning state.
+  , snapshotPropertiesIncremental :: !(Maybe Bool)
+  -- ^ "incremental" - Whether a snapshot is incremental. Incremental snapshots on the same disk occupy less space than full snapshots and can be diffed.
+  , snapshotPropertiesIncrementalSnapshotFamilyId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "incrementalSnapshotFamilyId" - Incremental snapshots for a disk share an incremental snapshot family id. The Get Page Range Diff API can only be called on incremental snapshots with the same family id.
+  , snapshotPropertiesEncryption :: !(Maybe Encryption)
+  -- ^ "encryption"
+  , snapshotPropertiesNetworkAccessPolicy :: !(Maybe NetworkAccessPolicy)
+  -- ^ "networkAccessPolicy"
+  , snapshotPropertiesDiskAccessId :: !(Maybe Text)
+  -- ^ "diskAccessId" - ARM id of the DiskAccess resource for using private endpoints on disks.
+  , snapshotPropertiesSecurityProfile :: !(Maybe DiskSecurityProfile)
+  -- ^ "securityProfile"
+  , snapshotPropertiesSupportsHibernation :: !(Maybe Bool)
+  -- ^ "supportsHibernation" - Indicates the OS on a snapshot supports hibernation.
+  , snapshotPropertiesPublicNetworkAccess :: !(Maybe PublicNetworkAccess)
+  -- ^ "publicNetworkAccess"
+  , snapshotPropertiesCompletionPercent :: !(Maybe Float)
+  -- ^ "completionPercent" - Percentage complete for the background copy when a resource is created via the CopyStart operation.
+  , snapshotPropertiesCopyCompletionError :: !(Maybe CopyCompletionError)
+  -- ^ "copyCompletionError"
+  , snapshotPropertiesDataAccessAuthMode :: !(Maybe DataAccessAuthMode)
+  -- ^ "dataAccessAuthMode"
+  , snapshotPropertiesSnapshotAccessState :: !(Maybe CommonSnapshotAccessState)
+  -- ^ "snapshotAccessState"
+  , snapshotPropertiesImmutabilityPolicy :: !(Maybe ImmutabilityPolicy)
+  -- ^ "immutabilityPolicy"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SnapshotProperties
+instance A.FromJSON SnapshotProperties where
+  parseJSON = A.withObject "SnapshotProperties" $ \o ->
+    SnapshotProperties
+      <$> (o .:? "timeCreated")
+      <*> (o .:? "osType")
+      <*> (o .:? "hyperVGeneration")
+      <*> (o .:? "purchasePlan")
+      <*> (o .:? "supportedCapabilities")
+      <*> (o .: "creationData")
+      <*> (o .:? "diskSizeGB")
+      <*> (o .:? "diskSizeBytes")
+      <*> (o .:? "diskState")
+      <*> (o .:? "uniqueId")
+      <*> (o .:? "encryptionSettingsCollection")
+      <*> (o .:? "provisioningState")
+      <*> (o .:? "incremental")
+      <*> (o .:? "incrementalSnapshotFamilyId")
+      <*> (o .:? "encryption")
+      <*> (o .:? "networkAccessPolicy")
+      <*> (o .:? "diskAccessId")
+      <*> (o .:? "securityProfile")
+      <*> (o .:? "supportsHibernation")
+      <*> (o .:? "publicNetworkAccess")
+      <*> (o .:? "completionPercent")
+      <*> (o .:? "copyCompletionError")
+      <*> (o .:? "dataAccessAuthMode")
+      <*> (o .:? "snapshotAccessState")
+      <*> (o .:? "immutabilityPolicy")
+
+-- | ToJSON SnapshotProperties
+instance A.ToJSON SnapshotProperties where
+  toJSON SnapshotProperties{..} =
+    _omitNulls
+      [ "timeCreated" .= snapshotPropertiesTimeCreated
+      , "osType" .= snapshotPropertiesOsType
+      , "hyperVGeneration" .= snapshotPropertiesHyperVGeneration
+      , "purchasePlan" .= snapshotPropertiesPurchasePlan
+      , "supportedCapabilities" .= snapshotPropertiesSupportedCapabilities
+      , "creationData" .= snapshotPropertiesCreationData
+      , "diskSizeGB" .= snapshotPropertiesDiskSizeGb
+      , "diskSizeBytes" .= snapshotPropertiesDiskSizeBytes
+      , "diskState" .= snapshotPropertiesDiskState
+      , "uniqueId" .= snapshotPropertiesUniqueId
+      , "encryptionSettingsCollection" .= snapshotPropertiesEncryptionSettingsCollection
+      , "provisioningState" .= snapshotPropertiesProvisioningState
+      , "incremental" .= snapshotPropertiesIncremental
+      , "incrementalSnapshotFamilyId" .= snapshotPropertiesIncrementalSnapshotFamilyId
+      , "encryption" .= snapshotPropertiesEncryption
+      , "networkAccessPolicy" .= snapshotPropertiesNetworkAccessPolicy
+      , "diskAccessId" .= snapshotPropertiesDiskAccessId
+      , "securityProfile" .= snapshotPropertiesSecurityProfile
+      , "supportsHibernation" .= snapshotPropertiesSupportsHibernation
+      , "publicNetworkAccess" .= snapshotPropertiesPublicNetworkAccess
+      , "completionPercent" .= snapshotPropertiesCompletionPercent
+      , "copyCompletionError" .= snapshotPropertiesCopyCompletionError
+      , "dataAccessAuthMode" .= snapshotPropertiesDataAccessAuthMode
+      , "snapshotAccessState" .= snapshotPropertiesSnapshotAccessState
+      , "immutabilityPolicy" .= snapshotPropertiesImmutabilityPolicy
+      ]
+
+-- | Construct a value of type 'SnapshotProperties' (by applying it's required fields, if any)
+mkSnapshotProperties
+  :: CreationData
+  -- ^ 'snapshotPropertiesCreationData'
+  -> SnapshotProperties
+mkSnapshotProperties snapshotPropertiesCreationData =
+  SnapshotProperties
+    { snapshotPropertiesTimeCreated = Nothing
+    , snapshotPropertiesOsType = Nothing
+    , snapshotPropertiesHyperVGeneration = Nothing
+    , snapshotPropertiesPurchasePlan = Nothing
+    , snapshotPropertiesSupportedCapabilities = Nothing
+    , snapshotPropertiesCreationData
+    , snapshotPropertiesDiskSizeGb = Nothing
+    , snapshotPropertiesDiskSizeBytes = Nothing
+    , snapshotPropertiesDiskState = Nothing
+    , snapshotPropertiesUniqueId = Nothing
+    , snapshotPropertiesEncryptionSettingsCollection = Nothing
+    , snapshotPropertiesProvisioningState = Nothing
+    , snapshotPropertiesIncremental = Nothing
+    , snapshotPropertiesIncrementalSnapshotFamilyId = Nothing
+    , snapshotPropertiesEncryption = Nothing
+    , snapshotPropertiesNetworkAccessPolicy = Nothing
+    , snapshotPropertiesDiskAccessId = Nothing
+    , snapshotPropertiesSecurityProfile = Nothing
+    , snapshotPropertiesSupportsHibernation = Nothing
+    , snapshotPropertiesPublicNetworkAccess = Nothing
+    , snapshotPropertiesCompletionPercent = Nothing
+    , snapshotPropertiesCopyCompletionError = Nothing
+    , snapshotPropertiesDataAccessAuthMode = Nothing
+    , snapshotPropertiesSnapshotAccessState = Nothing
+    , snapshotPropertiesImmutabilityPolicy = Nothing
+    }
+
+-- ** SnapshotSku
+
+-- | SnapshotSku
+-- The snapshots sku name. Can be Standard_LRS, Premium_LRS, or Standard_ZRS. This is an optional parameter for incremental snapshot and the default behavior is the SKU will be set to the same sku as the previous snapshot
+data SnapshotSku = SnapshotSku
+  { snapshotSkuName :: !(Maybe SnapshotStorageAccountTypes)
+  -- ^ "name"
+  , snapshotSkuTier :: !(Maybe Text)
+  -- ^ /ReadOnly/ "tier" - The sku tier.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SnapshotSku
+instance A.FromJSON SnapshotSku where
+  parseJSON = A.withObject "SnapshotSku" $ \o ->
+    SnapshotSku
+      <$> (o .:? "name")
+      <*> (o .:? "tier")
+
+-- | ToJSON SnapshotSku
+instance A.ToJSON SnapshotSku where
+  toJSON SnapshotSku{..} =
+    _omitNulls
+      [ "name" .= snapshotSkuName
+      , "tier" .= snapshotSkuTier
+      ]
+
+-- | Construct a value of type 'SnapshotSku' (by applying it's required fields, if any)
+mkSnapshotSku
+  :: SnapshotSku
+mkSnapshotSku =
+  SnapshotSku
+    { snapshotSkuName = Nothing
+    , snapshotSkuTier = Nothing
+    }
+
+-- ** SnapshotUpdate
+
+-- | SnapshotUpdate
+-- Snapshot update resource.
+data SnapshotUpdate = SnapshotUpdate
+  { snapshotUpdateProperties :: !(Maybe SnapshotUpdateProperties)
+  -- ^ "properties"
+  , snapshotUpdateTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  , snapshotUpdateSku :: !(Maybe SnapshotSku)
+  -- ^ "sku"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SnapshotUpdate
+instance A.FromJSON SnapshotUpdate where
+  parseJSON = A.withObject "SnapshotUpdate" $ \o ->
+    SnapshotUpdate
+      <$> (o .:? "properties")
+      <*> (o .:? "tags")
+      <*> (o .:? "sku")
+
+-- | ToJSON SnapshotUpdate
+instance A.ToJSON SnapshotUpdate where
+  toJSON SnapshotUpdate{..} =
+    _omitNulls
+      [ "properties" .= snapshotUpdateProperties
+      , "tags" .= snapshotUpdateTags
+      , "sku" .= snapshotUpdateSku
+      ]
+
+-- | Construct a value of type 'SnapshotUpdate' (by applying it's required fields, if any)
+mkSnapshotUpdate
+  :: SnapshotUpdate
+mkSnapshotUpdate =
+  SnapshotUpdate
+    { snapshotUpdateProperties = Nothing
+    , snapshotUpdateTags = Nothing
+    , snapshotUpdateSku = Nothing
+    }
+
+-- ** SnapshotUpdateProperties
+
+-- | SnapshotUpdateProperties
+-- Snapshot resource update properties.
+data SnapshotUpdateProperties = SnapshotUpdateProperties
+  { snapshotUpdatePropertiesOsType :: !(Maybe CommonOperatingSystemTypes)
+  -- ^ "osType"
+  , snapshotUpdatePropertiesDiskSizeGb :: !(Maybe Int)
+  -- ^ "diskSizeGB" - If creationData.createOption is Empty, this field is mandatory and it indicates the size of the disk to create. If this field is present for updates or creation with other options, it indicates a resize. Resizes are only allowed if the disk is not attached to a running VM, and can only increase the disk&#39;s size.
+  , snapshotUpdatePropertiesEncryptionSettingsCollection
+      :: !(Maybe EncryptionSettingsCollection)
+  -- ^ "encryptionSettingsCollection"
+  , snapshotUpdatePropertiesEncryption :: !(Maybe Encryption)
+  -- ^ "encryption"
+  , snapshotUpdatePropertiesNetworkAccessPolicy :: !(Maybe NetworkAccessPolicy)
+  -- ^ "networkAccessPolicy"
+  , snapshotUpdatePropertiesDiskAccessId :: !(Maybe Text)
+  -- ^ "diskAccessId" - ARM id of the DiskAccess resource for using private endpoints on disks.
+  , snapshotUpdatePropertiesSupportsHibernation :: !(Maybe Bool)
+  -- ^ "supportsHibernation" - Indicates the OS on a snapshot supports hibernation.
+  , snapshotUpdatePropertiesPublicNetworkAccess :: !(Maybe PublicNetworkAccess)
+  -- ^ "publicNetworkAccess"
+  , snapshotUpdatePropertiesDataAccessAuthMode :: !(Maybe DataAccessAuthMode)
+  -- ^ "dataAccessAuthMode"
+  , snapshotUpdatePropertiesSupportedCapabilities :: !(Maybe SupportedCapabilities)
+  -- ^ "supportedCapabilities"
+  , snapshotUpdatePropertiesSnapshotAccessState :: !(Maybe CommonSnapshotAccessState)
+  -- ^ "snapshotAccessState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SnapshotUpdateProperties
+instance A.FromJSON SnapshotUpdateProperties where
+  parseJSON = A.withObject "SnapshotUpdateProperties" $ \o ->
+    SnapshotUpdateProperties
+      <$> (o .:? "osType")
+      <*> (o .:? "diskSizeGB")
+      <*> (o .:? "encryptionSettingsCollection")
+      <*> (o .:? "encryption")
+      <*> (o .:? "networkAccessPolicy")
+      <*> (o .:? "diskAccessId")
+      <*> (o .:? "supportsHibernation")
+      <*> (o .:? "publicNetworkAccess")
+      <*> (o .:? "dataAccessAuthMode")
+      <*> (o .:? "supportedCapabilities")
+      <*> (o .:? "snapshotAccessState")
+
+-- | ToJSON SnapshotUpdateProperties
+instance A.ToJSON SnapshotUpdateProperties where
+  toJSON SnapshotUpdateProperties{..} =
+    _omitNulls
+      [ "osType" .= snapshotUpdatePropertiesOsType
+      , "diskSizeGB" .= snapshotUpdatePropertiesDiskSizeGb
+      , "encryptionSettingsCollection" .= snapshotUpdatePropertiesEncryptionSettingsCollection
+      , "encryption" .= snapshotUpdatePropertiesEncryption
+      , "networkAccessPolicy" .= snapshotUpdatePropertiesNetworkAccessPolicy
+      , "diskAccessId" .= snapshotUpdatePropertiesDiskAccessId
+      , "supportsHibernation" .= snapshotUpdatePropertiesSupportsHibernation
+      , "publicNetworkAccess" .= snapshotUpdatePropertiesPublicNetworkAccess
+      , "dataAccessAuthMode" .= snapshotUpdatePropertiesDataAccessAuthMode
+      , "supportedCapabilities" .= snapshotUpdatePropertiesSupportedCapabilities
+      , "snapshotAccessState" .= snapshotUpdatePropertiesSnapshotAccessState
+      ]
+
+-- | Construct a value of type 'SnapshotUpdateProperties' (by applying it's required fields, if any)
+mkSnapshotUpdateProperties
+  :: SnapshotUpdateProperties
+mkSnapshotUpdateProperties =
+  SnapshotUpdateProperties
+    { snapshotUpdatePropertiesOsType = Nothing
+    , snapshotUpdatePropertiesDiskSizeGb = Nothing
+    , snapshotUpdatePropertiesEncryptionSettingsCollection = Nothing
+    , snapshotUpdatePropertiesEncryption = Nothing
+    , snapshotUpdatePropertiesNetworkAccessPolicy = Nothing
+    , snapshotUpdatePropertiesDiskAccessId = Nothing
+    , snapshotUpdatePropertiesSupportsHibernation = Nothing
+    , snapshotUpdatePropertiesPublicNetworkAccess = Nothing
+    , snapshotUpdatePropertiesDataAccessAuthMode = Nothing
+    , snapshotUpdatePropertiesSupportedCapabilities = Nothing
+    , snapshotUpdatePropertiesSnapshotAccessState = Nothing
+    }
+
+-- ** SourceVault
+
+-- | SourceVault
+-- The vault id is an Azure Resource Manager Resource id in the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}
+data SourceVault = SourceVault
+  { sourceVaultId :: !(Maybe Text)
+  -- ^ "id" - Resource Id
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SourceVault
+instance A.FromJSON SourceVault where
+  parseJSON = A.withObject "SourceVault" $ \o ->
+    SourceVault
+      <$> (o .:? "id")
+
+-- | ToJSON SourceVault
+instance A.ToJSON SourceVault where
+  toJSON SourceVault{..} =
+    _omitNulls
+      [ "id" .= sourceVaultId
+      ]
+
+-- | Construct a value of type 'SourceVault' (by applying it's required fields, if any)
+mkSourceVault
+  :: SourceVault
+mkSourceVault =
+  SourceVault
+    { sourceVaultId = Nothing
+    }
+
+-- ** SpotRestorePolicy
+
+-- | SpotRestorePolicy
+-- Specifies the Spot-Try-Restore properties for the virtual machine scale set. With this property customer can enable or disable automatic restore of the evicted Spot VMSS VM instances opportunistically based on capacity availability and pricing constraint.
+data SpotRestorePolicy = SpotRestorePolicy
+  { spotRestorePolicyEnabled :: !(Maybe Bool)
+  -- ^ "enabled" - Enables the Spot-Try-Restore feature where evicted VMSS SPOT instances will be tried to be restored opportunistically based on capacity availability and pricing constraints
+  , spotRestorePolicyRestoreTimeout :: !(Maybe Text)
+  -- ^ "restoreTimeout" - Timeout value expressed as an ISO 8601 time duration after which the platform will not try to restore the VMSS SPOT instances
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SpotRestorePolicy
+instance A.FromJSON SpotRestorePolicy where
+  parseJSON = A.withObject "SpotRestorePolicy" $ \o ->
+    SpotRestorePolicy
+      <$> (o .:? "enabled")
+      <*> (o .:? "restoreTimeout")
+
+-- | ToJSON SpotRestorePolicy
+instance A.ToJSON SpotRestorePolicy where
+  toJSON SpotRestorePolicy{..} =
+    _omitNulls
+      [ "enabled" .= spotRestorePolicyEnabled
+      , "restoreTimeout" .= spotRestorePolicyRestoreTimeout
+      ]
+
+-- | Construct a value of type 'SpotRestorePolicy' (by applying it's required fields, if any)
+mkSpotRestorePolicy
+  :: SpotRestorePolicy
+mkSpotRestorePolicy =
+  SpotRestorePolicy
+    { spotRestorePolicyEnabled = Nothing
+    , spotRestorePolicyRestoreTimeout = Nothing
     }
 
 -- ** SshConfiguration
@@ -3342,6 +7083,37 @@ mkSshPublicKey =
   SshPublicKey
     { sshPublicKeyPath = Nothing
     , sshPublicKeyKeyData = Nothing
+    }
+
+-- ** StartRecoveryPolicy
+
+-- | StartRecoveryPolicy
+-- The configuration parameters used while performing start recovery.
+data StartRecoveryPolicy = StartRecoveryPolicy
+  { startRecoveryPolicyEnabled :: !(Maybe Bool)
+  -- ^ "enabled" - Specifies whether start recovery should be enabled. The default value is false.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON StartRecoveryPolicy
+instance A.FromJSON StartRecoveryPolicy where
+  parseJSON = A.withObject "StartRecoveryPolicy" $ \o ->
+    StartRecoveryPolicy
+      <$> (o .:? "enabled")
+
+-- | ToJSON StartRecoveryPolicy
+instance A.ToJSON StartRecoveryPolicy where
+  toJSON StartRecoveryPolicy{..} =
+    _omitNulls
+      [ "enabled" .= startRecoveryPolicyEnabled
+      ]
+
+-- | Construct a value of type 'StartRecoveryPolicy' (by applying it's required fields, if any)
+mkStartRecoveryPolicy
+  :: StartRecoveryPolicy
+mkStartRecoveryPolicy =
+  StartRecoveryPolicy
+    { startRecoveryPolicyEnabled = Nothing
     }
 
 -- ** StorageProfile
@@ -3428,6 +7200,82 @@ mkSubResource
 mkSubResource =
   SubResource
     { subResourceId = Nothing
+    }
+
+-- ** SubResourceReadOnly
+
+-- | SubResourceReadOnly
+data SubResourceReadOnly = SubResourceReadOnly
+  { subResourceReadOnlyId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SubResourceReadOnly
+instance A.FromJSON SubResourceReadOnly where
+  parseJSON = A.withObject "SubResourceReadOnly" $ \o ->
+    SubResourceReadOnly
+      <$> (o .:? "id")
+
+-- | ToJSON SubResourceReadOnly
+instance A.ToJSON SubResourceReadOnly where
+  toJSON SubResourceReadOnly{..} =
+    _omitNulls
+      [ "id" .= subResourceReadOnlyId
+      ]
+
+-- | Construct a value of type 'SubResourceReadOnly' (by applying it's required fields, if any)
+mkSubResourceReadOnly
+  :: SubResourceReadOnly
+mkSubResourceReadOnly =
+  SubResourceReadOnly
+    { subResourceReadOnlyId = Nothing
+    }
+
+-- ** SupportedCapabilities
+
+-- | SupportedCapabilities
+-- List of supported capabilities persisted on the disk resource for VM use.
+data SupportedCapabilities = SupportedCapabilities
+  { supportedCapabilitiesDiskControllerTypes :: !(Maybe Text)
+  -- ^ "diskControllerTypes" - The disk controllers that an OS disk supports. If set it can be SCSI or SCSI, NVME or NVME, SCSI.
+  , supportedCapabilitiesAcceleratedNetwork :: !(Maybe Bool)
+  -- ^ "acceleratedNetwork" - True if the image from which the OS disk is created supports accelerated networking.
+  , supportedCapabilitiesArchitecture :: !(Maybe CommonArchitecture)
+  -- ^ "architecture"
+  , supportedCapabilitiesSupportedSecurityOption :: !(Maybe SupportedSecurityOption)
+  -- ^ "supportedSecurityOption"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SupportedCapabilities
+instance A.FromJSON SupportedCapabilities where
+  parseJSON = A.withObject "SupportedCapabilities" $ \o ->
+    SupportedCapabilities
+      <$> (o .:? "diskControllerTypes")
+      <*> (o .:? "acceleratedNetwork")
+      <*> (o .:? "architecture")
+      <*> (o .:? "supportedSecurityOption")
+
+-- | ToJSON SupportedCapabilities
+instance A.ToJSON SupportedCapabilities where
+  toJSON SupportedCapabilities{..} =
+    _omitNulls
+      [ "diskControllerTypes" .= supportedCapabilitiesDiskControllerTypes
+      , "acceleratedNetwork" .= supportedCapabilitiesAcceleratedNetwork
+      , "architecture" .= supportedCapabilitiesArchitecture
+      , "supportedSecurityOption" .= supportedCapabilitiesSupportedSecurityOption
+      ]
+
+-- | Construct a value of type 'SupportedCapabilities' (by applying it's required fields, if any)
+mkSupportedCapabilities
+  :: SupportedCapabilities
+mkSupportedCapabilities =
+  SupportedCapabilities
+    { supportedCapabilitiesDiskControllerTypes = Nothing
+    , supportedCapabilitiesAcceleratedNetwork = Nothing
+    , supportedCapabilitiesArchitecture = Nothing
+    , supportedCapabilitiesSupportedSecurityOption = Nothing
     }
 
 -- ** TerminateNotificationProfile
@@ -3584,6 +7432,191 @@ mkUpdateResource =
     { updateResourceTags = Nothing
     }
 
+-- ** UpgradeOperationHistoricalStatusInfo
+
+-- | UpgradeOperationHistoricalStatusInfo
+-- Virtual Machine Scale Set OS Upgrade History operation response.
+data UpgradeOperationHistoricalStatusInfo = UpgradeOperationHistoricalStatusInfo
+  { upgradeOperationHistoricalStatusInfoProperties
+      :: !(Maybe UpgradeOperationHistoricalStatusInfoProperties)
+  -- ^ "properties"
+  , upgradeOperationHistoricalStatusInfoType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , upgradeOperationHistoricalStatusInfoLocation :: !(Maybe Text)
+  -- ^ /ReadOnly/ "location" - Resource location
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON UpgradeOperationHistoricalStatusInfo
+instance A.FromJSON UpgradeOperationHistoricalStatusInfo where
+  parseJSON = A.withObject "UpgradeOperationHistoricalStatusInfo" $ \o ->
+    UpgradeOperationHistoricalStatusInfo
+      <$> (o .:? "properties")
+      <*> (o .:? "type")
+      <*> (o .:? "location")
+
+-- | ToJSON UpgradeOperationHistoricalStatusInfo
+instance A.ToJSON UpgradeOperationHistoricalStatusInfo where
+  toJSON UpgradeOperationHistoricalStatusInfo{..} =
+    _omitNulls
+      [ "properties" .= upgradeOperationHistoricalStatusInfoProperties
+      , "type" .= upgradeOperationHistoricalStatusInfoType
+      , "location" .= upgradeOperationHistoricalStatusInfoLocation
+      ]
+
+-- | Construct a value of type 'UpgradeOperationHistoricalStatusInfo' (by applying it's required fields, if any)
+mkUpgradeOperationHistoricalStatusInfo
+  :: UpgradeOperationHistoricalStatusInfo
+mkUpgradeOperationHistoricalStatusInfo =
+  UpgradeOperationHistoricalStatusInfo
+    { upgradeOperationHistoricalStatusInfoProperties = Nothing
+    , upgradeOperationHistoricalStatusInfoType = Nothing
+    , upgradeOperationHistoricalStatusInfoLocation = Nothing
+    }
+
+-- ** UpgradeOperationHistoricalStatusInfoProperties
+
+-- | UpgradeOperationHistoricalStatusInfoProperties
+-- Describes each OS upgrade on the Virtual Machine Scale Set.
+data UpgradeOperationHistoricalStatusInfoProperties = UpgradeOperationHistoricalStatusInfoProperties
+  { upgradeOperationHistoricalStatusInfoPropertiesRunningStatus
+      :: !(Maybe UpgradeOperationHistoryStatus)
+  -- ^ "runningStatus"
+  , upgradeOperationHistoricalStatusInfoPropertiesProgress
+      :: !(Maybe RollingUpgradeProgressInfo)
+  -- ^ "progress"
+  , upgradeOperationHistoricalStatusInfoPropertiesError :: !(Maybe ApiError)
+  -- ^ "error"
+  , upgradeOperationHistoricalStatusInfoPropertiesStartedBy
+      :: !(Maybe UpgradeOperationInvoker)
+  -- ^ "startedBy"
+  , upgradeOperationHistoricalStatusInfoPropertiesTargetImageReference
+      :: !(Maybe ImageReference)
+  -- ^ "targetImageReference"
+  , upgradeOperationHistoricalStatusInfoPropertiesRollbackInfo :: !(Maybe RollbackStatusInfo)
+  -- ^ "rollbackInfo"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON UpgradeOperationHistoricalStatusInfoProperties
+instance A.FromJSON UpgradeOperationHistoricalStatusInfoProperties where
+  parseJSON = A.withObject "UpgradeOperationHistoricalStatusInfoProperties" $ \o ->
+    UpgradeOperationHistoricalStatusInfoProperties
+      <$> (o .:? "runningStatus")
+      <*> (o .:? "progress")
+      <*> (o .:? "error")
+      <*> (o .:? "startedBy")
+      <*> (o .:? "targetImageReference")
+      <*> (o .:? "rollbackInfo")
+
+-- | ToJSON UpgradeOperationHistoricalStatusInfoProperties
+instance A.ToJSON UpgradeOperationHistoricalStatusInfoProperties where
+  toJSON UpgradeOperationHistoricalStatusInfoProperties{..} =
+    _omitNulls
+      [ "runningStatus" .= upgradeOperationHistoricalStatusInfoPropertiesRunningStatus
+      , "progress" .= upgradeOperationHistoricalStatusInfoPropertiesProgress
+      , "error" .= upgradeOperationHistoricalStatusInfoPropertiesError
+      , "startedBy" .= upgradeOperationHistoricalStatusInfoPropertiesStartedBy
+      , "targetImageReference"
+          .= upgradeOperationHistoricalStatusInfoPropertiesTargetImageReference
+      , "rollbackInfo" .= upgradeOperationHistoricalStatusInfoPropertiesRollbackInfo
+      ]
+
+-- | Construct a value of type 'UpgradeOperationHistoricalStatusInfoProperties' (by applying it's required fields, if any)
+mkUpgradeOperationHistoricalStatusInfoProperties
+  :: UpgradeOperationHistoricalStatusInfoProperties
+mkUpgradeOperationHistoricalStatusInfoProperties =
+  UpgradeOperationHistoricalStatusInfoProperties
+    { upgradeOperationHistoricalStatusInfoPropertiesRunningStatus = Nothing
+    , upgradeOperationHistoricalStatusInfoPropertiesProgress = Nothing
+    , upgradeOperationHistoricalStatusInfoPropertiesError = Nothing
+    , upgradeOperationHistoricalStatusInfoPropertiesStartedBy = Nothing
+    , upgradeOperationHistoricalStatusInfoPropertiesTargetImageReference = Nothing
+    , upgradeOperationHistoricalStatusInfoPropertiesRollbackInfo = Nothing
+    }
+
+-- ** UpgradeOperationHistoryStatus
+
+-- | UpgradeOperationHistoryStatus
+-- Information about the current running state of the overall upgrade.
+data UpgradeOperationHistoryStatus = UpgradeOperationHistoryStatus
+  { upgradeOperationHistoryStatusCode :: !(Maybe UpgradeState)
+  -- ^ "code"
+  , upgradeOperationHistoryStatusStartTime :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "startTime" - Start time of the upgrade.
+  , upgradeOperationHistoryStatusEndTime :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "endTime" - End time of the upgrade.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON UpgradeOperationHistoryStatus
+instance A.FromJSON UpgradeOperationHistoryStatus where
+  parseJSON = A.withObject "UpgradeOperationHistoryStatus" $ \o ->
+    UpgradeOperationHistoryStatus
+      <$> (o .:? "code")
+      <*> (o .:? "startTime")
+      <*> (o .:? "endTime")
+
+-- | ToJSON UpgradeOperationHistoryStatus
+instance A.ToJSON UpgradeOperationHistoryStatus where
+  toJSON UpgradeOperationHistoryStatus{..} =
+    _omitNulls
+      [ "code" .= upgradeOperationHistoryStatusCode
+      , "startTime" .= upgradeOperationHistoryStatusStartTime
+      , "endTime" .= upgradeOperationHistoryStatusEndTime
+      ]
+
+-- | Construct a value of type 'UpgradeOperationHistoryStatus' (by applying it's required fields, if any)
+mkUpgradeOperationHistoryStatus
+  :: UpgradeOperationHistoryStatus
+mkUpgradeOperationHistoryStatus =
+  UpgradeOperationHistoryStatus
+    { upgradeOperationHistoryStatusCode = Nothing
+    , upgradeOperationHistoryStatusStartTime = Nothing
+    , upgradeOperationHistoryStatusEndTime = Nothing
+    }
+
+-- ** UpgradePolicy
+
+-- | UpgradePolicy
+-- Describes an upgrade policy - automatic, manual, or rolling.
+data UpgradePolicy = UpgradePolicy
+  { upgradePolicyMode :: !(Maybe UpgradeMode)
+  -- ^ "mode"
+  , upgradePolicyRollingUpgradePolicy :: !(Maybe RollingUpgradePolicy)
+  -- ^ "rollingUpgradePolicy"
+  , upgradePolicyAutomaticOsUpgradePolicy :: !(Maybe AutomaticOSUpgradePolicy)
+  -- ^ "automaticOSUpgradePolicy"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON UpgradePolicy
+instance A.FromJSON UpgradePolicy where
+  parseJSON = A.withObject "UpgradePolicy" $ \o ->
+    UpgradePolicy
+      <$> (o .:? "mode")
+      <*> (o .:? "rollingUpgradePolicy")
+      <*> (o .:? "automaticOSUpgradePolicy")
+
+-- | ToJSON UpgradePolicy
+instance A.ToJSON UpgradePolicy where
+  toJSON UpgradePolicy{..} =
+    _omitNulls
+      [ "mode" .= upgradePolicyMode
+      , "rollingUpgradePolicy" .= upgradePolicyRollingUpgradePolicy
+      , "automaticOSUpgradePolicy" .= upgradePolicyAutomaticOsUpgradePolicy
+      ]
+
+-- | Construct a value of type 'UpgradePolicy' (by applying it's required fields, if any)
+mkUpgradePolicy
+  :: UpgradePolicy
+mkUpgradePolicy =
+  UpgradePolicy
+    { upgradePolicyMode = Nothing
+    , upgradePolicyRollingUpgradePolicy = Nothing
+    , upgradePolicyAutomaticOsUpgradePolicy = Nothing
+    }
+
 -- ** UserInitiatedReboot
 
 -- | UserInitiatedReboot
@@ -3738,6 +7771,106 @@ mkVMGalleryApplication vMGalleryApplicationPackageReferenceId =
     , vMGalleryApplicationConfigurationReference = Nothing
     , vMGalleryApplicationTreatFailureAsDeploymentFailure = Nothing
     , vMGalleryApplicationEnableAutomaticUpgrade = Nothing
+    }
+
+-- ** VMScaleSetConvertToSinglePlacementGroupInput
+
+-- | VMScaleSetConvertToSinglePlacementGroupInput
+data VMScaleSetConvertToSinglePlacementGroupInput = VMScaleSetConvertToSinglePlacementGroupInput
+  { vMScaleSetConvertToSinglePlacementGroupInputActivePlacementGroupId :: !(Maybe Text)
+  -- ^ "activePlacementGroupId" - Id of the placement group in which you want future virtual machine instances to be placed. To query placement group Id, please use Virtual Machine Scale Set VMs - Get API. If not provided, the platform will choose one with maximum number of virtual machine instances.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VMScaleSetConvertToSinglePlacementGroupInput
+instance A.FromJSON VMScaleSetConvertToSinglePlacementGroupInput where
+  parseJSON = A.withObject "VMScaleSetConvertToSinglePlacementGroupInput" $ \o ->
+    VMScaleSetConvertToSinglePlacementGroupInput
+      <$> (o .:? "activePlacementGroupId")
+
+-- | ToJSON VMScaleSetConvertToSinglePlacementGroupInput
+instance A.ToJSON VMScaleSetConvertToSinglePlacementGroupInput where
+  toJSON VMScaleSetConvertToSinglePlacementGroupInput{..} =
+    _omitNulls
+      [ "activePlacementGroupId"
+          .= vMScaleSetConvertToSinglePlacementGroupInputActivePlacementGroupId
+      ]
+
+-- | Construct a value of type 'VMScaleSetConvertToSinglePlacementGroupInput' (by applying it's required fields, if any)
+mkVMScaleSetConvertToSinglePlacementGroupInput
+  :: VMScaleSetConvertToSinglePlacementGroupInput
+mkVMScaleSetConvertToSinglePlacementGroupInput =
+  VMScaleSetConvertToSinglePlacementGroupInput
+    { vMScaleSetConvertToSinglePlacementGroupInputActivePlacementGroupId = Nothing
+    }
+
+-- ** VMScaleSetScaleOutInput
+
+-- | VMScaleSetScaleOutInput
+-- The input for ScaleOut
+data VMScaleSetScaleOutInput = VMScaleSetScaleOutInput
+  { vMScaleSetScaleOutInputCapacity :: !(Integer)
+  -- ^ /Required/ "capacity" - Specifies the number of virtual machines in the scale set.
+  , vMScaleSetScaleOutInputProperties :: !(Maybe VMScaleSetScaleOutInputProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VMScaleSetScaleOutInput
+instance A.FromJSON VMScaleSetScaleOutInput where
+  parseJSON = A.withObject "VMScaleSetScaleOutInput" $ \o ->
+    VMScaleSetScaleOutInput
+      <$> (o .: "capacity")
+      <*> (o .:? "properties")
+
+-- | ToJSON VMScaleSetScaleOutInput
+instance A.ToJSON VMScaleSetScaleOutInput where
+  toJSON VMScaleSetScaleOutInput{..} =
+    _omitNulls
+      [ "capacity" .= vMScaleSetScaleOutInputCapacity
+      , "properties" .= vMScaleSetScaleOutInputProperties
+      ]
+
+-- | Construct a value of type 'VMScaleSetScaleOutInput' (by applying it's required fields, if any)
+mkVMScaleSetScaleOutInput
+  :: Integer
+  -- ^ 'vMScaleSetScaleOutInputCapacity': Specifies the number of virtual machines in the scale set.
+  -> VMScaleSetScaleOutInput
+mkVMScaleSetScaleOutInput vMScaleSetScaleOutInputCapacity =
+  VMScaleSetScaleOutInput
+    { vMScaleSetScaleOutInputCapacity
+    , vMScaleSetScaleOutInputProperties = Nothing
+    }
+
+-- ** VMScaleSetScaleOutInputProperties
+
+-- | VMScaleSetScaleOutInputProperties
+-- The input properties for ScaleOut
+data VMScaleSetScaleOutInputProperties = VMScaleSetScaleOutInputProperties
+  { vMScaleSetScaleOutInputPropertiesZone :: !(Maybe Text)
+  -- ^ "zone" - The zone in which the scale out is requested for the virtual machine scale set.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VMScaleSetScaleOutInputProperties
+instance A.FromJSON VMScaleSetScaleOutInputProperties where
+  parseJSON = A.withObject "VMScaleSetScaleOutInputProperties" $ \o ->
+    VMScaleSetScaleOutInputProperties
+      <$> (o .:? "zone")
+
+-- | ToJSON VMScaleSetScaleOutInputProperties
+instance A.ToJSON VMScaleSetScaleOutInputProperties where
+  toJSON VMScaleSetScaleOutInputProperties{..} =
+    _omitNulls
+      [ "zone" .= vMScaleSetScaleOutInputPropertiesZone
+      ]
+
+-- | Construct a value of type 'VMScaleSetScaleOutInputProperties' (by applying it's required fields, if any)
+mkVMScaleSetScaleOutInputProperties
+  :: VMScaleSetScaleOutInputProperties
+mkVMScaleSetScaleOutInputProperties =
+  VMScaleSetScaleOutInputProperties
+    { vMScaleSetScaleOutInputPropertiesZone = Nothing
     }
 
 -- ** VMSizeProperties
@@ -5553,6 +9686,3427 @@ mkVirtualMachineReimageParameters =
     , virtualMachineReimageParametersOsProfile = Nothing
     }
 
+-- ** VirtualMachineScaleSet
+
+-- | VirtualMachineScaleSet
+data VirtualMachineScaleSet = VirtualMachineScaleSet
+  { virtualMachineScaleSetId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , virtualMachineScaleSetName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  , virtualMachineScaleSetType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , virtualMachineScaleSetLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , virtualMachineScaleSetTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , virtualMachineScaleSetSku :: !(Maybe Sku)
+  -- ^ "sku"
+  , virtualMachineScaleSetPlan :: !(Maybe Plan)
+  -- ^ "plan"
+  , virtualMachineScaleSetProperties :: !(Maybe VirtualMachineScaleSetProperties)
+  -- ^ "properties"
+  , virtualMachineScaleSetIdentity :: !(Maybe VirtualMachineScaleSetIdentity)
+  -- ^ "identity"
+  , virtualMachineScaleSetZones :: !(Maybe [Text])
+  -- ^ "zones" - The availability zones.
+  , virtualMachineScaleSetExtendedLocation :: !(Maybe ExtendedLocation)
+  -- ^ "extendedLocation"
+  , virtualMachineScaleSetEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - Etag is property returned in Create/Update/Get response of the VMSS, so that customer can supply it in the header to ensure optimistic updates
+  , virtualMachineScaleSetPlacement :: !(Maybe Placement)
+  -- ^ "placement"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSet
+instance A.FromJSON VirtualMachineScaleSet where
+  parseJSON = A.withObject "VirtualMachineScaleSet" $ \o ->
+    VirtualMachineScaleSet
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "sku")
+      <*> (o .:? "plan")
+      <*> (o .:? "properties")
+      <*> (o .:? "identity")
+      <*> (o .:? "zones")
+      <*> (o .:? "extendedLocation")
+      <*> (o .:? "etag")
+      <*> (o .:? "placement")
+
+-- | ToJSON VirtualMachineScaleSet
+instance A.ToJSON VirtualMachineScaleSet where
+  toJSON VirtualMachineScaleSet{..} =
+    _omitNulls
+      [ "id" .= virtualMachineScaleSetId
+      , "name" .= virtualMachineScaleSetName
+      , "type" .= virtualMachineScaleSetType
+      , "location" .= virtualMachineScaleSetLocation
+      , "tags" .= virtualMachineScaleSetTags
+      , "sku" .= virtualMachineScaleSetSku
+      , "plan" .= virtualMachineScaleSetPlan
+      , "properties" .= virtualMachineScaleSetProperties
+      , "identity" .= virtualMachineScaleSetIdentity
+      , "zones" .= virtualMachineScaleSetZones
+      , "extendedLocation" .= virtualMachineScaleSetExtendedLocation
+      , "etag" .= virtualMachineScaleSetEtag
+      , "placement" .= virtualMachineScaleSetPlacement
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSet' (by applying it's required fields, if any)
+mkVirtualMachineScaleSet
+  :: Text
+  -- ^ 'virtualMachineScaleSetLocation': The geo-location where the resource lives
+  -> VirtualMachineScaleSet
+mkVirtualMachineScaleSet virtualMachineScaleSetLocation =
+  VirtualMachineScaleSet
+    { virtualMachineScaleSetId = Nothing
+    , virtualMachineScaleSetName = Nothing
+    , virtualMachineScaleSetType = Nothing
+    , virtualMachineScaleSetLocation
+    , virtualMachineScaleSetTags = Nothing
+    , virtualMachineScaleSetSku = Nothing
+    , virtualMachineScaleSetPlan = Nothing
+    , virtualMachineScaleSetProperties = Nothing
+    , virtualMachineScaleSetIdentity = Nothing
+    , virtualMachineScaleSetZones = Nothing
+    , virtualMachineScaleSetExtendedLocation = Nothing
+    , virtualMachineScaleSetEtag = Nothing
+    , virtualMachineScaleSetPlacement = Nothing
+    }
+
+-- ** VirtualMachineScaleSetDataDisk
+
+-- | VirtualMachineScaleSetDataDisk
+-- Describes a virtual machine scale set data disk.
+data VirtualMachineScaleSetDataDisk = VirtualMachineScaleSetDataDisk
+  { virtualMachineScaleSetDataDiskName :: !(Maybe Text)
+  -- ^ "name" - The disk name.
+  , virtualMachineScaleSetDataDiskLun :: !(Int)
+  -- ^ /Required/ "lun" - Specifies the logical unit number of the data disk. This value is used to identify data disks within the VM and therefore must be unique for each data disk attached to a VM.
+  , virtualMachineScaleSetDataDiskCaching :: !(Maybe CachingTypes)
+  -- ^ "caching"
+  , virtualMachineScaleSetDataDiskWriteAcceleratorEnabled :: !(Maybe Bool)
+  -- ^ "writeAcceleratorEnabled" - Specifies whether writeAccelerator should be enabled or disabled on the disk.
+  , virtualMachineScaleSetDataDiskCreateOption :: !(DiskCreateOptionTypes)
+  -- ^ /Required/ "createOption"
+  , virtualMachineScaleSetDataDiskDiskSizeGb :: !(Maybe Int)
+  -- ^ "diskSizeGB" - Specifies the size of an empty data disk in gigabytes. This element can be used to overwrite the size of the disk in a virtual machine image. The property diskSizeGB is the number of bytes x 1024^3 for the disk and the value cannot be larger than 1023.
+  , virtualMachineScaleSetDataDiskStorageFaultDomainAlignment
+      :: !(Maybe StorageFaultDomainAlignmentType)
+  -- ^ "storageFaultDomainAlignment"
+  , virtualMachineScaleSetDataDiskManagedDisk
+      :: !(Maybe VirtualMachineScaleSetManagedDiskParameters)
+  -- ^ "managedDisk"
+  , virtualMachineScaleSetDataDiskDiskIopsReadWrite :: !(Maybe Integer)
+  -- ^ "diskIOPSReadWrite" - Specifies the Read-Write IOPS for the managed disk. Should be used only when StorageAccountType is UltraSSD_LRS. If not specified, a default value would be assigned based on diskSizeGB.
+  , virtualMachineScaleSetDataDiskDiskMBpsReadWrite :: !(Maybe Integer)
+  -- ^ "diskMBpsReadWrite" - Specifies the bandwidth in MB per second for the managed disk. Should be used only when StorageAccountType is UltraSSD_LRS. If not specified, a default value would be assigned based on diskSizeGB.
+  , virtualMachineScaleSetDataDiskDeleteOption :: !(Maybe DiskDeleteOptionTypes)
+  -- ^ "deleteOption"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetDataDisk
+instance A.FromJSON VirtualMachineScaleSetDataDisk where
+  parseJSON = A.withObject "VirtualMachineScaleSetDataDisk" $ \o ->
+    VirtualMachineScaleSetDataDisk
+      <$> (o .:? "name")
+      <*> (o .: "lun")
+      <*> (o .:? "caching")
+      <*> (o .:? "writeAcceleratorEnabled")
+      <*> (o .: "createOption")
+      <*> (o .:? "diskSizeGB")
+      <*> (o .:? "storageFaultDomainAlignment")
+      <*> (o .:? "managedDisk")
+      <*> (o .:? "diskIOPSReadWrite")
+      <*> (o .:? "diskMBpsReadWrite")
+      <*> (o .:? "deleteOption")
+
+-- | ToJSON VirtualMachineScaleSetDataDisk
+instance A.ToJSON VirtualMachineScaleSetDataDisk where
+  toJSON VirtualMachineScaleSetDataDisk{..} =
+    _omitNulls
+      [ "name" .= virtualMachineScaleSetDataDiskName
+      , "lun" .= virtualMachineScaleSetDataDiskLun
+      , "caching" .= virtualMachineScaleSetDataDiskCaching
+      , "writeAcceleratorEnabled" .= virtualMachineScaleSetDataDiskWriteAcceleratorEnabled
+      , "createOption" .= virtualMachineScaleSetDataDiskCreateOption
+      , "diskSizeGB" .= virtualMachineScaleSetDataDiskDiskSizeGb
+      , "storageFaultDomainAlignment" .= virtualMachineScaleSetDataDiskStorageFaultDomainAlignment
+      , "managedDisk" .= virtualMachineScaleSetDataDiskManagedDisk
+      , "diskIOPSReadWrite" .= virtualMachineScaleSetDataDiskDiskIopsReadWrite
+      , "diskMBpsReadWrite" .= virtualMachineScaleSetDataDiskDiskMBpsReadWrite
+      , "deleteOption" .= virtualMachineScaleSetDataDiskDeleteOption
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetDataDisk' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetDataDisk
+  :: Int
+  -- ^ 'virtualMachineScaleSetDataDiskLun': Specifies the logical unit number of the data disk. This value is used to identify data disks within the VM and therefore must be unique for each data disk attached to a VM.
+  -> DiskCreateOptionTypes
+  -- ^ 'virtualMachineScaleSetDataDiskCreateOption'
+  -> VirtualMachineScaleSetDataDisk
+mkVirtualMachineScaleSetDataDisk virtualMachineScaleSetDataDiskLun virtualMachineScaleSetDataDiskCreateOption =
+  VirtualMachineScaleSetDataDisk
+    { virtualMachineScaleSetDataDiskName = Nothing
+    , virtualMachineScaleSetDataDiskLun
+    , virtualMachineScaleSetDataDiskCaching = Nothing
+    , virtualMachineScaleSetDataDiskWriteAcceleratorEnabled = Nothing
+    , virtualMachineScaleSetDataDiskCreateOption
+    , virtualMachineScaleSetDataDiskDiskSizeGb = Nothing
+    , virtualMachineScaleSetDataDiskStorageFaultDomainAlignment = Nothing
+    , virtualMachineScaleSetDataDiskManagedDisk = Nothing
+    , virtualMachineScaleSetDataDiskDiskIopsReadWrite = Nothing
+    , virtualMachineScaleSetDataDiskDiskMBpsReadWrite = Nothing
+    , virtualMachineScaleSetDataDiskDeleteOption = Nothing
+    }
+
+-- ** VirtualMachineScaleSetExtension
+
+-- | VirtualMachineScaleSetExtension
+data VirtualMachineScaleSetExtension = VirtualMachineScaleSetExtension
+  { virtualMachineScaleSetExtensionId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , virtualMachineScaleSetExtensionName :: !(Maybe Text)
+  -- ^ "name" - Resource name
+  , virtualMachineScaleSetExtensionType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , virtualMachineScaleSetExtensionProperties
+      :: !(Maybe VirtualMachineScaleSetExtensionProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetExtension
+instance A.FromJSON VirtualMachineScaleSetExtension where
+  parseJSON = A.withObject "VirtualMachineScaleSetExtension" $ \o ->
+    VirtualMachineScaleSetExtension
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "properties")
+
+-- | ToJSON VirtualMachineScaleSetExtension
+instance A.ToJSON VirtualMachineScaleSetExtension where
+  toJSON VirtualMachineScaleSetExtension{..} =
+    _omitNulls
+      [ "id" .= virtualMachineScaleSetExtensionId
+      , "name" .= virtualMachineScaleSetExtensionName
+      , "type" .= virtualMachineScaleSetExtensionType
+      , "properties" .= virtualMachineScaleSetExtensionProperties
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetExtension' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetExtension
+  :: VirtualMachineScaleSetExtension
+mkVirtualMachineScaleSetExtension =
+  VirtualMachineScaleSetExtension
+    { virtualMachineScaleSetExtensionId = Nothing
+    , virtualMachineScaleSetExtensionName = Nothing
+    , virtualMachineScaleSetExtensionType = Nothing
+    , virtualMachineScaleSetExtensionProperties = Nothing
+    }
+
+-- ** VirtualMachineScaleSetExtensionProfile
+
+-- | VirtualMachineScaleSetExtensionProfile
+-- Describes a virtual machine scale set extension profile.
+data VirtualMachineScaleSetExtensionProfile = VirtualMachineScaleSetExtensionProfile
+  { virtualMachineScaleSetExtensionProfileExtensions
+      :: !(Maybe [VirtualMachineScaleSetExtension])
+  -- ^ "extensions" - The virtual machine scale set child extension resources.
+  , virtualMachineScaleSetExtensionProfileExtensionsTimeBudget :: !(Maybe Text)
+  -- ^ "extensionsTimeBudget" - Specifies the time alloted for all extensions to start. The time duration should be between 15 minutes and 120 minutes (inclusive) and should be specified in ISO 8601 format. The default value is 90 minutes (PT1H30M). Minimum api-version: 2020-06-01.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetExtensionProfile
+instance A.FromJSON VirtualMachineScaleSetExtensionProfile where
+  parseJSON = A.withObject "VirtualMachineScaleSetExtensionProfile" $ \o ->
+    VirtualMachineScaleSetExtensionProfile
+      <$> (o .:? "extensions")
+      <*> (o .:? "extensionsTimeBudget")
+
+-- | ToJSON VirtualMachineScaleSetExtensionProfile
+instance A.ToJSON VirtualMachineScaleSetExtensionProfile where
+  toJSON VirtualMachineScaleSetExtensionProfile{..} =
+    _omitNulls
+      [ "extensions" .= virtualMachineScaleSetExtensionProfileExtensions
+      , "extensionsTimeBudget" .= virtualMachineScaleSetExtensionProfileExtensionsTimeBudget
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetExtensionProfile' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetExtensionProfile
+  :: VirtualMachineScaleSetExtensionProfile
+mkVirtualMachineScaleSetExtensionProfile =
+  VirtualMachineScaleSetExtensionProfile
+    { virtualMachineScaleSetExtensionProfileExtensions = Nothing
+    , virtualMachineScaleSetExtensionProfileExtensionsTimeBudget = Nothing
+    }
+
+-- ** VirtualMachineScaleSetExtensionProperties
+
+-- | VirtualMachineScaleSetExtensionProperties
+-- Describes the properties of a Virtual Machine Scale Set Extension.
+data VirtualMachineScaleSetExtensionProperties = VirtualMachineScaleSetExtensionProperties
+  { virtualMachineScaleSetExtensionPropertiesForceUpdateTag :: !(Maybe Text)
+  -- ^ "forceUpdateTag" - If a value is provided and is different from the previous value, the extension handler will be forced to update even if the extension configuration has not changed.
+  , virtualMachineScaleSetExtensionPropertiesPublisher :: !(Maybe Text)
+  -- ^ "publisher" - The name of the extension handler publisher.
+  , virtualMachineScaleSetExtensionPropertiesType :: !(Maybe Text)
+  -- ^ "type" - Specifies the type of the extension; an example is \&quot;CustomScriptExtension\&quot;.
+  , virtualMachineScaleSetExtensionPropertiesTypeHandlerVersion :: !(Maybe Text)
+  -- ^ "typeHandlerVersion" - Specifies the Major.Minor version of the script handler. Customer is able to specify only the Major.Minor version of an extension, Azure platform will deliver the latest Patch.Hotfix version in the Major.Minor series.
+  , virtualMachineScaleSetExtensionPropertiesAutoUpgradeMinorVersion :: !(Maybe Bool)
+  -- ^ "autoUpgradeMinorVersion" - Indicates whether the extension should use a newer minor version if one is available at deployment time. Once deployed, however, the extension will not upgrade minor versions unless redeployed, even with this property set to true.
+  , virtualMachineScaleSetExtensionPropertiesEnableAutomaticUpgrade :: !(Maybe Bool)
+  -- ^ "enableAutomaticUpgrade" - Indicates whether the extension should be automatically upgraded by the platform if there is a newer version of the extension available.
+  , virtualMachineScaleSetExtensionPropertiesSettings :: !(Maybe A.Value)
+  -- ^ "settings" - Json formatted public settings for the extension.
+  , virtualMachineScaleSetExtensionPropertiesProtectedSettings :: !(Maybe A.Value)
+  -- ^ "protectedSettings" - The extension can contain either protectedSettings or protectedSettingsFromKeyVault or no protected settings at all.
+  , virtualMachineScaleSetExtensionPropertiesProvisioningState :: !(Maybe Text)
+  -- ^ /ReadOnly/ "provisioningState" - The provisioning state, which only appears in the response.
+  , virtualMachineScaleSetExtensionPropertiesProvisionAfterExtensions :: !(Maybe [Text])
+  -- ^ "provisionAfterExtensions" - Collection of extension names after which this extension needs to be provisioned.
+  , virtualMachineScaleSetExtensionPropertiesSuppressFailures :: !(Maybe Bool)
+  -- ^ "suppressFailures" - Indicates whether failures stemming from the extension will be suppressed (Operational failures such as not connecting to the VM will not be suppressed regardless of this value). The default is false.
+  , virtualMachineScaleSetExtensionPropertiesProtectedSettingsFromKeyVault
+      :: !(Maybe KeyVaultSecretReference)
+  -- ^ "protectedSettingsFromKeyVault"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetExtensionProperties
+instance A.FromJSON VirtualMachineScaleSetExtensionProperties where
+  parseJSON = A.withObject "VirtualMachineScaleSetExtensionProperties" $ \o ->
+    VirtualMachineScaleSetExtensionProperties
+      <$> (o .:? "forceUpdateTag")
+      <*> (o .:? "publisher")
+      <*> (o .:? "type")
+      <*> (o .:? "typeHandlerVersion")
+      <*> (o .:? "autoUpgradeMinorVersion")
+      <*> (o .:? "enableAutomaticUpgrade")
+      <*> (o .:? "settings")
+      <*> (o .:? "protectedSettings")
+      <*> (o .:? "provisioningState")
+      <*> (o .:? "provisionAfterExtensions")
+      <*> (o .:? "suppressFailures")
+      <*> (o .:? "protectedSettingsFromKeyVault")
+
+-- | ToJSON VirtualMachineScaleSetExtensionProperties
+instance A.ToJSON VirtualMachineScaleSetExtensionProperties where
+  toJSON VirtualMachineScaleSetExtensionProperties{..} =
+    _omitNulls
+      [ "forceUpdateTag" .= virtualMachineScaleSetExtensionPropertiesForceUpdateTag
+      , "publisher" .= virtualMachineScaleSetExtensionPropertiesPublisher
+      , "type" .= virtualMachineScaleSetExtensionPropertiesType
+      , "typeHandlerVersion" .= virtualMachineScaleSetExtensionPropertiesTypeHandlerVersion
+      , "autoUpgradeMinorVersion"
+          .= virtualMachineScaleSetExtensionPropertiesAutoUpgradeMinorVersion
+      , "enableAutomaticUpgrade"
+          .= virtualMachineScaleSetExtensionPropertiesEnableAutomaticUpgrade
+      , "settings" .= virtualMachineScaleSetExtensionPropertiesSettings
+      , "protectedSettings" .= virtualMachineScaleSetExtensionPropertiesProtectedSettings
+      , "provisioningState" .= virtualMachineScaleSetExtensionPropertiesProvisioningState
+      , "provisionAfterExtensions"
+          .= virtualMachineScaleSetExtensionPropertiesProvisionAfterExtensions
+      , "suppressFailures" .= virtualMachineScaleSetExtensionPropertiesSuppressFailures
+      , "protectedSettingsFromKeyVault"
+          .= virtualMachineScaleSetExtensionPropertiesProtectedSettingsFromKeyVault
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetExtensionProperties' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetExtensionProperties
+  :: VirtualMachineScaleSetExtensionProperties
+mkVirtualMachineScaleSetExtensionProperties =
+  VirtualMachineScaleSetExtensionProperties
+    { virtualMachineScaleSetExtensionPropertiesForceUpdateTag = Nothing
+    , virtualMachineScaleSetExtensionPropertiesPublisher = Nothing
+    , virtualMachineScaleSetExtensionPropertiesType = Nothing
+    , virtualMachineScaleSetExtensionPropertiesTypeHandlerVersion = Nothing
+    , virtualMachineScaleSetExtensionPropertiesAutoUpgradeMinorVersion = Nothing
+    , virtualMachineScaleSetExtensionPropertiesEnableAutomaticUpgrade = Nothing
+    , virtualMachineScaleSetExtensionPropertiesSettings = Nothing
+    , virtualMachineScaleSetExtensionPropertiesProtectedSettings = Nothing
+    , virtualMachineScaleSetExtensionPropertiesProvisioningState = Nothing
+    , virtualMachineScaleSetExtensionPropertiesProvisionAfterExtensions = Nothing
+    , virtualMachineScaleSetExtensionPropertiesSuppressFailures = Nothing
+    , virtualMachineScaleSetExtensionPropertiesProtectedSettingsFromKeyVault = Nothing
+    }
+
+-- ** VirtualMachineScaleSetHardwareProfile
+
+-- | VirtualMachineScaleSetHardwareProfile
+-- Specifies the hardware settings for the virtual machine scale set.
+data VirtualMachineScaleSetHardwareProfile = VirtualMachineScaleSetHardwareProfile
+  { virtualMachineScaleSetHardwareProfileVmSizeProperties :: !(Maybe VMSizeProperties)
+  -- ^ "vmSizeProperties"
+  , virtualMachineScaleSetHardwareProfileProcessorMode :: !(Maybe ProcessorMode)
+  -- ^ "processorMode"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetHardwareProfile
+instance A.FromJSON VirtualMachineScaleSetHardwareProfile where
+  parseJSON = A.withObject "VirtualMachineScaleSetHardwareProfile" $ \o ->
+    VirtualMachineScaleSetHardwareProfile
+      <$> (o .:? "vmSizeProperties")
+      <*> (o .:? "processorMode")
+
+-- | ToJSON VirtualMachineScaleSetHardwareProfile
+instance A.ToJSON VirtualMachineScaleSetHardwareProfile where
+  toJSON VirtualMachineScaleSetHardwareProfile{..} =
+    _omitNulls
+      [ "vmSizeProperties" .= virtualMachineScaleSetHardwareProfileVmSizeProperties
+      , "processorMode" .= virtualMachineScaleSetHardwareProfileProcessorMode
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetHardwareProfile' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetHardwareProfile
+  :: VirtualMachineScaleSetHardwareProfile
+mkVirtualMachineScaleSetHardwareProfile =
+  VirtualMachineScaleSetHardwareProfile
+    { virtualMachineScaleSetHardwareProfileVmSizeProperties = Nothing
+    , virtualMachineScaleSetHardwareProfileProcessorMode = Nothing
+    }
+
+-- ** VirtualMachineScaleSetIPConfiguration
+
+-- | VirtualMachineScaleSetIPConfiguration
+-- Describes a virtual machine scale set network profile's IP configuration.
+data VirtualMachineScaleSetIPConfiguration = VirtualMachineScaleSetIPConfiguration
+  { virtualMachineScaleSetIPConfigurationName :: !(Text)
+  -- ^ /Required/ "name" - The IP configuration name.
+  , virtualMachineScaleSetIPConfigurationProperties
+      :: !(Maybe VirtualMachineScaleSetIPConfigurationProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetIPConfiguration
+instance A.FromJSON VirtualMachineScaleSetIPConfiguration where
+  parseJSON = A.withObject "VirtualMachineScaleSetIPConfiguration" $ \o ->
+    VirtualMachineScaleSetIPConfiguration
+      <$> (o .: "name")
+      <*> (o .:? "properties")
+
+-- | ToJSON VirtualMachineScaleSetIPConfiguration
+instance A.ToJSON VirtualMachineScaleSetIPConfiguration where
+  toJSON VirtualMachineScaleSetIPConfiguration{..} =
+    _omitNulls
+      [ "name" .= virtualMachineScaleSetIPConfigurationName
+      , "properties" .= virtualMachineScaleSetIPConfigurationProperties
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetIPConfiguration' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetIPConfiguration
+  :: Text
+  -- ^ 'virtualMachineScaleSetIPConfigurationName': The IP configuration name.
+  -> VirtualMachineScaleSetIPConfiguration
+mkVirtualMachineScaleSetIPConfiguration virtualMachineScaleSetIPConfigurationName =
+  VirtualMachineScaleSetIPConfiguration
+    { virtualMachineScaleSetIPConfigurationName
+    , virtualMachineScaleSetIPConfigurationProperties = Nothing
+    }
+
+-- ** VirtualMachineScaleSetIPConfigurationProperties
+
+-- | VirtualMachineScaleSetIPConfigurationProperties
+-- Describes a virtual machine scale set network profile's IP configuration properties.
+data VirtualMachineScaleSetIPConfigurationProperties = VirtualMachineScaleSetIPConfigurationProperties
+  { virtualMachineScaleSetIPConfigurationPropertiesSubnet :: !(Maybe ApiEntityReference)
+  -- ^ "subnet"
+  , virtualMachineScaleSetIPConfigurationPropertiesPrimary :: !(Maybe Bool)
+  -- ^ "primary" - Specifies the primary network interface in case the virtual machine has more than 1 network interface.
+  , virtualMachineScaleSetIPConfigurationPropertiesPublicIpAddressConfiguration
+      :: !(Maybe VirtualMachineScaleSetPublicIPAddressConfiguration)
+  -- ^ "publicIPAddressConfiguration"
+  , virtualMachineScaleSetIPConfigurationPropertiesPrivateIpAddressVersion
+      :: !(Maybe IPVersion)
+  -- ^ "privateIPAddressVersion"
+  , virtualMachineScaleSetIPConfigurationPropertiesPrivateIpAddressPrefixLength
+      :: !(Maybe Int)
+  -- ^ "privateIPAddressPrefixLength" - The private IP address prefix length. If specified and the allocation method is dynamic, the service will allocate a CIDR block instead of a single IP address.
+  , virtualMachineScaleSetIPConfigurationPropertiesApplicationGatewayBackendAddressPools
+      :: !(Maybe [SubResource])
+  -- ^ "applicationGatewayBackendAddressPools" - Specifies an array of references to backend address pools of application gateways. A scale set can reference backend address pools of multiple application gateways. Multiple scale sets cannot use the same application gateway.
+  , virtualMachineScaleSetIPConfigurationPropertiesApplicationSecurityGroups
+      :: !(Maybe [SubResource])
+  -- ^ "applicationSecurityGroups" - Specifies an array of references to application security group.
+  , virtualMachineScaleSetIPConfigurationPropertiesLoadBalancerBackendAddressPools
+      :: !(Maybe [SubResource])
+  -- ^ "loadBalancerBackendAddressPools" - Specifies an array of references to backend address pools of load balancers. A scale set can reference backend address pools of one public and one internal load balancer. Multiple scale sets cannot use the same basic sku load balancer.
+  , virtualMachineScaleSetIPConfigurationPropertiesLoadBalancerInboundNatPools
+      :: !(Maybe [SubResource])
+  -- ^ "loadBalancerInboundNatPools" - Specifies an array of references to inbound Nat pools of the load balancers. A scale set can reference inbound nat pools of one public and one internal load balancer. Multiple scale sets cannot use the same basic sku load balancer.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetIPConfigurationProperties
+instance A.FromJSON VirtualMachineScaleSetIPConfigurationProperties where
+  parseJSON = A.withObject "VirtualMachineScaleSetIPConfigurationProperties" $ \o ->
+    VirtualMachineScaleSetIPConfigurationProperties
+      <$> (o .:? "subnet")
+      <*> (o .:? "primary")
+      <*> (o .:? "publicIPAddressConfiguration")
+      <*> (o .:? "privateIPAddressVersion")
+      <*> (o .:? "privateIPAddressPrefixLength")
+      <*> (o .:? "applicationGatewayBackendAddressPools")
+      <*> (o .:? "applicationSecurityGroups")
+      <*> (o .:? "loadBalancerBackendAddressPools")
+      <*> (o .:? "loadBalancerInboundNatPools")
+
+-- | ToJSON VirtualMachineScaleSetIPConfigurationProperties
+instance A.ToJSON VirtualMachineScaleSetIPConfigurationProperties where
+  toJSON VirtualMachineScaleSetIPConfigurationProperties{..} =
+    _omitNulls
+      [ "subnet" .= virtualMachineScaleSetIPConfigurationPropertiesSubnet
+      , "primary" .= virtualMachineScaleSetIPConfigurationPropertiesPrimary
+      , "publicIPAddressConfiguration"
+          .= virtualMachineScaleSetIPConfigurationPropertiesPublicIpAddressConfiguration
+      , "privateIPAddressVersion"
+          .= virtualMachineScaleSetIPConfigurationPropertiesPrivateIpAddressVersion
+      , "privateIPAddressPrefixLength"
+          .= virtualMachineScaleSetIPConfigurationPropertiesPrivateIpAddressPrefixLength
+      , "applicationGatewayBackendAddressPools"
+          .= virtualMachineScaleSetIPConfigurationPropertiesApplicationGatewayBackendAddressPools
+      , "applicationSecurityGroups"
+          .= virtualMachineScaleSetIPConfigurationPropertiesApplicationSecurityGroups
+      , "loadBalancerBackendAddressPools"
+          .= virtualMachineScaleSetIPConfigurationPropertiesLoadBalancerBackendAddressPools
+      , "loadBalancerInboundNatPools"
+          .= virtualMachineScaleSetIPConfigurationPropertiesLoadBalancerInboundNatPools
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetIPConfigurationProperties' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetIPConfigurationProperties
+  :: VirtualMachineScaleSetIPConfigurationProperties
+mkVirtualMachineScaleSetIPConfigurationProperties =
+  VirtualMachineScaleSetIPConfigurationProperties
+    { virtualMachineScaleSetIPConfigurationPropertiesSubnet = Nothing
+    , virtualMachineScaleSetIPConfigurationPropertiesPrimary = Nothing
+    , virtualMachineScaleSetIPConfigurationPropertiesPublicIpAddressConfiguration = Nothing
+    , virtualMachineScaleSetIPConfigurationPropertiesPrivateIpAddressVersion = Nothing
+    , virtualMachineScaleSetIPConfigurationPropertiesPrivateIpAddressPrefixLength = Nothing
+    , virtualMachineScaleSetIPConfigurationPropertiesApplicationGatewayBackendAddressPools =
+        Nothing
+    , virtualMachineScaleSetIPConfigurationPropertiesApplicationSecurityGroups = Nothing
+    , virtualMachineScaleSetIPConfigurationPropertiesLoadBalancerBackendAddressPools = Nothing
+    , virtualMachineScaleSetIPConfigurationPropertiesLoadBalancerInboundNatPools = Nothing
+    }
+
+-- ** VirtualMachineScaleSetIdentity
+
+-- | VirtualMachineScaleSetIdentity
+-- Identity for the virtual machine scale set.
+data VirtualMachineScaleSetIdentity = VirtualMachineScaleSetIdentity
+  { virtualMachineScaleSetIdentityPrincipalId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "principalId" - The principal id of virtual machine scale set identity. This property will only be provided for a system assigned identity.
+  , virtualMachineScaleSetIdentityTenantId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "tenantId" - The tenant id associated with the virtual machine scale set. This property will only be provided for a system assigned identity.
+  , virtualMachineScaleSetIdentityType :: !(Maybe CommonResourceIdentityType)
+  -- ^ "type"
+  , virtualMachineScaleSetIdentityUserAssignedIdentities
+      :: !(Maybe (Map.Map String CommonUserAssignedIdentitiesValue))
+  -- ^ "userAssignedIdentities" - The list of user identities associated with the virtual machine scale set. The user identity dictionary key references will be ARM resource ids in the form: &#39;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}&#39;.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetIdentity
+instance A.FromJSON VirtualMachineScaleSetIdentity where
+  parseJSON = A.withObject "VirtualMachineScaleSetIdentity" $ \o ->
+    VirtualMachineScaleSetIdentity
+      <$> (o .:? "principalId")
+      <*> (o .:? "tenantId")
+      <*> (o .:? "type")
+      <*> (o .:? "userAssignedIdentities")
+
+-- | ToJSON VirtualMachineScaleSetIdentity
+instance A.ToJSON VirtualMachineScaleSetIdentity where
+  toJSON VirtualMachineScaleSetIdentity{..} =
+    _omitNulls
+      [ "principalId" .= virtualMachineScaleSetIdentityPrincipalId
+      , "tenantId" .= virtualMachineScaleSetIdentityTenantId
+      , "type" .= virtualMachineScaleSetIdentityType
+      , "userAssignedIdentities" .= virtualMachineScaleSetIdentityUserAssignedIdentities
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetIdentity' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetIdentity
+  :: VirtualMachineScaleSetIdentity
+mkVirtualMachineScaleSetIdentity =
+  VirtualMachineScaleSetIdentity
+    { virtualMachineScaleSetIdentityPrincipalId = Nothing
+    , virtualMachineScaleSetIdentityTenantId = Nothing
+    , virtualMachineScaleSetIdentityType = Nothing
+    , virtualMachineScaleSetIdentityUserAssignedIdentities = Nothing
+    }
+
+-- ** VirtualMachineScaleSetInstanceView
+
+-- | VirtualMachineScaleSetInstanceView
+-- The instance view of a virtual machine scale set.
+data VirtualMachineScaleSetInstanceView = VirtualMachineScaleSetInstanceView
+  { virtualMachineScaleSetInstanceViewVirtualMachine
+      :: !(Maybe VirtualMachineScaleSetInstanceViewStatusesSummary)
+  -- ^ "virtualMachine"
+  , virtualMachineScaleSetInstanceViewExtensions
+      :: !(Maybe [VirtualMachineScaleSetVMExtensionsSummary])
+  -- ^ /ReadOnly/ "extensions" - The extensions information.
+  , virtualMachineScaleSetInstanceViewStatuses :: !(Maybe [InstanceViewStatus])
+  -- ^ "statuses" - The resource status information.
+  , virtualMachineScaleSetInstanceViewOrchestrationServices
+      :: !(Maybe [OrchestrationServiceSummary])
+  -- ^ /ReadOnly/ "orchestrationServices" - The orchestration services information.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetInstanceView
+instance A.FromJSON VirtualMachineScaleSetInstanceView where
+  parseJSON = A.withObject "VirtualMachineScaleSetInstanceView" $ \o ->
+    VirtualMachineScaleSetInstanceView
+      <$> (o .:? "virtualMachine")
+      <*> (o .:? "extensions")
+      <*> (o .:? "statuses")
+      <*> (o .:? "orchestrationServices")
+
+-- | ToJSON VirtualMachineScaleSetInstanceView
+instance A.ToJSON VirtualMachineScaleSetInstanceView where
+  toJSON VirtualMachineScaleSetInstanceView{..} =
+    _omitNulls
+      [ "virtualMachine" .= virtualMachineScaleSetInstanceViewVirtualMachine
+      , "extensions" .= virtualMachineScaleSetInstanceViewExtensions
+      , "statuses" .= virtualMachineScaleSetInstanceViewStatuses
+      , "orchestrationServices" .= virtualMachineScaleSetInstanceViewOrchestrationServices
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetInstanceView' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetInstanceView
+  :: VirtualMachineScaleSetInstanceView
+mkVirtualMachineScaleSetInstanceView =
+  VirtualMachineScaleSetInstanceView
+    { virtualMachineScaleSetInstanceViewVirtualMachine = Nothing
+    , virtualMachineScaleSetInstanceViewExtensions = Nothing
+    , virtualMachineScaleSetInstanceViewStatuses = Nothing
+    , virtualMachineScaleSetInstanceViewOrchestrationServices = Nothing
+    }
+
+-- ** VirtualMachineScaleSetInstanceViewStatusesSummary
+
+-- | VirtualMachineScaleSetInstanceViewStatusesSummary
+-- Instance view statuses summary for virtual machines of a virtual machine scale set.
+data VirtualMachineScaleSetInstanceViewStatusesSummary = VirtualMachineScaleSetInstanceViewStatusesSummary
+  { virtualMachineScaleSetInstanceViewStatusesSummaryStatusesSummary
+      :: !(Maybe [VirtualMachineStatusCodeCount])
+  -- ^ /ReadOnly/ "statusesSummary" - The extensions information.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetInstanceViewStatusesSummary
+instance A.FromJSON VirtualMachineScaleSetInstanceViewStatusesSummary where
+  parseJSON = A.withObject "VirtualMachineScaleSetInstanceViewStatusesSummary" $ \o ->
+    VirtualMachineScaleSetInstanceViewStatusesSummary
+      <$> (o .:? "statusesSummary")
+
+-- | ToJSON VirtualMachineScaleSetInstanceViewStatusesSummary
+instance A.ToJSON VirtualMachineScaleSetInstanceViewStatusesSummary where
+  toJSON VirtualMachineScaleSetInstanceViewStatusesSummary{..} =
+    _omitNulls
+      [ "statusesSummary" .= virtualMachineScaleSetInstanceViewStatusesSummaryStatusesSummary
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetInstanceViewStatusesSummary' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetInstanceViewStatusesSummary
+  :: VirtualMachineScaleSetInstanceViewStatusesSummary
+mkVirtualMachineScaleSetInstanceViewStatusesSummary =
+  VirtualMachineScaleSetInstanceViewStatusesSummary
+    { virtualMachineScaleSetInstanceViewStatusesSummaryStatusesSummary = Nothing
+    }
+
+-- ** VirtualMachineScaleSetIpTag
+
+-- | VirtualMachineScaleSetIpTag
+-- Contains the IP tag associated with the public IP address.
+data VirtualMachineScaleSetIpTag = VirtualMachineScaleSetIpTag
+  { virtualMachineScaleSetIpTagIpTagType :: !(Maybe Text)
+  -- ^ "ipTagType" - IP tag type. Example: FirstPartyUsage.
+  , virtualMachineScaleSetIpTagTag :: !(Maybe Text)
+  -- ^ "tag" - IP tag associated with the public IP. Example: SQL, Storage etc.
+  , virtualMachineScaleSetIpTagFirstPartyServiceTagId :: !(Maybe Text)
+  -- ^ "firstPartyServiceTagId" - The first party service tag resource identifier associated with the public IP address.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetIpTag
+instance A.FromJSON VirtualMachineScaleSetIpTag where
+  parseJSON = A.withObject "VirtualMachineScaleSetIpTag" $ \o ->
+    VirtualMachineScaleSetIpTag
+      <$> (o .:? "ipTagType")
+      <*> (o .:? "tag")
+      <*> (o .:? "firstPartyServiceTagId")
+
+-- | ToJSON VirtualMachineScaleSetIpTag
+instance A.ToJSON VirtualMachineScaleSetIpTag where
+  toJSON VirtualMachineScaleSetIpTag{..} =
+    _omitNulls
+      [ "ipTagType" .= virtualMachineScaleSetIpTagIpTagType
+      , "tag" .= virtualMachineScaleSetIpTagTag
+      , "firstPartyServiceTagId" .= virtualMachineScaleSetIpTagFirstPartyServiceTagId
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetIpTag' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetIpTag
+  :: VirtualMachineScaleSetIpTag
+mkVirtualMachineScaleSetIpTag =
+  VirtualMachineScaleSetIpTag
+    { virtualMachineScaleSetIpTagIpTagType = Nothing
+    , virtualMachineScaleSetIpTagTag = Nothing
+    , virtualMachineScaleSetIpTagFirstPartyServiceTagId = Nothing
+    }
+
+-- ** VirtualMachineScaleSetListOSUpgradeHistory
+
+-- | VirtualMachineScaleSetListOSUpgradeHistory
+-- List of Virtual Machine Scale Set OS Upgrade History operation response.
+data VirtualMachineScaleSetListOSUpgradeHistory = VirtualMachineScaleSetListOSUpgradeHistory
+  { virtualMachineScaleSetListOSUpgradeHistoryValue
+      :: !([UpgradeOperationHistoricalStatusInfo])
+  -- ^ /Required/ "value" - The list of OS upgrades performed on the virtual machine scale set.
+  , virtualMachineScaleSetListOSUpgradeHistoryNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The uri to fetch the next page of OS Upgrade History. Call ListNext() with this to fetch the next page of history of upgrades.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetListOSUpgradeHistory
+instance A.FromJSON VirtualMachineScaleSetListOSUpgradeHistory where
+  parseJSON = A.withObject "VirtualMachineScaleSetListOSUpgradeHistory" $ \o ->
+    VirtualMachineScaleSetListOSUpgradeHistory
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON VirtualMachineScaleSetListOSUpgradeHistory
+instance A.ToJSON VirtualMachineScaleSetListOSUpgradeHistory where
+  toJSON VirtualMachineScaleSetListOSUpgradeHistory{..} =
+    _omitNulls
+      [ "value" .= virtualMachineScaleSetListOSUpgradeHistoryValue
+      , "nextLink" .= virtualMachineScaleSetListOSUpgradeHistoryNextLink
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetListOSUpgradeHistory' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetListOSUpgradeHistory
+  :: [UpgradeOperationHistoricalStatusInfo]
+  -- ^ 'virtualMachineScaleSetListOSUpgradeHistoryValue': The list of OS upgrades performed on the virtual machine scale set.
+  -> VirtualMachineScaleSetListOSUpgradeHistory
+mkVirtualMachineScaleSetListOSUpgradeHistory virtualMachineScaleSetListOSUpgradeHistoryValue =
+  VirtualMachineScaleSetListOSUpgradeHistory
+    { virtualMachineScaleSetListOSUpgradeHistoryValue
+    , virtualMachineScaleSetListOSUpgradeHistoryNextLink = Nothing
+    }
+
+-- ** VirtualMachineScaleSetListResult
+
+-- | VirtualMachineScaleSetListResult
+-- The List Virtual Machine operation response.
+data VirtualMachineScaleSetListResult = VirtualMachineScaleSetListResult
+  { virtualMachineScaleSetListResultValue :: !([VirtualMachineScaleSet])
+  -- ^ /Required/ "value" - The list of virtual machine scale sets.
+  , virtualMachineScaleSetListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The uri to fetch the next page of Virtual Machine Scale Sets. Call ListNext() with this to fetch the next page of VMSS.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetListResult
+instance A.FromJSON VirtualMachineScaleSetListResult where
+  parseJSON = A.withObject "VirtualMachineScaleSetListResult" $ \o ->
+    VirtualMachineScaleSetListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON VirtualMachineScaleSetListResult
+instance A.ToJSON VirtualMachineScaleSetListResult where
+  toJSON VirtualMachineScaleSetListResult{..} =
+    _omitNulls
+      [ "value" .= virtualMachineScaleSetListResultValue
+      , "nextLink" .= virtualMachineScaleSetListResultNextLink
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetListResult' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetListResult
+  :: [VirtualMachineScaleSet]
+  -- ^ 'virtualMachineScaleSetListResultValue': The list of virtual machine scale sets.
+  -> VirtualMachineScaleSetListResult
+mkVirtualMachineScaleSetListResult virtualMachineScaleSetListResultValue =
+  VirtualMachineScaleSetListResult
+    { virtualMachineScaleSetListResultValue
+    , virtualMachineScaleSetListResultNextLink = Nothing
+    }
+
+-- ** VirtualMachineScaleSetListSkusResult
+
+-- | VirtualMachineScaleSetListSkusResult
+-- The Virtual Machine Scale Set List Skus operation response.
+data VirtualMachineScaleSetListSkusResult = VirtualMachineScaleSetListSkusResult
+  { virtualMachineScaleSetListSkusResultValue :: !([VirtualMachineScaleSetSku])
+  -- ^ /Required/ "value" - The list of skus available for the virtual machine scale set.
+  , virtualMachineScaleSetListSkusResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The uri to fetch the next page of Virtual Machine Scale Set Skus. Call ListNext() with this to fetch the next page of VMSS Skus.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetListSkusResult
+instance A.FromJSON VirtualMachineScaleSetListSkusResult where
+  parseJSON = A.withObject "VirtualMachineScaleSetListSkusResult" $ \o ->
+    VirtualMachineScaleSetListSkusResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON VirtualMachineScaleSetListSkusResult
+instance A.ToJSON VirtualMachineScaleSetListSkusResult where
+  toJSON VirtualMachineScaleSetListSkusResult{..} =
+    _omitNulls
+      [ "value" .= virtualMachineScaleSetListSkusResultValue
+      , "nextLink" .= virtualMachineScaleSetListSkusResultNextLink
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetListSkusResult' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetListSkusResult
+  :: [VirtualMachineScaleSetSku]
+  -- ^ 'virtualMachineScaleSetListSkusResultValue': The list of skus available for the virtual machine scale set.
+  -> VirtualMachineScaleSetListSkusResult
+mkVirtualMachineScaleSetListSkusResult virtualMachineScaleSetListSkusResultValue =
+  VirtualMachineScaleSetListSkusResult
+    { virtualMachineScaleSetListSkusResultValue
+    , virtualMachineScaleSetListSkusResultNextLink = Nothing
+    }
+
+-- ** VirtualMachineScaleSetListWithLinkResult
+
+-- | VirtualMachineScaleSetListWithLinkResult
+-- The List Virtual Machine operation response.
+data VirtualMachineScaleSetListWithLinkResult = VirtualMachineScaleSetListWithLinkResult
+  { virtualMachineScaleSetListWithLinkResultValue :: !([VirtualMachineScaleSet])
+  -- ^ /Required/ "value" - The list of virtual machine scale sets.
+  , virtualMachineScaleSetListWithLinkResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The uri to fetch the next page of Virtual Machine Scale Sets. Call ListNext() with this to fetch the next page of Virtual Machine Scale Sets.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetListWithLinkResult
+instance A.FromJSON VirtualMachineScaleSetListWithLinkResult where
+  parseJSON = A.withObject "VirtualMachineScaleSetListWithLinkResult" $ \o ->
+    VirtualMachineScaleSetListWithLinkResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON VirtualMachineScaleSetListWithLinkResult
+instance A.ToJSON VirtualMachineScaleSetListWithLinkResult where
+  toJSON VirtualMachineScaleSetListWithLinkResult{..} =
+    _omitNulls
+      [ "value" .= virtualMachineScaleSetListWithLinkResultValue
+      , "nextLink" .= virtualMachineScaleSetListWithLinkResultNextLink
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetListWithLinkResult' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetListWithLinkResult
+  :: [VirtualMachineScaleSet]
+  -- ^ 'virtualMachineScaleSetListWithLinkResultValue': The list of virtual machine scale sets.
+  -> VirtualMachineScaleSetListWithLinkResult
+mkVirtualMachineScaleSetListWithLinkResult virtualMachineScaleSetListWithLinkResultValue =
+  VirtualMachineScaleSetListWithLinkResult
+    { virtualMachineScaleSetListWithLinkResultValue
+    , virtualMachineScaleSetListWithLinkResultNextLink = Nothing
+    }
+
+-- ** VirtualMachineScaleSetManagedDiskParameters
+
+-- | VirtualMachineScaleSetManagedDiskParameters
+-- Describes the parameters of a ScaleSet managed disk.
+data VirtualMachineScaleSetManagedDiskParameters = VirtualMachineScaleSetManagedDiskParameters
+  { virtualMachineScaleSetManagedDiskParametersStorageAccountType
+      :: !(Maybe StorageAccountTypes)
+  -- ^ "storageAccountType"
+  , virtualMachineScaleSetManagedDiskParametersDiskEncryptionSet
+      :: !(Maybe DiskEncryptionSetParameters)
+  -- ^ "diskEncryptionSet"
+  , virtualMachineScaleSetManagedDiskParametersSecurityProfile
+      :: !(Maybe VMDiskSecurityProfile)
+  -- ^ "securityProfile"
+  , virtualMachineScaleSetManagedDiskParametersAdditionalDiskProperties
+      :: !(Maybe AdditionalDiskProperties)
+  -- ^ "additionalDiskProperties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetManagedDiskParameters
+instance A.FromJSON VirtualMachineScaleSetManagedDiskParameters where
+  parseJSON = A.withObject "VirtualMachineScaleSetManagedDiskParameters" $ \o ->
+    VirtualMachineScaleSetManagedDiskParameters
+      <$> (o .:? "storageAccountType")
+      <*> (o .:? "diskEncryptionSet")
+      <*> (o .:? "securityProfile")
+      <*> (o .:? "additionalDiskProperties")
+
+-- | ToJSON VirtualMachineScaleSetManagedDiskParameters
+instance A.ToJSON VirtualMachineScaleSetManagedDiskParameters where
+  toJSON VirtualMachineScaleSetManagedDiskParameters{..} =
+    _omitNulls
+      [ "storageAccountType" .= virtualMachineScaleSetManagedDiskParametersStorageAccountType
+      , "diskEncryptionSet" .= virtualMachineScaleSetManagedDiskParametersDiskEncryptionSet
+      , "securityProfile" .= virtualMachineScaleSetManagedDiskParametersSecurityProfile
+      , "additionalDiskProperties"
+          .= virtualMachineScaleSetManagedDiskParametersAdditionalDiskProperties
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetManagedDiskParameters' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetManagedDiskParameters
+  :: VirtualMachineScaleSetManagedDiskParameters
+mkVirtualMachineScaleSetManagedDiskParameters =
+  VirtualMachineScaleSetManagedDiskParameters
+    { virtualMachineScaleSetManagedDiskParametersStorageAccountType = Nothing
+    , virtualMachineScaleSetManagedDiskParametersDiskEncryptionSet = Nothing
+    , virtualMachineScaleSetManagedDiskParametersSecurityProfile = Nothing
+    , virtualMachineScaleSetManagedDiskParametersAdditionalDiskProperties = Nothing
+    }
+
+-- ** VirtualMachineScaleSetMigrationInfo
+
+-- | VirtualMachineScaleSetMigrationInfo
+-- Describes the Availability Set properties related to migration to Flexible Virtual Machine Scale Set.
+data VirtualMachineScaleSetMigrationInfo = VirtualMachineScaleSetMigrationInfo
+  { virtualMachineScaleSetMigrationInfoDefaultVirtualMachineScaleSetInfo
+      :: !(Maybe DefaultVirtualMachineScaleSetInfo)
+  -- ^ "defaultVirtualMachineScaleSetInfo"
+  , virtualMachineScaleSetMigrationInfoMigrateToVirtualMachineScaleSet :: !(Maybe SubResource)
+  -- ^ "migrateToVirtualMachineScaleSet"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetMigrationInfo
+instance A.FromJSON VirtualMachineScaleSetMigrationInfo where
+  parseJSON = A.withObject "VirtualMachineScaleSetMigrationInfo" $ \o ->
+    VirtualMachineScaleSetMigrationInfo
+      <$> (o .:? "defaultVirtualMachineScaleSetInfo")
+      <*> (o .:? "migrateToVirtualMachineScaleSet")
+
+-- | ToJSON VirtualMachineScaleSetMigrationInfo
+instance A.ToJSON VirtualMachineScaleSetMigrationInfo where
+  toJSON VirtualMachineScaleSetMigrationInfo{..} =
+    _omitNulls
+      [ "defaultVirtualMachineScaleSetInfo"
+          .= virtualMachineScaleSetMigrationInfoDefaultVirtualMachineScaleSetInfo
+      , "migrateToVirtualMachineScaleSet"
+          .= virtualMachineScaleSetMigrationInfoMigrateToVirtualMachineScaleSet
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetMigrationInfo' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetMigrationInfo
+  :: VirtualMachineScaleSetMigrationInfo
+mkVirtualMachineScaleSetMigrationInfo =
+  VirtualMachineScaleSetMigrationInfo
+    { virtualMachineScaleSetMigrationInfoDefaultVirtualMachineScaleSetInfo = Nothing
+    , virtualMachineScaleSetMigrationInfoMigrateToVirtualMachineScaleSet = Nothing
+    }
+
+-- ** VirtualMachineScaleSetNetworkConfiguration
+
+-- | VirtualMachineScaleSetNetworkConfiguration
+-- Describes a virtual machine scale set network profile's network configurations.
+data VirtualMachineScaleSetNetworkConfiguration = VirtualMachineScaleSetNetworkConfiguration
+  { virtualMachineScaleSetNetworkConfigurationName :: !(Text)
+  -- ^ /Required/ "name" - The network configuration name.
+  , virtualMachineScaleSetNetworkConfigurationProperties
+      :: !(Maybe VirtualMachineScaleSetNetworkConfigurationProperties)
+  -- ^ "properties"
+  , virtualMachineScaleSetNetworkConfigurationTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags applied to the networkInterface address created by this NetworkInterfaceConfiguration
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetNetworkConfiguration
+instance A.FromJSON VirtualMachineScaleSetNetworkConfiguration where
+  parseJSON = A.withObject "VirtualMachineScaleSetNetworkConfiguration" $ \o ->
+    VirtualMachineScaleSetNetworkConfiguration
+      <$> (o .: "name")
+      <*> (o .:? "properties")
+      <*> (o .:? "tags")
+
+-- | ToJSON VirtualMachineScaleSetNetworkConfiguration
+instance A.ToJSON VirtualMachineScaleSetNetworkConfiguration where
+  toJSON VirtualMachineScaleSetNetworkConfiguration{..} =
+    _omitNulls
+      [ "name" .= virtualMachineScaleSetNetworkConfigurationName
+      , "properties" .= virtualMachineScaleSetNetworkConfigurationProperties
+      , "tags" .= virtualMachineScaleSetNetworkConfigurationTags
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetNetworkConfiguration' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetNetworkConfiguration
+  :: Text
+  -- ^ 'virtualMachineScaleSetNetworkConfigurationName': The network configuration name.
+  -> VirtualMachineScaleSetNetworkConfiguration
+mkVirtualMachineScaleSetNetworkConfiguration virtualMachineScaleSetNetworkConfigurationName =
+  VirtualMachineScaleSetNetworkConfiguration
+    { virtualMachineScaleSetNetworkConfigurationName
+    , virtualMachineScaleSetNetworkConfigurationProperties = Nothing
+    , virtualMachineScaleSetNetworkConfigurationTags = Nothing
+    }
+
+-- ** VirtualMachineScaleSetNetworkConfigurationDnsSettings
+
+-- | VirtualMachineScaleSetNetworkConfigurationDnsSettings
+-- Describes a virtual machines scale sets network configuration's DNS settings.
+data VirtualMachineScaleSetNetworkConfigurationDnsSettings = VirtualMachineScaleSetNetworkConfigurationDnsSettings
+  { virtualMachineScaleSetNetworkConfigurationDnsSettingsDnsServers :: !(Maybe [Text])
+  -- ^ "dnsServers" - List of DNS servers IP addresses
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetNetworkConfigurationDnsSettings
+instance A.FromJSON VirtualMachineScaleSetNetworkConfigurationDnsSettings where
+  parseJSON = A.withObject "VirtualMachineScaleSetNetworkConfigurationDnsSettings" $ \o ->
+    VirtualMachineScaleSetNetworkConfigurationDnsSettings
+      <$> (o .:? "dnsServers")
+
+-- | ToJSON VirtualMachineScaleSetNetworkConfigurationDnsSettings
+instance A.ToJSON VirtualMachineScaleSetNetworkConfigurationDnsSettings where
+  toJSON VirtualMachineScaleSetNetworkConfigurationDnsSettings{..} =
+    _omitNulls
+      [ "dnsServers" .= virtualMachineScaleSetNetworkConfigurationDnsSettingsDnsServers
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetNetworkConfigurationDnsSettings' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetNetworkConfigurationDnsSettings
+  :: VirtualMachineScaleSetNetworkConfigurationDnsSettings
+mkVirtualMachineScaleSetNetworkConfigurationDnsSettings =
+  VirtualMachineScaleSetNetworkConfigurationDnsSettings
+    { virtualMachineScaleSetNetworkConfigurationDnsSettingsDnsServers = Nothing
+    }
+
+-- ** VirtualMachineScaleSetNetworkConfigurationProperties
+
+-- | VirtualMachineScaleSetNetworkConfigurationProperties
+-- Describes a virtual machine scale set network profile's IP configuration.
+data VirtualMachineScaleSetNetworkConfigurationProperties = VirtualMachineScaleSetNetworkConfigurationProperties
+  { virtualMachineScaleSetNetworkConfigurationPropertiesPrimary :: !(Maybe Bool)
+  -- ^ "primary" - Specifies the primary network interface in case the virtual machine has more than 1 network interface.
+  , virtualMachineScaleSetNetworkConfigurationPropertiesEnableAcceleratedNetworking
+      :: !(Maybe Bool)
+  -- ^ "enableAcceleratedNetworking" - Specifies whether the network interface is accelerated networking-enabled.
+  , virtualMachineScaleSetNetworkConfigurationPropertiesDisableTcpStateTracking
+      :: !(Maybe Bool)
+  -- ^ "disableTcpStateTracking" - Specifies whether the network interface is disabled for tcp state tracking.
+  , virtualMachineScaleSetNetworkConfigurationPropertiesEnableFpga :: !(Maybe Bool)
+  -- ^ "enableFpga" - Specifies whether the network interface is FPGA networking-enabled.
+  , virtualMachineScaleSetNetworkConfigurationPropertiesNetworkSecurityGroup
+      :: !(Maybe SubResource)
+  -- ^ "networkSecurityGroup"
+  , virtualMachineScaleSetNetworkConfigurationPropertiesDnsSettings
+      :: !(Maybe VirtualMachineScaleSetNetworkConfigurationDnsSettings)
+  -- ^ "dnsSettings"
+  , virtualMachineScaleSetNetworkConfigurationPropertiesIpConfigurations
+      :: !([VirtualMachineScaleSetIPConfiguration])
+  -- ^ /Required/ "ipConfigurations" - Specifies the IP configurations of the network interface.
+  , virtualMachineScaleSetNetworkConfigurationPropertiesEnableIpForwarding :: !(Maybe Bool)
+  -- ^ "enableIPForwarding" - Whether IP forwarding enabled on this NIC.
+  , virtualMachineScaleSetNetworkConfigurationPropertiesDeleteOption :: !(Maybe DeleteOptions)
+  -- ^ "deleteOption"
+  , virtualMachineScaleSetNetworkConfigurationPropertiesAuxiliaryMode
+      :: !(Maybe NetworkInterfaceAuxiliaryMode)
+  -- ^ "auxiliaryMode"
+  , virtualMachineScaleSetNetworkConfigurationPropertiesAuxiliarySku
+      :: !(Maybe NetworkInterfaceAuxiliarySku)
+  -- ^ "auxiliarySku"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetNetworkConfigurationProperties
+instance A.FromJSON VirtualMachineScaleSetNetworkConfigurationProperties where
+  parseJSON = A.withObject "VirtualMachineScaleSetNetworkConfigurationProperties" $ \o ->
+    VirtualMachineScaleSetNetworkConfigurationProperties
+      <$> (o .:? "primary")
+      <*> (o .:? "enableAcceleratedNetworking")
+      <*> (o .:? "disableTcpStateTracking")
+      <*> (o .:? "enableFpga")
+      <*> (o .:? "networkSecurityGroup")
+      <*> (o .:? "dnsSettings")
+      <*> (o .: "ipConfigurations")
+      <*> (o .:? "enableIPForwarding")
+      <*> (o .:? "deleteOption")
+      <*> (o .:? "auxiliaryMode")
+      <*> (o .:? "auxiliarySku")
+
+-- | ToJSON VirtualMachineScaleSetNetworkConfigurationProperties
+instance A.ToJSON VirtualMachineScaleSetNetworkConfigurationProperties where
+  toJSON VirtualMachineScaleSetNetworkConfigurationProperties{..} =
+    _omitNulls
+      [ "primary" .= virtualMachineScaleSetNetworkConfigurationPropertiesPrimary
+      , "enableAcceleratedNetworking"
+          .= virtualMachineScaleSetNetworkConfigurationPropertiesEnableAcceleratedNetworking
+      , "disableTcpStateTracking"
+          .= virtualMachineScaleSetNetworkConfigurationPropertiesDisableTcpStateTracking
+      , "enableFpga" .= virtualMachineScaleSetNetworkConfigurationPropertiesEnableFpga
+      , "networkSecurityGroup"
+          .= virtualMachineScaleSetNetworkConfigurationPropertiesNetworkSecurityGroup
+      , "dnsSettings" .= virtualMachineScaleSetNetworkConfigurationPropertiesDnsSettings
+      , "ipConfigurations" .= virtualMachineScaleSetNetworkConfigurationPropertiesIpConfigurations
+      , "enableIPForwarding"
+          .= virtualMachineScaleSetNetworkConfigurationPropertiesEnableIpForwarding
+      , "deleteOption" .= virtualMachineScaleSetNetworkConfigurationPropertiesDeleteOption
+      , "auxiliaryMode" .= virtualMachineScaleSetNetworkConfigurationPropertiesAuxiliaryMode
+      , "auxiliarySku" .= virtualMachineScaleSetNetworkConfigurationPropertiesAuxiliarySku
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetNetworkConfigurationProperties' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetNetworkConfigurationProperties
+  :: [VirtualMachineScaleSetIPConfiguration]
+  -- ^ 'virtualMachineScaleSetNetworkConfigurationPropertiesIpConfigurations': Specifies the IP configurations of the network interface.
+  -> VirtualMachineScaleSetNetworkConfigurationProperties
+mkVirtualMachineScaleSetNetworkConfigurationProperties virtualMachineScaleSetNetworkConfigurationPropertiesIpConfigurations =
+  VirtualMachineScaleSetNetworkConfigurationProperties
+    { virtualMachineScaleSetNetworkConfigurationPropertiesPrimary = Nothing
+    , virtualMachineScaleSetNetworkConfigurationPropertiesEnableAcceleratedNetworking = Nothing
+    , virtualMachineScaleSetNetworkConfigurationPropertiesDisableTcpStateTracking = Nothing
+    , virtualMachineScaleSetNetworkConfigurationPropertiesEnableFpga = Nothing
+    , virtualMachineScaleSetNetworkConfigurationPropertiesNetworkSecurityGroup = Nothing
+    , virtualMachineScaleSetNetworkConfigurationPropertiesDnsSettings = Nothing
+    , virtualMachineScaleSetNetworkConfigurationPropertiesIpConfigurations
+    , virtualMachineScaleSetNetworkConfigurationPropertiesEnableIpForwarding = Nothing
+    , virtualMachineScaleSetNetworkConfigurationPropertiesDeleteOption = Nothing
+    , virtualMachineScaleSetNetworkConfigurationPropertiesAuxiliaryMode = Nothing
+    , virtualMachineScaleSetNetworkConfigurationPropertiesAuxiliarySku = Nothing
+    }
+
+-- ** VirtualMachineScaleSetNetworkProfile
+
+-- | VirtualMachineScaleSetNetworkProfile
+-- Describes a virtual machine scale set network profile.
+data VirtualMachineScaleSetNetworkProfile = VirtualMachineScaleSetNetworkProfile
+  { virtualMachineScaleSetNetworkProfileHealthProbe :: !(Maybe ApiEntityReference)
+  -- ^ "healthProbe"
+  , virtualMachineScaleSetNetworkProfileNetworkInterfaceConfigurations
+      :: !(Maybe [VirtualMachineScaleSetNetworkConfiguration])
+  -- ^ "networkInterfaceConfigurations" - The list of network configurations.
+  , virtualMachineScaleSetNetworkProfileNetworkApiVersion :: !(Maybe NetworkApiVersion)
+  -- ^ "networkApiVersion"
+  , virtualMachineScaleSetNetworkProfileInterconnectGroupProfile
+      :: !(Maybe InterconnectGroupProfile)
+  -- ^ "interconnectGroupProfile"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetNetworkProfile
+instance A.FromJSON VirtualMachineScaleSetNetworkProfile where
+  parseJSON = A.withObject "VirtualMachineScaleSetNetworkProfile" $ \o ->
+    VirtualMachineScaleSetNetworkProfile
+      <$> (o .:? "healthProbe")
+      <*> (o .:? "networkInterfaceConfigurations")
+      <*> (o .:? "networkApiVersion")
+      <*> (o .:? "interconnectGroupProfile")
+
+-- | ToJSON VirtualMachineScaleSetNetworkProfile
+instance A.ToJSON VirtualMachineScaleSetNetworkProfile where
+  toJSON VirtualMachineScaleSetNetworkProfile{..} =
+    _omitNulls
+      [ "healthProbe" .= virtualMachineScaleSetNetworkProfileHealthProbe
+      , "networkInterfaceConfigurations"
+          .= virtualMachineScaleSetNetworkProfileNetworkInterfaceConfigurations
+      , "networkApiVersion" .= virtualMachineScaleSetNetworkProfileNetworkApiVersion
+      , "interconnectGroupProfile" .= virtualMachineScaleSetNetworkProfileInterconnectGroupProfile
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetNetworkProfile' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetNetworkProfile
+  :: VirtualMachineScaleSetNetworkProfile
+mkVirtualMachineScaleSetNetworkProfile =
+  VirtualMachineScaleSetNetworkProfile
+    { virtualMachineScaleSetNetworkProfileHealthProbe = Nothing
+    , virtualMachineScaleSetNetworkProfileNetworkInterfaceConfigurations = Nothing
+    , virtualMachineScaleSetNetworkProfileNetworkApiVersion = Nothing
+    , virtualMachineScaleSetNetworkProfileInterconnectGroupProfile = Nothing
+    }
+
+-- ** VirtualMachineScaleSetOSDisk
+
+-- | VirtualMachineScaleSetOSDisk
+-- Describes a virtual machine scale set operating system disk.
+data VirtualMachineScaleSetOSDisk = VirtualMachineScaleSetOSDisk
+  { virtualMachineScaleSetOSDiskName :: !(Maybe Text)
+  -- ^ "name" - The disk name.
+  , virtualMachineScaleSetOSDiskCaching :: !(Maybe CachingTypes)
+  -- ^ "caching"
+  , virtualMachineScaleSetOSDiskWriteAcceleratorEnabled :: !(Maybe Bool)
+  -- ^ "writeAcceleratorEnabled" - Specifies whether writeAccelerator should be enabled or disabled on the disk.
+  , virtualMachineScaleSetOSDiskCreateOption :: !(DiskCreateOptionTypes)
+  -- ^ /Required/ "createOption"
+  , virtualMachineScaleSetOSDiskDiffDiskSettings :: !(Maybe DiffDiskSettings)
+  -- ^ "diffDiskSettings"
+  , virtualMachineScaleSetOSDiskDiskSizeGb :: !(Maybe Int)
+  -- ^ "diskSizeGB" - Specifies the size of an empty data disk in gigabytes. This element can be used to overwrite the size of the disk in a virtual machine image. The property &#39;diskSizeGB&#39; is the number of bytes x 1024^3 for the disk and the value cannot be larger than 1023.
+  , virtualMachineScaleSetOSDiskStorageFaultDomainAlignment
+      :: !(Maybe StorageFaultDomainAlignmentType)
+  -- ^ "storageFaultDomainAlignment"
+  , virtualMachineScaleSetOSDiskOsType :: !(Maybe CommonOperatingSystemTypes)
+  -- ^ "osType"
+  , virtualMachineScaleSetOSDiskImage :: !(Maybe VirtualHardDisk)
+  -- ^ "image"
+  , virtualMachineScaleSetOSDiskVhdContainers :: !(Maybe [Text])
+  -- ^ "vhdContainers" - Specifies the container urls that are used to store operating system disks for the scale set.
+  , virtualMachineScaleSetOSDiskManagedDisk
+      :: !(Maybe VirtualMachineScaleSetManagedDiskParameters)
+  -- ^ "managedDisk"
+  , virtualMachineScaleSetOSDiskDeleteOption :: !(Maybe DiskDeleteOptionTypes)
+  -- ^ "deleteOption"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetOSDisk
+instance A.FromJSON VirtualMachineScaleSetOSDisk where
+  parseJSON = A.withObject "VirtualMachineScaleSetOSDisk" $ \o ->
+    VirtualMachineScaleSetOSDisk
+      <$> (o .:? "name")
+      <*> (o .:? "caching")
+      <*> (o .:? "writeAcceleratorEnabled")
+      <*> (o .: "createOption")
+      <*> (o .:? "diffDiskSettings")
+      <*> (o .:? "diskSizeGB")
+      <*> (o .:? "storageFaultDomainAlignment")
+      <*> (o .:? "osType")
+      <*> (o .:? "image")
+      <*> (o .:? "vhdContainers")
+      <*> (o .:? "managedDisk")
+      <*> (o .:? "deleteOption")
+
+-- | ToJSON VirtualMachineScaleSetOSDisk
+instance A.ToJSON VirtualMachineScaleSetOSDisk where
+  toJSON VirtualMachineScaleSetOSDisk{..} =
+    _omitNulls
+      [ "name" .= virtualMachineScaleSetOSDiskName
+      , "caching" .= virtualMachineScaleSetOSDiskCaching
+      , "writeAcceleratorEnabled" .= virtualMachineScaleSetOSDiskWriteAcceleratorEnabled
+      , "createOption" .= virtualMachineScaleSetOSDiskCreateOption
+      , "diffDiskSettings" .= virtualMachineScaleSetOSDiskDiffDiskSettings
+      , "diskSizeGB" .= virtualMachineScaleSetOSDiskDiskSizeGb
+      , "storageFaultDomainAlignment" .= virtualMachineScaleSetOSDiskStorageFaultDomainAlignment
+      , "osType" .= virtualMachineScaleSetOSDiskOsType
+      , "image" .= virtualMachineScaleSetOSDiskImage
+      , "vhdContainers" .= virtualMachineScaleSetOSDiskVhdContainers
+      , "managedDisk" .= virtualMachineScaleSetOSDiskManagedDisk
+      , "deleteOption" .= virtualMachineScaleSetOSDiskDeleteOption
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetOSDisk' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetOSDisk
+  :: DiskCreateOptionTypes
+  -- ^ 'virtualMachineScaleSetOSDiskCreateOption'
+  -> VirtualMachineScaleSetOSDisk
+mkVirtualMachineScaleSetOSDisk virtualMachineScaleSetOSDiskCreateOption =
+  VirtualMachineScaleSetOSDisk
+    { virtualMachineScaleSetOSDiskName = Nothing
+    , virtualMachineScaleSetOSDiskCaching = Nothing
+    , virtualMachineScaleSetOSDiskWriteAcceleratorEnabled = Nothing
+    , virtualMachineScaleSetOSDiskCreateOption
+    , virtualMachineScaleSetOSDiskDiffDiskSettings = Nothing
+    , virtualMachineScaleSetOSDiskDiskSizeGb = Nothing
+    , virtualMachineScaleSetOSDiskStorageFaultDomainAlignment = Nothing
+    , virtualMachineScaleSetOSDiskOsType = Nothing
+    , virtualMachineScaleSetOSDiskImage = Nothing
+    , virtualMachineScaleSetOSDiskVhdContainers = Nothing
+    , virtualMachineScaleSetOSDiskManagedDisk = Nothing
+    , virtualMachineScaleSetOSDiskDeleteOption = Nothing
+    }
+
+-- ** VirtualMachineScaleSetOSProfile
+
+-- | VirtualMachineScaleSetOSProfile
+-- Describes a virtual machine scale set OS profile.
+data VirtualMachineScaleSetOSProfile = VirtualMachineScaleSetOSProfile
+  { virtualMachineScaleSetOSProfileComputerNamePrefix :: !(Maybe Text)
+  -- ^ "computerNamePrefix" - Specifies the computer name prefix for all of the virtual machines in the scale set. Computer name prefixes must be 1 to 15 characters long.
+  , virtualMachineScaleSetOSProfileAdminUsername :: !(Maybe Text)
+  -- ^ "adminUsername" - Specifies the name of the administrator account. &lt;br&gt;&lt;br&gt; **Windows-only restriction:** Cannot end in \&quot;.\&quot; &lt;br&gt;&lt;br&gt; **Disallowed values:** \&quot;administrator\&quot;, \&quot;admin\&quot;, \&quot;user\&quot;, \&quot;user1\&quot;, \&quot;test\&quot;, \&quot;user2\&quot;, \&quot;test1\&quot;, \&quot;user3\&quot;, \&quot;admin1\&quot;, \&quot;1\&quot;, \&quot;123\&quot;, \&quot;a\&quot;, \&quot;actuser\&quot;, \&quot;adm\&quot;, \&quot;admin2\&quot;, \&quot;aspnet\&quot;, \&quot;backup\&quot;, \&quot;console\&quot;, \&quot;david\&quot;, \&quot;guest\&quot;, \&quot;john\&quot;, \&quot;owner\&quot;, \&quot;root\&quot;, \&quot;server\&quot;, \&quot;sql\&quot;, \&quot;support\&quot;, \&quot;support_388945a0\&quot;, \&quot;sys\&quot;, \&quot;test2\&quot;, \&quot;test3\&quot;, \&quot;user4\&quot;, \&quot;user5\&quot;. &lt;br&gt;&lt;br&gt; **Minimum-length (Linux):** 1  character &lt;br&gt;&lt;br&gt; **Max-length (Linux):** 64 characters &lt;br&gt;&lt;br&gt; **Max-length (Windows):** 20 characters
+  , virtualMachineScaleSetOSProfileAdminPassword :: !(Maybe Text)
+  -- ^ "adminPassword" - Specifies the password of the administrator account. &lt;br&gt;&lt;br&gt; **Minimum-length (Windows):** 8 characters &lt;br&gt;&lt;br&gt; **Minimum-length (Linux):** 6 characters &lt;br&gt;&lt;br&gt; **Max-length (Windows):** 123 characters &lt;br&gt;&lt;br&gt; **Max-length (Linux):** 72 characters &lt;br&gt;&lt;br&gt; **Complexity requirements:** 3 out of 4 conditions below need to be fulfilled &lt;br&gt; Has lower characters &lt;br&gt;Has upper characters &lt;br&gt; Has a digit &lt;br&gt; Has a special character (Regex match [\\W_]) &lt;br&gt;&lt;br&gt; **Disallowed values:** \&quot;abc@123\&quot;, \&quot;P@$$w0rd\&quot;, \&quot;P@ssw0rd\&quot;, \&quot;P@ssword123\&quot;, \&quot;Pa$$word\&quot;, \&quot;pass@word1\&quot;, \&quot;Password!\&quot;, \&quot;Password1\&quot;, \&quot;Password22\&quot;, \&quot;iloveyou!\&quot; &lt;br&gt;&lt;br&gt; For resetting the password, see [How to reset the Remote Desktop service or its login password in a Windows VM](https://docs.microsoft.com/troubleshoot/azure/virtual-machines/reset-rdp) &lt;br&gt;&lt;br&gt; For resetting root password, see [Manage users, SSH, and check or repair disks on Azure Linux VMs using the VMAccess Extension](https://docs.microsoft.com/troubleshoot/azure/virtual-machines/troubleshoot-ssh-connection)
+  , virtualMachineScaleSetOSProfileCustomData :: !(Maybe Text)
+  -- ^ "customData" - Specifies a base-64 encoded string of custom data. The base-64 encoded string is decoded to a binary array that is saved as a file on the Virtual Machine. The maximum length of the binary array is 65535 bytes. For using cloud-init for your VM, see [Using cloud-init to customize a Linux VM during creation](https://docs.microsoft.com/azure/virtual-machines/linux/using-cloud-init)
+  , virtualMachineScaleSetOSProfileWindowsConfiguration :: !(Maybe WindowsConfiguration)
+  -- ^ "windowsConfiguration"
+  , virtualMachineScaleSetOSProfileLinuxConfiguration :: !(Maybe LinuxConfiguration)
+  -- ^ "linuxConfiguration"
+  , virtualMachineScaleSetOSProfileSecrets :: !(Maybe [VaultSecretGroup])
+  -- ^ "secrets" - Specifies set of certificates that should be installed onto the virtual machines in the scale set. To install certificates on a virtual machine it is recommended to use the [Azure Key Vault virtual machine extension for Linux](https://docs.microsoft.com/azure/virtual-machines/extensions/key-vault-linux) or the [Azure Key Vault virtual machine extension for Windows](https://docs.microsoft.com/azure/virtual-machines/extensions/key-vault-windows).
+  , virtualMachineScaleSetOSProfileAllowExtensionOperations :: !(Maybe Bool)
+  -- ^ "allowExtensionOperations" - Specifies whether extension operations should be allowed on the virtual machine scale set. This may only be set to False when no extensions are present on the virtual machine scale set.
+  , virtualMachineScaleSetOSProfileRequireGuestProvisionSignal :: !(Maybe Bool)
+  -- ^ "requireGuestProvisionSignal" - Optional property which must either be set to True or omitted.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetOSProfile
+instance A.FromJSON VirtualMachineScaleSetOSProfile where
+  parseJSON = A.withObject "VirtualMachineScaleSetOSProfile" $ \o ->
+    VirtualMachineScaleSetOSProfile
+      <$> (o .:? "computerNamePrefix")
+      <*> (o .:? "adminUsername")
+      <*> (o .:? "adminPassword")
+      <*> (o .:? "customData")
+      <*> (o .:? "windowsConfiguration")
+      <*> (o .:? "linuxConfiguration")
+      <*> (o .:? "secrets")
+      <*> (o .:? "allowExtensionOperations")
+      <*> (o .:? "requireGuestProvisionSignal")
+
+-- | ToJSON VirtualMachineScaleSetOSProfile
+instance A.ToJSON VirtualMachineScaleSetOSProfile where
+  toJSON VirtualMachineScaleSetOSProfile{..} =
+    _omitNulls
+      [ "computerNamePrefix" .= virtualMachineScaleSetOSProfileComputerNamePrefix
+      , "adminUsername" .= virtualMachineScaleSetOSProfileAdminUsername
+      , "adminPassword" .= virtualMachineScaleSetOSProfileAdminPassword
+      , "customData" .= virtualMachineScaleSetOSProfileCustomData
+      , "windowsConfiguration" .= virtualMachineScaleSetOSProfileWindowsConfiguration
+      , "linuxConfiguration" .= virtualMachineScaleSetOSProfileLinuxConfiguration
+      , "secrets" .= virtualMachineScaleSetOSProfileSecrets
+      , "allowExtensionOperations" .= virtualMachineScaleSetOSProfileAllowExtensionOperations
+      , "requireGuestProvisionSignal"
+          .= virtualMachineScaleSetOSProfileRequireGuestProvisionSignal
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetOSProfile' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetOSProfile
+  :: VirtualMachineScaleSetOSProfile
+mkVirtualMachineScaleSetOSProfile =
+  VirtualMachineScaleSetOSProfile
+    { virtualMachineScaleSetOSProfileComputerNamePrefix = Nothing
+    , virtualMachineScaleSetOSProfileAdminUsername = Nothing
+    , virtualMachineScaleSetOSProfileAdminPassword = Nothing
+    , virtualMachineScaleSetOSProfileCustomData = Nothing
+    , virtualMachineScaleSetOSProfileWindowsConfiguration = Nothing
+    , virtualMachineScaleSetOSProfileLinuxConfiguration = Nothing
+    , virtualMachineScaleSetOSProfileSecrets = Nothing
+    , virtualMachineScaleSetOSProfileAllowExtensionOperations = Nothing
+    , virtualMachineScaleSetOSProfileRequireGuestProvisionSignal = Nothing
+    }
+
+-- ** VirtualMachineScaleSetProperties
+
+-- | VirtualMachineScaleSetProperties
+-- Describes the properties of a Virtual Machine Scale Set.
+data VirtualMachineScaleSetProperties = VirtualMachineScaleSetProperties
+  { virtualMachineScaleSetPropertiesUpgradePolicy :: !(Maybe UpgradePolicy)
+  -- ^ "upgradePolicy"
+  , virtualMachineScaleSetPropertiesScheduledEventsPolicy :: !(Maybe ScheduledEventsPolicy)
+  -- ^ "scheduledEventsPolicy"
+  , virtualMachineScaleSetPropertiesAutomaticRepairsPolicy :: !(Maybe AutomaticRepairsPolicy)
+  -- ^ "automaticRepairsPolicy"
+  , virtualMachineScaleSetPropertiesVirtualMachineProfile
+      :: !(Maybe VirtualMachineScaleSetVMProfile)
+  -- ^ "virtualMachineProfile"
+  , virtualMachineScaleSetPropertiesProvisioningState :: !(Maybe Text)
+  -- ^ /ReadOnly/ "provisioningState" - The provisioning state, which only appears in the response.
+  , virtualMachineScaleSetPropertiesOverprovision :: !(Maybe Bool)
+  -- ^ "overprovision" - Specifies whether the Virtual Machine Scale Set should be overprovisioned.
+  , virtualMachineScaleSetPropertiesDoNotRunExtensionsOnOverprovisionedVms :: !(Maybe Bool)
+  -- ^ "doNotRunExtensionsOnOverprovisionedVMs" - When Overprovision is enabled, extensions are launched only on the requested number of VMs which are finally kept. This property will hence ensure that the extensions do not run on the extra overprovisioned VMs.
+  , virtualMachineScaleSetPropertiesUniqueId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "uniqueId" - Specifies the ID which uniquely identifies a Virtual Machine Scale Set.
+  , virtualMachineScaleSetPropertiesSinglePlacementGroup :: !(Maybe Bool)
+  -- ^ "singlePlacementGroup" - When true this limits the scale set to a single placement group, of max size 100 virtual machines. NOTE: If singlePlacementGroup is true, it may be modified to false. However, if singlePlacementGroup is false, it may not be modified to true.
+  , virtualMachineScaleSetPropertiesZoneBalance :: !(Maybe Bool)
+  -- ^ "zoneBalance" - Whether to force strictly even Virtual Machine distribution cross x-zones in case there is zone outage. zoneBalance property can only be set if the zones property of the scale set contains more than one zone. If there are no zones or only one zone specified, then zoneBalance property should not be set.
+  , virtualMachineScaleSetPropertiesPlatformFaultDomainCount :: !(Maybe Int)
+  -- ^ "platformFaultDomainCount" - Fault Domain count for each placement group.
+  , virtualMachineScaleSetPropertiesProximityPlacementGroup :: !(Maybe SubResource)
+  -- ^ "proximityPlacementGroup"
+  , virtualMachineScaleSetPropertiesHostGroup :: !(Maybe SubResource)
+  -- ^ "hostGroup"
+  , virtualMachineScaleSetPropertiesAdditionalCapabilities :: !(Maybe AdditionalCapabilities)
+  -- ^ "additionalCapabilities"
+  , virtualMachineScaleSetPropertiesScaleInPolicy :: !(Maybe ScaleInPolicy)
+  -- ^ "scaleInPolicy"
+  , virtualMachineScaleSetPropertiesOrchestrationMode :: !(Maybe OrchestrationMode)
+  -- ^ "orchestrationMode"
+  , virtualMachineScaleSetPropertiesSpotRestorePolicy :: !(Maybe SpotRestorePolicy)
+  -- ^ "spotRestorePolicy"
+  , virtualMachineScaleSetPropertiesPriorityMixPolicy :: !(Maybe PriorityMixPolicy)
+  -- ^ "priorityMixPolicy"
+  , virtualMachineScaleSetPropertiesTimeCreated :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "timeCreated" - Specifies the time at which the Virtual Machine Scale Set resource was created. Minimum api-version: 2021-11-01.
+  , virtualMachineScaleSetPropertiesConstrainedMaximumCapacity :: !(Maybe Bool)
+  -- ^ "constrainedMaximumCapacity" - Optional property which must either be set to True or omitted.
+  , virtualMachineScaleSetPropertiesResiliencyPolicy :: !(Maybe ResiliencyPolicy)
+  -- ^ "resiliencyPolicy"
+  , virtualMachineScaleSetPropertiesZonalPlatformFaultDomainAlignMode
+      :: !(Maybe ZonalPlatformFaultDomainAlignMode)
+  -- ^ "zonalPlatformFaultDomainAlignMode"
+  , virtualMachineScaleSetPropertiesSkuProfile :: !(Maybe SkuProfile)
+  -- ^ "skuProfile"
+  , virtualMachineScaleSetPropertiesHighSpeedInterconnectPlacement
+      :: !(Maybe HighSpeedInterconnectPlacement)
+  -- ^ "highSpeedInterconnectPlacement"
+  , virtualMachineScaleSetPropertiesLifecycleHooksProfile :: !(Maybe LifecycleHooksProfile)
+  -- ^ "lifecycleHooksProfile"
+  , virtualMachineScaleSetPropertiesExternalHealthPolicy :: !(Maybe ExternalHealthPolicy)
+  -- ^ "externalHealthPolicy"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetProperties
+instance A.FromJSON VirtualMachineScaleSetProperties where
+  parseJSON = A.withObject "VirtualMachineScaleSetProperties" $ \o ->
+    VirtualMachineScaleSetProperties
+      <$> (o .:? "upgradePolicy")
+      <*> (o .:? "scheduledEventsPolicy")
+      <*> (o .:? "automaticRepairsPolicy")
+      <*> (o .:? "virtualMachineProfile")
+      <*> (o .:? "provisioningState")
+      <*> (o .:? "overprovision")
+      <*> (o .:? "doNotRunExtensionsOnOverprovisionedVMs")
+      <*> (o .:? "uniqueId")
+      <*> (o .:? "singlePlacementGroup")
+      <*> (o .:? "zoneBalance")
+      <*> (o .:? "platformFaultDomainCount")
+      <*> (o .:? "proximityPlacementGroup")
+      <*> (o .:? "hostGroup")
+      <*> (o .:? "additionalCapabilities")
+      <*> (o .:? "scaleInPolicy")
+      <*> (o .:? "orchestrationMode")
+      <*> (o .:? "spotRestorePolicy")
+      <*> (o .:? "priorityMixPolicy")
+      <*> (o .:? "timeCreated")
+      <*> (o .:? "constrainedMaximumCapacity")
+      <*> (o .:? "resiliencyPolicy")
+      <*> (o .:? "zonalPlatformFaultDomainAlignMode")
+      <*> (o .:? "skuProfile")
+      <*> (o .:? "highSpeedInterconnectPlacement")
+      <*> (o .:? "lifecycleHooksProfile")
+      <*> (o .:? "externalHealthPolicy")
+
+-- | ToJSON VirtualMachineScaleSetProperties
+instance A.ToJSON VirtualMachineScaleSetProperties where
+  toJSON VirtualMachineScaleSetProperties{..} =
+    _omitNulls
+      [ "upgradePolicy" .= virtualMachineScaleSetPropertiesUpgradePolicy
+      , "scheduledEventsPolicy" .= virtualMachineScaleSetPropertiesScheduledEventsPolicy
+      , "automaticRepairsPolicy" .= virtualMachineScaleSetPropertiesAutomaticRepairsPolicy
+      , "virtualMachineProfile" .= virtualMachineScaleSetPropertiesVirtualMachineProfile
+      , "provisioningState" .= virtualMachineScaleSetPropertiesProvisioningState
+      , "overprovision" .= virtualMachineScaleSetPropertiesOverprovision
+      , "doNotRunExtensionsOnOverprovisionedVMs"
+          .= virtualMachineScaleSetPropertiesDoNotRunExtensionsOnOverprovisionedVms
+      , "uniqueId" .= virtualMachineScaleSetPropertiesUniqueId
+      , "singlePlacementGroup" .= virtualMachineScaleSetPropertiesSinglePlacementGroup
+      , "zoneBalance" .= virtualMachineScaleSetPropertiesZoneBalance
+      , "platformFaultDomainCount" .= virtualMachineScaleSetPropertiesPlatformFaultDomainCount
+      , "proximityPlacementGroup" .= virtualMachineScaleSetPropertiesProximityPlacementGroup
+      , "hostGroup" .= virtualMachineScaleSetPropertiesHostGroup
+      , "additionalCapabilities" .= virtualMachineScaleSetPropertiesAdditionalCapabilities
+      , "scaleInPolicy" .= virtualMachineScaleSetPropertiesScaleInPolicy
+      , "orchestrationMode" .= virtualMachineScaleSetPropertiesOrchestrationMode
+      , "spotRestorePolicy" .= virtualMachineScaleSetPropertiesSpotRestorePolicy
+      , "priorityMixPolicy" .= virtualMachineScaleSetPropertiesPriorityMixPolicy
+      , "timeCreated" .= virtualMachineScaleSetPropertiesTimeCreated
+      , "constrainedMaximumCapacity" .= virtualMachineScaleSetPropertiesConstrainedMaximumCapacity
+      , "resiliencyPolicy" .= virtualMachineScaleSetPropertiesResiliencyPolicy
+      , "zonalPlatformFaultDomainAlignMode"
+          .= virtualMachineScaleSetPropertiesZonalPlatformFaultDomainAlignMode
+      , "skuProfile" .= virtualMachineScaleSetPropertiesSkuProfile
+      , "highSpeedInterconnectPlacement"
+          .= virtualMachineScaleSetPropertiesHighSpeedInterconnectPlacement
+      , "lifecycleHooksProfile" .= virtualMachineScaleSetPropertiesLifecycleHooksProfile
+      , "externalHealthPolicy" .= virtualMachineScaleSetPropertiesExternalHealthPolicy
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetProperties' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetProperties
+  :: VirtualMachineScaleSetProperties
+mkVirtualMachineScaleSetProperties =
+  VirtualMachineScaleSetProperties
+    { virtualMachineScaleSetPropertiesUpgradePolicy = Nothing
+    , virtualMachineScaleSetPropertiesScheduledEventsPolicy = Nothing
+    , virtualMachineScaleSetPropertiesAutomaticRepairsPolicy = Nothing
+    , virtualMachineScaleSetPropertiesVirtualMachineProfile = Nothing
+    , virtualMachineScaleSetPropertiesProvisioningState = Nothing
+    , virtualMachineScaleSetPropertiesOverprovision = Nothing
+    , virtualMachineScaleSetPropertiesDoNotRunExtensionsOnOverprovisionedVms = Nothing
+    , virtualMachineScaleSetPropertiesUniqueId = Nothing
+    , virtualMachineScaleSetPropertiesSinglePlacementGroup = Nothing
+    , virtualMachineScaleSetPropertiesZoneBalance = Nothing
+    , virtualMachineScaleSetPropertiesPlatformFaultDomainCount = Nothing
+    , virtualMachineScaleSetPropertiesProximityPlacementGroup = Nothing
+    , virtualMachineScaleSetPropertiesHostGroup = Nothing
+    , virtualMachineScaleSetPropertiesAdditionalCapabilities = Nothing
+    , virtualMachineScaleSetPropertiesScaleInPolicy = Nothing
+    , virtualMachineScaleSetPropertiesOrchestrationMode = Nothing
+    , virtualMachineScaleSetPropertiesSpotRestorePolicy = Nothing
+    , virtualMachineScaleSetPropertiesPriorityMixPolicy = Nothing
+    , virtualMachineScaleSetPropertiesTimeCreated = Nothing
+    , virtualMachineScaleSetPropertiesConstrainedMaximumCapacity = Nothing
+    , virtualMachineScaleSetPropertiesResiliencyPolicy = Nothing
+    , virtualMachineScaleSetPropertiesZonalPlatformFaultDomainAlignMode = Nothing
+    , virtualMachineScaleSetPropertiesSkuProfile = Nothing
+    , virtualMachineScaleSetPropertiesHighSpeedInterconnectPlacement = Nothing
+    , virtualMachineScaleSetPropertiesLifecycleHooksProfile = Nothing
+    , virtualMachineScaleSetPropertiesExternalHealthPolicy = Nothing
+    }
+
+-- ** VirtualMachineScaleSetPublicIPAddressConfiguration
+
+-- | VirtualMachineScaleSetPublicIPAddressConfiguration
+-- Describes a virtual machines scale set IP Configuration's PublicIPAddress configuration
+data VirtualMachineScaleSetPublicIPAddressConfiguration = VirtualMachineScaleSetPublicIPAddressConfiguration
+  { virtualMachineScaleSetPublicIPAddressConfigurationName :: !(Text)
+  -- ^ /Required/ "name" - The publicIP address configuration name.
+  , virtualMachineScaleSetPublicIPAddressConfigurationProperties
+      :: !(Maybe VirtualMachineScaleSetPublicIPAddressConfigurationProperties)
+  -- ^ "properties"
+  , virtualMachineScaleSetPublicIPAddressConfigurationSku :: !(Maybe PublicIPAddressSku)
+  -- ^ "sku"
+  , virtualMachineScaleSetPublicIPAddressConfigurationTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags applied to the publicIP address created by this PublicIPAddressConfiguration
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetPublicIPAddressConfiguration
+instance A.FromJSON VirtualMachineScaleSetPublicIPAddressConfiguration where
+  parseJSON = A.withObject "VirtualMachineScaleSetPublicIPAddressConfiguration" $ \o ->
+    VirtualMachineScaleSetPublicIPAddressConfiguration
+      <$> (o .: "name")
+      <*> (o .:? "properties")
+      <*> (o .:? "sku")
+      <*> (o .:? "tags")
+
+-- | ToJSON VirtualMachineScaleSetPublicIPAddressConfiguration
+instance A.ToJSON VirtualMachineScaleSetPublicIPAddressConfiguration where
+  toJSON VirtualMachineScaleSetPublicIPAddressConfiguration{..} =
+    _omitNulls
+      [ "name" .= virtualMachineScaleSetPublicIPAddressConfigurationName
+      , "properties" .= virtualMachineScaleSetPublicIPAddressConfigurationProperties
+      , "sku" .= virtualMachineScaleSetPublicIPAddressConfigurationSku
+      , "tags" .= virtualMachineScaleSetPublicIPAddressConfigurationTags
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetPublicIPAddressConfiguration' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetPublicIPAddressConfiguration
+  :: Text
+  -- ^ 'virtualMachineScaleSetPublicIPAddressConfigurationName': The publicIP address configuration name.
+  -> VirtualMachineScaleSetPublicIPAddressConfiguration
+mkVirtualMachineScaleSetPublicIPAddressConfiguration virtualMachineScaleSetPublicIPAddressConfigurationName =
+  VirtualMachineScaleSetPublicIPAddressConfiguration
+    { virtualMachineScaleSetPublicIPAddressConfigurationName
+    , virtualMachineScaleSetPublicIPAddressConfigurationProperties = Nothing
+    , virtualMachineScaleSetPublicIPAddressConfigurationSku = Nothing
+    , virtualMachineScaleSetPublicIPAddressConfigurationTags = Nothing
+    }
+
+-- ** VirtualMachineScaleSetPublicIPAddressConfigurationDnsSettings
+
+-- | VirtualMachineScaleSetPublicIPAddressConfigurationDnsSettings
+-- Describes a virtual machines scale sets network configuration's DNS settings.
+data VirtualMachineScaleSetPublicIPAddressConfigurationDnsSettings = VirtualMachineScaleSetPublicIPAddressConfigurationDnsSettings
+  { virtualMachineScaleSetPublicIPAddressConfigurationDnsSettingsDomainNameLabel :: !(Text)
+  -- ^ /Required/ "domainNameLabel" - The Domain name label.The concatenation of the domain name label and vm index will be the domain name labels of the PublicIPAddress resources that will be created
+  , virtualMachineScaleSetPublicIPAddressConfigurationDnsSettingsDomainNameLabelScope
+      :: !(Maybe DomainNameLabelScopeTypes)
+  -- ^ "domainNameLabelScope"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetPublicIPAddressConfigurationDnsSettings
+instance A.FromJSON VirtualMachineScaleSetPublicIPAddressConfigurationDnsSettings where
+  parseJSON = A.withObject "VirtualMachineScaleSetPublicIPAddressConfigurationDnsSettings" $ \o ->
+    VirtualMachineScaleSetPublicIPAddressConfigurationDnsSettings
+      <$> (o .: "domainNameLabel")
+      <*> (o .:? "domainNameLabelScope")
+
+-- | ToJSON VirtualMachineScaleSetPublicIPAddressConfigurationDnsSettings
+instance A.ToJSON VirtualMachineScaleSetPublicIPAddressConfigurationDnsSettings where
+  toJSON VirtualMachineScaleSetPublicIPAddressConfigurationDnsSettings{..} =
+    _omitNulls
+      [ "domainNameLabel"
+          .= virtualMachineScaleSetPublicIPAddressConfigurationDnsSettingsDomainNameLabel
+      , "domainNameLabelScope"
+          .= virtualMachineScaleSetPublicIPAddressConfigurationDnsSettingsDomainNameLabelScope
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetPublicIPAddressConfigurationDnsSettings' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetPublicIPAddressConfigurationDnsSettings
+  :: Text
+  -- ^ 'virtualMachineScaleSetPublicIPAddressConfigurationDnsSettingsDomainNameLabel': The Domain name label.The concatenation of the domain name label and vm index will be the domain name labels of the PublicIPAddress resources that will be created
+  -> VirtualMachineScaleSetPublicIPAddressConfigurationDnsSettings
+mkVirtualMachineScaleSetPublicIPAddressConfigurationDnsSettings virtualMachineScaleSetPublicIPAddressConfigurationDnsSettingsDomainNameLabel =
+  VirtualMachineScaleSetPublicIPAddressConfigurationDnsSettings
+    { virtualMachineScaleSetPublicIPAddressConfigurationDnsSettingsDomainNameLabel
+    , virtualMachineScaleSetPublicIPAddressConfigurationDnsSettingsDomainNameLabelScope =
+        Nothing
+    }
+
+-- ** VirtualMachineScaleSetPublicIPAddressConfigurationProperties
+
+-- | VirtualMachineScaleSetPublicIPAddressConfigurationProperties
+-- Describes a virtual machines scale set IP Configuration's PublicIPAddress configuration
+data VirtualMachineScaleSetPublicIPAddressConfigurationProperties = VirtualMachineScaleSetPublicIPAddressConfigurationProperties
+  { virtualMachineScaleSetPublicIPAddressConfigurationPropertiesIdleTimeoutInMinutes
+      :: !(Maybe Int)
+  -- ^ "idleTimeoutInMinutes" - The idle timeout of the public IP address.
+  , virtualMachineScaleSetPublicIPAddressConfigurationPropertiesDnsSettings
+      :: !(Maybe VirtualMachineScaleSetPublicIPAddressConfigurationDnsSettings)
+  -- ^ "dnsSettings"
+  , virtualMachineScaleSetPublicIPAddressConfigurationPropertiesIpTags
+      :: !(Maybe [VirtualMachineScaleSetIpTag])
+  -- ^ "ipTags" - The list of IP tags associated with the public IP address.
+  , virtualMachineScaleSetPublicIPAddressConfigurationPropertiesPublicIpPrefix
+      :: !(Maybe SubResource)
+  -- ^ "publicIPPrefix"
+  , virtualMachineScaleSetPublicIPAddressConfigurationPropertiesPublicIpAddressVersion
+      :: !(Maybe IPVersion)
+  -- ^ "publicIPAddressVersion"
+  , virtualMachineScaleSetPublicIPAddressConfigurationPropertiesDeleteOption
+      :: !(Maybe DeleteOptions)
+  -- ^ "deleteOption"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetPublicIPAddressConfigurationProperties
+instance A.FromJSON VirtualMachineScaleSetPublicIPAddressConfigurationProperties where
+  parseJSON = A.withObject "VirtualMachineScaleSetPublicIPAddressConfigurationProperties" $ \o ->
+    VirtualMachineScaleSetPublicIPAddressConfigurationProperties
+      <$> (o .:? "idleTimeoutInMinutes")
+      <*> (o .:? "dnsSettings")
+      <*> (o .:? "ipTags")
+      <*> (o .:? "publicIPPrefix")
+      <*> (o .:? "publicIPAddressVersion")
+      <*> (o .:? "deleteOption")
+
+-- | ToJSON VirtualMachineScaleSetPublicIPAddressConfigurationProperties
+instance A.ToJSON VirtualMachineScaleSetPublicIPAddressConfigurationProperties where
+  toJSON VirtualMachineScaleSetPublicIPAddressConfigurationProperties{..} =
+    _omitNulls
+      [ "idleTimeoutInMinutes"
+          .= virtualMachineScaleSetPublicIPAddressConfigurationPropertiesIdleTimeoutInMinutes
+      , "dnsSettings" .= virtualMachineScaleSetPublicIPAddressConfigurationPropertiesDnsSettings
+      , "ipTags" .= virtualMachineScaleSetPublicIPAddressConfigurationPropertiesIpTags
+      , "publicIPPrefix"
+          .= virtualMachineScaleSetPublicIPAddressConfigurationPropertiesPublicIpPrefix
+      , "publicIPAddressVersion"
+          .= virtualMachineScaleSetPublicIPAddressConfigurationPropertiesPublicIpAddressVersion
+      , "deleteOption" .= virtualMachineScaleSetPublicIPAddressConfigurationPropertiesDeleteOption
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetPublicIPAddressConfigurationProperties' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetPublicIPAddressConfigurationProperties
+  :: VirtualMachineScaleSetPublicIPAddressConfigurationProperties
+mkVirtualMachineScaleSetPublicIPAddressConfigurationProperties =
+  VirtualMachineScaleSetPublicIPAddressConfigurationProperties
+    { virtualMachineScaleSetPublicIPAddressConfigurationPropertiesIdleTimeoutInMinutes = Nothing
+    , virtualMachineScaleSetPublicIPAddressConfigurationPropertiesDnsSettings = Nothing
+    , virtualMachineScaleSetPublicIPAddressConfigurationPropertiesIpTags = Nothing
+    , virtualMachineScaleSetPublicIPAddressConfigurationPropertiesPublicIpPrefix = Nothing
+    , virtualMachineScaleSetPublicIPAddressConfigurationPropertiesPublicIpAddressVersion =
+        Nothing
+    , virtualMachineScaleSetPublicIPAddressConfigurationPropertiesDeleteOption = Nothing
+    }
+
+-- ** VirtualMachineScaleSetReimageParameters
+
+-- | VirtualMachineScaleSetReimageParameters
+data VirtualMachineScaleSetReimageParameters = VirtualMachineScaleSetReimageParameters
+  { virtualMachineScaleSetReimageParametersTempDisk :: !(Maybe Bool)
+  -- ^ "tempDisk" - Specifies whether to reimage temp disk. Default value: false. Note: This temp disk reimage parameter is only supported for VM/VMSS with Ephemeral OS disk.
+  , virtualMachineScaleSetReimageParametersExactVersion :: !(Maybe Text)
+  -- ^ "exactVersion" - Specifies in decimal number, the version the OS disk should be reimaged to. If exact version is not provided, the OS disk is reimaged to the existing version of OS Disk.
+  , virtualMachineScaleSetReimageParametersOsProfile :: !(Maybe OSProfileProvisioningData)
+  -- ^ "osProfile"
+  , virtualMachineScaleSetReimageParametersForceUpdateOsDiskForEphemeral :: !(Maybe Bool)
+  -- ^ "forceUpdateOSDiskForEphemeral" - Parameter to force update ephemeral OS disk for a virtual machine scale set VM
+  , virtualMachineScaleSetReimageParametersInstanceIds :: !(Maybe [Text])
+  -- ^ "instanceIds" - The virtual machine scale set instance ids. Omitting the virtual machine scale set instance ids will result in the operation being performed on all virtual machines in the virtual machine scale set.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetReimageParameters
+instance A.FromJSON VirtualMachineScaleSetReimageParameters where
+  parseJSON = A.withObject "VirtualMachineScaleSetReimageParameters" $ \o ->
+    VirtualMachineScaleSetReimageParameters
+      <$> (o .:? "tempDisk")
+      <*> (o .:? "exactVersion")
+      <*> (o .:? "osProfile")
+      <*> (o .:? "forceUpdateOSDiskForEphemeral")
+      <*> (o .:? "instanceIds")
+
+-- | ToJSON VirtualMachineScaleSetReimageParameters
+instance A.ToJSON VirtualMachineScaleSetReimageParameters where
+  toJSON VirtualMachineScaleSetReimageParameters{..} =
+    _omitNulls
+      [ "tempDisk" .= virtualMachineScaleSetReimageParametersTempDisk
+      , "exactVersion" .= virtualMachineScaleSetReimageParametersExactVersion
+      , "osProfile" .= virtualMachineScaleSetReimageParametersOsProfile
+      , "forceUpdateOSDiskForEphemeral"
+          .= virtualMachineScaleSetReimageParametersForceUpdateOsDiskForEphemeral
+      , "instanceIds" .= virtualMachineScaleSetReimageParametersInstanceIds
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetReimageParameters' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetReimageParameters
+  :: VirtualMachineScaleSetReimageParameters
+mkVirtualMachineScaleSetReimageParameters =
+  VirtualMachineScaleSetReimageParameters
+    { virtualMachineScaleSetReimageParametersTempDisk = Nothing
+    , virtualMachineScaleSetReimageParametersExactVersion = Nothing
+    , virtualMachineScaleSetReimageParametersOsProfile = Nothing
+    , virtualMachineScaleSetReimageParametersForceUpdateOsDiskForEphemeral = Nothing
+    , virtualMachineScaleSetReimageParametersInstanceIds = Nothing
+    }
+
+-- ** VirtualMachineScaleSetSku
+
+-- | VirtualMachineScaleSetSku
+-- Describes an available virtual machine scale set sku.
+data VirtualMachineScaleSetSku = VirtualMachineScaleSetSku
+  { virtualMachineScaleSetSkuResourceType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "resourceType" - The type of resource the sku applies to.
+  , virtualMachineScaleSetSkuSku :: !(Maybe Sku)
+  -- ^ "sku"
+  , virtualMachineScaleSetSkuCapacity :: !(Maybe VirtualMachineScaleSetSkuCapacity)
+  -- ^ "capacity"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetSku
+instance A.FromJSON VirtualMachineScaleSetSku where
+  parseJSON = A.withObject "VirtualMachineScaleSetSku" $ \o ->
+    VirtualMachineScaleSetSku
+      <$> (o .:? "resourceType")
+      <*> (o .:? "sku")
+      <*> (o .:? "capacity")
+
+-- | ToJSON VirtualMachineScaleSetSku
+instance A.ToJSON VirtualMachineScaleSetSku where
+  toJSON VirtualMachineScaleSetSku{..} =
+    _omitNulls
+      [ "resourceType" .= virtualMachineScaleSetSkuResourceType
+      , "sku" .= virtualMachineScaleSetSkuSku
+      , "capacity" .= virtualMachineScaleSetSkuCapacity
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetSku' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetSku
+  :: VirtualMachineScaleSetSku
+mkVirtualMachineScaleSetSku =
+  VirtualMachineScaleSetSku
+    { virtualMachineScaleSetSkuResourceType = Nothing
+    , virtualMachineScaleSetSkuSku = Nothing
+    , virtualMachineScaleSetSkuCapacity = Nothing
+    }
+
+-- ** VirtualMachineScaleSetSkuCapacity
+
+-- | VirtualMachineScaleSetSkuCapacity
+-- Describes scaling information of a sku.
+data VirtualMachineScaleSetSkuCapacity = VirtualMachineScaleSetSkuCapacity
+  { virtualMachineScaleSetSkuCapacityMinimum :: !(Maybe Integer)
+  -- ^ /ReadOnly/ "minimum" - The minimum capacity.
+  , virtualMachineScaleSetSkuCapacityMaximum :: !(Maybe Integer)
+  -- ^ /ReadOnly/ "maximum" - The maximum capacity that can be set.
+  , virtualMachineScaleSetSkuCapacityDefaultCapacity :: !(Maybe Integer)
+  -- ^ /ReadOnly/ "defaultCapacity" - The default capacity.
+  , virtualMachineScaleSetSkuCapacityScaleType :: !(Maybe VirtualMachineScaleSetSkuScaleType)
+  -- ^ "scaleType"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetSkuCapacity
+instance A.FromJSON VirtualMachineScaleSetSkuCapacity where
+  parseJSON = A.withObject "VirtualMachineScaleSetSkuCapacity" $ \o ->
+    VirtualMachineScaleSetSkuCapacity
+      <$> (o .:? "minimum")
+      <*> (o .:? "maximum")
+      <*> (o .:? "defaultCapacity")
+      <*> (o .:? "scaleType")
+
+-- | ToJSON VirtualMachineScaleSetSkuCapacity
+instance A.ToJSON VirtualMachineScaleSetSkuCapacity where
+  toJSON VirtualMachineScaleSetSkuCapacity{..} =
+    _omitNulls
+      [ "minimum" .= virtualMachineScaleSetSkuCapacityMinimum
+      , "maximum" .= virtualMachineScaleSetSkuCapacityMaximum
+      , "defaultCapacity" .= virtualMachineScaleSetSkuCapacityDefaultCapacity
+      , "scaleType" .= virtualMachineScaleSetSkuCapacityScaleType
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetSkuCapacity' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetSkuCapacity
+  :: VirtualMachineScaleSetSkuCapacity
+mkVirtualMachineScaleSetSkuCapacity =
+  VirtualMachineScaleSetSkuCapacity
+    { virtualMachineScaleSetSkuCapacityMinimum = Nothing
+    , virtualMachineScaleSetSkuCapacityMaximum = Nothing
+    , virtualMachineScaleSetSkuCapacityDefaultCapacity = Nothing
+    , virtualMachineScaleSetSkuCapacityScaleType = Nothing
+    }
+
+-- ** VirtualMachineScaleSetStorageProfile
+
+-- | VirtualMachineScaleSetStorageProfile
+-- Describes a virtual machine scale set storage profile.
+data VirtualMachineScaleSetStorageProfile = VirtualMachineScaleSetStorageProfile
+  { virtualMachineScaleSetStorageProfileImageReference :: !(Maybe ImageReference)
+  -- ^ "imageReference"
+  , virtualMachineScaleSetStorageProfileOsDisk :: !(Maybe VirtualMachineScaleSetOSDisk)
+  -- ^ "osDisk"
+  , virtualMachineScaleSetStorageProfileDataDisks :: !(Maybe [VirtualMachineScaleSetDataDisk])
+  -- ^ "dataDisks" - Specifies the parameters that are used to add data disks to the virtual machines in the scale set. For more information about disks, see [About disks and VHDs for Azure virtual machines](https://docs.microsoft.com/azure/virtual-machines/managed-disks-overview).
+  , virtualMachineScaleSetStorageProfileDiskControllerType :: !(Maybe DiskControllerTypes)
+  -- ^ "diskControllerType"
+  , virtualMachineScaleSetStorageProfileDiskApiVersion :: !(Maybe DiskApiVersion)
+  -- ^ "diskApiVersion"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetStorageProfile
+instance A.FromJSON VirtualMachineScaleSetStorageProfile where
+  parseJSON = A.withObject "VirtualMachineScaleSetStorageProfile" $ \o ->
+    VirtualMachineScaleSetStorageProfile
+      <$> (o .:? "imageReference")
+      <*> (o .:? "osDisk")
+      <*> (o .:? "dataDisks")
+      <*> (o .:? "diskControllerType")
+      <*> (o .:? "diskApiVersion")
+
+-- | ToJSON VirtualMachineScaleSetStorageProfile
+instance A.ToJSON VirtualMachineScaleSetStorageProfile where
+  toJSON VirtualMachineScaleSetStorageProfile{..} =
+    _omitNulls
+      [ "imageReference" .= virtualMachineScaleSetStorageProfileImageReference
+      , "osDisk" .= virtualMachineScaleSetStorageProfileOsDisk
+      , "dataDisks" .= virtualMachineScaleSetStorageProfileDataDisks
+      , "diskControllerType" .= virtualMachineScaleSetStorageProfileDiskControllerType
+      , "diskApiVersion" .= virtualMachineScaleSetStorageProfileDiskApiVersion
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetStorageProfile' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetStorageProfile
+  :: VirtualMachineScaleSetStorageProfile
+mkVirtualMachineScaleSetStorageProfile =
+  VirtualMachineScaleSetStorageProfile
+    { virtualMachineScaleSetStorageProfileImageReference = Nothing
+    , virtualMachineScaleSetStorageProfileOsDisk = Nothing
+    , virtualMachineScaleSetStorageProfileDataDisks = Nothing
+    , virtualMachineScaleSetStorageProfileDiskControllerType = Nothing
+    , virtualMachineScaleSetStorageProfileDiskApiVersion = Nothing
+    }
+
+-- ** VirtualMachineScaleSetUpdate
+
+-- | VirtualMachineScaleSetUpdate
+data VirtualMachineScaleSetUpdate = VirtualMachineScaleSetUpdate
+  { virtualMachineScaleSetUpdateTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  , virtualMachineScaleSetUpdateSku :: !(Maybe Sku)
+  -- ^ "sku"
+  , virtualMachineScaleSetUpdatePlan :: !(Maybe Plan)
+  -- ^ "plan"
+  , virtualMachineScaleSetUpdateProperties :: !(Maybe VirtualMachineScaleSetUpdateProperties)
+  -- ^ "properties"
+  , virtualMachineScaleSetUpdateIdentity :: !(Maybe VirtualMachineScaleSetIdentity)
+  -- ^ "identity"
+  , virtualMachineScaleSetUpdateZones :: !(Maybe [Text])
+  -- ^ "zones" - The virtual machine scale set zones.
+  , virtualMachineScaleSetUpdatePlacement :: !(Maybe Placement)
+  -- ^ "placement"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetUpdate
+instance A.FromJSON VirtualMachineScaleSetUpdate where
+  parseJSON = A.withObject "VirtualMachineScaleSetUpdate" $ \o ->
+    VirtualMachineScaleSetUpdate
+      <$> (o .:? "tags")
+      <*> (o .:? "sku")
+      <*> (o .:? "plan")
+      <*> (o .:? "properties")
+      <*> (o .:? "identity")
+      <*> (o .:? "zones")
+      <*> (o .:? "placement")
+
+-- | ToJSON VirtualMachineScaleSetUpdate
+instance A.ToJSON VirtualMachineScaleSetUpdate where
+  toJSON VirtualMachineScaleSetUpdate{..} =
+    _omitNulls
+      [ "tags" .= virtualMachineScaleSetUpdateTags
+      , "sku" .= virtualMachineScaleSetUpdateSku
+      , "plan" .= virtualMachineScaleSetUpdatePlan
+      , "properties" .= virtualMachineScaleSetUpdateProperties
+      , "identity" .= virtualMachineScaleSetUpdateIdentity
+      , "zones" .= virtualMachineScaleSetUpdateZones
+      , "placement" .= virtualMachineScaleSetUpdatePlacement
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetUpdate' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetUpdate
+  :: VirtualMachineScaleSetUpdate
+mkVirtualMachineScaleSetUpdate =
+  VirtualMachineScaleSetUpdate
+    { virtualMachineScaleSetUpdateTags = Nothing
+    , virtualMachineScaleSetUpdateSku = Nothing
+    , virtualMachineScaleSetUpdatePlan = Nothing
+    , virtualMachineScaleSetUpdateProperties = Nothing
+    , virtualMachineScaleSetUpdateIdentity = Nothing
+    , virtualMachineScaleSetUpdateZones = Nothing
+    , virtualMachineScaleSetUpdatePlacement = Nothing
+    }
+
+-- ** VirtualMachineScaleSetUpdateIPConfiguration
+
+-- | VirtualMachineScaleSetUpdateIPConfiguration
+-- Describes a virtual machine scale set network profile's IP configuration. NOTE: The subnet of a scale set may be modified as long as the original subnet and the new subnet are in the same virtual network
+data VirtualMachineScaleSetUpdateIPConfiguration = VirtualMachineScaleSetUpdateIPConfiguration
+  { virtualMachineScaleSetUpdateIPConfigurationName :: !(Maybe Text)
+  -- ^ "name" - The IP configuration name.
+  , virtualMachineScaleSetUpdateIPConfigurationProperties
+      :: !(Maybe VirtualMachineScaleSetUpdateIPConfigurationProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetUpdateIPConfiguration
+instance A.FromJSON VirtualMachineScaleSetUpdateIPConfiguration where
+  parseJSON = A.withObject "VirtualMachineScaleSetUpdateIPConfiguration" $ \o ->
+    VirtualMachineScaleSetUpdateIPConfiguration
+      <$> (o .:? "name")
+      <*> (o .:? "properties")
+
+-- | ToJSON VirtualMachineScaleSetUpdateIPConfiguration
+instance A.ToJSON VirtualMachineScaleSetUpdateIPConfiguration where
+  toJSON VirtualMachineScaleSetUpdateIPConfiguration{..} =
+    _omitNulls
+      [ "name" .= virtualMachineScaleSetUpdateIPConfigurationName
+      , "properties" .= virtualMachineScaleSetUpdateIPConfigurationProperties
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetUpdateIPConfiguration' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetUpdateIPConfiguration
+  :: VirtualMachineScaleSetUpdateIPConfiguration
+mkVirtualMachineScaleSetUpdateIPConfiguration =
+  VirtualMachineScaleSetUpdateIPConfiguration
+    { virtualMachineScaleSetUpdateIPConfigurationName = Nothing
+    , virtualMachineScaleSetUpdateIPConfigurationProperties = Nothing
+    }
+
+-- ** VirtualMachineScaleSetUpdateIPConfigurationProperties
+
+-- | VirtualMachineScaleSetUpdateIPConfigurationProperties
+-- Describes a virtual machine scale set network profile's IP configuration properties.
+data VirtualMachineScaleSetUpdateIPConfigurationProperties = VirtualMachineScaleSetUpdateIPConfigurationProperties
+  { virtualMachineScaleSetUpdateIPConfigurationPropertiesSubnet :: !(Maybe ApiEntityReference)
+  -- ^ "subnet"
+  , virtualMachineScaleSetUpdateIPConfigurationPropertiesPrimary :: !(Maybe Bool)
+  -- ^ "primary" - Specifies the primary IP Configuration in case the network interface has more than one IP Configuration.
+  , virtualMachineScaleSetUpdateIPConfigurationPropertiesPublicIpAddressConfiguration
+      :: !(Maybe VirtualMachineScaleSetUpdatePublicIPAddressConfiguration)
+  -- ^ "publicIPAddressConfiguration"
+  , virtualMachineScaleSetUpdateIPConfigurationPropertiesPrivateIpAddressVersion
+      :: !(Maybe IPVersion)
+  -- ^ "privateIPAddressVersion"
+  , virtualMachineScaleSetUpdateIPConfigurationPropertiesPrivateIpAddressPrefixLength
+      :: !(Maybe Int)
+  -- ^ "privateIPAddressPrefixLength" - The private IP address prefix length. If specified and the allocation method is dynamic, the service will allocate a CIDR block instead of a single IP address.
+  , virtualMachineScaleSetUpdateIPConfigurationPropertiesApplicationGatewayBackendAddressPools
+      :: !(Maybe [SubResource])
+  -- ^ "applicationGatewayBackendAddressPools" - The application gateway backend address pools.
+  , virtualMachineScaleSetUpdateIPConfigurationPropertiesApplicationSecurityGroups
+      :: !(Maybe [SubResource])
+  -- ^ "applicationSecurityGroups" - Specifies an array of references to application security group.
+  , virtualMachineScaleSetUpdateIPConfigurationPropertiesLoadBalancerBackendAddressPools
+      :: !(Maybe [SubResource])
+  -- ^ "loadBalancerBackendAddressPools" - The load balancer backend address pools.
+  , virtualMachineScaleSetUpdateIPConfigurationPropertiesLoadBalancerInboundNatPools
+      :: !(Maybe [SubResource])
+  -- ^ "loadBalancerInboundNatPools" - The load balancer inbound nat pools.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetUpdateIPConfigurationProperties
+instance A.FromJSON VirtualMachineScaleSetUpdateIPConfigurationProperties where
+  parseJSON = A.withObject "VirtualMachineScaleSetUpdateIPConfigurationProperties" $ \o ->
+    VirtualMachineScaleSetUpdateIPConfigurationProperties
+      <$> (o .:? "subnet")
+      <*> (o .:? "primary")
+      <*> (o .:? "publicIPAddressConfiguration")
+      <*> (o .:? "privateIPAddressVersion")
+      <*> (o .:? "privateIPAddressPrefixLength")
+      <*> (o .:? "applicationGatewayBackendAddressPools")
+      <*> (o .:? "applicationSecurityGroups")
+      <*> (o .:? "loadBalancerBackendAddressPools")
+      <*> (o .:? "loadBalancerInboundNatPools")
+
+-- | ToJSON VirtualMachineScaleSetUpdateIPConfigurationProperties
+instance A.ToJSON VirtualMachineScaleSetUpdateIPConfigurationProperties where
+  toJSON VirtualMachineScaleSetUpdateIPConfigurationProperties{..} =
+    _omitNulls
+      [ "subnet" .= virtualMachineScaleSetUpdateIPConfigurationPropertiesSubnet
+      , "primary" .= virtualMachineScaleSetUpdateIPConfigurationPropertiesPrimary
+      , "publicIPAddressConfiguration"
+          .= virtualMachineScaleSetUpdateIPConfigurationPropertiesPublicIpAddressConfiguration
+      , "privateIPAddressVersion"
+          .= virtualMachineScaleSetUpdateIPConfigurationPropertiesPrivateIpAddressVersion
+      , "privateIPAddressPrefixLength"
+          .= virtualMachineScaleSetUpdateIPConfigurationPropertiesPrivateIpAddressPrefixLength
+      , "applicationGatewayBackendAddressPools"
+          .= virtualMachineScaleSetUpdateIPConfigurationPropertiesApplicationGatewayBackendAddressPools
+      , "applicationSecurityGroups"
+          .= virtualMachineScaleSetUpdateIPConfigurationPropertiesApplicationSecurityGroups
+      , "loadBalancerBackendAddressPools"
+          .= virtualMachineScaleSetUpdateIPConfigurationPropertiesLoadBalancerBackendAddressPools
+      , "loadBalancerInboundNatPools"
+          .= virtualMachineScaleSetUpdateIPConfigurationPropertiesLoadBalancerInboundNatPools
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetUpdateIPConfigurationProperties' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetUpdateIPConfigurationProperties
+  :: VirtualMachineScaleSetUpdateIPConfigurationProperties
+mkVirtualMachineScaleSetUpdateIPConfigurationProperties =
+  VirtualMachineScaleSetUpdateIPConfigurationProperties
+    { virtualMachineScaleSetUpdateIPConfigurationPropertiesSubnet = Nothing
+    , virtualMachineScaleSetUpdateIPConfigurationPropertiesPrimary = Nothing
+    , virtualMachineScaleSetUpdateIPConfigurationPropertiesPublicIpAddressConfiguration =
+        Nothing
+    , virtualMachineScaleSetUpdateIPConfigurationPropertiesPrivateIpAddressVersion = Nothing
+    , virtualMachineScaleSetUpdateIPConfigurationPropertiesPrivateIpAddressPrefixLength =
+        Nothing
+    , virtualMachineScaleSetUpdateIPConfigurationPropertiesApplicationGatewayBackendAddressPools =
+        Nothing
+    , virtualMachineScaleSetUpdateIPConfigurationPropertiesApplicationSecurityGroups = Nothing
+    , virtualMachineScaleSetUpdateIPConfigurationPropertiesLoadBalancerBackendAddressPools =
+        Nothing
+    , virtualMachineScaleSetUpdateIPConfigurationPropertiesLoadBalancerInboundNatPools = Nothing
+    }
+
+-- ** VirtualMachineScaleSetUpdateNetworkConfiguration
+
+-- | VirtualMachineScaleSetUpdateNetworkConfiguration
+-- Describes a virtual machine scale set network profile's network configurations.
+data VirtualMachineScaleSetUpdateNetworkConfiguration = VirtualMachineScaleSetUpdateNetworkConfiguration
+  { virtualMachineScaleSetUpdateNetworkConfigurationName :: !(Maybe Text)
+  -- ^ "name" - The network configuration name.
+  , virtualMachineScaleSetUpdateNetworkConfigurationProperties
+      :: !(Maybe VirtualMachineScaleSetUpdateNetworkConfigurationProperties)
+  -- ^ "properties"
+  , virtualMachineScaleSetUpdateNetworkConfigurationTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags applied to the networkInterface address created by this NetworkInterfaceConfiguration
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetUpdateNetworkConfiguration
+instance A.FromJSON VirtualMachineScaleSetUpdateNetworkConfiguration where
+  parseJSON = A.withObject "VirtualMachineScaleSetUpdateNetworkConfiguration" $ \o ->
+    VirtualMachineScaleSetUpdateNetworkConfiguration
+      <$> (o .:? "name")
+      <*> (o .:? "properties")
+      <*> (o .:? "tags")
+
+-- | ToJSON VirtualMachineScaleSetUpdateNetworkConfiguration
+instance A.ToJSON VirtualMachineScaleSetUpdateNetworkConfiguration where
+  toJSON VirtualMachineScaleSetUpdateNetworkConfiguration{..} =
+    _omitNulls
+      [ "name" .= virtualMachineScaleSetUpdateNetworkConfigurationName
+      , "properties" .= virtualMachineScaleSetUpdateNetworkConfigurationProperties
+      , "tags" .= virtualMachineScaleSetUpdateNetworkConfigurationTags
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetUpdateNetworkConfiguration' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetUpdateNetworkConfiguration
+  :: VirtualMachineScaleSetUpdateNetworkConfiguration
+mkVirtualMachineScaleSetUpdateNetworkConfiguration =
+  VirtualMachineScaleSetUpdateNetworkConfiguration
+    { virtualMachineScaleSetUpdateNetworkConfigurationName = Nothing
+    , virtualMachineScaleSetUpdateNetworkConfigurationProperties = Nothing
+    , virtualMachineScaleSetUpdateNetworkConfigurationTags = Nothing
+    }
+
+-- ** VirtualMachineScaleSetUpdateNetworkConfigurationProperties
+
+-- | VirtualMachineScaleSetUpdateNetworkConfigurationProperties
+-- Describes a virtual machine scale set updatable network profile's IP configuration.Use this object for updating network profile's IP Configuration.
+data VirtualMachineScaleSetUpdateNetworkConfigurationProperties = VirtualMachineScaleSetUpdateNetworkConfigurationProperties
+  { virtualMachineScaleSetUpdateNetworkConfigurationPropertiesPrimary :: !(Maybe Bool)
+  -- ^ "primary" - Whether this is a primary NIC on a virtual machine.
+  , virtualMachineScaleSetUpdateNetworkConfigurationPropertiesEnableAcceleratedNetworking
+      :: !(Maybe Bool)
+  -- ^ "enableAcceleratedNetworking" - Specifies whether the network interface is accelerated networking-enabled.
+  , virtualMachineScaleSetUpdateNetworkConfigurationPropertiesDisableTcpStateTracking
+      :: !(Maybe Bool)
+  -- ^ "disableTcpStateTracking" - Specifies whether the network interface is disabled for tcp state tracking.
+  , virtualMachineScaleSetUpdateNetworkConfigurationPropertiesEnableFpga :: !(Maybe Bool)
+  -- ^ "enableFpga" - Specifies whether the network interface is FPGA networking-enabled.
+  , virtualMachineScaleSetUpdateNetworkConfigurationPropertiesNetworkSecurityGroup
+      :: !(Maybe SubResource)
+  -- ^ "networkSecurityGroup"
+  , virtualMachineScaleSetUpdateNetworkConfigurationPropertiesDnsSettings
+      :: !(Maybe VirtualMachineScaleSetNetworkConfigurationDnsSettings)
+  -- ^ "dnsSettings"
+  , virtualMachineScaleSetUpdateNetworkConfigurationPropertiesIpConfigurations
+      :: !(Maybe [VirtualMachineScaleSetUpdateIPConfiguration])
+  -- ^ "ipConfigurations" - The virtual machine scale set IP Configuration.
+  , virtualMachineScaleSetUpdateNetworkConfigurationPropertiesEnableIpForwarding
+      :: !(Maybe Bool)
+  -- ^ "enableIPForwarding" - Whether IP forwarding enabled on this NIC.
+  , virtualMachineScaleSetUpdateNetworkConfigurationPropertiesDeleteOption
+      :: !(Maybe DeleteOptions)
+  -- ^ "deleteOption"
+  , virtualMachineScaleSetUpdateNetworkConfigurationPropertiesAuxiliaryMode
+      :: !(Maybe NetworkInterfaceAuxiliaryMode)
+  -- ^ "auxiliaryMode"
+  , virtualMachineScaleSetUpdateNetworkConfigurationPropertiesAuxiliarySku
+      :: !(Maybe NetworkInterfaceAuxiliarySku)
+  -- ^ "auxiliarySku"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetUpdateNetworkConfigurationProperties
+instance A.FromJSON VirtualMachineScaleSetUpdateNetworkConfigurationProperties where
+  parseJSON = A.withObject "VirtualMachineScaleSetUpdateNetworkConfigurationProperties" $ \o ->
+    VirtualMachineScaleSetUpdateNetworkConfigurationProperties
+      <$> (o .:? "primary")
+      <*> (o .:? "enableAcceleratedNetworking")
+      <*> (o .:? "disableTcpStateTracking")
+      <*> (o .:? "enableFpga")
+      <*> (o .:? "networkSecurityGroup")
+      <*> (o .:? "dnsSettings")
+      <*> (o .:? "ipConfigurations")
+      <*> (o .:? "enableIPForwarding")
+      <*> (o .:? "deleteOption")
+      <*> (o .:? "auxiliaryMode")
+      <*> (o .:? "auxiliarySku")
+
+-- | ToJSON VirtualMachineScaleSetUpdateNetworkConfigurationProperties
+instance A.ToJSON VirtualMachineScaleSetUpdateNetworkConfigurationProperties where
+  toJSON VirtualMachineScaleSetUpdateNetworkConfigurationProperties{..} =
+    _omitNulls
+      [ "primary" .= virtualMachineScaleSetUpdateNetworkConfigurationPropertiesPrimary
+      , "enableAcceleratedNetworking"
+          .= virtualMachineScaleSetUpdateNetworkConfigurationPropertiesEnableAcceleratedNetworking
+      , "disableTcpStateTracking"
+          .= virtualMachineScaleSetUpdateNetworkConfigurationPropertiesDisableTcpStateTracking
+      , "enableFpga" .= virtualMachineScaleSetUpdateNetworkConfigurationPropertiesEnableFpga
+      , "networkSecurityGroup"
+          .= virtualMachineScaleSetUpdateNetworkConfigurationPropertiesNetworkSecurityGroup
+      , "dnsSettings" .= virtualMachineScaleSetUpdateNetworkConfigurationPropertiesDnsSettings
+      , "ipConfigurations"
+          .= virtualMachineScaleSetUpdateNetworkConfigurationPropertiesIpConfigurations
+      , "enableIPForwarding"
+          .= virtualMachineScaleSetUpdateNetworkConfigurationPropertiesEnableIpForwarding
+      , "deleteOption" .= virtualMachineScaleSetUpdateNetworkConfigurationPropertiesDeleteOption
+      , "auxiliaryMode" .= virtualMachineScaleSetUpdateNetworkConfigurationPropertiesAuxiliaryMode
+      , "auxiliarySku" .= virtualMachineScaleSetUpdateNetworkConfigurationPropertiesAuxiliarySku
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetUpdateNetworkConfigurationProperties' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetUpdateNetworkConfigurationProperties
+  :: VirtualMachineScaleSetUpdateNetworkConfigurationProperties
+mkVirtualMachineScaleSetUpdateNetworkConfigurationProperties =
+  VirtualMachineScaleSetUpdateNetworkConfigurationProperties
+    { virtualMachineScaleSetUpdateNetworkConfigurationPropertiesPrimary = Nothing
+    , virtualMachineScaleSetUpdateNetworkConfigurationPropertiesEnableAcceleratedNetworking =
+        Nothing
+    , virtualMachineScaleSetUpdateNetworkConfigurationPropertiesDisableTcpStateTracking =
+        Nothing
+    , virtualMachineScaleSetUpdateNetworkConfigurationPropertiesEnableFpga = Nothing
+    , virtualMachineScaleSetUpdateNetworkConfigurationPropertiesNetworkSecurityGroup = Nothing
+    , virtualMachineScaleSetUpdateNetworkConfigurationPropertiesDnsSettings = Nothing
+    , virtualMachineScaleSetUpdateNetworkConfigurationPropertiesIpConfigurations = Nothing
+    , virtualMachineScaleSetUpdateNetworkConfigurationPropertiesEnableIpForwarding = Nothing
+    , virtualMachineScaleSetUpdateNetworkConfigurationPropertiesDeleteOption = Nothing
+    , virtualMachineScaleSetUpdateNetworkConfigurationPropertiesAuxiliaryMode = Nothing
+    , virtualMachineScaleSetUpdateNetworkConfigurationPropertiesAuxiliarySku = Nothing
+    }
+
+-- ** VirtualMachineScaleSetUpdateNetworkProfile
+
+-- | VirtualMachineScaleSetUpdateNetworkProfile
+-- Describes a virtual machine scale set network profile.
+data VirtualMachineScaleSetUpdateNetworkProfile = VirtualMachineScaleSetUpdateNetworkProfile
+  { virtualMachineScaleSetUpdateNetworkProfileHealthProbe :: !(Maybe ApiEntityReference)
+  -- ^ "healthProbe"
+  , virtualMachineScaleSetUpdateNetworkProfileNetworkInterfaceConfigurations
+      :: !(Maybe [VirtualMachineScaleSetUpdateNetworkConfiguration])
+  -- ^ "networkInterfaceConfigurations" - The list of network configurations.
+  , virtualMachineScaleSetUpdateNetworkProfileNetworkApiVersion :: !(Maybe NetworkApiVersion)
+  -- ^ "networkApiVersion"
+  , virtualMachineScaleSetUpdateNetworkProfileInterconnectGroupProfile
+      :: !(Maybe InterconnectGroupProfile)
+  -- ^ "interconnectGroupProfile"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetUpdateNetworkProfile
+instance A.FromJSON VirtualMachineScaleSetUpdateNetworkProfile where
+  parseJSON = A.withObject "VirtualMachineScaleSetUpdateNetworkProfile" $ \o ->
+    VirtualMachineScaleSetUpdateNetworkProfile
+      <$> (o .:? "healthProbe")
+      <*> (o .:? "networkInterfaceConfigurations")
+      <*> (o .:? "networkApiVersion")
+      <*> (o .:? "interconnectGroupProfile")
+
+-- | ToJSON VirtualMachineScaleSetUpdateNetworkProfile
+instance A.ToJSON VirtualMachineScaleSetUpdateNetworkProfile where
+  toJSON VirtualMachineScaleSetUpdateNetworkProfile{..} =
+    _omitNulls
+      [ "healthProbe" .= virtualMachineScaleSetUpdateNetworkProfileHealthProbe
+      , "networkInterfaceConfigurations"
+          .= virtualMachineScaleSetUpdateNetworkProfileNetworkInterfaceConfigurations
+      , "networkApiVersion" .= virtualMachineScaleSetUpdateNetworkProfileNetworkApiVersion
+      , "interconnectGroupProfile"
+          .= virtualMachineScaleSetUpdateNetworkProfileInterconnectGroupProfile
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetUpdateNetworkProfile' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetUpdateNetworkProfile
+  :: VirtualMachineScaleSetUpdateNetworkProfile
+mkVirtualMachineScaleSetUpdateNetworkProfile =
+  VirtualMachineScaleSetUpdateNetworkProfile
+    { virtualMachineScaleSetUpdateNetworkProfileHealthProbe = Nothing
+    , virtualMachineScaleSetUpdateNetworkProfileNetworkInterfaceConfigurations = Nothing
+    , virtualMachineScaleSetUpdateNetworkProfileNetworkApiVersion = Nothing
+    , virtualMachineScaleSetUpdateNetworkProfileInterconnectGroupProfile = Nothing
+    }
+
+-- ** VirtualMachineScaleSetUpdateOSDisk
+
+-- | VirtualMachineScaleSetUpdateOSDisk
+-- Describes virtual machine scale set operating system disk Update Object. This should be used for Updating VMSS OS Disk.
+data VirtualMachineScaleSetUpdateOSDisk = VirtualMachineScaleSetUpdateOSDisk
+  { virtualMachineScaleSetUpdateOSDiskCaching :: !(Maybe CachingTypes)
+  -- ^ "caching"
+  , virtualMachineScaleSetUpdateOSDiskWriteAcceleratorEnabled :: !(Maybe Bool)
+  -- ^ "writeAcceleratorEnabled" - Specifies whether writeAccelerator should be enabled or disabled on the disk.
+  , virtualMachineScaleSetUpdateOSDiskDiffDiskSettings :: !(Maybe DiffDiskSettings)
+  -- ^ "diffDiskSettings"
+  , virtualMachineScaleSetUpdateOSDiskDiskSizeGb :: !(Maybe Int)
+  -- ^ "diskSizeGB" - Specifies the size of an empty data disk in gigabytes. This element can be used to overwrite the size of the disk in a virtual machine image. &lt;br&gt;&lt;br&gt; diskSizeGB is the number of bytes x 1024^3 for the disk and the value cannot be larger than 1023
+  , virtualMachineScaleSetUpdateOSDiskStorageFaultDomainAlignment
+      :: !(Maybe StorageFaultDomainAlignmentType)
+  -- ^ "storageFaultDomainAlignment"
+  , virtualMachineScaleSetUpdateOSDiskImage :: !(Maybe VirtualHardDisk)
+  -- ^ "image"
+  , virtualMachineScaleSetUpdateOSDiskVhdContainers :: !(Maybe [Text])
+  -- ^ "vhdContainers" - The list of virtual hard disk container uris.
+  , virtualMachineScaleSetUpdateOSDiskManagedDisk
+      :: !(Maybe VirtualMachineScaleSetManagedDiskParameters)
+  -- ^ "managedDisk"
+  , virtualMachineScaleSetUpdateOSDiskDeleteOption :: !(Maybe DiskDeleteOptionTypes)
+  -- ^ "deleteOption"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetUpdateOSDisk
+instance A.FromJSON VirtualMachineScaleSetUpdateOSDisk where
+  parseJSON = A.withObject "VirtualMachineScaleSetUpdateOSDisk" $ \o ->
+    VirtualMachineScaleSetUpdateOSDisk
+      <$> (o .:? "caching")
+      <*> (o .:? "writeAcceleratorEnabled")
+      <*> (o .:? "diffDiskSettings")
+      <*> (o .:? "diskSizeGB")
+      <*> (o .:? "storageFaultDomainAlignment")
+      <*> (o .:? "image")
+      <*> (o .:? "vhdContainers")
+      <*> (o .:? "managedDisk")
+      <*> (o .:? "deleteOption")
+
+-- | ToJSON VirtualMachineScaleSetUpdateOSDisk
+instance A.ToJSON VirtualMachineScaleSetUpdateOSDisk where
+  toJSON VirtualMachineScaleSetUpdateOSDisk{..} =
+    _omitNulls
+      [ "caching" .= virtualMachineScaleSetUpdateOSDiskCaching
+      , "writeAcceleratorEnabled" .= virtualMachineScaleSetUpdateOSDiskWriteAcceleratorEnabled
+      , "diffDiskSettings" .= virtualMachineScaleSetUpdateOSDiskDiffDiskSettings
+      , "diskSizeGB" .= virtualMachineScaleSetUpdateOSDiskDiskSizeGb
+      , "storageFaultDomainAlignment"
+          .= virtualMachineScaleSetUpdateOSDiskStorageFaultDomainAlignment
+      , "image" .= virtualMachineScaleSetUpdateOSDiskImage
+      , "vhdContainers" .= virtualMachineScaleSetUpdateOSDiskVhdContainers
+      , "managedDisk" .= virtualMachineScaleSetUpdateOSDiskManagedDisk
+      , "deleteOption" .= virtualMachineScaleSetUpdateOSDiskDeleteOption
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetUpdateOSDisk' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetUpdateOSDisk
+  :: VirtualMachineScaleSetUpdateOSDisk
+mkVirtualMachineScaleSetUpdateOSDisk =
+  VirtualMachineScaleSetUpdateOSDisk
+    { virtualMachineScaleSetUpdateOSDiskCaching = Nothing
+    , virtualMachineScaleSetUpdateOSDiskWriteAcceleratorEnabled = Nothing
+    , virtualMachineScaleSetUpdateOSDiskDiffDiskSettings = Nothing
+    , virtualMachineScaleSetUpdateOSDiskDiskSizeGb = Nothing
+    , virtualMachineScaleSetUpdateOSDiskStorageFaultDomainAlignment = Nothing
+    , virtualMachineScaleSetUpdateOSDiskImage = Nothing
+    , virtualMachineScaleSetUpdateOSDiskVhdContainers = Nothing
+    , virtualMachineScaleSetUpdateOSDiskManagedDisk = Nothing
+    , virtualMachineScaleSetUpdateOSDiskDeleteOption = Nothing
+    }
+
+-- ** VirtualMachineScaleSetUpdateOSProfile
+
+-- | VirtualMachineScaleSetUpdateOSProfile
+-- Describes a virtual machine scale set OS profile.
+data VirtualMachineScaleSetUpdateOSProfile = VirtualMachineScaleSetUpdateOSProfile
+  { virtualMachineScaleSetUpdateOSProfileCustomData :: !(Maybe Text)
+  -- ^ "customData" - A base-64 encoded string of custom data.
+  , virtualMachineScaleSetUpdateOSProfileWindowsConfiguration :: !(Maybe WindowsConfiguration)
+  -- ^ "windowsConfiguration"
+  , virtualMachineScaleSetUpdateOSProfileLinuxConfiguration :: !(Maybe LinuxConfiguration)
+  -- ^ "linuxConfiguration"
+  , virtualMachineScaleSetUpdateOSProfileSecrets :: !(Maybe [VaultSecretGroup])
+  -- ^ "secrets" - The List of certificates for addition to the VM.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetUpdateOSProfile
+instance A.FromJSON VirtualMachineScaleSetUpdateOSProfile where
+  parseJSON = A.withObject "VirtualMachineScaleSetUpdateOSProfile" $ \o ->
+    VirtualMachineScaleSetUpdateOSProfile
+      <$> (o .:? "customData")
+      <*> (o .:? "windowsConfiguration")
+      <*> (o .:? "linuxConfiguration")
+      <*> (o .:? "secrets")
+
+-- | ToJSON VirtualMachineScaleSetUpdateOSProfile
+instance A.ToJSON VirtualMachineScaleSetUpdateOSProfile where
+  toJSON VirtualMachineScaleSetUpdateOSProfile{..} =
+    _omitNulls
+      [ "customData" .= virtualMachineScaleSetUpdateOSProfileCustomData
+      , "windowsConfiguration" .= virtualMachineScaleSetUpdateOSProfileWindowsConfiguration
+      , "linuxConfiguration" .= virtualMachineScaleSetUpdateOSProfileLinuxConfiguration
+      , "secrets" .= virtualMachineScaleSetUpdateOSProfileSecrets
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetUpdateOSProfile' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetUpdateOSProfile
+  :: VirtualMachineScaleSetUpdateOSProfile
+mkVirtualMachineScaleSetUpdateOSProfile =
+  VirtualMachineScaleSetUpdateOSProfile
+    { virtualMachineScaleSetUpdateOSProfileCustomData = Nothing
+    , virtualMachineScaleSetUpdateOSProfileWindowsConfiguration = Nothing
+    , virtualMachineScaleSetUpdateOSProfileLinuxConfiguration = Nothing
+    , virtualMachineScaleSetUpdateOSProfileSecrets = Nothing
+    }
+
+-- ** VirtualMachineScaleSetUpdateProperties
+
+-- | VirtualMachineScaleSetUpdateProperties
+-- Describes the properties of a Virtual Machine Scale Set.
+data VirtualMachineScaleSetUpdateProperties = VirtualMachineScaleSetUpdateProperties
+  { virtualMachineScaleSetUpdatePropertiesUpgradePolicy :: !(Maybe UpgradePolicy)
+  -- ^ "upgradePolicy"
+  , virtualMachineScaleSetUpdatePropertiesAutomaticRepairsPolicy
+      :: !(Maybe AutomaticRepairsPolicy)
+  -- ^ "automaticRepairsPolicy"
+  , virtualMachineScaleSetUpdatePropertiesVirtualMachineProfile
+      :: !(Maybe VirtualMachineScaleSetUpdateVMProfile)
+  -- ^ "virtualMachineProfile"
+  , virtualMachineScaleSetUpdatePropertiesOverprovision :: !(Maybe Bool)
+  -- ^ "overprovision" - Specifies whether the Virtual Machine Scale Set should be overprovisioned.
+  , virtualMachineScaleSetUpdatePropertiesDoNotRunExtensionsOnOverprovisionedVms
+      :: !(Maybe Bool)
+  -- ^ "doNotRunExtensionsOnOverprovisionedVMs" - When Overprovision is enabled, extensions are launched only on the requested number of VMs which are finally kept. This property will hence ensure that the extensions do not run on the extra overprovisioned VMs.
+  , virtualMachineScaleSetUpdatePropertiesSinglePlacementGroup :: !(Maybe Bool)
+  -- ^ "singlePlacementGroup" - When true this limits the scale set to a single placement group, of max size 100 virtual machines. NOTE: If singlePlacementGroup is true, it may be modified to false. However, if singlePlacementGroup is false, it may not be modified to true.
+  , virtualMachineScaleSetUpdatePropertiesAdditionalCapabilities
+      :: !(Maybe AdditionalCapabilities)
+  -- ^ "additionalCapabilities"
+  , virtualMachineScaleSetUpdatePropertiesScaleInPolicy :: !(Maybe ScaleInPolicy)
+  -- ^ "scaleInPolicy"
+  , virtualMachineScaleSetUpdatePropertiesProximityPlacementGroup :: !(Maybe SubResource)
+  -- ^ "proximityPlacementGroup"
+  , virtualMachineScaleSetUpdatePropertiesPriorityMixPolicy :: !(Maybe PriorityMixPolicy)
+  -- ^ "priorityMixPolicy"
+  , virtualMachineScaleSetUpdatePropertiesSpotRestorePolicy :: !(Maybe SpotRestorePolicy)
+  -- ^ "spotRestorePolicy"
+  , virtualMachineScaleSetUpdatePropertiesResiliencyPolicy :: !(Maybe ResiliencyPolicy)
+  -- ^ "resiliencyPolicy"
+  , virtualMachineScaleSetUpdatePropertiesZonalPlatformFaultDomainAlignMode
+      :: !(Maybe ZonalPlatformFaultDomainAlignMode)
+  -- ^ "zonalPlatformFaultDomainAlignMode"
+  , virtualMachineScaleSetUpdatePropertiesSkuProfile :: !(Maybe SkuProfile)
+  -- ^ "skuProfile"
+  , virtualMachineScaleSetUpdatePropertiesLifecycleHooksProfile
+      :: !(Maybe LifecycleHooksProfile)
+  -- ^ "lifecycleHooksProfile"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetUpdateProperties
+instance A.FromJSON VirtualMachineScaleSetUpdateProperties where
+  parseJSON = A.withObject "VirtualMachineScaleSetUpdateProperties" $ \o ->
+    VirtualMachineScaleSetUpdateProperties
+      <$> (o .:? "upgradePolicy")
+      <*> (o .:? "automaticRepairsPolicy")
+      <*> (o .:? "virtualMachineProfile")
+      <*> (o .:? "overprovision")
+      <*> (o .:? "doNotRunExtensionsOnOverprovisionedVMs")
+      <*> (o .:? "singlePlacementGroup")
+      <*> (o .:? "additionalCapabilities")
+      <*> (o .:? "scaleInPolicy")
+      <*> (o .:? "proximityPlacementGroup")
+      <*> (o .:? "priorityMixPolicy")
+      <*> (o .:? "spotRestorePolicy")
+      <*> (o .:? "resiliencyPolicy")
+      <*> (o .:? "zonalPlatformFaultDomainAlignMode")
+      <*> (o .:? "skuProfile")
+      <*> (o .:? "lifecycleHooksProfile")
+
+-- | ToJSON VirtualMachineScaleSetUpdateProperties
+instance A.ToJSON VirtualMachineScaleSetUpdateProperties where
+  toJSON VirtualMachineScaleSetUpdateProperties{..} =
+    _omitNulls
+      [ "upgradePolicy" .= virtualMachineScaleSetUpdatePropertiesUpgradePolicy
+      , "automaticRepairsPolicy" .= virtualMachineScaleSetUpdatePropertiesAutomaticRepairsPolicy
+      , "virtualMachineProfile" .= virtualMachineScaleSetUpdatePropertiesVirtualMachineProfile
+      , "overprovision" .= virtualMachineScaleSetUpdatePropertiesOverprovision
+      , "doNotRunExtensionsOnOverprovisionedVMs"
+          .= virtualMachineScaleSetUpdatePropertiesDoNotRunExtensionsOnOverprovisionedVms
+      , "singlePlacementGroup" .= virtualMachineScaleSetUpdatePropertiesSinglePlacementGroup
+      , "additionalCapabilities" .= virtualMachineScaleSetUpdatePropertiesAdditionalCapabilities
+      , "scaleInPolicy" .= virtualMachineScaleSetUpdatePropertiesScaleInPolicy
+      , "proximityPlacementGroup" .= virtualMachineScaleSetUpdatePropertiesProximityPlacementGroup
+      , "priorityMixPolicy" .= virtualMachineScaleSetUpdatePropertiesPriorityMixPolicy
+      , "spotRestorePolicy" .= virtualMachineScaleSetUpdatePropertiesSpotRestorePolicy
+      , "resiliencyPolicy" .= virtualMachineScaleSetUpdatePropertiesResiliencyPolicy
+      , "zonalPlatformFaultDomainAlignMode"
+          .= virtualMachineScaleSetUpdatePropertiesZonalPlatformFaultDomainAlignMode
+      , "skuProfile" .= virtualMachineScaleSetUpdatePropertiesSkuProfile
+      , "lifecycleHooksProfile" .= virtualMachineScaleSetUpdatePropertiesLifecycleHooksProfile
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetUpdateProperties' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetUpdateProperties
+  :: VirtualMachineScaleSetUpdateProperties
+mkVirtualMachineScaleSetUpdateProperties =
+  VirtualMachineScaleSetUpdateProperties
+    { virtualMachineScaleSetUpdatePropertiesUpgradePolicy = Nothing
+    , virtualMachineScaleSetUpdatePropertiesAutomaticRepairsPolicy = Nothing
+    , virtualMachineScaleSetUpdatePropertiesVirtualMachineProfile = Nothing
+    , virtualMachineScaleSetUpdatePropertiesOverprovision = Nothing
+    , virtualMachineScaleSetUpdatePropertiesDoNotRunExtensionsOnOverprovisionedVms = Nothing
+    , virtualMachineScaleSetUpdatePropertiesSinglePlacementGroup = Nothing
+    , virtualMachineScaleSetUpdatePropertiesAdditionalCapabilities = Nothing
+    , virtualMachineScaleSetUpdatePropertiesScaleInPolicy = Nothing
+    , virtualMachineScaleSetUpdatePropertiesProximityPlacementGroup = Nothing
+    , virtualMachineScaleSetUpdatePropertiesPriorityMixPolicy = Nothing
+    , virtualMachineScaleSetUpdatePropertiesSpotRestorePolicy = Nothing
+    , virtualMachineScaleSetUpdatePropertiesResiliencyPolicy = Nothing
+    , virtualMachineScaleSetUpdatePropertiesZonalPlatformFaultDomainAlignMode = Nothing
+    , virtualMachineScaleSetUpdatePropertiesSkuProfile = Nothing
+    , virtualMachineScaleSetUpdatePropertiesLifecycleHooksProfile = Nothing
+    }
+
+-- ** VirtualMachineScaleSetUpdatePublicIPAddressConfiguration
+
+-- | VirtualMachineScaleSetUpdatePublicIPAddressConfiguration
+-- Describes a virtual machines scale set IP Configuration's PublicIPAddress configuration
+data VirtualMachineScaleSetUpdatePublicIPAddressConfiguration = VirtualMachineScaleSetUpdatePublicIPAddressConfiguration
+  { virtualMachineScaleSetUpdatePublicIPAddressConfigurationName :: !(Maybe Text)
+  -- ^ "name" - The publicIP address configuration name.
+  , virtualMachineScaleSetUpdatePublicIPAddressConfigurationProperties
+      :: !(Maybe VirtualMachineScaleSetUpdatePublicIPAddressConfigurationProperties)
+  -- ^ "properties"
+  , virtualMachineScaleSetUpdatePublicIPAddressConfigurationTags
+      :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags applied to the publicIP address created by this PublicIPAddressConfiguration
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetUpdatePublicIPAddressConfiguration
+instance A.FromJSON VirtualMachineScaleSetUpdatePublicIPAddressConfiguration where
+  parseJSON = A.withObject "VirtualMachineScaleSetUpdatePublicIPAddressConfiguration" $ \o ->
+    VirtualMachineScaleSetUpdatePublicIPAddressConfiguration
+      <$> (o .:? "name")
+      <*> (o .:? "properties")
+      <*> (o .:? "tags")
+
+-- | ToJSON VirtualMachineScaleSetUpdatePublicIPAddressConfiguration
+instance A.ToJSON VirtualMachineScaleSetUpdatePublicIPAddressConfiguration where
+  toJSON VirtualMachineScaleSetUpdatePublicIPAddressConfiguration{..} =
+    _omitNulls
+      [ "name" .= virtualMachineScaleSetUpdatePublicIPAddressConfigurationName
+      , "properties" .= virtualMachineScaleSetUpdatePublicIPAddressConfigurationProperties
+      , "tags" .= virtualMachineScaleSetUpdatePublicIPAddressConfigurationTags
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetUpdatePublicIPAddressConfiguration' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetUpdatePublicIPAddressConfiguration
+  :: VirtualMachineScaleSetUpdatePublicIPAddressConfiguration
+mkVirtualMachineScaleSetUpdatePublicIPAddressConfiguration =
+  VirtualMachineScaleSetUpdatePublicIPAddressConfiguration
+    { virtualMachineScaleSetUpdatePublicIPAddressConfigurationName = Nothing
+    , virtualMachineScaleSetUpdatePublicIPAddressConfigurationProperties = Nothing
+    , virtualMachineScaleSetUpdatePublicIPAddressConfigurationTags = Nothing
+    }
+
+-- ** VirtualMachineScaleSetUpdatePublicIPAddressConfigurationProperties
+
+-- | VirtualMachineScaleSetUpdatePublicIPAddressConfigurationProperties
+-- Describes a virtual machines scale set IP Configuration's PublicIPAddress configuration
+data VirtualMachineScaleSetUpdatePublicIPAddressConfigurationProperties = VirtualMachineScaleSetUpdatePublicIPAddressConfigurationProperties
+  { virtualMachineScaleSetUpdatePublicIPAddressConfigurationPropertiesIdleTimeoutInMinutes
+      :: !(Maybe Int)
+  -- ^ "idleTimeoutInMinutes" - The idle timeout of the public IP address.
+  , virtualMachineScaleSetUpdatePublicIPAddressConfigurationPropertiesDnsSettings
+      :: !(Maybe VirtualMachineScaleSetPublicIPAddressConfigurationDnsSettings)
+  -- ^ "dnsSettings"
+  , virtualMachineScaleSetUpdatePublicIPAddressConfigurationPropertiesPublicIpPrefix
+      :: !(Maybe SubResource)
+  -- ^ "publicIPPrefix"
+  , virtualMachineScaleSetUpdatePublicIPAddressConfigurationPropertiesDeleteOption
+      :: !(Maybe DeleteOptions)
+  -- ^ "deleteOption"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetUpdatePublicIPAddressConfigurationProperties
+instance A.FromJSON VirtualMachineScaleSetUpdatePublicIPAddressConfigurationProperties where
+  parseJSON = A.withObject "VirtualMachineScaleSetUpdatePublicIPAddressConfigurationProperties" $ \o ->
+    VirtualMachineScaleSetUpdatePublicIPAddressConfigurationProperties
+      <$> (o .:? "idleTimeoutInMinutes")
+      <*> (o .:? "dnsSettings")
+      <*> (o .:? "publicIPPrefix")
+      <*> (o .:? "deleteOption")
+
+-- | ToJSON VirtualMachineScaleSetUpdatePublicIPAddressConfigurationProperties
+instance A.ToJSON VirtualMachineScaleSetUpdatePublicIPAddressConfigurationProperties where
+  toJSON VirtualMachineScaleSetUpdatePublicIPAddressConfigurationProperties{..} =
+    _omitNulls
+      [ "idleTimeoutInMinutes"
+          .= virtualMachineScaleSetUpdatePublicIPAddressConfigurationPropertiesIdleTimeoutInMinutes
+      , "dnsSettings"
+          .= virtualMachineScaleSetUpdatePublicIPAddressConfigurationPropertiesDnsSettings
+      , "publicIPPrefix"
+          .= virtualMachineScaleSetUpdatePublicIPAddressConfigurationPropertiesPublicIpPrefix
+      , "deleteOption"
+          .= virtualMachineScaleSetUpdatePublicIPAddressConfigurationPropertiesDeleteOption
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetUpdatePublicIPAddressConfigurationProperties' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetUpdatePublicIPAddressConfigurationProperties
+  :: VirtualMachineScaleSetUpdatePublicIPAddressConfigurationProperties
+mkVirtualMachineScaleSetUpdatePublicIPAddressConfigurationProperties =
+  VirtualMachineScaleSetUpdatePublicIPAddressConfigurationProperties
+    { virtualMachineScaleSetUpdatePublicIPAddressConfigurationPropertiesIdleTimeoutInMinutes =
+        Nothing
+    , virtualMachineScaleSetUpdatePublicIPAddressConfigurationPropertiesDnsSettings = Nothing
+    , virtualMachineScaleSetUpdatePublicIPAddressConfigurationPropertiesPublicIpPrefix = Nothing
+    , virtualMachineScaleSetUpdatePublicIPAddressConfigurationPropertiesDeleteOption = Nothing
+    }
+
+-- ** VirtualMachineScaleSetUpdateStorageProfile
+
+-- | VirtualMachineScaleSetUpdateStorageProfile
+-- Describes a virtual machine scale set storage profile.
+data VirtualMachineScaleSetUpdateStorageProfile = VirtualMachineScaleSetUpdateStorageProfile
+  { virtualMachineScaleSetUpdateStorageProfileImageReference :: !(Maybe ImageReference)
+  -- ^ "imageReference"
+  , virtualMachineScaleSetUpdateStorageProfileOsDisk
+      :: !(Maybe VirtualMachineScaleSetUpdateOSDisk)
+  -- ^ "osDisk"
+  , virtualMachineScaleSetUpdateStorageProfileDataDisks
+      :: !(Maybe [VirtualMachineScaleSetDataDisk])
+  -- ^ "dataDisks" - The data disks.
+  , virtualMachineScaleSetUpdateStorageProfileDiskControllerType
+      :: !(Maybe DiskControllerTypes)
+  -- ^ "diskControllerType"
+  , virtualMachineScaleSetUpdateStorageProfileDiskApiVersion :: !(Maybe DiskApiVersion)
+  -- ^ "diskApiVersion"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetUpdateStorageProfile
+instance A.FromJSON VirtualMachineScaleSetUpdateStorageProfile where
+  parseJSON = A.withObject "VirtualMachineScaleSetUpdateStorageProfile" $ \o ->
+    VirtualMachineScaleSetUpdateStorageProfile
+      <$> (o .:? "imageReference")
+      <*> (o .:? "osDisk")
+      <*> (o .:? "dataDisks")
+      <*> (o .:? "diskControllerType")
+      <*> (o .:? "diskApiVersion")
+
+-- | ToJSON VirtualMachineScaleSetUpdateStorageProfile
+instance A.ToJSON VirtualMachineScaleSetUpdateStorageProfile where
+  toJSON VirtualMachineScaleSetUpdateStorageProfile{..} =
+    _omitNulls
+      [ "imageReference" .= virtualMachineScaleSetUpdateStorageProfileImageReference
+      , "osDisk" .= virtualMachineScaleSetUpdateStorageProfileOsDisk
+      , "dataDisks" .= virtualMachineScaleSetUpdateStorageProfileDataDisks
+      , "diskControllerType" .= virtualMachineScaleSetUpdateStorageProfileDiskControllerType
+      , "diskApiVersion" .= virtualMachineScaleSetUpdateStorageProfileDiskApiVersion
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetUpdateStorageProfile' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetUpdateStorageProfile
+  :: VirtualMachineScaleSetUpdateStorageProfile
+mkVirtualMachineScaleSetUpdateStorageProfile =
+  VirtualMachineScaleSetUpdateStorageProfile
+    { virtualMachineScaleSetUpdateStorageProfileImageReference = Nothing
+    , virtualMachineScaleSetUpdateStorageProfileOsDisk = Nothing
+    , virtualMachineScaleSetUpdateStorageProfileDataDisks = Nothing
+    , virtualMachineScaleSetUpdateStorageProfileDiskControllerType = Nothing
+    , virtualMachineScaleSetUpdateStorageProfileDiskApiVersion = Nothing
+    }
+
+-- ** VirtualMachineScaleSetUpdateVMProfile
+
+-- | VirtualMachineScaleSetUpdateVMProfile
+-- Describes a virtual machine scale set virtual machine profile.
+data VirtualMachineScaleSetUpdateVMProfile = VirtualMachineScaleSetUpdateVMProfile
+  { virtualMachineScaleSetUpdateVMProfileOsProfile
+      :: !(Maybe VirtualMachineScaleSetUpdateOSProfile)
+  -- ^ "osProfile"
+  , virtualMachineScaleSetUpdateVMProfileStorageProfile
+      :: !(Maybe VirtualMachineScaleSetUpdateStorageProfile)
+  -- ^ "storageProfile"
+  , virtualMachineScaleSetUpdateVMProfileNetworkProfile
+      :: !(Maybe VirtualMachineScaleSetUpdateNetworkProfile)
+  -- ^ "networkProfile"
+  , virtualMachineScaleSetUpdateVMProfileSecurityPostureReference
+      :: !(Maybe SecurityPostureReferenceUpdate)
+  -- ^ "securityPostureReference"
+  , virtualMachineScaleSetUpdateVMProfileSecurityProfile :: !(Maybe SecurityProfile)
+  -- ^ "securityProfile"
+  , virtualMachineScaleSetUpdateVMProfileDiagnosticsProfile :: !(Maybe DiagnosticsProfile)
+  -- ^ "diagnosticsProfile"
+  , virtualMachineScaleSetUpdateVMProfileExtensionProfile
+      :: !(Maybe VirtualMachineScaleSetExtensionProfile)
+  -- ^ "extensionProfile"
+  , virtualMachineScaleSetUpdateVMProfileLicenseType :: !(Maybe Text)
+  -- ^ "licenseType" - The license type, which is for bring your own license scenario.
+  , virtualMachineScaleSetUpdateVMProfileBillingProfile :: !(Maybe BillingProfile)
+  -- ^ "billingProfile"
+  , virtualMachineScaleSetUpdateVMProfileScheduledEventsProfile
+      :: !(Maybe ScheduledEventsProfile)
+  -- ^ "scheduledEventsProfile"
+  , virtualMachineScaleSetUpdateVMProfileUserData :: !(Maybe Text)
+  -- ^ "userData" - UserData for the VM, which must be base-64 encoded. Customer should not pass any secrets in here. &lt;br&gt;&lt;br&gt;Minimum api-version: 2021-03-01
+  , virtualMachineScaleSetUpdateVMProfileHardwareProfile
+      :: !(Maybe VirtualMachineScaleSetHardwareProfile)
+  -- ^ "hardwareProfile"
+  , virtualMachineScaleSetUpdateVMProfileInterconnectBlockProfile
+      :: !(Maybe InterconnectBlockProfile)
+  -- ^ "interconnectBlockProfile"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetUpdateVMProfile
+instance A.FromJSON VirtualMachineScaleSetUpdateVMProfile where
+  parseJSON = A.withObject "VirtualMachineScaleSetUpdateVMProfile" $ \o ->
+    VirtualMachineScaleSetUpdateVMProfile
+      <$> (o .:? "osProfile")
+      <*> (o .:? "storageProfile")
+      <*> (o .:? "networkProfile")
+      <*> (o .:? "securityPostureReference")
+      <*> (o .:? "securityProfile")
+      <*> (o .:? "diagnosticsProfile")
+      <*> (o .:? "extensionProfile")
+      <*> (o .:? "licenseType")
+      <*> (o .:? "billingProfile")
+      <*> (o .:? "scheduledEventsProfile")
+      <*> (o .:? "userData")
+      <*> (o .:? "hardwareProfile")
+      <*> (o .:? "interconnectBlockProfile")
+
+-- | ToJSON VirtualMachineScaleSetUpdateVMProfile
+instance A.ToJSON VirtualMachineScaleSetUpdateVMProfile where
+  toJSON VirtualMachineScaleSetUpdateVMProfile{..} =
+    _omitNulls
+      [ "osProfile" .= virtualMachineScaleSetUpdateVMProfileOsProfile
+      , "storageProfile" .= virtualMachineScaleSetUpdateVMProfileStorageProfile
+      , "networkProfile" .= virtualMachineScaleSetUpdateVMProfileNetworkProfile
+      , "securityPostureReference"
+          .= virtualMachineScaleSetUpdateVMProfileSecurityPostureReference
+      , "securityProfile" .= virtualMachineScaleSetUpdateVMProfileSecurityProfile
+      , "diagnosticsProfile" .= virtualMachineScaleSetUpdateVMProfileDiagnosticsProfile
+      , "extensionProfile" .= virtualMachineScaleSetUpdateVMProfileExtensionProfile
+      , "licenseType" .= virtualMachineScaleSetUpdateVMProfileLicenseType
+      , "billingProfile" .= virtualMachineScaleSetUpdateVMProfileBillingProfile
+      , "scheduledEventsProfile" .= virtualMachineScaleSetUpdateVMProfileScheduledEventsProfile
+      , "userData" .= virtualMachineScaleSetUpdateVMProfileUserData
+      , "hardwareProfile" .= virtualMachineScaleSetUpdateVMProfileHardwareProfile
+      , "interconnectBlockProfile"
+          .= virtualMachineScaleSetUpdateVMProfileInterconnectBlockProfile
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetUpdateVMProfile' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetUpdateVMProfile
+  :: VirtualMachineScaleSetUpdateVMProfile
+mkVirtualMachineScaleSetUpdateVMProfile =
+  VirtualMachineScaleSetUpdateVMProfile
+    { virtualMachineScaleSetUpdateVMProfileOsProfile = Nothing
+    , virtualMachineScaleSetUpdateVMProfileStorageProfile = Nothing
+    , virtualMachineScaleSetUpdateVMProfileNetworkProfile = Nothing
+    , virtualMachineScaleSetUpdateVMProfileSecurityPostureReference = Nothing
+    , virtualMachineScaleSetUpdateVMProfileSecurityProfile = Nothing
+    , virtualMachineScaleSetUpdateVMProfileDiagnosticsProfile = Nothing
+    , virtualMachineScaleSetUpdateVMProfileExtensionProfile = Nothing
+    , virtualMachineScaleSetUpdateVMProfileLicenseType = Nothing
+    , virtualMachineScaleSetUpdateVMProfileBillingProfile = Nothing
+    , virtualMachineScaleSetUpdateVMProfileScheduledEventsProfile = Nothing
+    , virtualMachineScaleSetUpdateVMProfileUserData = Nothing
+    , virtualMachineScaleSetUpdateVMProfileHardwareProfile = Nothing
+    , virtualMachineScaleSetUpdateVMProfileInterconnectBlockProfile = Nothing
+    }
+
+-- ** VirtualMachineScaleSetVM
+
+-- | VirtualMachineScaleSetVM
+data VirtualMachineScaleSetVM = VirtualMachineScaleSetVM
+  { virtualMachineScaleSetVMId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , virtualMachineScaleSetVMName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  , virtualMachineScaleSetVMType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , virtualMachineScaleSetVMLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , virtualMachineScaleSetVMTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , virtualMachineScaleSetVMProperties :: !(Maybe VirtualMachineScaleSetVMProperties)
+  -- ^ "properties"
+  , virtualMachineScaleSetVMInstanceId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "instanceId" - The virtual machine instance ID.
+  , virtualMachineScaleSetVMSku :: !(Maybe Sku)
+  -- ^ "sku"
+  , virtualMachineScaleSetVMPlan :: !(Maybe Plan)
+  -- ^ "plan"
+  , virtualMachineScaleSetVMResources :: !(Maybe [VirtualMachineExtension])
+  -- ^ /ReadOnly/ "resources" - The virtual machine child extension resources.
+  , virtualMachineScaleSetVMZones :: !(Maybe [Text])
+  -- ^ /ReadOnly/ "zones" - The virtual machine zones.
+  , virtualMachineScaleSetVMIdentity :: !(Maybe VirtualMachineIdentity)
+  -- ^ "identity"
+  , virtualMachineScaleSetVMEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - Etag is property returned in Update/Get response of the VMSS VM, so that customer can supply it in the header to ensure optimistic updates.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetVM
+instance A.FromJSON VirtualMachineScaleSetVM where
+  parseJSON = A.withObject "VirtualMachineScaleSetVM" $ \o ->
+    VirtualMachineScaleSetVM
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "instanceId")
+      <*> (o .:? "sku")
+      <*> (o .:? "plan")
+      <*> (o .:? "resources")
+      <*> (o .:? "zones")
+      <*> (o .:? "identity")
+      <*> (o .:? "etag")
+
+-- | ToJSON VirtualMachineScaleSetVM
+instance A.ToJSON VirtualMachineScaleSetVM where
+  toJSON VirtualMachineScaleSetVM{..} =
+    _omitNulls
+      [ "id" .= virtualMachineScaleSetVMId
+      , "name" .= virtualMachineScaleSetVMName
+      , "type" .= virtualMachineScaleSetVMType
+      , "location" .= virtualMachineScaleSetVMLocation
+      , "tags" .= virtualMachineScaleSetVMTags
+      , "properties" .= virtualMachineScaleSetVMProperties
+      , "instanceId" .= virtualMachineScaleSetVMInstanceId
+      , "sku" .= virtualMachineScaleSetVMSku
+      , "plan" .= virtualMachineScaleSetVMPlan
+      , "resources" .= virtualMachineScaleSetVMResources
+      , "zones" .= virtualMachineScaleSetVMZones
+      , "identity" .= virtualMachineScaleSetVMIdentity
+      , "etag" .= virtualMachineScaleSetVMEtag
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetVM' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetVM
+  :: Text
+  -- ^ 'virtualMachineScaleSetVMLocation': The geo-location where the resource lives
+  -> VirtualMachineScaleSetVM
+mkVirtualMachineScaleSetVM virtualMachineScaleSetVMLocation =
+  VirtualMachineScaleSetVM
+    { virtualMachineScaleSetVMId = Nothing
+    , virtualMachineScaleSetVMName = Nothing
+    , virtualMachineScaleSetVMType = Nothing
+    , virtualMachineScaleSetVMLocation
+    , virtualMachineScaleSetVMTags = Nothing
+    , virtualMachineScaleSetVMProperties = Nothing
+    , virtualMachineScaleSetVMInstanceId = Nothing
+    , virtualMachineScaleSetVMSku = Nothing
+    , virtualMachineScaleSetVMPlan = Nothing
+    , virtualMachineScaleSetVMResources = Nothing
+    , virtualMachineScaleSetVMZones = Nothing
+    , virtualMachineScaleSetVMIdentity = Nothing
+    , virtualMachineScaleSetVMEtag = Nothing
+    }
+
+-- ** VirtualMachineScaleSetVMExtensionsSummary
+
+-- | VirtualMachineScaleSetVMExtensionsSummary
+-- Extensions summary for virtual machines of a virtual machine scale set.
+data VirtualMachineScaleSetVMExtensionsSummary = VirtualMachineScaleSetVMExtensionsSummary
+  { virtualMachineScaleSetVMExtensionsSummaryName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The extension name.
+  , virtualMachineScaleSetVMExtensionsSummaryStatusesSummary
+      :: !(Maybe [VirtualMachineStatusCodeCount])
+  -- ^ /ReadOnly/ "statusesSummary" - The extensions information.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetVMExtensionsSummary
+instance A.FromJSON VirtualMachineScaleSetVMExtensionsSummary where
+  parseJSON = A.withObject "VirtualMachineScaleSetVMExtensionsSummary" $ \o ->
+    VirtualMachineScaleSetVMExtensionsSummary
+      <$> (o .:? "name")
+      <*> (o .:? "statusesSummary")
+
+-- | ToJSON VirtualMachineScaleSetVMExtensionsSummary
+instance A.ToJSON VirtualMachineScaleSetVMExtensionsSummary where
+  toJSON VirtualMachineScaleSetVMExtensionsSummary{..} =
+    _omitNulls
+      [ "name" .= virtualMachineScaleSetVMExtensionsSummaryName
+      , "statusesSummary" .= virtualMachineScaleSetVMExtensionsSummaryStatusesSummary
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetVMExtensionsSummary' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetVMExtensionsSummary
+  :: VirtualMachineScaleSetVMExtensionsSummary
+mkVirtualMachineScaleSetVMExtensionsSummary =
+  VirtualMachineScaleSetVMExtensionsSummary
+    { virtualMachineScaleSetVMExtensionsSummaryName = Nothing
+    , virtualMachineScaleSetVMExtensionsSummaryStatusesSummary = Nothing
+    }
+
+-- ** VirtualMachineScaleSetVMInstanceIDs
+
+-- | VirtualMachineScaleSetVMInstanceIDs
+-- Specifies a list of virtual machine instance IDs from the VM scale set.
+data VirtualMachineScaleSetVMInstanceIDs = VirtualMachineScaleSetVMInstanceIDs
+  { virtualMachineScaleSetVMInstanceIDsInstanceIds :: !(Maybe [Text])
+  -- ^ "instanceIds" - The virtual machine scale set instance ids. Omitting the virtual machine scale set instance ids will result in the operation being performed on all virtual machines in the virtual machine scale set.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetVMInstanceIDs
+instance A.FromJSON VirtualMachineScaleSetVMInstanceIDs where
+  parseJSON = A.withObject "VirtualMachineScaleSetVMInstanceIDs" $ \o ->
+    VirtualMachineScaleSetVMInstanceIDs
+      <$> (o .:? "instanceIds")
+
+-- | ToJSON VirtualMachineScaleSetVMInstanceIDs
+instance A.ToJSON VirtualMachineScaleSetVMInstanceIDs where
+  toJSON VirtualMachineScaleSetVMInstanceIDs{..} =
+    _omitNulls
+      [ "instanceIds" .= virtualMachineScaleSetVMInstanceIDsInstanceIds
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetVMInstanceIDs' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetVMInstanceIDs
+  :: VirtualMachineScaleSetVMInstanceIDs
+mkVirtualMachineScaleSetVMInstanceIDs =
+  VirtualMachineScaleSetVMInstanceIDs
+    { virtualMachineScaleSetVMInstanceIDsInstanceIds = Nothing
+    }
+
+-- ** VirtualMachineScaleSetVMInstanceRequiredIDs
+
+-- | VirtualMachineScaleSetVMInstanceRequiredIDs
+-- Specifies a list of virtual machine instance IDs from the VM scale set.
+data VirtualMachineScaleSetVMInstanceRequiredIDs = VirtualMachineScaleSetVMInstanceRequiredIDs
+  { virtualMachineScaleSetVMInstanceRequiredIDsInstanceIds :: !([Text])
+  -- ^ /Required/ "instanceIds" - The virtual machine scale set instance ids.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetVMInstanceRequiredIDs
+instance A.FromJSON VirtualMachineScaleSetVMInstanceRequiredIDs where
+  parseJSON = A.withObject "VirtualMachineScaleSetVMInstanceRequiredIDs" $ \o ->
+    VirtualMachineScaleSetVMInstanceRequiredIDs
+      <$> (o .: "instanceIds")
+
+-- | ToJSON VirtualMachineScaleSetVMInstanceRequiredIDs
+instance A.ToJSON VirtualMachineScaleSetVMInstanceRequiredIDs where
+  toJSON VirtualMachineScaleSetVMInstanceRequiredIDs{..} =
+    _omitNulls
+      [ "instanceIds" .= virtualMachineScaleSetVMInstanceRequiredIDsInstanceIds
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetVMInstanceRequiredIDs' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetVMInstanceRequiredIDs
+  :: [Text]
+  -- ^ 'virtualMachineScaleSetVMInstanceRequiredIDsInstanceIds': The virtual machine scale set instance ids.
+  -> VirtualMachineScaleSetVMInstanceRequiredIDs
+mkVirtualMachineScaleSetVMInstanceRequiredIDs virtualMachineScaleSetVMInstanceRequiredIDsInstanceIds =
+  VirtualMachineScaleSetVMInstanceRequiredIDs
+    { virtualMachineScaleSetVMInstanceRequiredIDsInstanceIds
+    }
+
+-- ** VirtualMachineScaleSetVMInstanceView
+
+-- | VirtualMachineScaleSetVMInstanceView
+-- The instance view of a virtual machine scale set VM.
+data VirtualMachineScaleSetVMInstanceView = VirtualMachineScaleSetVMInstanceView
+  { virtualMachineScaleSetVMInstanceViewPlatformUpdateDomain :: !(Maybe Int)
+  -- ^ "platformUpdateDomain" - The Update Domain count.
+  , virtualMachineScaleSetVMInstanceViewPlatformFaultDomain :: !(Maybe Int)
+  -- ^ "platformFaultDomain" - The Fault Domain count.
+  , virtualMachineScaleSetVMInstanceViewRdpThumbPrint :: !(Maybe Text)
+  -- ^ "rdpThumbPrint" - The Remote desktop certificate thumbprint.
+  , virtualMachineScaleSetVMInstanceViewVmAgent :: !(Maybe VirtualMachineAgentInstanceView)
+  -- ^ "vmAgent"
+  , virtualMachineScaleSetVMInstanceViewMaintenanceRedeployStatus
+      :: !(Maybe MaintenanceRedeployStatus)
+  -- ^ "maintenanceRedeployStatus"
+  , virtualMachineScaleSetVMInstanceViewDisks :: !(Maybe [DiskInstanceView])
+  -- ^ "disks" - The disks information.
+  , virtualMachineScaleSetVMInstanceViewExtensions
+      :: !(Maybe [VirtualMachineExtensionInstanceView])
+  -- ^ "extensions" - The extensions information.
+  , virtualMachineScaleSetVMInstanceViewVmHealth :: !(Maybe VirtualMachineHealthStatus)
+  -- ^ "vmHealth"
+  , virtualMachineScaleSetVMInstanceViewBootDiagnostics
+      :: !(Maybe BootDiagnosticsInstanceView)
+  -- ^ "bootDiagnostics"
+  , virtualMachineScaleSetVMInstanceViewStatuses :: !(Maybe [InstanceViewStatus])
+  -- ^ "statuses" - The resource status information.
+  , virtualMachineScaleSetVMInstanceViewAssignedHost :: !(Maybe Text)
+  -- ^ /ReadOnly/ "assignedHost" - Resource id of the dedicated host, on which the virtual machine is allocated through automatic placement, when the virtual machine is associated with a dedicated host group that has automatic placement enabled. Minimum api-version: 2020-06-01.
+  , virtualMachineScaleSetVMInstanceViewPlacementGroupId :: !(Maybe Text)
+  -- ^ "placementGroupId" - The placement group in which the VM is running. If the VM is deallocated it will not have a placementGroupId.
+  , virtualMachineScaleSetVMInstanceViewComputerName :: !(Maybe Text)
+  -- ^ "computerName" - Specifies the host OS name of the virtual machine. &lt;br&gt;&lt;br&gt; This name cannot be updated after the VM is created. &lt;br&gt;&lt;br&gt; **Max-length (Windows):** 15 characters &lt;br&gt;&lt;br&gt; **Max-length (Linux):** 64 characters. &lt;br&gt;&lt;br&gt; For naming conventions and restrictions see [Azure infrastructure services implementation guidelines](https://learn.microsoft.com/previous-versions/azure/virtual-machines/linux/infrastructure-example?toc&#x3D;%2Fazure%2Fvirtual-machines%2Flinux%2Ftoc.json#1-naming-conventions).
+  , virtualMachineScaleSetVMInstanceViewOsName :: !(Maybe Text)
+  -- ^ "osName" - The Operating System running on the hybrid machine.
+  , virtualMachineScaleSetVMInstanceViewOsVersion :: !(Maybe Text)
+  -- ^ "osVersion" - The version of Operating System running on the hybrid machine.
+  , virtualMachineScaleSetVMInstanceViewHyperVGeneration :: !(Maybe CommonHyperVGeneration)
+  -- ^ "hyperVGeneration"
+  , virtualMachineScaleSetVMInstanceViewInterconnectInstanceView
+      :: !(Maybe InterconnectInstanceView)
+  -- ^ "interconnectInstanceView"
+  , virtualMachineScaleSetVMInstanceViewCapacityReservationType
+      :: !(Maybe CapacityReservationType)
+  -- ^ "capacityReservationType"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetVMInstanceView
+instance A.FromJSON VirtualMachineScaleSetVMInstanceView where
+  parseJSON = A.withObject "VirtualMachineScaleSetVMInstanceView" $ \o ->
+    VirtualMachineScaleSetVMInstanceView
+      <$> (o .:? "platformUpdateDomain")
+      <*> (o .:? "platformFaultDomain")
+      <*> (o .:? "rdpThumbPrint")
+      <*> (o .:? "vmAgent")
+      <*> (o .:? "maintenanceRedeployStatus")
+      <*> (o .:? "disks")
+      <*> (o .:? "extensions")
+      <*> (o .:? "vmHealth")
+      <*> (o .:? "bootDiagnostics")
+      <*> (o .:? "statuses")
+      <*> (o .:? "assignedHost")
+      <*> (o .:? "placementGroupId")
+      <*> (o .:? "computerName")
+      <*> (o .:? "osName")
+      <*> (o .:? "osVersion")
+      <*> (o .:? "hyperVGeneration")
+      <*> (o .:? "interconnectInstanceView")
+      <*> (o .:? "capacityReservationType")
+
+-- | ToJSON VirtualMachineScaleSetVMInstanceView
+instance A.ToJSON VirtualMachineScaleSetVMInstanceView where
+  toJSON VirtualMachineScaleSetVMInstanceView{..} =
+    _omitNulls
+      [ "platformUpdateDomain" .= virtualMachineScaleSetVMInstanceViewPlatformUpdateDomain
+      , "platformFaultDomain" .= virtualMachineScaleSetVMInstanceViewPlatformFaultDomain
+      , "rdpThumbPrint" .= virtualMachineScaleSetVMInstanceViewRdpThumbPrint
+      , "vmAgent" .= virtualMachineScaleSetVMInstanceViewVmAgent
+      , "maintenanceRedeployStatus"
+          .= virtualMachineScaleSetVMInstanceViewMaintenanceRedeployStatus
+      , "disks" .= virtualMachineScaleSetVMInstanceViewDisks
+      , "extensions" .= virtualMachineScaleSetVMInstanceViewExtensions
+      , "vmHealth" .= virtualMachineScaleSetVMInstanceViewVmHealth
+      , "bootDiagnostics" .= virtualMachineScaleSetVMInstanceViewBootDiagnostics
+      , "statuses" .= virtualMachineScaleSetVMInstanceViewStatuses
+      , "assignedHost" .= virtualMachineScaleSetVMInstanceViewAssignedHost
+      , "placementGroupId" .= virtualMachineScaleSetVMInstanceViewPlacementGroupId
+      , "computerName" .= virtualMachineScaleSetVMInstanceViewComputerName
+      , "osName" .= virtualMachineScaleSetVMInstanceViewOsName
+      , "osVersion" .= virtualMachineScaleSetVMInstanceViewOsVersion
+      , "hyperVGeneration" .= virtualMachineScaleSetVMInstanceViewHyperVGeneration
+      , "interconnectInstanceView" .= virtualMachineScaleSetVMInstanceViewInterconnectInstanceView
+      , "capacityReservationType" .= virtualMachineScaleSetVMInstanceViewCapacityReservationType
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetVMInstanceView' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetVMInstanceView
+  :: VirtualMachineScaleSetVMInstanceView
+mkVirtualMachineScaleSetVMInstanceView =
+  VirtualMachineScaleSetVMInstanceView
+    { virtualMachineScaleSetVMInstanceViewPlatformUpdateDomain = Nothing
+    , virtualMachineScaleSetVMInstanceViewPlatformFaultDomain = Nothing
+    , virtualMachineScaleSetVMInstanceViewRdpThumbPrint = Nothing
+    , virtualMachineScaleSetVMInstanceViewVmAgent = Nothing
+    , virtualMachineScaleSetVMInstanceViewMaintenanceRedeployStatus = Nothing
+    , virtualMachineScaleSetVMInstanceViewDisks = Nothing
+    , virtualMachineScaleSetVMInstanceViewExtensions = Nothing
+    , virtualMachineScaleSetVMInstanceViewVmHealth = Nothing
+    , virtualMachineScaleSetVMInstanceViewBootDiagnostics = Nothing
+    , virtualMachineScaleSetVMInstanceViewStatuses = Nothing
+    , virtualMachineScaleSetVMInstanceViewAssignedHost = Nothing
+    , virtualMachineScaleSetVMInstanceViewPlacementGroupId = Nothing
+    , virtualMachineScaleSetVMInstanceViewComputerName = Nothing
+    , virtualMachineScaleSetVMInstanceViewOsName = Nothing
+    , virtualMachineScaleSetVMInstanceViewOsVersion = Nothing
+    , virtualMachineScaleSetVMInstanceViewHyperVGeneration = Nothing
+    , virtualMachineScaleSetVMInstanceViewInterconnectInstanceView = Nothing
+    , virtualMachineScaleSetVMInstanceViewCapacityReservationType = Nothing
+    }
+
+-- ** VirtualMachineScaleSetVMListResult
+
+-- | VirtualMachineScaleSetVMListResult
+-- The List Virtual Machine Scale Set VMs operation response.
+data VirtualMachineScaleSetVMListResult = VirtualMachineScaleSetVMListResult
+  { virtualMachineScaleSetVMListResultValue :: !([VirtualMachineScaleSetVM])
+  -- ^ /Required/ "value" - The list of virtual machine scale sets VMs.
+  , virtualMachineScaleSetVMListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The uri to fetch the next page of Virtual Machine Scale Set VMs. Call ListNext() with this to fetch the next page of VMSS VMs.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetVMListResult
+instance A.FromJSON VirtualMachineScaleSetVMListResult where
+  parseJSON = A.withObject "VirtualMachineScaleSetVMListResult" $ \o ->
+    VirtualMachineScaleSetVMListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON VirtualMachineScaleSetVMListResult
+instance A.ToJSON VirtualMachineScaleSetVMListResult where
+  toJSON VirtualMachineScaleSetVMListResult{..} =
+    _omitNulls
+      [ "value" .= virtualMachineScaleSetVMListResultValue
+      , "nextLink" .= virtualMachineScaleSetVMListResultNextLink
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetVMListResult' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetVMListResult
+  :: [VirtualMachineScaleSetVM]
+  -- ^ 'virtualMachineScaleSetVMListResultValue': The list of virtual machine scale sets VMs.
+  -> VirtualMachineScaleSetVMListResult
+mkVirtualMachineScaleSetVMListResult virtualMachineScaleSetVMListResultValue =
+  VirtualMachineScaleSetVMListResult
+    { virtualMachineScaleSetVMListResultValue
+    , virtualMachineScaleSetVMListResultNextLink = Nothing
+    }
+
+-- ** VirtualMachineScaleSetVMNetworkProfileConfiguration
+
+-- | VirtualMachineScaleSetVMNetworkProfileConfiguration
+-- Describes a virtual machine scale set VM network profile.
+data VirtualMachineScaleSetVMNetworkProfileConfiguration = VirtualMachineScaleSetVMNetworkProfileConfiguration
+  { virtualMachineScaleSetVMNetworkProfileConfigurationNetworkInterfaceConfigurations
+      :: !(Maybe [VirtualMachineScaleSetNetworkConfiguration])
+  -- ^ "networkInterfaceConfigurations" - The list of network configurations.
+  , virtualMachineScaleSetVMNetworkProfileConfigurationInterconnectGroupProfile
+      :: !(Maybe InterconnectGroupProfile)
+  -- ^ "interconnectGroupProfile"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetVMNetworkProfileConfiguration
+instance A.FromJSON VirtualMachineScaleSetVMNetworkProfileConfiguration where
+  parseJSON = A.withObject "VirtualMachineScaleSetVMNetworkProfileConfiguration" $ \o ->
+    VirtualMachineScaleSetVMNetworkProfileConfiguration
+      <$> (o .:? "networkInterfaceConfigurations")
+      <*> (o .:? "interconnectGroupProfile")
+
+-- | ToJSON VirtualMachineScaleSetVMNetworkProfileConfiguration
+instance A.ToJSON VirtualMachineScaleSetVMNetworkProfileConfiguration where
+  toJSON VirtualMachineScaleSetVMNetworkProfileConfiguration{..} =
+    _omitNulls
+      [ "networkInterfaceConfigurations"
+          .= virtualMachineScaleSetVMNetworkProfileConfigurationNetworkInterfaceConfigurations
+      , "interconnectGroupProfile"
+          .= virtualMachineScaleSetVMNetworkProfileConfigurationInterconnectGroupProfile
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetVMNetworkProfileConfiguration' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetVMNetworkProfileConfiguration
+  :: VirtualMachineScaleSetVMNetworkProfileConfiguration
+mkVirtualMachineScaleSetVMNetworkProfileConfiguration =
+  VirtualMachineScaleSetVMNetworkProfileConfiguration
+    { virtualMachineScaleSetVMNetworkProfileConfigurationNetworkInterfaceConfigurations =
+        Nothing
+    , virtualMachineScaleSetVMNetworkProfileConfigurationInterconnectGroupProfile = Nothing
+    }
+
+-- ** VirtualMachineScaleSetVMProfile
+
+-- | VirtualMachineScaleSetVMProfile
+-- Describes a virtual machine scale set virtual machine profile.
+data VirtualMachineScaleSetVMProfile = VirtualMachineScaleSetVMProfile
+  { virtualMachineScaleSetVMProfileOsProfile :: !(Maybe VirtualMachineScaleSetOSProfile)
+  -- ^ "osProfile"
+  , virtualMachineScaleSetVMProfileStorageProfile
+      :: !(Maybe VirtualMachineScaleSetStorageProfile)
+  -- ^ "storageProfile"
+  , virtualMachineScaleSetVMProfileNetworkProfile
+      :: !(Maybe VirtualMachineScaleSetNetworkProfile)
+  -- ^ "networkProfile"
+  , virtualMachineScaleSetVMProfileSecurityProfile :: !(Maybe SecurityProfile)
+  -- ^ "securityProfile"
+  , virtualMachineScaleSetVMProfileDiagnosticsProfile :: !(Maybe DiagnosticsProfile)
+  -- ^ "diagnosticsProfile"
+  , virtualMachineScaleSetVMProfileExtensionProfile
+      :: !(Maybe VirtualMachineScaleSetExtensionProfile)
+  -- ^ "extensionProfile"
+  , virtualMachineScaleSetVMProfileLicenseType :: !(Maybe Text)
+  -- ^ "licenseType" - Specifies that the image or disk that is being used was licensed on-premises. &lt;br&gt;&lt;br&gt; Possible values for Windows Server operating system are: &lt;br&gt;&lt;br&gt; Windows_Client &lt;br&gt;&lt;br&gt; Windows_Server &lt;br&gt;&lt;br&gt; Possible values for Linux Server operating system are: &lt;br&gt;&lt;br&gt; RHEL_BYOS (for RHEL) &lt;br&gt;&lt;br&gt; SLES_BYOS (for SUSE) &lt;br&gt;&lt;br&gt; For more information, see [Azure Hybrid Use Benefit for Windows Server](https://docs.microsoft.com/azure/virtual-machines/windows/hybrid-use-benefit-licensing) &lt;br&gt;&lt;br&gt; [Azure Hybrid Use Benefit for Linux Server](https://docs.microsoft.com/azure/virtual-machines/linux/azure-hybrid-benefit-linux) &lt;br&gt;&lt;br&gt; Minimum api-version: 2015-06-15
+  , virtualMachineScaleSetVMProfilePriority :: !(Maybe VirtualMachinePriorityTypes)
+  -- ^ "priority"
+  , virtualMachineScaleSetVMProfileEvictionPolicy
+      :: !(Maybe VirtualMachineEvictionPolicyTypes)
+  -- ^ "evictionPolicy"
+  , virtualMachineScaleSetVMProfileBillingProfile :: !(Maybe BillingProfile)
+  -- ^ "billingProfile"
+  , virtualMachineScaleSetVMProfileScheduledEventsProfile :: !(Maybe ScheduledEventsProfile)
+  -- ^ "scheduledEventsProfile"
+  , virtualMachineScaleSetVMProfileUserData :: !(Maybe Text)
+  -- ^ "userData" - UserData for the virtual machines in the scale set, which must be base-64 encoded. Customer should not pass any secrets in here. Minimum api-version: 2021-03-01.
+  , virtualMachineScaleSetVMProfileCapacityReservation :: !(Maybe CapacityReservationProfile)
+  -- ^ "capacityReservation"
+  , virtualMachineScaleSetVMProfileInterconnectBlockProfile
+      :: !(Maybe InterconnectBlockProfile)
+  -- ^ "interconnectBlockProfile"
+  , virtualMachineScaleSetVMProfileApplicationProfile :: !(Maybe ApplicationProfile)
+  -- ^ "applicationProfile"
+  , virtualMachineScaleSetVMProfileHardwareProfile
+      :: !(Maybe VirtualMachineScaleSetHardwareProfile)
+  -- ^ "hardwareProfile"
+  , virtualMachineScaleSetVMProfileServiceArtifactReference
+      :: !(Maybe ServiceArtifactReference)
+  -- ^ "serviceArtifactReference"
+  , virtualMachineScaleSetVMProfileSecurityPostureReference
+      :: !(Maybe SecurityPostureReference)
+  -- ^ "securityPostureReference"
+  , virtualMachineScaleSetVMProfileTimeCreated :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "timeCreated" - Specifies the time in which this VM profile for the Virtual Machine Scale Set was created. This value will be added to VMSS Flex VM tags when creating/updating the VMSS VM Profile. Minimum API version for this property is 2023-09-01.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetVMProfile
+instance A.FromJSON VirtualMachineScaleSetVMProfile where
+  parseJSON = A.withObject "VirtualMachineScaleSetVMProfile" $ \o ->
+    VirtualMachineScaleSetVMProfile
+      <$> (o .:? "osProfile")
+      <*> (o .:? "storageProfile")
+      <*> (o .:? "networkProfile")
+      <*> (o .:? "securityProfile")
+      <*> (o .:? "diagnosticsProfile")
+      <*> (o .:? "extensionProfile")
+      <*> (o .:? "licenseType")
+      <*> (o .:? "priority")
+      <*> (o .:? "evictionPolicy")
+      <*> (o .:? "billingProfile")
+      <*> (o .:? "scheduledEventsProfile")
+      <*> (o .:? "userData")
+      <*> (o .:? "capacityReservation")
+      <*> (o .:? "interconnectBlockProfile")
+      <*> (o .:? "applicationProfile")
+      <*> (o .:? "hardwareProfile")
+      <*> (o .:? "serviceArtifactReference")
+      <*> (o .:? "securityPostureReference")
+      <*> (o .:? "timeCreated")
+
+-- | ToJSON VirtualMachineScaleSetVMProfile
+instance A.ToJSON VirtualMachineScaleSetVMProfile where
+  toJSON VirtualMachineScaleSetVMProfile{..} =
+    _omitNulls
+      [ "osProfile" .= virtualMachineScaleSetVMProfileOsProfile
+      , "storageProfile" .= virtualMachineScaleSetVMProfileStorageProfile
+      , "networkProfile" .= virtualMachineScaleSetVMProfileNetworkProfile
+      , "securityProfile" .= virtualMachineScaleSetVMProfileSecurityProfile
+      , "diagnosticsProfile" .= virtualMachineScaleSetVMProfileDiagnosticsProfile
+      , "extensionProfile" .= virtualMachineScaleSetVMProfileExtensionProfile
+      , "licenseType" .= virtualMachineScaleSetVMProfileLicenseType
+      , "priority" .= virtualMachineScaleSetVMProfilePriority
+      , "evictionPolicy" .= virtualMachineScaleSetVMProfileEvictionPolicy
+      , "billingProfile" .= virtualMachineScaleSetVMProfileBillingProfile
+      , "scheduledEventsProfile" .= virtualMachineScaleSetVMProfileScheduledEventsProfile
+      , "userData" .= virtualMachineScaleSetVMProfileUserData
+      , "capacityReservation" .= virtualMachineScaleSetVMProfileCapacityReservation
+      , "interconnectBlockProfile" .= virtualMachineScaleSetVMProfileInterconnectBlockProfile
+      , "applicationProfile" .= virtualMachineScaleSetVMProfileApplicationProfile
+      , "hardwareProfile" .= virtualMachineScaleSetVMProfileHardwareProfile
+      , "serviceArtifactReference" .= virtualMachineScaleSetVMProfileServiceArtifactReference
+      , "securityPostureReference" .= virtualMachineScaleSetVMProfileSecurityPostureReference
+      , "timeCreated" .= virtualMachineScaleSetVMProfileTimeCreated
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetVMProfile' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetVMProfile
+  :: VirtualMachineScaleSetVMProfile
+mkVirtualMachineScaleSetVMProfile =
+  VirtualMachineScaleSetVMProfile
+    { virtualMachineScaleSetVMProfileOsProfile = Nothing
+    , virtualMachineScaleSetVMProfileStorageProfile = Nothing
+    , virtualMachineScaleSetVMProfileNetworkProfile = Nothing
+    , virtualMachineScaleSetVMProfileSecurityProfile = Nothing
+    , virtualMachineScaleSetVMProfileDiagnosticsProfile = Nothing
+    , virtualMachineScaleSetVMProfileExtensionProfile = Nothing
+    , virtualMachineScaleSetVMProfileLicenseType = Nothing
+    , virtualMachineScaleSetVMProfilePriority = Nothing
+    , virtualMachineScaleSetVMProfileEvictionPolicy = Nothing
+    , virtualMachineScaleSetVMProfileBillingProfile = Nothing
+    , virtualMachineScaleSetVMProfileScheduledEventsProfile = Nothing
+    , virtualMachineScaleSetVMProfileUserData = Nothing
+    , virtualMachineScaleSetVMProfileCapacityReservation = Nothing
+    , virtualMachineScaleSetVMProfileInterconnectBlockProfile = Nothing
+    , virtualMachineScaleSetVMProfileApplicationProfile = Nothing
+    , virtualMachineScaleSetVMProfileHardwareProfile = Nothing
+    , virtualMachineScaleSetVMProfileServiceArtifactReference = Nothing
+    , virtualMachineScaleSetVMProfileSecurityPostureReference = Nothing
+    , virtualMachineScaleSetVMProfileTimeCreated = Nothing
+    }
+
+-- ** VirtualMachineScaleSetVMProperties
+
+-- | VirtualMachineScaleSetVMProperties
+-- Describes the properties of a virtual machine scale set virtual machine.
+data VirtualMachineScaleSetVMProperties = VirtualMachineScaleSetVMProperties
+  { virtualMachineScaleSetVMPropertiesLatestModelApplied :: !(Maybe Bool)
+  -- ^ /ReadOnly/ "latestModelApplied" - Specifies whether the latest model has been applied to the virtual machine.
+  , virtualMachineScaleSetVMPropertiesVmId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "vmId" - Azure VM unique ID.
+  , virtualMachineScaleSetVMPropertiesInstanceView
+      :: !(Maybe VirtualMachineScaleSetVMInstanceView)
+  -- ^ "instanceView"
+  , virtualMachineScaleSetVMPropertiesHardwareProfile :: !(Maybe HardwareProfile)
+  -- ^ "hardwareProfile"
+  , virtualMachineScaleSetVMPropertiesResilientVmDeletionStatus
+      :: !(Maybe ResilientVMDeletionStatus)
+  -- ^ "resilientVMDeletionStatus"
+  , virtualMachineScaleSetVMPropertiesStorageProfile :: !(Maybe StorageProfile)
+  -- ^ "storageProfile"
+  , virtualMachineScaleSetVMPropertiesAdditionalCapabilities
+      :: !(Maybe AdditionalCapabilities)
+  -- ^ "additionalCapabilities"
+  , virtualMachineScaleSetVMPropertiesOsProfile :: !(Maybe OSProfile)
+  -- ^ "osProfile"
+  , virtualMachineScaleSetVMPropertiesSecurityProfile :: !(Maybe SecurityProfile)
+  -- ^ "securityProfile"
+  , virtualMachineScaleSetVMPropertiesNetworkProfile :: !(Maybe NetworkProfile)
+  -- ^ "networkProfile"
+  , virtualMachineScaleSetVMPropertiesNetworkProfileConfiguration
+      :: !(Maybe VirtualMachineScaleSetVMNetworkProfileConfiguration)
+  -- ^ "networkProfileConfiguration"
+  , virtualMachineScaleSetVMPropertiesDiagnosticsProfile :: !(Maybe DiagnosticsProfile)
+  -- ^ "diagnosticsProfile"
+  , virtualMachineScaleSetVMPropertiesAvailabilitySet :: !(Maybe SubResource)
+  -- ^ "availabilitySet"
+  , virtualMachineScaleSetVMPropertiesProvisioningState :: !(Maybe Text)
+  -- ^ /ReadOnly/ "provisioningState" - The provisioning state, which only appears in the response.
+  , virtualMachineScaleSetVMPropertiesLicenseType :: !(Maybe Text)
+  -- ^ "licenseType" - Specifies that the image or disk that is being used was licensed on-premises. &lt;br&gt;&lt;br&gt; Possible values for Windows Server operating system are: &lt;br&gt;&lt;br&gt; Windows_Client &lt;br&gt;&lt;br&gt; Windows_Server &lt;br&gt;&lt;br&gt; Possible values for Linux Server operating system are: &lt;br&gt;&lt;br&gt; RHEL_BYOS (for RHEL) &lt;br&gt;&lt;br&gt; SLES_BYOS (for SUSE) &lt;br&gt;&lt;br&gt; For more information, see [Azure Hybrid Use Benefit for Windows Server](https://docs.microsoft.com/azure/virtual-machines/windows/hybrid-use-benefit-licensing) &lt;br&gt;&lt;br&gt; [Azure Hybrid Use Benefit for Linux Server](https://docs.microsoft.com/azure/virtual-machines/linux/azure-hybrid-benefit-linux) &lt;br&gt;&lt;br&gt; Minimum api-version: 2015-06-15
+  , virtualMachineScaleSetVMPropertiesModelDefinitionApplied :: !(Maybe Text)
+  -- ^ /ReadOnly/ "modelDefinitionApplied" - Specifies whether the model applied to the virtual machine is the model of the virtual machine scale set or the customized model for the virtual machine.
+  , virtualMachineScaleSetVMPropertiesProtectionPolicy
+      :: !(Maybe VirtualMachineScaleSetVMProtectionPolicy)
+  -- ^ "protectionPolicy"
+  , virtualMachineScaleSetVMPropertiesUserData :: !(Maybe Text)
+  -- ^ "userData" - UserData for the VM, which must be base-64 encoded. Customer should not pass any secrets in here. Minimum api-version: 2021-03-01
+  , virtualMachineScaleSetVMPropertiesTimeCreated :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "timeCreated" - Specifies the time at which the Virtual Machine resource was created. Minimum api-version: 2021-11-01.
+  , virtualMachineScaleSetVMPropertiesVirtualMachineResourceId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "virtualMachineResourceId" - Specifies the ARM resource ID of the standalone virtual machine associated with this VMSS VM. This property is only applicable to Virtual Machine Scale Sets with Flexible orchestration mode. Minimum api-version: 2025-11-01.
+  , virtualMachineScaleSetVMPropertiesInterconnectBlockProfile
+      :: !(Maybe InterconnectBlockProfile)
+  -- ^ "interconnectBlockProfile"
+  , virtualMachineScaleSetVMPropertiesCapacityReservation
+      :: !(Maybe CapacityReservationProfile)
+  -- ^ "capacityReservation"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetVMProperties
+instance A.FromJSON VirtualMachineScaleSetVMProperties where
+  parseJSON = A.withObject "VirtualMachineScaleSetVMProperties" $ \o ->
+    VirtualMachineScaleSetVMProperties
+      <$> (o .:? "latestModelApplied")
+      <*> (o .:? "vmId")
+      <*> (o .:? "instanceView")
+      <*> (o .:? "hardwareProfile")
+      <*> (o .:? "resilientVMDeletionStatus")
+      <*> (o .:? "storageProfile")
+      <*> (o .:? "additionalCapabilities")
+      <*> (o .:? "osProfile")
+      <*> (o .:? "securityProfile")
+      <*> (o .:? "networkProfile")
+      <*> (o .:? "networkProfileConfiguration")
+      <*> (o .:? "diagnosticsProfile")
+      <*> (o .:? "availabilitySet")
+      <*> (o .:? "provisioningState")
+      <*> (o .:? "licenseType")
+      <*> (o .:? "modelDefinitionApplied")
+      <*> (o .:? "protectionPolicy")
+      <*> (o .:? "userData")
+      <*> (o .:? "timeCreated")
+      <*> (o .:? "virtualMachineResourceId")
+      <*> (o .:? "interconnectBlockProfile")
+      <*> (o .:? "capacityReservation")
+
+-- | ToJSON VirtualMachineScaleSetVMProperties
+instance A.ToJSON VirtualMachineScaleSetVMProperties where
+  toJSON VirtualMachineScaleSetVMProperties{..} =
+    _omitNulls
+      [ "latestModelApplied" .= virtualMachineScaleSetVMPropertiesLatestModelApplied
+      , "vmId" .= virtualMachineScaleSetVMPropertiesVmId
+      , "instanceView" .= virtualMachineScaleSetVMPropertiesInstanceView
+      , "hardwareProfile" .= virtualMachineScaleSetVMPropertiesHardwareProfile
+      , "resilientVMDeletionStatus" .= virtualMachineScaleSetVMPropertiesResilientVmDeletionStatus
+      , "storageProfile" .= virtualMachineScaleSetVMPropertiesStorageProfile
+      , "additionalCapabilities" .= virtualMachineScaleSetVMPropertiesAdditionalCapabilities
+      , "osProfile" .= virtualMachineScaleSetVMPropertiesOsProfile
+      , "securityProfile" .= virtualMachineScaleSetVMPropertiesSecurityProfile
+      , "networkProfile" .= virtualMachineScaleSetVMPropertiesNetworkProfile
+      , "networkProfileConfiguration"
+          .= virtualMachineScaleSetVMPropertiesNetworkProfileConfiguration
+      , "diagnosticsProfile" .= virtualMachineScaleSetVMPropertiesDiagnosticsProfile
+      , "availabilitySet" .= virtualMachineScaleSetVMPropertiesAvailabilitySet
+      , "provisioningState" .= virtualMachineScaleSetVMPropertiesProvisioningState
+      , "licenseType" .= virtualMachineScaleSetVMPropertiesLicenseType
+      , "modelDefinitionApplied" .= virtualMachineScaleSetVMPropertiesModelDefinitionApplied
+      , "protectionPolicy" .= virtualMachineScaleSetVMPropertiesProtectionPolicy
+      , "userData" .= virtualMachineScaleSetVMPropertiesUserData
+      , "timeCreated" .= virtualMachineScaleSetVMPropertiesTimeCreated
+      , "virtualMachineResourceId" .= virtualMachineScaleSetVMPropertiesVirtualMachineResourceId
+      , "interconnectBlockProfile" .= virtualMachineScaleSetVMPropertiesInterconnectBlockProfile
+      , "capacityReservation" .= virtualMachineScaleSetVMPropertiesCapacityReservation
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetVMProperties' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetVMProperties
+  :: VirtualMachineScaleSetVMProperties
+mkVirtualMachineScaleSetVMProperties =
+  VirtualMachineScaleSetVMProperties
+    { virtualMachineScaleSetVMPropertiesLatestModelApplied = Nothing
+    , virtualMachineScaleSetVMPropertiesVmId = Nothing
+    , virtualMachineScaleSetVMPropertiesInstanceView = Nothing
+    , virtualMachineScaleSetVMPropertiesHardwareProfile = Nothing
+    , virtualMachineScaleSetVMPropertiesResilientVmDeletionStatus = Nothing
+    , virtualMachineScaleSetVMPropertiesStorageProfile = Nothing
+    , virtualMachineScaleSetVMPropertiesAdditionalCapabilities = Nothing
+    , virtualMachineScaleSetVMPropertiesOsProfile = Nothing
+    , virtualMachineScaleSetVMPropertiesSecurityProfile = Nothing
+    , virtualMachineScaleSetVMPropertiesNetworkProfile = Nothing
+    , virtualMachineScaleSetVMPropertiesNetworkProfileConfiguration = Nothing
+    , virtualMachineScaleSetVMPropertiesDiagnosticsProfile = Nothing
+    , virtualMachineScaleSetVMPropertiesAvailabilitySet = Nothing
+    , virtualMachineScaleSetVMPropertiesProvisioningState = Nothing
+    , virtualMachineScaleSetVMPropertiesLicenseType = Nothing
+    , virtualMachineScaleSetVMPropertiesModelDefinitionApplied = Nothing
+    , virtualMachineScaleSetVMPropertiesProtectionPolicy = Nothing
+    , virtualMachineScaleSetVMPropertiesUserData = Nothing
+    , virtualMachineScaleSetVMPropertiesTimeCreated = Nothing
+    , virtualMachineScaleSetVMPropertiesVirtualMachineResourceId = Nothing
+    , virtualMachineScaleSetVMPropertiesInterconnectBlockProfile = Nothing
+    , virtualMachineScaleSetVMPropertiesCapacityReservation = Nothing
+    }
+
+-- ** VirtualMachineScaleSetVMProtectionPolicy
+
+-- | VirtualMachineScaleSetVMProtectionPolicy
+-- The protection policy of a virtual machine scale set VM.
+data VirtualMachineScaleSetVMProtectionPolicy = VirtualMachineScaleSetVMProtectionPolicy
+  { virtualMachineScaleSetVMProtectionPolicyProtectFromScaleIn :: !(Maybe Bool)
+  -- ^ "protectFromScaleIn" - Indicates that the virtual machine scale set VM shouldn&#39;t be considered for deletion during a scale-in operation.
+  , virtualMachineScaleSetVMProtectionPolicyProtectFromScaleSetActions :: !(Maybe Bool)
+  -- ^ "protectFromScaleSetActions" - Indicates that model updates or actions (including scale-in) initiated on the virtual machine scale set should not be applied to the virtual machine scale set VM.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetVMProtectionPolicy
+instance A.FromJSON VirtualMachineScaleSetVMProtectionPolicy where
+  parseJSON = A.withObject "VirtualMachineScaleSetVMProtectionPolicy" $ \o ->
+    VirtualMachineScaleSetVMProtectionPolicy
+      <$> (o .:? "protectFromScaleIn")
+      <*> (o .:? "protectFromScaleSetActions")
+
+-- | ToJSON VirtualMachineScaleSetVMProtectionPolicy
+instance A.ToJSON VirtualMachineScaleSetVMProtectionPolicy where
+  toJSON VirtualMachineScaleSetVMProtectionPolicy{..} =
+    _omitNulls
+      [ "protectFromScaleIn" .= virtualMachineScaleSetVMProtectionPolicyProtectFromScaleIn
+      , "protectFromScaleSetActions"
+          .= virtualMachineScaleSetVMProtectionPolicyProtectFromScaleSetActions
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetVMProtectionPolicy' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetVMProtectionPolicy
+  :: VirtualMachineScaleSetVMProtectionPolicy
+mkVirtualMachineScaleSetVMProtectionPolicy =
+  VirtualMachineScaleSetVMProtectionPolicy
+    { virtualMachineScaleSetVMProtectionPolicyProtectFromScaleIn = Nothing
+    , virtualMachineScaleSetVMProtectionPolicyProtectFromScaleSetActions = Nothing
+    }
+
+-- ** VirtualMachineScaleSetVMReimageParameters
+
+-- | VirtualMachineScaleSetVMReimageParameters
+data VirtualMachineScaleSetVMReimageParameters = VirtualMachineScaleSetVMReimageParameters
+  { virtualMachineScaleSetVMReimageParametersTempDisk :: !(Maybe Bool)
+  -- ^ "tempDisk" - Specifies whether to reimage temp disk. Default value: false. Note: This temp disk reimage parameter is only supported for VM/VMSS with Ephemeral OS disk.
+  , virtualMachineScaleSetVMReimageParametersExactVersion :: !(Maybe Text)
+  -- ^ "exactVersion" - Specifies in decimal number, the version the OS disk should be reimaged to. If exact version is not provided, the OS disk is reimaged to the existing version of OS Disk.
+  , virtualMachineScaleSetVMReimageParametersOsProfile :: !(Maybe OSProfileProvisioningData)
+  -- ^ "osProfile"
+  , virtualMachineScaleSetVMReimageParametersForceUpdateOsDiskForEphemeral :: !(Maybe Bool)
+  -- ^ "forceUpdateOSDiskForEphemeral" - Parameter to force update ephemeral OS disk for a virtual machine scale set VM
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetVMReimageParameters
+instance A.FromJSON VirtualMachineScaleSetVMReimageParameters where
+  parseJSON = A.withObject "VirtualMachineScaleSetVMReimageParameters" $ \o ->
+    VirtualMachineScaleSetVMReimageParameters
+      <$> (o .:? "tempDisk")
+      <*> (o .:? "exactVersion")
+      <*> (o .:? "osProfile")
+      <*> (o .:? "forceUpdateOSDiskForEphemeral")
+
+-- | ToJSON VirtualMachineScaleSetVMReimageParameters
+instance A.ToJSON VirtualMachineScaleSetVMReimageParameters where
+  toJSON VirtualMachineScaleSetVMReimageParameters{..} =
+    _omitNulls
+      [ "tempDisk" .= virtualMachineScaleSetVMReimageParametersTempDisk
+      , "exactVersion" .= virtualMachineScaleSetVMReimageParametersExactVersion
+      , "osProfile" .= virtualMachineScaleSetVMReimageParametersOsProfile
+      , "forceUpdateOSDiskForEphemeral"
+          .= virtualMachineScaleSetVMReimageParametersForceUpdateOsDiskForEphemeral
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetVMReimageParameters' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetVMReimageParameters
+  :: VirtualMachineScaleSetVMReimageParameters
+mkVirtualMachineScaleSetVMReimageParameters =
+  VirtualMachineScaleSetVMReimageParameters
+    { virtualMachineScaleSetVMReimageParametersTempDisk = Nothing
+    , virtualMachineScaleSetVMReimageParametersExactVersion = Nothing
+    , virtualMachineScaleSetVMReimageParametersOsProfile = Nothing
+    , virtualMachineScaleSetVMReimageParametersForceUpdateOsDiskForEphemeral = Nothing
+    }
+
 -- ** VirtualMachineSize
 
 -- | VirtualMachineSize
@@ -5719,6 +13273,42 @@ mkVirtualMachineSoftwarePatchProperties =
     , virtualMachineSoftwarePatchPropertiesPublishedDate = Nothing
     , virtualMachineSoftwarePatchPropertiesLastModifiedDateTime = Nothing
     , virtualMachineSoftwarePatchPropertiesAssessmentState = Nothing
+    }
+
+-- ** VirtualMachineStatusCodeCount
+
+-- | VirtualMachineStatusCodeCount
+-- The status code and count of the virtual machine scale set instance view status summary.
+data VirtualMachineStatusCodeCount = VirtualMachineStatusCodeCount
+  { virtualMachineStatusCodeCountCode :: !(Maybe Text)
+  -- ^ /ReadOnly/ "code" - The instance view status code.
+  , virtualMachineStatusCodeCountCount :: !(Maybe Int)
+  -- ^ /ReadOnly/ "count" - The number of instances having a particular status code.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineStatusCodeCount
+instance A.FromJSON VirtualMachineStatusCodeCount where
+  parseJSON = A.withObject "VirtualMachineStatusCodeCount" $ \o ->
+    VirtualMachineStatusCodeCount
+      <$> (o .:? "code")
+      <*> (o .:? "count")
+
+-- | ToJSON VirtualMachineStatusCodeCount
+instance A.ToJSON VirtualMachineStatusCodeCount where
+  toJSON VirtualMachineStatusCodeCount{..} =
+    _omitNulls
+      [ "code" .= virtualMachineStatusCodeCountCode
+      , "count" .= virtualMachineStatusCodeCountCount
+      ]
+
+-- | Construct a value of type 'VirtualMachineStatusCodeCount' (by applying it's required fields, if any)
+mkVirtualMachineStatusCodeCount
+  :: VirtualMachineStatusCodeCount
+mkVirtualMachineStatusCodeCount =
+  VirtualMachineStatusCodeCount
+    { virtualMachineStatusCodeCountCode = Nothing
+    , virtualMachineStatusCodeCountCount = Nothing
     }
 
 -- ** VirtualMachineUpdate
@@ -6000,6 +13590,43 @@ mkWindowsVMGuestPatchAutomaticByPlatformSettings =
         Nothing
     }
 
+-- ** ZoneAllocationPolicy
+
+-- | ZoneAllocationPolicy
+-- The configuration parameters for zone allocation of a virtual machine scale set.
+data ZoneAllocationPolicy = ZoneAllocationPolicy
+  { zoneAllocationPolicyMaxZoneCount :: !(Maybe Int)
+  -- ^ "maxZoneCount" - The maximum number of availability zones to use if the ZonePlacementPolicy is &#39;Auto&#39;. If not specified, all availability zones will be used.
+  , zoneAllocationPolicyMaxInstancePercentPerZonePolicy
+      :: !(Maybe MaxInstancePercentPerZonePolicy)
+  -- ^ "maxInstancePercentPerZonePolicy"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ZoneAllocationPolicy
+instance A.FromJSON ZoneAllocationPolicy where
+  parseJSON = A.withObject "ZoneAllocationPolicy" $ \o ->
+    ZoneAllocationPolicy
+      <$> (o .:? "maxZoneCount")
+      <*> (o .:? "maxInstancePercentPerZonePolicy")
+
+-- | ToJSON ZoneAllocationPolicy
+instance A.ToJSON ZoneAllocationPolicy where
+  toJSON ZoneAllocationPolicy{..} =
+    _omitNulls
+      [ "maxZoneCount" .= zoneAllocationPolicyMaxZoneCount
+      , "maxInstancePercentPerZonePolicy" .= zoneAllocationPolicyMaxInstancePercentPerZonePolicy
+      ]
+
+-- | Construct a value of type 'ZoneAllocationPolicy' (by applying it's required fields, if any)
+mkZoneAllocationPolicy
+  :: ZoneAllocationPolicy
+mkZoneAllocationPolicy =
+  ZoneAllocationPolicy
+    { zoneAllocationPolicyMaxZoneCount = Nothing
+    , zoneAllocationPolicyMaxInstancePercentPerZonePolicy = Nothing
+    }
+
 -- ** ZoneMovement
 
 -- | ZoneMovement
@@ -6032,6 +13659,90 @@ mkZoneMovement =
     }
 
 -- * Enums
+
+-- ** AccessLevel
+
+-- | Enum of 'Text' .
+-- The Access Level, accepted values include None, Read, Write.
+data AccessLevel
+  = -- | @"None"@
+    AccessLevel'None
+  | -- | @"Read"@
+    AccessLevel'Read
+  | -- | @"Write"@
+    AccessLevel'Write
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON AccessLevel where toJSON = A.toJSON . fromAccessLevel
+
+instance A.FromJSON AccessLevel where
+  parseJSON o = P.either P.fail (pure . P.id) . toAccessLevel =<< A.parseJSON o
+
+instance WH.ToHttpApiData AccessLevel where
+  toQueryParam = WH.toQueryParam . fromAccessLevel
+
+instance WH.FromHttpApiData AccessLevel where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toAccessLevel
+
+instance MimeRender MimeMultipartFormData AccessLevel where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'AccessLevel' enum
+fromAccessLevel :: AccessLevel -> Text
+fromAccessLevel = \case
+  AccessLevel'None -> "None"
+  AccessLevel'Read -> "Read"
+  AccessLevel'Write -> "Write"
+
+-- | parse 'AccessLevel' enum
+toAccessLevel :: Text -> P.Either String AccessLevel
+toAccessLevel = \case
+  "None" -> P.Right AccessLevel'None
+  "Read" -> P.Right AccessLevel'Read
+  "Write" -> P.Right AccessLevel'Write
+  s -> P.Left $ "toAccessLevel: enum parse failure: " P.++ P.show s
+
+-- ** AllocationStrategy
+
+-- | Enum of 'Text' .
+-- Specifies the allocation strategy for the virtual machine scale set based on which the VMs will be allocated.
+data AllocationStrategy
+  = -- | @"LowestPrice"@
+    AllocationStrategy'LowestPrice
+  | -- | @"CapacityOptimized"@
+    AllocationStrategy'CapacityOptimized
+  | -- | @"Prioritized"@
+    AllocationStrategy'Prioritized
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON AllocationStrategy where toJSON = A.toJSON . fromAllocationStrategy
+
+instance A.FromJSON AllocationStrategy where
+  parseJSON o = P.either P.fail (pure . P.id) . toAllocationStrategy =<< A.parseJSON o
+
+instance WH.ToHttpApiData AllocationStrategy where
+  toQueryParam = WH.toQueryParam . fromAllocationStrategy
+
+instance WH.FromHttpApiData AllocationStrategy where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toAllocationStrategy
+
+instance MimeRender MimeMultipartFormData AllocationStrategy where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'AllocationStrategy' enum
+fromAllocationStrategy :: AllocationStrategy -> Text
+fromAllocationStrategy = \case
+  AllocationStrategy'LowestPrice -> "LowestPrice"
+  AllocationStrategy'CapacityOptimized -> "CapacityOptimized"
+  AllocationStrategy'Prioritized -> "Prioritized"
+
+-- | parse 'AllocationStrategy' enum
+toAllocationStrategy :: Text -> P.Either String AllocationStrategy
+toAllocationStrategy = \case
+  "LowestPrice" -> P.Right AllocationStrategy'LowestPrice
+  "CapacityOptimized" -> P.Right AllocationStrategy'CapacityOptimized
+  "Prioritized" -> P.Right AllocationStrategy'Prioritized
+  s -> P.Left $ "toAllocationStrategy: enum parse failure: " P.++ P.show s
 
 -- ** AvailabilityPolicyDiskDelay
 
@@ -6165,6 +13876,123 @@ toCapacityReservationType = \case
   "Block" -> P.Right CapacityReservationType'Block
   s -> P.Left $ "toCapacityReservationType: enum parse failure: " P.++ P.show s
 
+-- ** CommonArchitecture
+
+-- | Enum of 'Text' .
+-- CPU architecture supported by an OS disk.
+data CommonArchitecture
+  = -- | @"x64"@
+    CommonArchitecture'X64
+  | -- | @"Arm64"@
+    CommonArchitecture'Arm64
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON CommonArchitecture where toJSON = A.toJSON . fromCommonArchitecture
+
+instance A.FromJSON CommonArchitecture where
+  parseJSON o = P.either P.fail (pure . P.id) . toCommonArchitecture =<< A.parseJSON o
+
+instance WH.ToHttpApiData CommonArchitecture where
+  toQueryParam = WH.toQueryParam . fromCommonArchitecture
+
+instance WH.FromHttpApiData CommonArchitecture where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toCommonArchitecture
+
+instance MimeRender MimeMultipartFormData CommonArchitecture where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'CommonArchitecture' enum
+fromCommonArchitecture :: CommonArchitecture -> Text
+fromCommonArchitecture = \case
+  CommonArchitecture'X64 -> "x64"
+  CommonArchitecture'Arm64 -> "Arm64"
+
+-- | parse 'CommonArchitecture' enum
+toCommonArchitecture :: Text -> P.Either String CommonArchitecture
+toCommonArchitecture = \case
+  "x64" -> P.Right CommonArchitecture'X64
+  "Arm64" -> P.Right CommonArchitecture'Arm64
+  s -> P.Left $ "toCommonArchitecture: enum parse failure: " P.++ P.show s
+
+-- ** CommonHyperVGeneration
+
+-- | Enum of 'Text' .
+-- The hypervisor generation of the Virtual Machine.
+data CommonHyperVGeneration
+  = -- | @"V1"@
+    CommonHyperVGeneration'V1
+  | -- | @"V2"@
+    CommonHyperVGeneration'V2
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON CommonHyperVGeneration where
+  toJSON = A.toJSON . fromCommonHyperVGeneration
+
+instance A.FromJSON CommonHyperVGeneration where
+  parseJSON o = P.either P.fail (pure . P.id) . toCommonHyperVGeneration =<< A.parseJSON o
+
+instance WH.ToHttpApiData CommonHyperVGeneration where
+  toQueryParam = WH.toQueryParam . fromCommonHyperVGeneration
+
+instance WH.FromHttpApiData CommonHyperVGeneration where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toCommonHyperVGeneration
+
+instance MimeRender MimeMultipartFormData CommonHyperVGeneration where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'CommonHyperVGeneration' enum
+fromCommonHyperVGeneration :: CommonHyperVGeneration -> Text
+fromCommonHyperVGeneration = \case
+  CommonHyperVGeneration'V1 -> "V1"
+  CommonHyperVGeneration'V2 -> "V2"
+
+-- | parse 'CommonHyperVGeneration' enum
+toCommonHyperVGeneration :: Text -> P.Either String CommonHyperVGeneration
+toCommonHyperVGeneration = \case
+  "V1" -> P.Right CommonHyperVGeneration'V1
+  "V2" -> P.Right CommonHyperVGeneration'V2
+  s -> P.Left $ "toCommonHyperVGeneration: enum parse failure: " P.++ P.show s
+
+-- ** CommonOperatingSystemStateTypes
+
+-- | Enum of 'Text' .
+-- The OS State. For managed images, use Generalized.
+data CommonOperatingSystemStateTypes
+  = -- | @"Generalized"@
+    CommonOperatingSystemStateTypes'Generalized
+  | -- | @"Specialized"@
+    CommonOperatingSystemStateTypes'Specialized
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON CommonOperatingSystemStateTypes where
+  toJSON = A.toJSON . fromCommonOperatingSystemStateTypes
+
+instance A.FromJSON CommonOperatingSystemStateTypes where
+  parseJSON o = P.either P.fail (pure . P.id) . toCommonOperatingSystemStateTypes =<< A.parseJSON o
+
+instance WH.ToHttpApiData CommonOperatingSystemStateTypes where
+  toQueryParam = WH.toQueryParam . fromCommonOperatingSystemStateTypes
+
+instance WH.FromHttpApiData CommonOperatingSystemStateTypes where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toCommonOperatingSystemStateTypes
+
+instance MimeRender MimeMultipartFormData CommonOperatingSystemStateTypes where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'CommonOperatingSystemStateTypes' enum
+fromCommonOperatingSystemStateTypes :: CommonOperatingSystemStateTypes -> Text
+fromCommonOperatingSystemStateTypes = \case
+  CommonOperatingSystemStateTypes'Generalized -> "Generalized"
+  CommonOperatingSystemStateTypes'Specialized -> "Specialized"
+
+-- | parse 'CommonOperatingSystemStateTypes' enum
+toCommonOperatingSystemStateTypes
+  :: Text -> P.Either String CommonOperatingSystemStateTypes
+toCommonOperatingSystemStateTypes = \case
+  "Generalized" -> P.Right CommonOperatingSystemStateTypes'Generalized
+  "Specialized" -> P.Right CommonOperatingSystemStateTypes'Specialized
+  s -> P.Left $ "toCommonOperatingSystemStateTypes: enum parse failure: " P.++ P.show s
+
 -- ** CommonOperatingSystemTypes
 
 -- | Enum of 'Text' .
@@ -6251,6 +14079,57 @@ toCommonResourceIdentityType = \case
   "None" -> P.Right CommonResourceIdentityType'None
   s -> P.Left $ "toCommonResourceIdentityType: enum parse failure: " P.++ P.show s
 
+-- ** CommonSnapshotAccessState
+
+-- | Enum of 'Text' .
+-- The state of snapshot which determines the access availability of the snapshot.
+data CommonSnapshotAccessState
+  = -- | @"Unknown"@
+    CommonSnapshotAccessState'Unknown
+  | -- | @"Pending"@
+    CommonSnapshotAccessState'Pending
+  | -- | @"Available"@
+    CommonSnapshotAccessState'Available
+  | -- | @"InstantAccess"@
+    CommonSnapshotAccessState'InstantAccess
+  | -- | @"AvailableWithInstantAccess"@
+    CommonSnapshotAccessState'AvailableWithInstantAccess
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON CommonSnapshotAccessState where
+  toJSON = A.toJSON . fromCommonSnapshotAccessState
+
+instance A.FromJSON CommonSnapshotAccessState where
+  parseJSON o = P.either P.fail (pure . P.id) . toCommonSnapshotAccessState =<< A.parseJSON o
+
+instance WH.ToHttpApiData CommonSnapshotAccessState where
+  toQueryParam = WH.toQueryParam . fromCommonSnapshotAccessState
+
+instance WH.FromHttpApiData CommonSnapshotAccessState where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toCommonSnapshotAccessState
+
+instance MimeRender MimeMultipartFormData CommonSnapshotAccessState where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'CommonSnapshotAccessState' enum
+fromCommonSnapshotAccessState :: CommonSnapshotAccessState -> Text
+fromCommonSnapshotAccessState = \case
+  CommonSnapshotAccessState'Unknown -> "Unknown"
+  CommonSnapshotAccessState'Pending -> "Pending"
+  CommonSnapshotAccessState'Available -> "Available"
+  CommonSnapshotAccessState'InstantAccess -> "InstantAccess"
+  CommonSnapshotAccessState'AvailableWithInstantAccess -> "AvailableWithInstantAccess"
+
+-- | parse 'CommonSnapshotAccessState' enum
+toCommonSnapshotAccessState :: Text -> P.Either String CommonSnapshotAccessState
+toCommonSnapshotAccessState = \case
+  "Unknown" -> P.Right CommonSnapshotAccessState'Unknown
+  "Pending" -> P.Right CommonSnapshotAccessState'Pending
+  "Available" -> P.Right CommonSnapshotAccessState'Available
+  "InstantAccess" -> P.Right CommonSnapshotAccessState'InstantAccess
+  "AvailableWithInstantAccess" -> P.Right CommonSnapshotAccessState'AvailableWithInstantAccess
+  s -> P.Left $ "toCommonSnapshotAccessState: enum parse failure: " P.++ P.show s
+
 -- ** ComponentNames
 
 -- | Enum of 'Text'
@@ -6283,6 +14162,118 @@ toComponentNames :: Text -> P.Either String ComponentNames
 toComponentNames = \case
   "Microsoft-Windows-Shell-Setup" -> P.Right ComponentNames'Microsoft_Windows_Shell_Setup
   s -> P.Left $ "toComponentNames: enum parse failure: " P.++ P.show s
+
+-- ** ConfidentialVMVersion
+
+-- | Enum of 'Text' .
+-- Indicates the version of Confidential VM for the resource.
+data ConfidentialVMVersion
+  = -- | @"V1"@
+    ConfidentialVMVersion'V1
+  | -- | @"V2"@
+    ConfidentialVMVersion'V2
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON ConfidentialVMVersion where
+  toJSON = A.toJSON . fromConfidentialVMVersion
+
+instance A.FromJSON ConfidentialVMVersion where
+  parseJSON o = P.either P.fail (pure . P.id) . toConfidentialVMVersion =<< A.parseJSON o
+
+instance WH.ToHttpApiData ConfidentialVMVersion where
+  toQueryParam = WH.toQueryParam . fromConfidentialVMVersion
+
+instance WH.FromHttpApiData ConfidentialVMVersion where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toConfidentialVMVersion
+
+instance MimeRender MimeMultipartFormData ConfidentialVMVersion where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'ConfidentialVMVersion' enum
+fromConfidentialVMVersion :: ConfidentialVMVersion -> Text
+fromConfidentialVMVersion = \case
+  ConfidentialVMVersion'V1 -> "V1"
+  ConfidentialVMVersion'V2 -> "V2"
+
+-- | parse 'ConfidentialVMVersion' enum
+toConfidentialVMVersion :: Text -> P.Either String ConfidentialVMVersion
+toConfidentialVMVersion = \case
+  "V1" -> P.Right ConfidentialVMVersion'V1
+  "V2" -> P.Right ConfidentialVMVersion'V2
+  s -> P.Left $ "toConfidentialVMVersion: enum parse failure: " P.++ P.show s
+
+-- ** CopyCompletionErrorReason
+
+-- | Enum of 'Text' .
+-- Indicates the error code if the background copy of a resource created via the CopyStart operation fails.
+data CopyCompletionErrorReason
+  = -- | @"CopySourceNotFound"@
+    CopyCompletionErrorReason'CopySourceNotFound
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON CopyCompletionErrorReason where
+  toJSON = A.toJSON . fromCopyCompletionErrorReason
+
+instance A.FromJSON CopyCompletionErrorReason where
+  parseJSON o = P.either P.fail (pure . P.id) . toCopyCompletionErrorReason =<< A.parseJSON o
+
+instance WH.ToHttpApiData CopyCompletionErrorReason where
+  toQueryParam = WH.toQueryParam . fromCopyCompletionErrorReason
+
+instance WH.FromHttpApiData CopyCompletionErrorReason where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toCopyCompletionErrorReason
+
+instance MimeRender MimeMultipartFormData CopyCompletionErrorReason where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'CopyCompletionErrorReason' enum
+fromCopyCompletionErrorReason :: CopyCompletionErrorReason -> Text
+fromCopyCompletionErrorReason = \case
+  CopyCompletionErrorReason'CopySourceNotFound -> "CopySourceNotFound"
+
+-- | parse 'CopyCompletionErrorReason' enum
+toCopyCompletionErrorReason :: Text -> P.Either String CopyCompletionErrorReason
+toCopyCompletionErrorReason = \case
+  "CopySourceNotFound" -> P.Right CopyCompletionErrorReason'CopySourceNotFound
+  s -> P.Left $ "toCopyCompletionErrorReason: enum parse failure: " P.++ P.show s
+
+-- ** DataAccessAuthMode
+
+-- | Enum of 'Text' .
+-- Additional authentication requirements when exporting or uploading to a disk or snapshot.
+data DataAccessAuthMode
+  = -- | @"AzureActiveDirectory"@
+    DataAccessAuthMode'AzureActiveDirectory
+  | -- | @"None"@
+    DataAccessAuthMode'None
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON DataAccessAuthMode where toJSON = A.toJSON . fromDataAccessAuthMode
+
+instance A.FromJSON DataAccessAuthMode where
+  parseJSON o = P.either P.fail (pure . P.id) . toDataAccessAuthMode =<< A.parseJSON o
+
+instance WH.ToHttpApiData DataAccessAuthMode where
+  toQueryParam = WH.toQueryParam . fromDataAccessAuthMode
+
+instance WH.FromHttpApiData DataAccessAuthMode where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toDataAccessAuthMode
+
+instance MimeRender MimeMultipartFormData DataAccessAuthMode where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'DataAccessAuthMode' enum
+fromDataAccessAuthMode :: DataAccessAuthMode -> Text
+fromDataAccessAuthMode = \case
+  DataAccessAuthMode'AzureActiveDirectory -> "AzureActiveDirectory"
+  DataAccessAuthMode'None -> "None"
+
+-- | parse 'DataAccessAuthMode' enum
+toDataAccessAuthMode :: Text -> P.Either String DataAccessAuthMode
+toDataAccessAuthMode = \case
+  "AzureActiveDirectory" -> P.Right DataAccessAuthMode'AzureActiveDirectory
+  "None" -> P.Right DataAccessAuthMode'None
+  s -> P.Left $ "toDataAccessAuthMode: enum parse failure: " P.++ P.show s
 
 -- ** DeleteOptions
 
@@ -6474,6 +14465,80 @@ toDiskControllerTypes = \case
   "NVMe" -> P.Right DiskControllerTypes'NVMe
   s -> P.Left $ "toDiskControllerTypes: enum parse failure: " P.++ P.show s
 
+-- ** DiskCreateOption
+
+-- | Enum of 'Text' .
+-- This enumerates the possible sources of a disk's creation.
+data DiskCreateOption
+  = -- | @"Empty"@
+    DiskCreateOption'Empty
+  | -- | @"Attach"@
+    DiskCreateOption'Attach
+  | -- | @"FromImage"@
+    DiskCreateOption'FromImage
+  | -- | @"Import"@
+    DiskCreateOption'Import
+  | -- | @"Copy"@
+    DiskCreateOption'Copy
+  | -- | @"Restore"@
+    DiskCreateOption'Restore
+  | -- | @"Upload"@
+    DiskCreateOption'Upload
+  | -- | @"CopyStart"@
+    DiskCreateOption'CopyStart
+  | -- | @"ImportSecure"@
+    DiskCreateOption'ImportSecure
+  | -- | @"UploadPreparedSecure"@
+    DiskCreateOption'UploadPreparedSecure
+  | -- | @"CopyFromSanSnapshot"@
+    DiskCreateOption'CopyFromSanSnapshot
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON DiskCreateOption where toJSON = A.toJSON . fromDiskCreateOption
+
+instance A.FromJSON DiskCreateOption where
+  parseJSON o = P.either P.fail (pure . P.id) . toDiskCreateOption =<< A.parseJSON o
+
+instance WH.ToHttpApiData DiskCreateOption where
+  toQueryParam = WH.toQueryParam . fromDiskCreateOption
+
+instance WH.FromHttpApiData DiskCreateOption where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toDiskCreateOption
+
+instance MimeRender MimeMultipartFormData DiskCreateOption where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'DiskCreateOption' enum
+fromDiskCreateOption :: DiskCreateOption -> Text
+fromDiskCreateOption = \case
+  DiskCreateOption'Empty -> "Empty"
+  DiskCreateOption'Attach -> "Attach"
+  DiskCreateOption'FromImage -> "FromImage"
+  DiskCreateOption'Import -> "Import"
+  DiskCreateOption'Copy -> "Copy"
+  DiskCreateOption'Restore -> "Restore"
+  DiskCreateOption'Upload -> "Upload"
+  DiskCreateOption'CopyStart -> "CopyStart"
+  DiskCreateOption'ImportSecure -> "ImportSecure"
+  DiskCreateOption'UploadPreparedSecure -> "UploadPreparedSecure"
+  DiskCreateOption'CopyFromSanSnapshot -> "CopyFromSanSnapshot"
+
+-- | parse 'DiskCreateOption' enum
+toDiskCreateOption :: Text -> P.Either String DiskCreateOption
+toDiskCreateOption = \case
+  "Empty" -> P.Right DiskCreateOption'Empty
+  "Attach" -> P.Right DiskCreateOption'Attach
+  "FromImage" -> P.Right DiskCreateOption'FromImage
+  "Import" -> P.Right DiskCreateOption'Import
+  "Copy" -> P.Right DiskCreateOption'Copy
+  "Restore" -> P.Right DiskCreateOption'Restore
+  "Upload" -> P.Right DiskCreateOption'Upload
+  "CopyStart" -> P.Right DiskCreateOption'CopyStart
+  "ImportSecure" -> P.Right DiskCreateOption'ImportSecure
+  "UploadPreparedSecure" -> P.Right DiskCreateOption'UploadPreparedSecure
+  "CopyFromSanSnapshot" -> P.Right DiskCreateOption'CopyFromSanSnapshot
+  s -> P.Left $ "toDiskCreateOption: enum parse failure: " P.++ P.show s
+
 -- ** DiskCreateOptionTypes
 
 -- | Enum of 'Text' .
@@ -6599,6 +14664,176 @@ toDiskDetachOptionTypes = \case
   "ForceDetach" -> P.Right DiskDetachOptionTypes'ForceDetach
   s -> P.Left $ "toDiskDetachOptionTypes: enum parse failure: " P.++ P.show s
 
+-- ** DiskSecurityTypes
+
+-- | Enum of 'Text' .
+-- Specifies the SecurityType of the VM. Applicable for OS disks only.
+data DiskSecurityTypes
+  = -- | @"TrustedLaunch"@
+    DiskSecurityTypes'TrustedLaunch
+  | -- | @"ConfidentialVM_VMGuestStateOnlyEncryptedWithPlatformKey"@
+    DiskSecurityTypes'ConfidentialVM_VMGuestStateOnlyEncryptedWithPlatformKey
+  | -- | @"ConfidentialVM_DiskEncryptedWithPlatformKey"@
+    DiskSecurityTypes'ConfidentialVM_DiskEncryptedWithPlatformKey
+  | -- | @"ConfidentialVM_DiskEncryptedWithCustomerKey"@
+    DiskSecurityTypes'ConfidentialVM_DiskEncryptedWithCustomerKey
+  | -- | @"ConfidentialVM_NonPersistedTPM"@
+    DiskSecurityTypes'ConfidentialVM_NonPersistedTPM
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON DiskSecurityTypes where toJSON = A.toJSON . fromDiskSecurityTypes
+
+instance A.FromJSON DiskSecurityTypes where
+  parseJSON o = P.either P.fail (pure . P.id) . toDiskSecurityTypes =<< A.parseJSON o
+
+instance WH.ToHttpApiData DiskSecurityTypes where
+  toQueryParam = WH.toQueryParam . fromDiskSecurityTypes
+
+instance WH.FromHttpApiData DiskSecurityTypes where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toDiskSecurityTypes
+
+instance MimeRender MimeMultipartFormData DiskSecurityTypes where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'DiskSecurityTypes' enum
+fromDiskSecurityTypes :: DiskSecurityTypes -> Text
+fromDiskSecurityTypes = \case
+  DiskSecurityTypes'TrustedLaunch -> "TrustedLaunch"
+  DiskSecurityTypes'ConfidentialVM_VMGuestStateOnlyEncryptedWithPlatformKey -> "ConfidentialVM_VMGuestStateOnlyEncryptedWithPlatformKey"
+  DiskSecurityTypes'ConfidentialVM_DiskEncryptedWithPlatformKey -> "ConfidentialVM_DiskEncryptedWithPlatformKey"
+  DiskSecurityTypes'ConfidentialVM_DiskEncryptedWithCustomerKey -> "ConfidentialVM_DiskEncryptedWithCustomerKey"
+  DiskSecurityTypes'ConfidentialVM_NonPersistedTPM -> "ConfidentialVM_NonPersistedTPM"
+
+-- | parse 'DiskSecurityTypes' enum
+toDiskSecurityTypes :: Text -> P.Either String DiskSecurityTypes
+toDiskSecurityTypes = \case
+  "TrustedLaunch" -> P.Right DiskSecurityTypes'TrustedLaunch
+  "ConfidentialVM_VMGuestStateOnlyEncryptedWithPlatformKey" -> P.Right DiskSecurityTypes'ConfidentialVM_VMGuestStateOnlyEncryptedWithPlatformKey
+  "ConfidentialVM_DiskEncryptedWithPlatformKey" -> P.Right DiskSecurityTypes'ConfidentialVM_DiskEncryptedWithPlatformKey
+  "ConfidentialVM_DiskEncryptedWithCustomerKey" -> P.Right DiskSecurityTypes'ConfidentialVM_DiskEncryptedWithCustomerKey
+  "ConfidentialVM_NonPersistedTPM" -> P.Right DiskSecurityTypes'ConfidentialVM_NonPersistedTPM
+  s -> P.Left $ "toDiskSecurityTypes: enum parse failure: " P.++ P.show s
+
+-- ** DiskState
+
+-- | Enum of 'Text' .
+-- This enumerates the possible state of the disk.
+data DiskState
+  = -- | @"Unattached"@
+    DiskState'Unattached
+  | -- | @"Attached"@
+    DiskState'Attached
+  | -- | @"Reserved"@
+    DiskState'Reserved
+  | -- | @"Frozen"@
+    DiskState'Frozen
+  | -- | @"ActiveSAS"@
+    DiskState'ActiveSAS
+  | -- | @"ActiveSASFrozen"@
+    DiskState'ActiveSASFrozen
+  | -- | @"ReadyToUpload"@
+    DiskState'ReadyToUpload
+  | -- | @"ActiveUpload"@
+    DiskState'ActiveUpload
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON DiskState where toJSON = A.toJSON . fromDiskState
+
+instance A.FromJSON DiskState where
+  parseJSON o = P.either P.fail (pure . P.id) . toDiskState =<< A.parseJSON o
+
+instance WH.ToHttpApiData DiskState where toQueryParam = WH.toQueryParam . fromDiskState
+
+instance WH.FromHttpApiData DiskState where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toDiskState
+
+instance MimeRender MimeMultipartFormData DiskState where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'DiskState' enum
+fromDiskState :: DiskState -> Text
+fromDiskState = \case
+  DiskState'Unattached -> "Unattached"
+  DiskState'Attached -> "Attached"
+  DiskState'Reserved -> "Reserved"
+  DiskState'Frozen -> "Frozen"
+  DiskState'ActiveSAS -> "ActiveSAS"
+  DiskState'ActiveSASFrozen -> "ActiveSASFrozen"
+  DiskState'ReadyToUpload -> "ReadyToUpload"
+  DiskState'ActiveUpload -> "ActiveUpload"
+
+-- | parse 'DiskState' enum
+toDiskState :: Text -> P.Either String DiskState
+toDiskState = \case
+  "Unattached" -> P.Right DiskState'Unattached
+  "Attached" -> P.Right DiskState'Attached
+  "Reserved" -> P.Right DiskState'Reserved
+  "Frozen" -> P.Right DiskState'Frozen
+  "ActiveSAS" -> P.Right DiskState'ActiveSAS
+  "ActiveSASFrozen" -> P.Right DiskState'ActiveSASFrozen
+  "ReadyToUpload" -> P.Right DiskState'ReadyToUpload
+  "ActiveUpload" -> P.Right DiskState'ActiveUpload
+  s -> P.Left $ "toDiskState: enum parse failure: " P.++ P.show s
+
+-- ** DiskStorageAccountTypes
+
+-- | Enum of 'Text' .
+-- The sku name.
+data DiskStorageAccountTypes
+  = -- | @"Standard_LRS"@
+    DiskStorageAccountTypes'Standard_LRS
+  | -- | @"Premium_LRS"@
+    DiskStorageAccountTypes'Premium_LRS
+  | -- | @"StandardSSD_LRS"@
+    DiskStorageAccountTypes'StandardSSD_LRS
+  | -- | @"UltraSSD_LRS"@
+    DiskStorageAccountTypes'UltraSSD_LRS
+  | -- | @"Premium_ZRS"@
+    DiskStorageAccountTypes'Premium_ZRS
+  | -- | @"StandardSSD_ZRS"@
+    DiskStorageAccountTypes'StandardSSD_ZRS
+  | -- | @"PremiumV2_LRS"@
+    DiskStorageAccountTypes'PremiumV2_LRS
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON DiskStorageAccountTypes where
+  toJSON = A.toJSON . fromDiskStorageAccountTypes
+
+instance A.FromJSON DiskStorageAccountTypes where
+  parseJSON o = P.either P.fail (pure . P.id) . toDiskStorageAccountTypes =<< A.parseJSON o
+
+instance WH.ToHttpApiData DiskStorageAccountTypes where
+  toQueryParam = WH.toQueryParam . fromDiskStorageAccountTypes
+
+instance WH.FromHttpApiData DiskStorageAccountTypes where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toDiskStorageAccountTypes
+
+instance MimeRender MimeMultipartFormData DiskStorageAccountTypes where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'DiskStorageAccountTypes' enum
+fromDiskStorageAccountTypes :: DiskStorageAccountTypes -> Text
+fromDiskStorageAccountTypes = \case
+  DiskStorageAccountTypes'Standard_LRS -> "Standard_LRS"
+  DiskStorageAccountTypes'Premium_LRS -> "Premium_LRS"
+  DiskStorageAccountTypes'StandardSSD_LRS -> "StandardSSD_LRS"
+  DiskStorageAccountTypes'UltraSSD_LRS -> "UltraSSD_LRS"
+  DiskStorageAccountTypes'Premium_ZRS -> "Premium_ZRS"
+  DiskStorageAccountTypes'StandardSSD_ZRS -> "StandardSSD_ZRS"
+  DiskStorageAccountTypes'PremiumV2_LRS -> "PremiumV2_LRS"
+
+-- | parse 'DiskStorageAccountTypes' enum
+toDiskStorageAccountTypes :: Text -> P.Either String DiskStorageAccountTypes
+toDiskStorageAccountTypes = \case
+  "Standard_LRS" -> P.Right DiskStorageAccountTypes'Standard_LRS
+  "Premium_LRS" -> P.Right DiskStorageAccountTypes'Premium_LRS
+  "StandardSSD_LRS" -> P.Right DiskStorageAccountTypes'StandardSSD_LRS
+  "UltraSSD_LRS" -> P.Right DiskStorageAccountTypes'UltraSSD_LRS
+  "Premium_ZRS" -> P.Right DiskStorageAccountTypes'Premium_ZRS
+  "StandardSSD_ZRS" -> P.Right DiskStorageAccountTypes'StandardSSD_ZRS
+  "PremiumV2_LRS" -> P.Right DiskStorageAccountTypes'PremiumV2_LRS
+  s -> P.Left $ "toDiskStorageAccountTypes: enum parse failure: " P.++ P.show s
+
 -- ** DomainNameLabelScopeTypes
 
 -- | Enum of 'Text' .
@@ -6682,12 +14917,8 @@ toE'Expand = \case
 
 -- | Enum of 'Text'
 data E'Expand2
-  = -- | @"instanceView"@
-    E'Expand2'InstanceView
-  | -- | @"userData"@
+  = -- | @"userData"@
     E'Expand2'UserData
-  | -- | @"resiliencyView"@
-    E'Expand2'ResiliencyView
   deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
 
 instance A.ToJSON E'Expand2 where toJSON = A.toJSON . fromE'Expand2
@@ -6706,17 +14937,95 @@ instance MimeRender MimeMultipartFormData E'Expand2 where
 -- | unwrap 'E'Expand2' enum
 fromE'Expand2 :: E'Expand2 -> Text
 fromE'Expand2 = \case
-  E'Expand2'InstanceView -> "instanceView"
   E'Expand2'UserData -> "userData"
-  E'Expand2'ResiliencyView -> "resiliencyView"
 
 -- | parse 'E'Expand2' enum
 toE'Expand2 :: Text -> P.Either String E'Expand2
 toE'Expand2 = \case
-  "instanceView" -> P.Right E'Expand2'InstanceView
   "userData" -> P.Right E'Expand2'UserData
-  "resiliencyView" -> P.Right E'Expand2'ResiliencyView
   s -> P.Left $ "toE'Expand2: enum parse failure: " P.++ P.show s
+
+-- ** E'Expand3
+
+-- | Enum of 'Text'
+data E'Expand3
+  = -- | @"instanceView"@
+    E'Expand3'InstanceView
+  | -- | @"userData"@
+    E'Expand3'UserData
+  | -- | @"resiliencyView"@
+    E'Expand3'ResiliencyView
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON E'Expand3 where toJSON = A.toJSON . fromE'Expand3
+
+instance A.FromJSON E'Expand3 where
+  parseJSON o = P.either P.fail (pure . P.id) . toE'Expand3 =<< A.parseJSON o
+
+instance WH.ToHttpApiData E'Expand3 where toQueryParam = WH.toQueryParam . fromE'Expand3
+
+instance WH.FromHttpApiData E'Expand3 where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'Expand3
+
+instance MimeRender MimeMultipartFormData E'Expand3 where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'Expand3' enum
+fromE'Expand3 :: E'Expand3 -> Text
+fromE'Expand3 = \case
+  E'Expand3'InstanceView -> "instanceView"
+  E'Expand3'UserData -> "userData"
+  E'Expand3'ResiliencyView -> "resiliencyView"
+
+-- | parse 'E'Expand3' enum
+toE'Expand3 :: Text -> P.Either String E'Expand3
+toE'Expand3 = \case
+  "instanceView" -> P.Right E'Expand3'InstanceView
+  "userData" -> P.Right E'Expand3'UserData
+  "resiliencyView" -> P.Right E'Expand3'ResiliencyView
+  s -> P.Left $ "toE'Expand3: enum parse failure: " P.++ P.show s
+
+-- ** EncryptionType
+
+-- | Enum of 'Text' .
+-- The type of key used to encrypt the data of the disk.
+data EncryptionType
+  = -- | @"EncryptionAtRestWithPlatformKey"@
+    EncryptionType'EncryptionAtRestWithPlatformKey
+  | -- | @"EncryptionAtRestWithCustomerKey"@
+    EncryptionType'EncryptionAtRestWithCustomerKey
+  | -- | @"EncryptionAtRestWithPlatformAndCustomerKeys"@
+    EncryptionType'EncryptionAtRestWithPlatformAndCustomerKeys
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON EncryptionType where toJSON = A.toJSON . fromEncryptionType
+
+instance A.FromJSON EncryptionType where
+  parseJSON o = P.either P.fail (pure . P.id) . toEncryptionType =<< A.parseJSON o
+
+instance WH.ToHttpApiData EncryptionType where
+  toQueryParam = WH.toQueryParam . fromEncryptionType
+
+instance WH.FromHttpApiData EncryptionType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toEncryptionType
+
+instance MimeRender MimeMultipartFormData EncryptionType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'EncryptionType' enum
+fromEncryptionType :: EncryptionType -> Text
+fromEncryptionType = \case
+  EncryptionType'EncryptionAtRestWithPlatformKey -> "EncryptionAtRestWithPlatformKey"
+  EncryptionType'EncryptionAtRestWithCustomerKey -> "EncryptionAtRestWithCustomerKey"
+  EncryptionType'EncryptionAtRestWithPlatformAndCustomerKeys -> "EncryptionAtRestWithPlatformAndCustomerKeys"
+
+-- | parse 'EncryptionType' enum
+toEncryptionType :: Text -> P.Either String EncryptionType
+toEncryptionType = \case
+  "EncryptionAtRestWithPlatformKey" -> P.Right EncryptionType'EncryptionAtRestWithPlatformKey
+  "EncryptionAtRestWithCustomerKey" -> P.Right EncryptionType'EncryptionAtRestWithCustomerKey
+  "EncryptionAtRestWithPlatformAndCustomerKeys" -> P.Right EncryptionType'EncryptionAtRestWithPlatformAndCustomerKeys
+  s -> P.Left $ "toEncryptionType: enum parse failure: " P.++ P.show s
 
 -- ** ExtendedLocationType
 
@@ -6751,6 +15060,82 @@ toExtendedLocationType :: Text -> P.Either String ExtendedLocationType
 toExtendedLocationType = \case
   "EdgeZone" -> P.Right ExtendedLocationType'EdgeZone
   s -> P.Left $ "toExtendedLocationType: enum parse failure: " P.++ P.show s
+
+-- ** FileFormat
+
+-- | Enum of 'Text' .
+-- Used to specify the file format when making request for SAS on a VHDX file format snapshot
+data FileFormat
+  = -- | @"VHD"@
+    FileFormat'VHD
+  | -- | @"VHDX"@
+    FileFormat'VHDX
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON FileFormat where toJSON = A.toJSON . fromFileFormat
+
+instance A.FromJSON FileFormat where
+  parseJSON o = P.either P.fail (pure . P.id) . toFileFormat =<< A.parseJSON o
+
+instance WH.ToHttpApiData FileFormat where toQueryParam = WH.toQueryParam . fromFileFormat
+
+instance WH.FromHttpApiData FileFormat where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toFileFormat
+
+instance MimeRender MimeMultipartFormData FileFormat where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'FileFormat' enum
+fromFileFormat :: FileFormat -> Text
+fromFileFormat = \case
+  FileFormat'VHD -> "VHD"
+  FileFormat'VHDX -> "VHDX"
+
+-- | parse 'FileFormat' enum
+toFileFormat :: Text -> P.Either String FileFormat
+toFileFormat = \case
+  "VHD" -> P.Right FileFormat'VHD
+  "VHDX" -> P.Right FileFormat'VHDX
+  s -> P.Left $ "toFileFormat: enum parse failure: " P.++ P.show s
+
+-- ** HighSpeedInterconnectPlacement
+
+-- | Enum of 'Text' .
+-- Specifies the high speed interconnect placement for the virtual machine scale set.
+data HighSpeedInterconnectPlacement
+  = -- | @"None"@
+    HighSpeedInterconnectPlacement'None
+  | -- | @"Trunk"@
+    HighSpeedInterconnectPlacement'Trunk
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON HighSpeedInterconnectPlacement where
+  toJSON = A.toJSON . fromHighSpeedInterconnectPlacement
+
+instance A.FromJSON HighSpeedInterconnectPlacement where
+  parseJSON o = P.either P.fail (pure . P.id) . toHighSpeedInterconnectPlacement =<< A.parseJSON o
+
+instance WH.ToHttpApiData HighSpeedInterconnectPlacement where
+  toQueryParam = WH.toQueryParam . fromHighSpeedInterconnectPlacement
+
+instance WH.FromHttpApiData HighSpeedInterconnectPlacement where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toHighSpeedInterconnectPlacement
+
+instance MimeRender MimeMultipartFormData HighSpeedInterconnectPlacement where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'HighSpeedInterconnectPlacement' enum
+fromHighSpeedInterconnectPlacement :: HighSpeedInterconnectPlacement -> Text
+fromHighSpeedInterconnectPlacement = \case
+  HighSpeedInterconnectPlacement'None -> "None"
+  HighSpeedInterconnectPlacement'Trunk -> "Trunk"
+
+-- | parse 'HighSpeedInterconnectPlacement' enum
+toHighSpeedInterconnectPlacement :: Text -> P.Either String HighSpeedInterconnectPlacement
+toHighSpeedInterconnectPlacement = \case
+  "None" -> P.Right HighSpeedInterconnectPlacement'None
+  "Trunk" -> P.Right HighSpeedInterconnectPlacement'Trunk
+  s -> P.Left $ "toHighSpeedInterconnectPlacement: enum parse failure: " P.++ P.show s
 
 -- ** HyperVGenerationType
 
@@ -6790,6 +15175,82 @@ toHyperVGenerationType = \case
   "V2" -> P.Right HyperVGenerationType'V2
   s -> P.Left $ "toHyperVGenerationType: enum parse failure: " P.++ P.show s
 
+-- ** HyperVGenerationTypes
+
+-- | Enum of 'Text' .
+-- Specifies the HyperVGeneration Type
+data HyperVGenerationTypes
+  = -- | @"V1"@
+    HyperVGenerationTypes'V1
+  | -- | @"V2"@
+    HyperVGenerationTypes'V2
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON HyperVGenerationTypes where
+  toJSON = A.toJSON . fromHyperVGenerationTypes
+
+instance A.FromJSON HyperVGenerationTypes where
+  parseJSON o = P.either P.fail (pure . P.id) . toHyperVGenerationTypes =<< A.parseJSON o
+
+instance WH.ToHttpApiData HyperVGenerationTypes where
+  toQueryParam = WH.toQueryParam . fromHyperVGenerationTypes
+
+instance WH.FromHttpApiData HyperVGenerationTypes where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toHyperVGenerationTypes
+
+instance MimeRender MimeMultipartFormData HyperVGenerationTypes where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'HyperVGenerationTypes' enum
+fromHyperVGenerationTypes :: HyperVGenerationTypes -> Text
+fromHyperVGenerationTypes = \case
+  HyperVGenerationTypes'V1 -> "V1"
+  HyperVGenerationTypes'V2 -> "V2"
+
+-- | parse 'HyperVGenerationTypes' enum
+toHyperVGenerationTypes :: Text -> P.Either String HyperVGenerationTypes
+toHyperVGenerationTypes = \case
+  "V1" -> P.Right HyperVGenerationTypes'V1
+  "V2" -> P.Right HyperVGenerationTypes'V2
+  s -> P.Left $ "toHyperVGenerationTypes: enum parse failure: " P.++ P.show s
+
+-- ** IPVersion
+
+-- | Enum of 'Text' .
+-- Available from Api-Version 2017-03-30 onwards, it represents whether the specific ipconfiguration is IPv4 or IPv6. Default is taken as IPv4.  Possible values are: 'IPv4' and 'IPv6'.
+data IPVersion
+  = -- | @"IPv4"@
+    IPVersion'IPv4
+  | -- | @"IPv6"@
+    IPVersion'IPv6
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON IPVersion where toJSON = A.toJSON . fromIPVersion
+
+instance A.FromJSON IPVersion where
+  parseJSON o = P.either P.fail (pure . P.id) . toIPVersion =<< A.parseJSON o
+
+instance WH.ToHttpApiData IPVersion where toQueryParam = WH.toQueryParam . fromIPVersion
+
+instance WH.FromHttpApiData IPVersion where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toIPVersion
+
+instance MimeRender MimeMultipartFormData IPVersion where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'IPVersion' enum
+fromIPVersion :: IPVersion -> Text
+fromIPVersion = \case
+  IPVersion'IPv4 -> "IPv4"
+  IPVersion'IPv6 -> "IPv6"
+
+-- | parse 'IPVersion' enum
+toIPVersion :: Text -> P.Either String IPVersion
+toIPVersion = \case
+  "IPv4" -> P.Right IPVersion'IPv4
+  "IPv6" -> P.Right IPVersion'IPv6
+  s -> P.Left $ "toIPVersion: enum parse failure: " P.++ P.show s
+
 -- ** IPVersions
 
 -- | Enum of 'Text' .
@@ -6826,6 +15287,83 @@ toIPVersions = \case
   "IPv4" -> P.Right IPVersions'IPv4
   "IPv6" -> P.Right IPVersions'IPv6
   s -> P.Left $ "toIPVersions: enum parse failure: " P.++ P.show s
+
+-- ** ImmutabilityPolicyType
+
+-- | Enum of 'Text' .
+-- The type of the immutability policy. 'Unlocked' allows the policy to be modified by privileged users; 'Locked' prevents reduction of the immutability duration but allows extension of the lock period.
+data ImmutabilityPolicyType
+  = -- | @"Unlocked"@
+    ImmutabilityPolicyType'Unlocked
+  | -- | @"Locked"@
+    ImmutabilityPolicyType'Locked
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON ImmutabilityPolicyType where
+  toJSON = A.toJSON . fromImmutabilityPolicyType
+
+instance A.FromJSON ImmutabilityPolicyType where
+  parseJSON o = P.either P.fail (pure . P.id) . toImmutabilityPolicyType =<< A.parseJSON o
+
+instance WH.ToHttpApiData ImmutabilityPolicyType where
+  toQueryParam = WH.toQueryParam . fromImmutabilityPolicyType
+
+instance WH.FromHttpApiData ImmutabilityPolicyType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toImmutabilityPolicyType
+
+instance MimeRender MimeMultipartFormData ImmutabilityPolicyType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'ImmutabilityPolicyType' enum
+fromImmutabilityPolicyType :: ImmutabilityPolicyType -> Text
+fromImmutabilityPolicyType = \case
+  ImmutabilityPolicyType'Unlocked -> "Unlocked"
+  ImmutabilityPolicyType'Locked -> "Locked"
+
+-- | parse 'ImmutabilityPolicyType' enum
+toImmutabilityPolicyType :: Text -> P.Either String ImmutabilityPolicyType
+toImmutabilityPolicyType = \case
+  "Unlocked" -> P.Right ImmutabilityPolicyType'Unlocked
+  "Locked" -> P.Right ImmutabilityPolicyType'Locked
+  s -> P.Left $ "toImmutabilityPolicyType: enum parse failure: " P.++ P.show s
+
+-- ** LifecycleHookAction
+
+-- | Enum of 'Text' .
+-- The action that will be applied to a target resource in the virtual machine scale set lifecycle hook event if the platform does not receive a response from the customer for the target resource before waitUntil.
+data LifecycleHookAction
+  = -- | @"Approve"@
+    LifecycleHookAction'Approve
+  | -- | @"Reject"@
+    LifecycleHookAction'Reject
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON LifecycleHookAction where toJSON = A.toJSON . fromLifecycleHookAction
+
+instance A.FromJSON LifecycleHookAction where
+  parseJSON o = P.either P.fail (pure . P.id) . toLifecycleHookAction =<< A.parseJSON o
+
+instance WH.ToHttpApiData LifecycleHookAction where
+  toQueryParam = WH.toQueryParam . fromLifecycleHookAction
+
+instance WH.FromHttpApiData LifecycleHookAction where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toLifecycleHookAction
+
+instance MimeRender MimeMultipartFormData LifecycleHookAction where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'LifecycleHookAction' enum
+fromLifecycleHookAction :: LifecycleHookAction -> Text
+fromLifecycleHookAction = \case
+  LifecycleHookAction'Approve -> "Approve"
+  LifecycleHookAction'Reject -> "Reject"
+
+-- | parse 'LifecycleHookAction' enum
+toLifecycleHookAction :: Text -> P.Either String LifecycleHookAction
+toLifecycleHookAction = \case
+  "Approve" -> P.Right LifecycleHookAction'Approve
+  "Reject" -> P.Right LifecycleHookAction'Reject
+  s -> P.Left $ "toLifecycleHookAction: enum parse failure: " P.++ P.show s
 
 -- ** LinuxPatchAssessmentMode
 
@@ -7260,6 +15798,206 @@ toNetworkInterfaceAuxiliarySku = \case
   "A8" -> P.Right NetworkInterfaceAuxiliarySku'A8
   s -> P.Left $ "toNetworkInterfaceAuxiliarySku: enum parse failure: " P.++ P.show s
 
+-- ** OrchestrationMode
+
+-- | Enum of 'Text' .
+-- Specifies the orchestration mode for the virtual machine scale set.
+data OrchestrationMode
+  = -- | @"Uniform"@
+    OrchestrationMode'Uniform
+  | -- | @"Flexible"@
+    OrchestrationMode'Flexible
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON OrchestrationMode where toJSON = A.toJSON . fromOrchestrationMode
+
+instance A.FromJSON OrchestrationMode where
+  parseJSON o = P.either P.fail (pure . P.id) . toOrchestrationMode =<< A.parseJSON o
+
+instance WH.ToHttpApiData OrchestrationMode where
+  toQueryParam = WH.toQueryParam . fromOrchestrationMode
+
+instance WH.FromHttpApiData OrchestrationMode where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toOrchestrationMode
+
+instance MimeRender MimeMultipartFormData OrchestrationMode where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'OrchestrationMode' enum
+fromOrchestrationMode :: OrchestrationMode -> Text
+fromOrchestrationMode = \case
+  OrchestrationMode'Uniform -> "Uniform"
+  OrchestrationMode'Flexible -> "Flexible"
+
+-- | parse 'OrchestrationMode' enum
+toOrchestrationMode :: Text -> P.Either String OrchestrationMode
+toOrchestrationMode = \case
+  "Uniform" -> P.Right OrchestrationMode'Uniform
+  "Flexible" -> P.Right OrchestrationMode'Flexible
+  s -> P.Left $ "toOrchestrationMode: enum parse failure: " P.++ P.show s
+
+-- ** OrchestrationServiceNames
+
+-- | Enum of 'Text' .
+-- The name of the service.
+data OrchestrationServiceNames
+  = -- | @"AutomaticRepairs"@
+    OrchestrationServiceNames'AutomaticRepairs
+  | -- | @"AutomaticZoneRebalancing"@
+    OrchestrationServiceNames'AutomaticZoneRebalancing
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON OrchestrationServiceNames where
+  toJSON = A.toJSON . fromOrchestrationServiceNames
+
+instance A.FromJSON OrchestrationServiceNames where
+  parseJSON o = P.either P.fail (pure . P.id) . toOrchestrationServiceNames =<< A.parseJSON o
+
+instance WH.ToHttpApiData OrchestrationServiceNames where
+  toQueryParam = WH.toQueryParam . fromOrchestrationServiceNames
+
+instance WH.FromHttpApiData OrchestrationServiceNames where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toOrchestrationServiceNames
+
+instance MimeRender MimeMultipartFormData OrchestrationServiceNames where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'OrchestrationServiceNames' enum
+fromOrchestrationServiceNames :: OrchestrationServiceNames -> Text
+fromOrchestrationServiceNames = \case
+  OrchestrationServiceNames'AutomaticRepairs -> "AutomaticRepairs"
+  OrchestrationServiceNames'AutomaticZoneRebalancing -> "AutomaticZoneRebalancing"
+
+-- | parse 'OrchestrationServiceNames' enum
+toOrchestrationServiceNames :: Text -> P.Either String OrchestrationServiceNames
+toOrchestrationServiceNames = \case
+  "AutomaticRepairs" -> P.Right OrchestrationServiceNames'AutomaticRepairs
+  "AutomaticZoneRebalancing" -> P.Right OrchestrationServiceNames'AutomaticZoneRebalancing
+  s -> P.Left $ "toOrchestrationServiceNames: enum parse failure: " P.++ P.show s
+
+-- ** OrchestrationServiceOperationStatus
+
+-- | Enum of 'Text' .
+-- The latest operation status of the service.
+data OrchestrationServiceOperationStatus
+  = -- | @"InProgress"@
+    OrchestrationServiceOperationStatus'InProgress
+  | -- | @"Completed"@
+    OrchestrationServiceOperationStatus'Completed
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON OrchestrationServiceOperationStatus where
+  toJSON = A.toJSON . fromOrchestrationServiceOperationStatus
+
+instance A.FromJSON OrchestrationServiceOperationStatus where
+  parseJSON o = P.either P.fail (pure . P.id) . toOrchestrationServiceOperationStatus =<< A.parseJSON o
+
+instance WH.ToHttpApiData OrchestrationServiceOperationStatus where
+  toQueryParam = WH.toQueryParam . fromOrchestrationServiceOperationStatus
+
+instance WH.FromHttpApiData OrchestrationServiceOperationStatus where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toOrchestrationServiceOperationStatus
+
+instance MimeRender MimeMultipartFormData OrchestrationServiceOperationStatus where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'OrchestrationServiceOperationStatus' enum
+fromOrchestrationServiceOperationStatus :: OrchestrationServiceOperationStatus -> Text
+fromOrchestrationServiceOperationStatus = \case
+  OrchestrationServiceOperationStatus'InProgress -> "InProgress"
+  OrchestrationServiceOperationStatus'Completed -> "Completed"
+
+-- | parse 'OrchestrationServiceOperationStatus' enum
+toOrchestrationServiceOperationStatus
+  :: Text -> P.Either String OrchestrationServiceOperationStatus
+toOrchestrationServiceOperationStatus = \case
+  "InProgress" -> P.Right OrchestrationServiceOperationStatus'InProgress
+  "Completed" -> P.Right OrchestrationServiceOperationStatus'Completed
+  s -> P.Left $ "toOrchestrationServiceOperationStatus: enum parse failure: " P.++ P.show s
+
+-- ** OrchestrationServiceState
+
+-- | Enum of 'Text' .
+-- The current state of the service.
+data OrchestrationServiceState
+  = -- | @"NotRunning"@
+    OrchestrationServiceState'NotRunning
+  | -- | @"Running"@
+    OrchestrationServiceState'Running
+  | -- | @"Suspended"@
+    OrchestrationServiceState'Suspended
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON OrchestrationServiceState where
+  toJSON = A.toJSON . fromOrchestrationServiceState
+
+instance A.FromJSON OrchestrationServiceState where
+  parseJSON o = P.either P.fail (pure . P.id) . toOrchestrationServiceState =<< A.parseJSON o
+
+instance WH.ToHttpApiData OrchestrationServiceState where
+  toQueryParam = WH.toQueryParam . fromOrchestrationServiceState
+
+instance WH.FromHttpApiData OrchestrationServiceState where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toOrchestrationServiceState
+
+instance MimeRender MimeMultipartFormData OrchestrationServiceState where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'OrchestrationServiceState' enum
+fromOrchestrationServiceState :: OrchestrationServiceState -> Text
+fromOrchestrationServiceState = \case
+  OrchestrationServiceState'NotRunning -> "NotRunning"
+  OrchestrationServiceState'Running -> "Running"
+  OrchestrationServiceState'Suspended -> "Suspended"
+
+-- | parse 'OrchestrationServiceState' enum
+toOrchestrationServiceState :: Text -> P.Either String OrchestrationServiceState
+toOrchestrationServiceState = \case
+  "NotRunning" -> P.Right OrchestrationServiceState'NotRunning
+  "Running" -> P.Right OrchestrationServiceState'Running
+  "Suspended" -> P.Right OrchestrationServiceState'Suspended
+  s -> P.Left $ "toOrchestrationServiceState: enum parse failure: " P.++ P.show s
+
+-- ** OrchestrationServiceStateAction
+
+-- | Enum of 'Text' .
+-- The action to be performed.
+data OrchestrationServiceStateAction
+  = -- | @"Resume"@
+    OrchestrationServiceStateAction'Resume
+  | -- | @"Suspend"@
+    OrchestrationServiceStateAction'Suspend
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON OrchestrationServiceStateAction where
+  toJSON = A.toJSON . fromOrchestrationServiceStateAction
+
+instance A.FromJSON OrchestrationServiceStateAction where
+  parseJSON o = P.either P.fail (pure . P.id) . toOrchestrationServiceStateAction =<< A.parseJSON o
+
+instance WH.ToHttpApiData OrchestrationServiceStateAction where
+  toQueryParam = WH.toQueryParam . fromOrchestrationServiceStateAction
+
+instance WH.FromHttpApiData OrchestrationServiceStateAction where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toOrchestrationServiceStateAction
+
+instance MimeRender MimeMultipartFormData OrchestrationServiceStateAction where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'OrchestrationServiceStateAction' enum
+fromOrchestrationServiceStateAction :: OrchestrationServiceStateAction -> Text
+fromOrchestrationServiceStateAction = \case
+  OrchestrationServiceStateAction'Resume -> "Resume"
+  OrchestrationServiceStateAction'Suspend -> "Suspend"
+
+-- | parse 'OrchestrationServiceStateAction' enum
+toOrchestrationServiceStateAction
+  :: Text -> P.Either String OrchestrationServiceStateAction
+toOrchestrationServiceStateAction = \case
+  "Resume" -> P.Right OrchestrationServiceStateAction'Resume
+  "Suspend" -> P.Right OrchestrationServiceStateAction'Suspend
+  s -> P.Left $ "toOrchestrationServiceStateAction: enum parse failure: " P.++ P.show s
+
 -- ** PassNames
 
 -- | Enum of 'Text'
@@ -7511,6 +16249,45 @@ toProtocolTypes = \case
   "Https" -> P.Right ProtocolTypes'Https
   s -> P.Left $ "toProtocolTypes: enum parse failure: " P.++ P.show s
 
+-- ** ProvisionedBandwidthCopyOption
+
+-- | Enum of 'Text' .
+-- If this field is set on a snapshot and createOption is CopyStart, the snapshot will be copied at a quicker speed.
+data ProvisionedBandwidthCopyOption
+  = -- | @"None"@
+    ProvisionedBandwidthCopyOption'None
+  | -- | @"Enhanced"@
+    ProvisionedBandwidthCopyOption'Enhanced
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON ProvisionedBandwidthCopyOption where
+  toJSON = A.toJSON . fromProvisionedBandwidthCopyOption
+
+instance A.FromJSON ProvisionedBandwidthCopyOption where
+  parseJSON o = P.either P.fail (pure . P.id) . toProvisionedBandwidthCopyOption =<< A.parseJSON o
+
+instance WH.ToHttpApiData ProvisionedBandwidthCopyOption where
+  toQueryParam = WH.toQueryParam . fromProvisionedBandwidthCopyOption
+
+instance WH.FromHttpApiData ProvisionedBandwidthCopyOption where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toProvisionedBandwidthCopyOption
+
+instance MimeRender MimeMultipartFormData ProvisionedBandwidthCopyOption where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'ProvisionedBandwidthCopyOption' enum
+fromProvisionedBandwidthCopyOption :: ProvisionedBandwidthCopyOption -> Text
+fromProvisionedBandwidthCopyOption = \case
+  ProvisionedBandwidthCopyOption'None -> "None"
+  ProvisionedBandwidthCopyOption'Enhanced -> "Enhanced"
+
+-- | parse 'ProvisionedBandwidthCopyOption' enum
+toProvisionedBandwidthCopyOption :: Text -> P.Either String ProvisionedBandwidthCopyOption
+toProvisionedBandwidthCopyOption = \case
+  "None" -> P.Right ProvisionedBandwidthCopyOption'None
+  "Enhanced" -> P.Right ProvisionedBandwidthCopyOption'Enhanced
+  s -> P.Left $ "toProvisionedBandwidthCopyOption: enum parse failure: " P.++ P.show s
+
 -- ** PublicIPAddressSkuName
 
 -- | Enum of 'Text' .
@@ -7627,6 +16404,201 @@ toPublicIPAllocationMethod = \case
   "Dynamic" -> P.Right PublicIPAllocationMethod'Dynamic
   "Static" -> P.Right PublicIPAllocationMethod'Static
   s -> P.Left $ "toPublicIPAllocationMethod: enum parse failure: " P.++ P.show s
+
+-- ** PublicNetworkAccess
+
+-- | Enum of 'Text' .
+-- Policy for controlling export on the disk.
+data PublicNetworkAccess
+  = -- | @"Enabled"@
+    PublicNetworkAccess'Enabled
+  | -- | @"Disabled"@
+    PublicNetworkAccess'Disabled
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON PublicNetworkAccess where toJSON = A.toJSON . fromPublicNetworkAccess
+
+instance A.FromJSON PublicNetworkAccess where
+  parseJSON o = P.either P.fail (pure . P.id) . toPublicNetworkAccess =<< A.parseJSON o
+
+instance WH.ToHttpApiData PublicNetworkAccess where
+  toQueryParam = WH.toQueryParam . fromPublicNetworkAccess
+
+instance WH.FromHttpApiData PublicNetworkAccess where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toPublicNetworkAccess
+
+instance MimeRender MimeMultipartFormData PublicNetworkAccess where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'PublicNetworkAccess' enum
+fromPublicNetworkAccess :: PublicNetworkAccess -> Text
+fromPublicNetworkAccess = \case
+  PublicNetworkAccess'Enabled -> "Enabled"
+  PublicNetworkAccess'Disabled -> "Disabled"
+
+-- | parse 'PublicNetworkAccess' enum
+toPublicNetworkAccess :: Text -> P.Either String PublicNetworkAccess
+toPublicNetworkAccess = \case
+  "Enabled" -> P.Right PublicNetworkAccess'Enabled
+  "Disabled" -> P.Right PublicNetworkAccess'Disabled
+  s -> P.Left $ "toPublicNetworkAccess: enum parse failure: " P.++ P.show s
+
+-- ** RebalanceBehavior
+
+-- | Enum of 'Text' .
+-- Type of rebalance behavior that will be used for recreating virtual machines in the scale set across availability zones. Default and only supported value for now is CreateBeforeDelete.
+data RebalanceBehavior
+  = -- | @"CreateBeforeDelete"@
+    RebalanceBehavior'CreateBeforeDelete
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON RebalanceBehavior where toJSON = A.toJSON . fromRebalanceBehavior
+
+instance A.FromJSON RebalanceBehavior where
+  parseJSON o = P.either P.fail (pure . P.id) . toRebalanceBehavior =<< A.parseJSON o
+
+instance WH.ToHttpApiData RebalanceBehavior where
+  toQueryParam = WH.toQueryParam . fromRebalanceBehavior
+
+instance WH.FromHttpApiData RebalanceBehavior where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toRebalanceBehavior
+
+instance MimeRender MimeMultipartFormData RebalanceBehavior where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'RebalanceBehavior' enum
+fromRebalanceBehavior :: RebalanceBehavior -> Text
+fromRebalanceBehavior = \case
+  RebalanceBehavior'CreateBeforeDelete -> "CreateBeforeDelete"
+
+-- | parse 'RebalanceBehavior' enum
+toRebalanceBehavior :: Text -> P.Either String RebalanceBehavior
+toRebalanceBehavior = \case
+  "CreateBeforeDelete" -> P.Right RebalanceBehavior'CreateBeforeDelete
+  s -> P.Left $ "toRebalanceBehavior: enum parse failure: " P.++ P.show s
+
+-- ** RebalanceStrategy
+
+-- | Enum of 'Text' .
+-- Type of rebalance strategy that will be used for rebalancing virtual machines in the scale set across availability zones. Default and only supported value for now is Recreate.
+data RebalanceStrategy
+  = -- | @"Recreate"@
+    RebalanceStrategy'Recreate
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON RebalanceStrategy where toJSON = A.toJSON . fromRebalanceStrategy
+
+instance A.FromJSON RebalanceStrategy where
+  parseJSON o = P.either P.fail (pure . P.id) . toRebalanceStrategy =<< A.parseJSON o
+
+instance WH.ToHttpApiData RebalanceStrategy where
+  toQueryParam = WH.toQueryParam . fromRebalanceStrategy
+
+instance WH.FromHttpApiData RebalanceStrategy where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toRebalanceStrategy
+
+instance MimeRender MimeMultipartFormData RebalanceStrategy where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'RebalanceStrategy' enum
+fromRebalanceStrategy :: RebalanceStrategy -> Text
+fromRebalanceStrategy = \case
+  RebalanceStrategy'Recreate -> "Recreate"
+
+-- | parse 'RebalanceStrategy' enum
+toRebalanceStrategy :: Text -> P.Either String RebalanceStrategy
+toRebalanceStrategy = \case
+  "Recreate" -> P.Right RebalanceStrategy'Recreate
+  s -> P.Left $ "toRebalanceStrategy: enum parse failure: " P.++ P.show s
+
+-- ** RepairAction
+
+-- | Enum of 'Text' .
+-- Type of repair action (replace, restart, reimage) that will be used for repairing unhealthy virtual machines in the scale set. Default value is replace.
+data RepairAction
+  = -- | @"Replace"@
+    RepairAction'Replace
+  | -- | @"Restart"@
+    RepairAction'Restart
+  | -- | @"Reimage"@
+    RepairAction'Reimage
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON RepairAction where toJSON = A.toJSON . fromRepairAction
+
+instance A.FromJSON RepairAction where
+  parseJSON o = P.either P.fail (pure . P.id) . toRepairAction =<< A.parseJSON o
+
+instance WH.ToHttpApiData RepairAction where
+  toQueryParam = WH.toQueryParam . fromRepairAction
+
+instance WH.FromHttpApiData RepairAction where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toRepairAction
+
+instance MimeRender MimeMultipartFormData RepairAction where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'RepairAction' enum
+fromRepairAction :: RepairAction -> Text
+fromRepairAction = \case
+  RepairAction'Replace -> "Replace"
+  RepairAction'Restart -> "Restart"
+  RepairAction'Reimage -> "Reimage"
+
+-- | parse 'RepairAction' enum
+toRepairAction :: Text -> P.Either String RepairAction
+toRepairAction = \case
+  "Replace" -> P.Right RepairAction'Replace
+  "Restart" -> P.Right RepairAction'Restart
+  "Reimage" -> P.Right RepairAction'Reimage
+  s -> P.Left $ "toRepairAction: enum parse failure: " P.++ P.show s
+
+-- ** ResilientVMDeletionStatus
+
+-- | Enum of 'Text' .
+-- Specifies the resilient VM deletion status for the virtual machine.
+data ResilientVMDeletionStatus
+  = -- | @"Enabled"@
+    ResilientVMDeletionStatus'Enabled
+  | -- | @"Disabled"@
+    ResilientVMDeletionStatus'Disabled
+  | -- | @"InProgress"@
+    ResilientVMDeletionStatus'InProgress
+  | -- | @"Failed"@
+    ResilientVMDeletionStatus'Failed
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON ResilientVMDeletionStatus where
+  toJSON = A.toJSON . fromResilientVMDeletionStatus
+
+instance A.FromJSON ResilientVMDeletionStatus where
+  parseJSON o = P.either P.fail (pure . P.id) . toResilientVMDeletionStatus =<< A.parseJSON o
+
+instance WH.ToHttpApiData ResilientVMDeletionStatus where
+  toQueryParam = WH.toQueryParam . fromResilientVMDeletionStatus
+
+instance WH.FromHttpApiData ResilientVMDeletionStatus where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toResilientVMDeletionStatus
+
+instance MimeRender MimeMultipartFormData ResilientVMDeletionStatus where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'ResilientVMDeletionStatus' enum
+fromResilientVMDeletionStatus :: ResilientVMDeletionStatus -> Text
+fromResilientVMDeletionStatus = \case
+  ResilientVMDeletionStatus'Enabled -> "Enabled"
+  ResilientVMDeletionStatus'Disabled -> "Disabled"
+  ResilientVMDeletionStatus'InProgress -> "InProgress"
+  ResilientVMDeletionStatus'Failed -> "Failed"
+
+-- | parse 'ResilientVMDeletionStatus' enum
+toResilientVMDeletionStatus :: Text -> P.Either String ResilientVMDeletionStatus
+toResilientVMDeletionStatus = \case
+  "Enabled" -> P.Right ResilientVMDeletionStatus'Enabled
+  "Disabled" -> P.Right ResilientVMDeletionStatus'Disabled
+  "InProgress" -> P.Right ResilientVMDeletionStatus'InProgress
+  "Failed" -> P.Right ResilientVMDeletionStatus'Failed
+  s -> P.Left $ "toResilientVMDeletionStatus: enum parse failure: " P.++ P.show s
 
 -- ** SecurityEncryptionTypes
 
@@ -7750,6 +16722,49 @@ toSettingNames = \case
   "AutoLogon" -> P.Right SettingNames'AutoLogon
   "FirstLogonCommands" -> P.Right SettingNames'FirstLogonCommands
   s -> P.Left $ "toSettingNames: enum parse failure: " P.++ P.show s
+
+-- ** SnapshotStorageAccountTypes
+
+-- | Enum of 'Text' .
+-- The sku name.
+data SnapshotStorageAccountTypes
+  = -- | @"Standard_LRS"@
+    SnapshotStorageAccountTypes'Standard_LRS
+  | -- | @"Premium_LRS"@
+    SnapshotStorageAccountTypes'Premium_LRS
+  | -- | @"Standard_ZRS"@
+    SnapshotStorageAccountTypes'Standard_ZRS
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON SnapshotStorageAccountTypes where
+  toJSON = A.toJSON . fromSnapshotStorageAccountTypes
+
+instance A.FromJSON SnapshotStorageAccountTypes where
+  parseJSON o = P.either P.fail (pure . P.id) . toSnapshotStorageAccountTypes =<< A.parseJSON o
+
+instance WH.ToHttpApiData SnapshotStorageAccountTypes where
+  toQueryParam = WH.toQueryParam . fromSnapshotStorageAccountTypes
+
+instance WH.FromHttpApiData SnapshotStorageAccountTypes where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toSnapshotStorageAccountTypes
+
+instance MimeRender MimeMultipartFormData SnapshotStorageAccountTypes where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'SnapshotStorageAccountTypes' enum
+fromSnapshotStorageAccountTypes :: SnapshotStorageAccountTypes -> Text
+fromSnapshotStorageAccountTypes = \case
+  SnapshotStorageAccountTypes'Standard_LRS -> "Standard_LRS"
+  SnapshotStorageAccountTypes'Premium_LRS -> "Premium_LRS"
+  SnapshotStorageAccountTypes'Standard_ZRS -> "Standard_ZRS"
+
+-- | parse 'SnapshotStorageAccountTypes' enum
+toSnapshotStorageAccountTypes :: Text -> P.Either String SnapshotStorageAccountTypes
+toSnapshotStorageAccountTypes = \case
+  "Standard_LRS" -> P.Right SnapshotStorageAccountTypes'Standard_LRS
+  "Premium_LRS" -> P.Right SnapshotStorageAccountTypes'Premium_LRS
+  "Standard_ZRS" -> P.Right SnapshotStorageAccountTypes'Standard_ZRS
+  s -> P.Left $ "toSnapshotStorageAccountTypes: enum parse failure: " P.++ P.show s
 
 -- ** StatusLevelTypes
 
@@ -7929,6 +16944,180 @@ toStorageFaultDomainAlignmentType = \case
   "Aligned" -> P.Right StorageFaultDomainAlignmentType'Aligned
   "BestEffortAligned" -> P.Right StorageFaultDomainAlignmentType'BestEffortAligned
   s -> P.Left $ "toStorageFaultDomainAlignmentType: enum parse failure: " P.++ P.show s
+
+-- ** SupportedSecurityOption
+
+-- | Enum of 'Text' .
+-- Refers to the security capability of the disk supported to create a Trusted launch or Confidential VM
+data SupportedSecurityOption
+  = -- | @"TrustedLaunchSupported"@
+    SupportedSecurityOption'TrustedLaunchSupported
+  | -- | @"TrustedLaunchAndConfidentialVMSupported"@
+    SupportedSecurityOption'TrustedLaunchAndConfidentialVMSupported
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON SupportedSecurityOption where
+  toJSON = A.toJSON . fromSupportedSecurityOption
+
+instance A.FromJSON SupportedSecurityOption where
+  parseJSON o = P.either P.fail (pure . P.id) . toSupportedSecurityOption =<< A.parseJSON o
+
+instance WH.ToHttpApiData SupportedSecurityOption where
+  toQueryParam = WH.toQueryParam . fromSupportedSecurityOption
+
+instance WH.FromHttpApiData SupportedSecurityOption where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toSupportedSecurityOption
+
+instance MimeRender MimeMultipartFormData SupportedSecurityOption where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'SupportedSecurityOption' enum
+fromSupportedSecurityOption :: SupportedSecurityOption -> Text
+fromSupportedSecurityOption = \case
+  SupportedSecurityOption'TrustedLaunchSupported -> "TrustedLaunchSupported"
+  SupportedSecurityOption'TrustedLaunchAndConfidentialVMSupported -> "TrustedLaunchAndConfidentialVMSupported"
+
+-- | parse 'SupportedSecurityOption' enum
+toSupportedSecurityOption :: Text -> P.Either String SupportedSecurityOption
+toSupportedSecurityOption = \case
+  "TrustedLaunchSupported" -> P.Right SupportedSecurityOption'TrustedLaunchSupported
+  "TrustedLaunchAndConfidentialVMSupported" -> P.Right SupportedSecurityOption'TrustedLaunchAndConfidentialVMSupported
+  s -> P.Left $ "toSupportedSecurityOption: enum parse failure: " P.++ P.show s
+
+-- ** UpgradeMode
+
+-- | Enum of 'Text' .
+-- Specifies the mode of an upgrade to virtual machines in the scale set.<br /><br /> Possible values are:<br /><br /> **Manual** - You  control the application of updates to virtual machines in the scale set. You do this by using the manualUpgrade action.<br /><br /> **Automatic** - All virtual machines in the scale set are  automatically updated at the same time.
+data UpgradeMode
+  = -- | @"Automatic"@
+    UpgradeMode'Automatic
+  | -- | @"Manual"@
+    UpgradeMode'Manual
+  | -- | @"Rolling"@
+    UpgradeMode'Rolling
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON UpgradeMode where toJSON = A.toJSON . fromUpgradeMode
+
+instance A.FromJSON UpgradeMode where
+  parseJSON o = P.either P.fail (pure . P.id) . toUpgradeMode =<< A.parseJSON o
+
+instance WH.ToHttpApiData UpgradeMode where
+  toQueryParam = WH.toQueryParam . fromUpgradeMode
+
+instance WH.FromHttpApiData UpgradeMode where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toUpgradeMode
+
+instance MimeRender MimeMultipartFormData UpgradeMode where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'UpgradeMode' enum
+fromUpgradeMode :: UpgradeMode -> Text
+fromUpgradeMode = \case
+  UpgradeMode'Automatic -> "Automatic"
+  UpgradeMode'Manual -> "Manual"
+  UpgradeMode'Rolling -> "Rolling"
+
+-- | parse 'UpgradeMode' enum
+toUpgradeMode :: Text -> P.Either String UpgradeMode
+toUpgradeMode = \case
+  "Automatic" -> P.Right UpgradeMode'Automatic
+  "Manual" -> P.Right UpgradeMode'Manual
+  "Rolling" -> P.Right UpgradeMode'Rolling
+  s -> P.Left $ "toUpgradeMode: enum parse failure: " P.++ P.show s
+
+-- ** UpgradeOperationInvoker
+
+-- | Enum of 'Text' .
+-- Invoker of the Upgrade Operation
+data UpgradeOperationInvoker
+  = -- | @"Unknown"@
+    UpgradeOperationInvoker'Unknown
+  | -- | @"User"@
+    UpgradeOperationInvoker'User
+  | -- | @"Platform"@
+    UpgradeOperationInvoker'Platform
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON UpgradeOperationInvoker where
+  toJSON = A.toJSON . fromUpgradeOperationInvoker
+
+instance A.FromJSON UpgradeOperationInvoker where
+  parseJSON o = P.either P.fail (pure . P.id) . toUpgradeOperationInvoker =<< A.parseJSON o
+
+instance WH.ToHttpApiData UpgradeOperationInvoker where
+  toQueryParam = WH.toQueryParam . fromUpgradeOperationInvoker
+
+instance WH.FromHttpApiData UpgradeOperationInvoker where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toUpgradeOperationInvoker
+
+instance MimeRender MimeMultipartFormData UpgradeOperationInvoker where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'UpgradeOperationInvoker' enum
+fromUpgradeOperationInvoker :: UpgradeOperationInvoker -> Text
+fromUpgradeOperationInvoker = \case
+  UpgradeOperationInvoker'Unknown -> "Unknown"
+  UpgradeOperationInvoker'User -> "User"
+  UpgradeOperationInvoker'Platform -> "Platform"
+
+-- | parse 'UpgradeOperationInvoker' enum
+toUpgradeOperationInvoker :: Text -> P.Either String UpgradeOperationInvoker
+toUpgradeOperationInvoker = \case
+  "Unknown" -> P.Right UpgradeOperationInvoker'Unknown
+  "User" -> P.Right UpgradeOperationInvoker'User
+  "Platform" -> P.Right UpgradeOperationInvoker'Platform
+  s -> P.Left $ "toUpgradeOperationInvoker: enum parse failure: " P.++ P.show s
+
+-- ** UpgradeState
+
+-- | Enum of 'Text' .
+-- Code indicating the current status of the upgrade.
+data UpgradeState
+  = -- | @"RollingForward"@
+    UpgradeState'RollingForward
+  | -- | @"RollingBack"@
+    UpgradeState'RollingBack
+  | -- | @"Cancelled"@
+    UpgradeState'Cancelled
+  | -- | @"Completed"@
+    UpgradeState'Completed
+  | -- | @"Faulted"@
+    UpgradeState'Faulted
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON UpgradeState where toJSON = A.toJSON . fromUpgradeState
+
+instance A.FromJSON UpgradeState where
+  parseJSON o = P.either P.fail (pure . P.id) . toUpgradeState =<< A.parseJSON o
+
+instance WH.ToHttpApiData UpgradeState where
+  toQueryParam = WH.toQueryParam . fromUpgradeState
+
+instance WH.FromHttpApiData UpgradeState where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toUpgradeState
+
+instance MimeRender MimeMultipartFormData UpgradeState where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'UpgradeState' enum
+fromUpgradeState :: UpgradeState -> Text
+fromUpgradeState = \case
+  UpgradeState'RollingForward -> "RollingForward"
+  UpgradeState'RollingBack -> "RollingBack"
+  UpgradeState'Cancelled -> "Cancelled"
+  UpgradeState'Completed -> "Completed"
+  UpgradeState'Faulted -> "Faulted"
+
+-- | parse 'UpgradeState' enum
+toUpgradeState :: Text -> P.Either String UpgradeState
+toUpgradeState = \case
+  "RollingForward" -> P.Right UpgradeState'RollingForward
+  "RollingBack" -> P.Right UpgradeState'RollingBack
+  "Cancelled" -> P.Right UpgradeState'Cancelled
+  "Completed" -> P.Right UpgradeState'Completed
+  "Faulted" -> P.Right UpgradeState'Faulted
+  s -> P.Left $ "toUpgradeState: enum parse failure: " P.++ P.show s
 
 -- ** VMGuestPatchClassificationLinux
 
@@ -8181,6 +17370,46 @@ toVMGuestPatchRebootStatus = \case
   "Completed" -> P.Right VMGuestPatchRebootStatus'Completed
   s -> P.Left $ "toVMGuestPatchRebootStatus: enum parse failure: " P.++ P.show s
 
+-- ** VMScaleSetLifecycleHookEventType
+
+-- | Enum of 'Text' .
+-- Specifies the scenario for which the customer is interested in receiving virtual machine scale set lifecycle hook events.
+data VMScaleSetLifecycleHookEventType
+  = -- | @"UpgradeAutoOSScheduling"@
+    VMScaleSetLifecycleHookEventType'UpgradeAutoOSScheduling
+  | -- | @"UpgradeAutoOSRollingBatchStarting"@
+    VMScaleSetLifecycleHookEventType'UpgradeAutoOSRollingBatchStarting
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON VMScaleSetLifecycleHookEventType where
+  toJSON = A.toJSON . fromVMScaleSetLifecycleHookEventType
+
+instance A.FromJSON VMScaleSetLifecycleHookEventType where
+  parseJSON o = P.either P.fail (pure . P.id) . toVMScaleSetLifecycleHookEventType =<< A.parseJSON o
+
+instance WH.ToHttpApiData VMScaleSetLifecycleHookEventType where
+  toQueryParam = WH.toQueryParam . fromVMScaleSetLifecycleHookEventType
+
+instance WH.FromHttpApiData VMScaleSetLifecycleHookEventType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toVMScaleSetLifecycleHookEventType
+
+instance MimeRender MimeMultipartFormData VMScaleSetLifecycleHookEventType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'VMScaleSetLifecycleHookEventType' enum
+fromVMScaleSetLifecycleHookEventType :: VMScaleSetLifecycleHookEventType -> Text
+fromVMScaleSetLifecycleHookEventType = \case
+  VMScaleSetLifecycleHookEventType'UpgradeAutoOSScheduling -> "UpgradeAutoOSScheduling"
+  VMScaleSetLifecycleHookEventType'UpgradeAutoOSRollingBatchStarting -> "UpgradeAutoOSRollingBatchStarting"
+
+-- | parse 'VMScaleSetLifecycleHookEventType' enum
+toVMScaleSetLifecycleHookEventType
+  :: Text -> P.Either String VMScaleSetLifecycleHookEventType
+toVMScaleSetLifecycleHookEventType = \case
+  "UpgradeAutoOSScheduling" -> P.Right VMScaleSetLifecycleHookEventType'UpgradeAutoOSScheduling
+  "UpgradeAutoOSRollingBatchStarting" -> P.Right VMScaleSetLifecycleHookEventType'UpgradeAutoOSRollingBatchStarting
+  s -> P.Left $ "toVMScaleSetLifecycleHookEventType: enum parse failure: " P.++ P.show s
+
 -- ** VirtualMachineEvictionPolicyTypes
 
 -- | Enum of 'Text' .
@@ -8267,6 +17496,89 @@ toVirtualMachinePriorityTypes = \case
   "Spot" -> P.Right VirtualMachinePriorityTypes'Spot
   "SpotPlus" -> P.Right VirtualMachinePriorityTypes'SpotPlus
   s -> P.Left $ "toVirtualMachinePriorityTypes: enum parse failure: " P.++ P.show s
+
+-- ** VirtualMachineScaleSetScaleInRules
+
+-- | Enum of 'Text'
+data VirtualMachineScaleSetScaleInRules
+  = -- | @"Default"@
+    VirtualMachineScaleSetScaleInRules'Default
+  | -- | @"OldestVM"@
+    VirtualMachineScaleSetScaleInRules'OldestVM
+  | -- | @"NewestVM"@
+    VirtualMachineScaleSetScaleInRules'NewestVM
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON VirtualMachineScaleSetScaleInRules where
+  toJSON = A.toJSON . fromVirtualMachineScaleSetScaleInRules
+
+instance A.FromJSON VirtualMachineScaleSetScaleInRules where
+  parseJSON o = P.either P.fail (pure . P.id) . toVirtualMachineScaleSetScaleInRules =<< A.parseJSON o
+
+instance WH.ToHttpApiData VirtualMachineScaleSetScaleInRules where
+  toQueryParam = WH.toQueryParam . fromVirtualMachineScaleSetScaleInRules
+
+instance WH.FromHttpApiData VirtualMachineScaleSetScaleInRules where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toVirtualMachineScaleSetScaleInRules
+
+instance MimeRender MimeMultipartFormData VirtualMachineScaleSetScaleInRules where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'VirtualMachineScaleSetScaleInRules' enum
+fromVirtualMachineScaleSetScaleInRules :: VirtualMachineScaleSetScaleInRules -> Text
+fromVirtualMachineScaleSetScaleInRules = \case
+  VirtualMachineScaleSetScaleInRules'Default -> "Default"
+  VirtualMachineScaleSetScaleInRules'OldestVM -> "OldestVM"
+  VirtualMachineScaleSetScaleInRules'NewestVM -> "NewestVM"
+
+-- | parse 'VirtualMachineScaleSetScaleInRules' enum
+toVirtualMachineScaleSetScaleInRules
+  :: Text -> P.Either String VirtualMachineScaleSetScaleInRules
+toVirtualMachineScaleSetScaleInRules = \case
+  "Default" -> P.Right VirtualMachineScaleSetScaleInRules'Default
+  "OldestVM" -> P.Right VirtualMachineScaleSetScaleInRules'OldestVM
+  "NewestVM" -> P.Right VirtualMachineScaleSetScaleInRules'NewestVM
+  s -> P.Left $ "toVirtualMachineScaleSetScaleInRules: enum parse failure: " P.++ P.show s
+
+-- ** VirtualMachineScaleSetSkuScaleType
+
+-- | Enum of 'Text' .
+-- The scale type applicable to the sku.
+data VirtualMachineScaleSetSkuScaleType
+  = -- | @"Automatic"@
+    VirtualMachineScaleSetSkuScaleType'Automatic
+  | -- | @"None"@
+    VirtualMachineScaleSetSkuScaleType'None
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON VirtualMachineScaleSetSkuScaleType where
+  toJSON = A.toJSON . fromVirtualMachineScaleSetSkuScaleType
+
+instance A.FromJSON VirtualMachineScaleSetSkuScaleType where
+  parseJSON o = P.either P.fail (pure . P.id) . toVirtualMachineScaleSetSkuScaleType =<< A.parseJSON o
+
+instance WH.ToHttpApiData VirtualMachineScaleSetSkuScaleType where
+  toQueryParam = WH.toQueryParam . fromVirtualMachineScaleSetSkuScaleType
+
+instance WH.FromHttpApiData VirtualMachineScaleSetSkuScaleType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toVirtualMachineScaleSetSkuScaleType
+
+instance MimeRender MimeMultipartFormData VirtualMachineScaleSetSkuScaleType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'VirtualMachineScaleSetSkuScaleType' enum
+fromVirtualMachineScaleSetSkuScaleType :: VirtualMachineScaleSetSkuScaleType -> Text
+fromVirtualMachineScaleSetSkuScaleType = \case
+  VirtualMachineScaleSetSkuScaleType'Automatic -> "Automatic"
+  VirtualMachineScaleSetSkuScaleType'None -> "None"
+
+-- | parse 'VirtualMachineScaleSetSkuScaleType' enum
+toVirtualMachineScaleSetSkuScaleType
+  :: Text -> P.Either String VirtualMachineScaleSetSkuScaleType
+toVirtualMachineScaleSetSkuScaleType = \case
+  "Automatic" -> P.Right VirtualMachineScaleSetSkuScaleType'Automatic
+  "None" -> P.Right VirtualMachineScaleSetSkuScaleType'None
+  s -> P.Left $ "toVirtualMachineScaleSetSkuScaleType: enum parse failure: " P.++ P.show s
 
 -- ** VirtualMachineSizeTypes
 
@@ -9100,6 +18412,50 @@ toWindowsVMGuestPatchMode = \case
   "AutomaticByOS" -> P.Right WindowsVMGuestPatchMode'AutomaticByOS
   "AutomaticByPlatform" -> P.Right WindowsVMGuestPatchMode'AutomaticByPlatform
   s -> P.Left $ "toWindowsVMGuestPatchMode: enum parse failure: " P.++ P.show s
+
+-- ** ZonalPlatformFaultDomainAlignMode
+
+-- | Enum of 'Text' .
+-- Specifies the align mode between Virtual Machine Scale Set compute and storage Fault Domain count.
+data ZonalPlatformFaultDomainAlignMode
+  = -- | @"Aligned"@
+    ZonalPlatformFaultDomainAlignMode'Aligned
+  | -- | @"Unaligned"@
+    ZonalPlatformFaultDomainAlignMode'Unaligned
+  | -- | @"BestEffortAligned"@
+    ZonalPlatformFaultDomainAlignMode'BestEffortAligned
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON ZonalPlatformFaultDomainAlignMode where
+  toJSON = A.toJSON . fromZonalPlatformFaultDomainAlignMode
+
+instance A.FromJSON ZonalPlatformFaultDomainAlignMode where
+  parseJSON o = P.either P.fail (pure . P.id) . toZonalPlatformFaultDomainAlignMode =<< A.parseJSON o
+
+instance WH.ToHttpApiData ZonalPlatformFaultDomainAlignMode where
+  toQueryParam = WH.toQueryParam . fromZonalPlatformFaultDomainAlignMode
+
+instance WH.FromHttpApiData ZonalPlatformFaultDomainAlignMode where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toZonalPlatformFaultDomainAlignMode
+
+instance MimeRender MimeMultipartFormData ZonalPlatformFaultDomainAlignMode where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'ZonalPlatformFaultDomainAlignMode' enum
+fromZonalPlatformFaultDomainAlignMode :: ZonalPlatformFaultDomainAlignMode -> Text
+fromZonalPlatformFaultDomainAlignMode = \case
+  ZonalPlatformFaultDomainAlignMode'Aligned -> "Aligned"
+  ZonalPlatformFaultDomainAlignMode'Unaligned -> "Unaligned"
+  ZonalPlatformFaultDomainAlignMode'BestEffortAligned -> "BestEffortAligned"
+
+-- | parse 'ZonalPlatformFaultDomainAlignMode' enum
+toZonalPlatformFaultDomainAlignMode
+  :: Text -> P.Either String ZonalPlatformFaultDomainAlignMode
+toZonalPlatformFaultDomainAlignMode = \case
+  "Aligned" -> P.Right ZonalPlatformFaultDomainAlignMode'Aligned
+  "Unaligned" -> P.Right ZonalPlatformFaultDomainAlignMode'Unaligned
+  "BestEffortAligned" -> P.Right ZonalPlatformFaultDomainAlignMode'BestEffortAligned
+  s -> P.Left $ "toZonalPlatformFaultDomainAlignMode: enum parse failure: " P.++ P.show s
 
 -- ** ZonePlacementPolicyType
 

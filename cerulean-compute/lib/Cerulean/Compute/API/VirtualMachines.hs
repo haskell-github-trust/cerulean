@@ -453,8 +453,8 @@ virtualMachinesGet (ApiVersion apiVersion) (SubscriptionId subscriptionId) (Reso
 data VirtualMachinesGet
 
 -- | /Optional Param/ "$expand" - The expand expression to apply on the operation. 'InstanceView' retrieves a snapshot of the runtime properties of the virtual machine that is managed by the platform and can change outside of control plane operations. 'UserData' retrieves the UserData property as part of the VM model view that was provided by the user during the VM Create/Update operation.
-instance HasOptionalParam VirtualMachinesGet Expand2 where
-  applyOptionalParam req (Expand2 xs) =
+instance HasOptionalParam VirtualMachinesGet Expand4 where
+  applyOptionalParam req (Expand4 xs) =
     req `addQuery` toQuery ("$expand", Just xs)
 
 -- | @application/json@
@@ -583,8 +583,8 @@ instance HasOptionalParam VirtualMachinesList Filter where
     req `addQuery` toQuery ("$filter", Just xs)
 
 -- | /Optional Param/ "$expand" - The expand expression to apply on operation. 'instanceView' enables fetching run time status of all Virtual Machines, this can only be specified if a valid $filter option is specified
-instance HasOptionalParam VirtualMachinesList Expand where
-  applyOptionalParam req (Expand xs) =
+instance HasOptionalParam VirtualMachinesList Expand2 where
+  applyOptionalParam req (Expand2 xs) =
     req `addQuery` toQuery ("$expand", Just xs)
 
 -- | @application/json@
@@ -623,8 +623,8 @@ instance HasOptionalParam VirtualMachinesListAll Filter where
     req `addQuery` toQuery ("$filter", Just xs)
 
 -- | /Optional Param/ "$expand" - The expand expression to apply on operation. 'instanceView' enables fetching run time status of all Virtual Machines, this can only be specified if a valid $filter option is specified
-instance HasOptionalParam VirtualMachinesListAll Expand where
-  applyOptionalParam req (Expand xs) =
+instance HasOptionalParam VirtualMachinesListAll Expand2 where
+  applyOptionalParam req (Expand2 xs) =
     req `addQuery` toQuery ("$expand", Just xs)
 
 -- | @application/json@
