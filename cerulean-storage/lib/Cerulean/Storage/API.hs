@@ -11,7 +11,9 @@
 -- |
 -- Module : Cerulean.Storage.API
 module Cerulean.Storage.API (
+  module Cerulean.Storage.API.StorageAccountMigrations,
   module Cerulean.Storage.API.StorageAccounts,
 ) where
 
+import Cerulean.Storage.API.StorageAccountMigrations
 import Cerulean.Storage.API.StorageAccounts

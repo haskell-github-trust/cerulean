@@ -89,6 +89,14 @@ import qualified Prelude as P
 
 newtype ApiVersion = ApiVersion {unApiVersion :: Text} deriving (P.Eq, P.Show)
 
+-- ** CommandId
+
+newtype CommandId = CommandId {unCommandId :: Text} deriving (P.Eq, P.Show)
+
+-- ** Format
+
+newtype Format = Format {unFormat :: E'Format} deriving (P.Eq, P.Show)
+
 -- ** IfMatch
 
 newtype IfMatch = IfMatch {unIfMatch :: Text} deriving (P.Eq, P.Show)
@@ -96,6 +104,14 @@ newtype IfMatch = IfMatch {unIfMatch :: Text} deriving (P.Eq, P.Show)
 -- ** IfNoneMatch
 
 newtype IfNoneMatch = IfNoneMatch {unIfNoneMatch :: Text} deriving (P.Eq, P.Show)
+
+-- ** Location
+
+newtype Location = Location {unLocation :: Text} deriving (P.Eq, P.Show)
+
+-- ** Mode
+
+newtype Mode = Mode {unMode :: Text} deriving (P.Eq, P.Show)
 
 -- ** ResourceGroupName
 
@@ -106,12 +122,51 @@ newtype ResourceGroupName = ResourceGroupName {unResourceGroupName :: Text}
 
 newtype ResourceName = ResourceName {unResourceName :: Text} deriving (P.Eq, P.Show)
 
+-- ** RoleName
+
+newtype RoleName = RoleName {unRoleName :: Text} deriving (P.Eq, P.Show)
+
+-- ** ServerFqdn
+
+newtype ServerFqdn = ServerFqdn {unServerFqdn :: Text} deriving (P.Eq, P.Show)
+
 -- ** SubscriptionId
 
 newtype SubscriptionId = SubscriptionId {unSubscriptionId :: Text}
   deriving (P.Eq, P.Show)
 
 -- * Models
+
+-- ** AccessProfile
+
+-- | AccessProfile
+-- Profile for enabling a user to access a managed cluster.
+data AccessProfile = AccessProfile
+  { accessProfileKubeConfig :: !(Maybe Text)
+  -- ^ "kubeConfig" - Base64-encoded Kubernetes configuration file.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AccessProfile
+instance A.FromJSON AccessProfile where
+  parseJSON = A.withObject "AccessProfile" $ \o ->
+    AccessProfile
+      <$> (o .:? "kubeConfig")
+
+-- | ToJSON AccessProfile
+instance A.ToJSON AccessProfile where
+  toJSON AccessProfile{..} =
+    _omitNulls
+      [ "kubeConfig" .= accessProfileKubeConfig
+      ]
+
+-- | Construct a value of type 'AccessProfile' (by applying it's required fields, if any)
+mkAccessProfile
+  :: AccessProfile
+mkAccessProfile =
+  AccessProfile
+    { accessProfileKubeConfig = Nothing
+    }
 
 -- ** AdvancedNetworking
 
@@ -674,6 +729,98 @@ mkClusterUpgradeSettings =
     { clusterUpgradeSettingsOverrideSettings = Nothing
     }
 
+-- ** CommandResultProperties
+
+-- | CommandResultProperties
+-- The results of a run command
+data CommandResultProperties = CommandResultProperties
+  { commandResultPropertiesProvisioningState :: !(Maybe Text)
+  -- ^ /ReadOnly/ "provisioningState" - provisioning State
+  , commandResultPropertiesExitCode :: !(Maybe Int)
+  -- ^ /ReadOnly/ "exitCode" - The exit code of the command
+  , commandResultPropertiesStartedAt :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "startedAt" - The time when the command started.
+  , commandResultPropertiesFinishedAt :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "finishedAt" - The time when the command finished.
+  , commandResultPropertiesLogs :: !(Maybe Text)
+  -- ^ /ReadOnly/ "logs" - The command output.
+  , commandResultPropertiesReason :: !(Maybe Text)
+  -- ^ /ReadOnly/ "reason" - An explanation of why provisioningState is set to failed (if so).
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CommandResultProperties
+instance A.FromJSON CommandResultProperties where
+  parseJSON = A.withObject "CommandResultProperties" $ \o ->
+    CommandResultProperties
+      <$> (o .:? "provisioningState")
+      <*> (o .:? "exitCode")
+      <*> (o .:? "startedAt")
+      <*> (o .:? "finishedAt")
+      <*> (o .:? "logs")
+      <*> (o .:? "reason")
+
+-- | ToJSON CommandResultProperties
+instance A.ToJSON CommandResultProperties where
+  toJSON CommandResultProperties{..} =
+    _omitNulls
+      [ "provisioningState" .= commandResultPropertiesProvisioningState
+      , "exitCode" .= commandResultPropertiesExitCode
+      , "startedAt" .= commandResultPropertiesStartedAt
+      , "finishedAt" .= commandResultPropertiesFinishedAt
+      , "logs" .= commandResultPropertiesLogs
+      , "reason" .= commandResultPropertiesReason
+      ]
+
+-- | Construct a value of type 'CommandResultProperties' (by applying it's required fields, if any)
+mkCommandResultProperties
+  :: CommandResultProperties
+mkCommandResultProperties =
+  CommandResultProperties
+    { commandResultPropertiesProvisioningState = Nothing
+    , commandResultPropertiesExitCode = Nothing
+    , commandResultPropertiesStartedAt = Nothing
+    , commandResultPropertiesFinishedAt = Nothing
+    , commandResultPropertiesLogs = Nothing
+    , commandResultPropertiesReason = Nothing
+    }
+
+-- ** CompatibleVersions
+
+-- | CompatibleVersions
+-- Version information about a product/service that is compatible with a service mesh revision.
+data CompatibleVersions = CompatibleVersions
+  { compatibleVersionsName :: !(Maybe Text)
+  -- ^ "name" - The product/service name.
+  , compatibleVersionsVersions :: !(Maybe [Text])
+  -- ^ "versions" - Product/service versions compatible with a service mesh add-on revision.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CompatibleVersions
+instance A.FromJSON CompatibleVersions where
+  parseJSON = A.withObject "CompatibleVersions" $ \o ->
+    CompatibleVersions
+      <$> (o .:? "name")
+      <*> (o .:? "versions")
+
+-- | ToJSON CompatibleVersions
+instance A.ToJSON CompatibleVersions where
+  toJSON CompatibleVersions{..} =
+    _omitNulls
+      [ "name" .= compatibleVersionsName
+      , "versions" .= compatibleVersionsVersions
+      ]
+
+-- | Construct a value of type 'CompatibleVersions' (by applying it's required fields, if any)
+mkCompatibleVersions
+  :: CompatibleVersions
+mkCompatibleVersions =
+  CompatibleVersions
+    { compatibleVersionsName = Nothing
+    , compatibleVersionsVersions = Nothing
+    }
+
 -- ** ContainerServiceLinuxProfile
 
 -- | ContainerServiceLinuxProfile
@@ -925,6 +1072,73 @@ mkCreationData =
     { creationDataSourceResourceId = Nothing
     }
 
+-- ** CredentialResult
+
+-- | CredentialResult
+-- The credential result response.
+data CredentialResult = CredentialResult
+  { credentialResultName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the credential.
+  , credentialResultValue :: !(Maybe Text)
+  -- ^ /ReadOnly/ "value" - Base64-encoded Kubernetes configuration file.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CredentialResult
+instance A.FromJSON CredentialResult where
+  parseJSON = A.withObject "CredentialResult" $ \o ->
+    CredentialResult
+      <$> (o .:? "name")
+      <*> (o .:? "value")
+
+-- | ToJSON CredentialResult
+instance A.ToJSON CredentialResult where
+  toJSON CredentialResult{..} =
+    _omitNulls
+      [ "name" .= credentialResultName
+      , "value" .= credentialResultValue
+      ]
+
+-- | Construct a value of type 'CredentialResult' (by applying it's required fields, if any)
+mkCredentialResult
+  :: CredentialResult
+mkCredentialResult =
+  CredentialResult
+    { credentialResultName = Nothing
+    , credentialResultValue = Nothing
+    }
+
+-- ** CredentialResults
+
+-- | CredentialResults
+-- The list credential result response.
+data CredentialResults = CredentialResults
+  { credentialResultsKubeconfigs :: !(Maybe [CredentialResult])
+  -- ^ /ReadOnly/ "kubeconfigs" - Base64-encoded Kubernetes configuration file.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CredentialResults
+instance A.FromJSON CredentialResults where
+  parseJSON = A.withObject "CredentialResults" $ \o ->
+    CredentialResults
+      <$> (o .:? "kubeconfigs")
+
+-- | ToJSON CredentialResults
+instance A.ToJSON CredentialResults where
+  toJSON CredentialResults{..} =
+    _omitNulls
+      [ "kubeconfigs" .= credentialResultsKubeconfigs
+      ]
+
+-- | Construct a value of type 'CredentialResults' (by applying it's required fields, if any)
+mkCredentialResults
+  :: CredentialResults
+mkCredentialResults =
+  CredentialResults
+    { credentialResultsKubeconfigs = Nothing
+    }
+
 -- ** DRANETProfile
 
 -- | DRANETProfile
@@ -1000,6 +1214,88 @@ mkDelegatedResource =
     , delegatedResourceTenantId = Nothing
     , delegatedResourceReferralResource = Nothing
     , delegatedResourceLocation = Nothing
+    }
+
+-- ** EndpointDependency
+
+-- | EndpointDependency
+-- A domain name that AKS agent nodes are reaching at.
+data EndpointDependency = EndpointDependency
+  { endpointDependencyDomainName :: !(Maybe Text)
+  -- ^ "domainName" - The domain name of the dependency.
+  , endpointDependencyEndpointDetails :: !(Maybe [EndpointDetail])
+  -- ^ "endpointDetails" - The Ports and Protocols used when connecting to domainName.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON EndpointDependency
+instance A.FromJSON EndpointDependency where
+  parseJSON = A.withObject "EndpointDependency" $ \o ->
+    EndpointDependency
+      <$> (o .:? "domainName")
+      <*> (o .:? "endpointDetails")
+
+-- | ToJSON EndpointDependency
+instance A.ToJSON EndpointDependency where
+  toJSON EndpointDependency{..} =
+    _omitNulls
+      [ "domainName" .= endpointDependencyDomainName
+      , "endpointDetails" .= endpointDependencyEndpointDetails
+      ]
+
+-- | Construct a value of type 'EndpointDependency' (by applying it's required fields, if any)
+mkEndpointDependency
+  :: EndpointDependency
+mkEndpointDependency =
+  EndpointDependency
+    { endpointDependencyDomainName = Nothing
+    , endpointDependencyEndpointDetails = Nothing
+    }
+
+-- ** EndpointDetail
+
+-- | EndpointDetail
+-- connect information from the AKS agent nodes to a single endpoint.
+data EndpointDetail = EndpointDetail
+  { endpointDetailIpAddress :: !(Maybe Text)
+  -- ^ "ipAddress" - An IP Address that Domain Name currently resolves to.
+  , endpointDetailPort :: !(Maybe Int)
+  -- ^ "port" - The port an endpoint is connected to.
+  , endpointDetailProtocol :: !(Maybe Text)
+  -- ^ "protocol" - The protocol used for connection
+  , endpointDetailDescription :: !(Maybe Text)
+  -- ^ "description" - Description of the detail
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON EndpointDetail
+instance A.FromJSON EndpointDetail where
+  parseJSON = A.withObject "EndpointDetail" $ \o ->
+    EndpointDetail
+      <$> (o .:? "ipAddress")
+      <*> (o .:? "port")
+      <*> (o .:? "protocol")
+      <*> (o .:? "description")
+
+-- | ToJSON EndpointDetail
+instance A.ToJSON EndpointDetail where
+  toJSON EndpointDetail{..} =
+    _omitNulls
+      [ "ipAddress" .= endpointDetailIpAddress
+      , "port" .= endpointDetailPort
+      , "protocol" .= endpointDetailProtocol
+      , "description" .= endpointDetailDescription
+      ]
+
+-- | Construct a value of type 'EndpointDetail' (by applying it's required fields, if any)
+mkEndpointDetail
+  :: EndpointDetail
+mkEndpointDetail =
+  EndpointDetail
+    { endpointDetailIpAddress = Nothing
+    , endpointDetailPort = Nothing
+    , endpointDetailProtocol = Nothing
+    , endpointDetailDescription = Nothing
     }
 
 -- ** ErrorAdditionalInfo
@@ -1565,6 +1861,37 @@ mkKubeletConfig =
     , kubeletConfigPodMaxPids = Nothing
     }
 
+-- ** KubernetesPatchVersion
+
+-- | KubernetesPatchVersion
+-- Kubernetes patch version profile
+data KubernetesPatchVersion = KubernetesPatchVersion
+  { kubernetesPatchVersionUpgrades :: !(Maybe [Text])
+  -- ^ "upgrades" - Possible upgrade path for given patch version
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON KubernetesPatchVersion
+instance A.FromJSON KubernetesPatchVersion where
+  parseJSON = A.withObject "KubernetesPatchVersion" $ \o ->
+    KubernetesPatchVersion
+      <$> (o .:? "upgrades")
+
+-- | ToJSON KubernetesPatchVersion
+instance A.ToJSON KubernetesPatchVersion where
+  toJSON KubernetesPatchVersion{..} =
+    _omitNulls
+      [ "upgrades" .= kubernetesPatchVersionUpgrades
+      ]
+
+-- | Construct a value of type 'KubernetesPatchVersion' (by applying it's required fields, if any)
+mkKubernetesPatchVersion
+  :: KubernetesPatchVersion
+mkKubernetesPatchVersion =
+  KubernetesPatchVersion
+    { kubernetesPatchVersionUpgrades = Nothing
+    }
+
 -- ** KubernetesResourceObjectEncryptionProfile
 
 -- | KubernetesResourceObjectEncryptionProfile
@@ -1596,6 +1923,119 @@ mkKubernetesResourceObjectEncryptionProfile
 mkKubernetesResourceObjectEncryptionProfile =
   KubernetesResourceObjectEncryptionProfile
     { kubernetesResourceObjectEncryptionProfileInfrastructureEncryption = Nothing
+    }
+
+-- ** KubernetesVersion
+
+-- | KubernetesVersion
+-- Kubernetes version profile for given major.minor release.
+data KubernetesVersion = KubernetesVersion
+  { kubernetesVersionVersion :: !(Maybe Text)
+  -- ^ "version" - major.minor version of Kubernetes release
+  , kubernetesVersionCapabilities :: !(Maybe KubernetesVersionCapabilities)
+  -- ^ "capabilities"
+  , kubernetesVersionIsDefault :: !(Maybe Bool)
+  -- ^ "isDefault" - Whether this version is default.
+  , kubernetesVersionIsPreview :: !(Maybe Bool)
+  -- ^ "isPreview" - Whether this version is in preview mode.
+  , kubernetesVersionPatchVersions :: !(Maybe (Map.Map String KubernetesPatchVersion))
+  -- ^ "patchVersions" - Patch versions of Kubernetes release
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON KubernetesVersion
+instance A.FromJSON KubernetesVersion where
+  parseJSON = A.withObject "KubernetesVersion" $ \o ->
+    KubernetesVersion
+      <$> (o .:? "version")
+      <*> (o .:? "capabilities")
+      <*> (o .:? "isDefault")
+      <*> (o .:? "isPreview")
+      <*> (o .:? "patchVersions")
+
+-- | ToJSON KubernetesVersion
+instance A.ToJSON KubernetesVersion where
+  toJSON KubernetesVersion{..} =
+    _omitNulls
+      [ "version" .= kubernetesVersionVersion
+      , "capabilities" .= kubernetesVersionCapabilities
+      , "isDefault" .= kubernetesVersionIsDefault
+      , "isPreview" .= kubernetesVersionIsPreview
+      , "patchVersions" .= kubernetesVersionPatchVersions
+      ]
+
+-- | Construct a value of type 'KubernetesVersion' (by applying it's required fields, if any)
+mkKubernetesVersion
+  :: KubernetesVersion
+mkKubernetesVersion =
+  KubernetesVersion
+    { kubernetesVersionVersion = Nothing
+    , kubernetesVersionCapabilities = Nothing
+    , kubernetesVersionIsDefault = Nothing
+    , kubernetesVersionIsPreview = Nothing
+    , kubernetesVersionPatchVersions = Nothing
+    }
+
+-- ** KubernetesVersionCapabilities
+
+-- | KubernetesVersionCapabilities
+-- Capabilities on this Kubernetes version.
+data KubernetesVersionCapabilities = KubernetesVersionCapabilities
+  { kubernetesVersionCapabilitiesSupportPlan :: !(Maybe [KubernetesSupportPlan])
+  -- ^ "supportPlan" - Kubernetes support plans available for this version.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON KubernetesVersionCapabilities
+instance A.FromJSON KubernetesVersionCapabilities where
+  parseJSON = A.withObject "KubernetesVersionCapabilities" $ \o ->
+    KubernetesVersionCapabilities
+      <$> (o .:? "supportPlan")
+
+-- | ToJSON KubernetesVersionCapabilities
+instance A.ToJSON KubernetesVersionCapabilities where
+  toJSON KubernetesVersionCapabilities{..} =
+    _omitNulls
+      [ "supportPlan" .= kubernetesVersionCapabilitiesSupportPlan
+      ]
+
+-- | Construct a value of type 'KubernetesVersionCapabilities' (by applying it's required fields, if any)
+mkKubernetesVersionCapabilities
+  :: KubernetesVersionCapabilities
+mkKubernetesVersionCapabilities =
+  KubernetesVersionCapabilities
+    { kubernetesVersionCapabilitiesSupportPlan = Nothing
+    }
+
+-- ** KubernetesVersionListResult
+
+-- | KubernetesVersionListResult
+-- Hold values properties, which is array of KubernetesVersion
+data KubernetesVersionListResult = KubernetesVersionListResult
+  { kubernetesVersionListResultValues :: !(Maybe [KubernetesVersion])
+  -- ^ "values" - Array of AKS supported Kubernetes versions.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON KubernetesVersionListResult
+instance A.FromJSON KubernetesVersionListResult where
+  parseJSON = A.withObject "KubernetesVersionListResult" $ \o ->
+    KubernetesVersionListResult
+      <$> (o .:? "values")
+
+-- | ToJSON KubernetesVersionListResult
+instance A.ToJSON KubernetesVersionListResult where
+  toJSON KubernetesVersionListResult{..} =
+    _omitNulls
+      [ "values" .= kubernetesVersionListResultValues
+      ]
+
+-- | Construct a value of type 'KubernetesVersionListResult' (by applying it's required fields, if any)
+mkKubernetesVersionListResult
+  :: KubernetesVersionListResult
+mkKubernetesVersionListResult =
+  KubernetesVersionListResult
+    { kubernetesVersionListResultValues = Nothing
     }
 
 -- ** LinuxOSConfig
@@ -1995,6 +2435,68 @@ mkManagedClusterAPIServerAccessProfile =
     , managedClusterAPIServerAccessProfileDisableRunCommand = Nothing
     , managedClusterAPIServerAccessProfileEnableVnetIntegration = Nothing
     , managedClusterAPIServerAccessProfileSubnetId = Nothing
+    }
+
+-- ** ManagedClusterAccessProfile
+
+-- | ManagedClusterAccessProfile
+data ManagedClusterAccessProfile = ManagedClusterAccessProfile
+  { managedClusterAccessProfileId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , managedClusterAccessProfileName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , managedClusterAccessProfileType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , managedClusterAccessProfileSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , managedClusterAccessProfileTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , managedClusterAccessProfileLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , managedClusterAccessProfileProperties :: !(Maybe AccessProfile)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ManagedClusterAccessProfile
+instance A.FromJSON ManagedClusterAccessProfile where
+  parseJSON = A.withObject "ManagedClusterAccessProfile" $ \o ->
+    ManagedClusterAccessProfile
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "tags")
+      <*> (o .: "location")
+      <*> (o .:? "properties")
+
+-- | ToJSON ManagedClusterAccessProfile
+instance A.ToJSON ManagedClusterAccessProfile where
+  toJSON ManagedClusterAccessProfile{..} =
+    _omitNulls
+      [ "id" .= managedClusterAccessProfileId
+      , "name" .= managedClusterAccessProfileName
+      , "type" .= managedClusterAccessProfileType
+      , "systemData" .= managedClusterAccessProfileSystemData
+      , "tags" .= managedClusterAccessProfileTags
+      , "location" .= managedClusterAccessProfileLocation
+      , "properties" .= managedClusterAccessProfileProperties
+      ]
+
+-- | Construct a value of type 'ManagedClusterAccessProfile' (by applying it's required fields, if any)
+mkManagedClusterAccessProfile
+  :: Text
+  -- ^ 'managedClusterAccessProfileLocation': The geo-location where the resource lives
+  -> ManagedClusterAccessProfile
+mkManagedClusterAccessProfile managedClusterAccessProfileLocation =
+  ManagedClusterAccessProfile
+    { managedClusterAccessProfileId = Nothing
+    , managedClusterAccessProfileName = Nothing
+    , managedClusterAccessProfileType = Nothing
+    , managedClusterAccessProfileSystemData = Nothing
+    , managedClusterAccessProfileTags = Nothing
+    , managedClusterAccessProfileLocation
+    , managedClusterAccessProfileProperties = Nothing
     }
 
 -- ** ManagedClusterAddonProfile
@@ -4291,6 +4793,93 @@ mkManagedClusterPodIdentityProvisioningInfo =
     { managedClusterPodIdentityProvisioningInfoError = Nothing
     }
 
+-- ** ManagedClusterPoolUpgradeProfile
+
+-- | ManagedClusterPoolUpgradeProfile
+-- The list of available upgrade versions.
+data ManagedClusterPoolUpgradeProfile = ManagedClusterPoolUpgradeProfile
+  { managedClusterPoolUpgradeProfileKubernetesVersion :: !(Text)
+  -- ^ /Required/ "kubernetesVersion" - The Kubernetes version (major.minor.patch).
+  , managedClusterPoolUpgradeProfileName :: !(Maybe Text)
+  -- ^ "name" - The Agent Pool name.
+  , managedClusterPoolUpgradeProfileOsType :: !(E'OsType)
+  -- ^ /Required/ "osType" - The operating system type. The default is Linux.
+  , managedClusterPoolUpgradeProfileUpgrades
+      :: !(Maybe [ManagedClusterPoolUpgradeProfileUpgradesItem])
+  -- ^ "upgrades" - List of orchestrator types and versions available for upgrade.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ManagedClusterPoolUpgradeProfile
+instance A.FromJSON ManagedClusterPoolUpgradeProfile where
+  parseJSON = A.withObject "ManagedClusterPoolUpgradeProfile" $ \o ->
+    ManagedClusterPoolUpgradeProfile
+      <$> (o .: "kubernetesVersion")
+      <*> (o .:? "name")
+      <*> (o .: "osType")
+      <*> (o .:? "upgrades")
+
+-- | ToJSON ManagedClusterPoolUpgradeProfile
+instance A.ToJSON ManagedClusterPoolUpgradeProfile where
+  toJSON ManagedClusterPoolUpgradeProfile{..} =
+    _omitNulls
+      [ "kubernetesVersion" .= managedClusterPoolUpgradeProfileKubernetesVersion
+      , "name" .= managedClusterPoolUpgradeProfileName
+      , "osType" .= managedClusterPoolUpgradeProfileOsType
+      , "upgrades" .= managedClusterPoolUpgradeProfileUpgrades
+      ]
+
+-- | Construct a value of type 'ManagedClusterPoolUpgradeProfile' (by applying it's required fields, if any)
+mkManagedClusterPoolUpgradeProfile
+  :: Text
+  -- ^ 'managedClusterPoolUpgradeProfileKubernetesVersion': The Kubernetes version (major.minor.patch).
+  -> E'OsType
+  -- ^ 'managedClusterPoolUpgradeProfileOsType': The operating system type. The default is Linux.
+  -> ManagedClusterPoolUpgradeProfile
+mkManagedClusterPoolUpgradeProfile managedClusterPoolUpgradeProfileKubernetesVersion managedClusterPoolUpgradeProfileOsType =
+  ManagedClusterPoolUpgradeProfile
+    { managedClusterPoolUpgradeProfileKubernetesVersion
+    , managedClusterPoolUpgradeProfileName = Nothing
+    , managedClusterPoolUpgradeProfileOsType
+    , managedClusterPoolUpgradeProfileUpgrades = Nothing
+    }
+
+-- ** ManagedClusterPoolUpgradeProfileUpgradesItem
+
+-- | ManagedClusterPoolUpgradeProfileUpgradesItem
+-- Available upgrades for an AgentPool.
+data ManagedClusterPoolUpgradeProfileUpgradesItem = ManagedClusterPoolUpgradeProfileUpgradesItem
+  { managedClusterPoolUpgradeProfileUpgradesItemKubernetesVersion :: !(Maybe Text)
+  -- ^ "kubernetesVersion" - The Kubernetes version (major.minor.patch).
+  , managedClusterPoolUpgradeProfileUpgradesItemIsPreview :: !(Maybe Bool)
+  -- ^ "isPreview" - Whether the Kubernetes version is currently in preview.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ManagedClusterPoolUpgradeProfileUpgradesItem
+instance A.FromJSON ManagedClusterPoolUpgradeProfileUpgradesItem where
+  parseJSON = A.withObject "ManagedClusterPoolUpgradeProfileUpgradesItem" $ \o ->
+    ManagedClusterPoolUpgradeProfileUpgradesItem
+      <$> (o .:? "kubernetesVersion")
+      <*> (o .:? "isPreview")
+
+-- | ToJSON ManagedClusterPoolUpgradeProfileUpgradesItem
+instance A.ToJSON ManagedClusterPoolUpgradeProfileUpgradesItem where
+  toJSON ManagedClusterPoolUpgradeProfileUpgradesItem{..} =
+    _omitNulls
+      [ "kubernetesVersion" .= managedClusterPoolUpgradeProfileUpgradesItemKubernetesVersion
+      , "isPreview" .= managedClusterPoolUpgradeProfileUpgradesItemIsPreview
+      ]
+
+-- | Construct a value of type 'ManagedClusterPoolUpgradeProfileUpgradesItem' (by applying it's required fields, if any)
+mkManagedClusterPoolUpgradeProfileUpgradesItem
+  :: ManagedClusterPoolUpgradeProfileUpgradesItem
+mkManagedClusterPoolUpgradeProfileUpgradesItem =
+  ManagedClusterPoolUpgradeProfileUpgradesItem
+    { managedClusterPoolUpgradeProfileUpgradesItemKubernetesVersion = Nothing
+    , managedClusterPoolUpgradeProfileUpgradesItemIsPreview = Nothing
+    }
+
 -- ** ManagedClusterProperties
 
 -- | ManagedClusterProperties
@@ -5300,6 +5889,100 @@ mkManagedClusterStorageProfileSnapshotController =
     { managedClusterStorageProfileSnapshotControllerEnabled = Nothing
     }
 
+-- ** ManagedClusterUpgradeProfile
+
+-- | ManagedClusterUpgradeProfile
+data ManagedClusterUpgradeProfile = ManagedClusterUpgradeProfile
+  { managedClusterUpgradeProfileId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , managedClusterUpgradeProfileName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , managedClusterUpgradeProfileType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , managedClusterUpgradeProfileSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , managedClusterUpgradeProfileProperties :: !(ManagedClusterUpgradeProfileProperties)
+  -- ^ /Required/ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ManagedClusterUpgradeProfile
+instance A.FromJSON ManagedClusterUpgradeProfile where
+  parseJSON = A.withObject "ManagedClusterUpgradeProfile" $ \o ->
+    ManagedClusterUpgradeProfile
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .: "properties")
+
+-- | ToJSON ManagedClusterUpgradeProfile
+instance A.ToJSON ManagedClusterUpgradeProfile where
+  toJSON ManagedClusterUpgradeProfile{..} =
+    _omitNulls
+      [ "id" .= managedClusterUpgradeProfileId
+      , "name" .= managedClusterUpgradeProfileName
+      , "type" .= managedClusterUpgradeProfileType
+      , "systemData" .= managedClusterUpgradeProfileSystemData
+      , "properties" .= managedClusterUpgradeProfileProperties
+      ]
+
+-- | Construct a value of type 'ManagedClusterUpgradeProfile' (by applying it's required fields, if any)
+mkManagedClusterUpgradeProfile
+  :: ManagedClusterUpgradeProfileProperties
+  -- ^ 'managedClusterUpgradeProfileProperties'
+  -> ManagedClusterUpgradeProfile
+mkManagedClusterUpgradeProfile managedClusterUpgradeProfileProperties =
+  ManagedClusterUpgradeProfile
+    { managedClusterUpgradeProfileId = Nothing
+    , managedClusterUpgradeProfileName = Nothing
+    , managedClusterUpgradeProfileType = Nothing
+    , managedClusterUpgradeProfileSystemData = Nothing
+    , managedClusterUpgradeProfileProperties
+    }
+
+-- ** ManagedClusterUpgradeProfileProperties
+
+-- | ManagedClusterUpgradeProfileProperties
+-- Control plane and agent pool upgrade profiles.
+data ManagedClusterUpgradeProfileProperties = ManagedClusterUpgradeProfileProperties
+  { managedClusterUpgradeProfilePropertiesControlPlaneProfile
+      :: !(ManagedClusterPoolUpgradeProfile)
+  -- ^ /Required/ "controlPlaneProfile"
+  , managedClusterUpgradeProfilePropertiesAgentPoolProfiles
+      :: !([ManagedClusterPoolUpgradeProfile])
+  -- ^ /Required/ "agentPoolProfiles" - The list of available upgrade versions for agent pools.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ManagedClusterUpgradeProfileProperties
+instance A.FromJSON ManagedClusterUpgradeProfileProperties where
+  parseJSON = A.withObject "ManagedClusterUpgradeProfileProperties" $ \o ->
+    ManagedClusterUpgradeProfileProperties
+      <$> (o .: "controlPlaneProfile")
+      <*> (o .: "agentPoolProfiles")
+
+-- | ToJSON ManagedClusterUpgradeProfileProperties
+instance A.ToJSON ManagedClusterUpgradeProfileProperties where
+  toJSON ManagedClusterUpgradeProfileProperties{..} =
+    _omitNulls
+      [ "controlPlaneProfile" .= managedClusterUpgradeProfilePropertiesControlPlaneProfile
+      , "agentPoolProfiles" .= managedClusterUpgradeProfilePropertiesAgentPoolProfiles
+      ]
+
+-- | Construct a value of type 'ManagedClusterUpgradeProfileProperties' (by applying it's required fields, if any)
+mkManagedClusterUpgradeProfileProperties
+  :: ManagedClusterPoolUpgradeProfile
+  -- ^ 'managedClusterUpgradeProfilePropertiesControlPlaneProfile'
+  -> [ManagedClusterPoolUpgradeProfile]
+  -- ^ 'managedClusterUpgradeProfilePropertiesAgentPoolProfiles': The list of available upgrade versions for agent pools.
+  -> ManagedClusterUpgradeProfileProperties
+mkManagedClusterUpgradeProfileProperties managedClusterUpgradeProfilePropertiesControlPlaneProfile managedClusterUpgradeProfilePropertiesAgentPoolProfiles =
+  ManagedClusterUpgradeProfileProperties
+    { managedClusterUpgradeProfilePropertiesControlPlaneProfile
+    , managedClusterUpgradeProfilePropertiesAgentPoolProfiles
+    }
+
 -- ** ManagedClusterWebAppRoutingGatewayAPIImplementations
 
 -- | ManagedClusterWebAppRoutingGatewayAPIImplementations
@@ -5561,6 +6244,295 @@ mkManualScaleProfile =
     , manualScaleProfileCount = Nothing
     }
 
+-- ** MeshRevision
+
+-- | MeshRevision
+-- Holds information on upgrades and compatibility for given major.minor mesh release.
+data MeshRevision = MeshRevision
+  { meshRevisionRevision :: !(Maybe Text)
+  -- ^ "revision" - The revision of the mesh release.
+  , meshRevisionUpgrades :: !(Maybe [Text])
+  -- ^ "upgrades" - List of revisions available for upgrade of a specific mesh revision
+  , meshRevisionCompatibleWith :: !(Maybe [CompatibleVersions])
+  -- ^ "compatibleWith" - List of items this revision of service mesh is compatible with, and their associated versions.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON MeshRevision
+instance A.FromJSON MeshRevision where
+  parseJSON = A.withObject "MeshRevision" $ \o ->
+    MeshRevision
+      <$> (o .:? "revision")
+      <*> (o .:? "upgrades")
+      <*> (o .:? "compatibleWith")
+
+-- | ToJSON MeshRevision
+instance A.ToJSON MeshRevision where
+  toJSON MeshRevision{..} =
+    _omitNulls
+      [ "revision" .= meshRevisionRevision
+      , "upgrades" .= meshRevisionUpgrades
+      , "compatibleWith" .= meshRevisionCompatibleWith
+      ]
+
+-- | Construct a value of type 'MeshRevision' (by applying it's required fields, if any)
+mkMeshRevision
+  :: MeshRevision
+mkMeshRevision =
+  MeshRevision
+    { meshRevisionRevision = Nothing
+    , meshRevisionUpgrades = Nothing
+    , meshRevisionCompatibleWith = Nothing
+    }
+
+-- ** MeshRevisionProfile
+
+-- | MeshRevisionProfile
+data MeshRevisionProfile = MeshRevisionProfile
+  { meshRevisionProfileId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , meshRevisionProfileName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , meshRevisionProfileType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , meshRevisionProfileSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , meshRevisionProfileProperties :: !(Maybe MeshRevisionProfileProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON MeshRevisionProfile
+instance A.FromJSON MeshRevisionProfile where
+  parseJSON = A.withObject "MeshRevisionProfile" $ \o ->
+    MeshRevisionProfile
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "properties")
+
+-- | ToJSON MeshRevisionProfile
+instance A.ToJSON MeshRevisionProfile where
+  toJSON MeshRevisionProfile{..} =
+    _omitNulls
+      [ "id" .= meshRevisionProfileId
+      , "name" .= meshRevisionProfileName
+      , "type" .= meshRevisionProfileType
+      , "systemData" .= meshRevisionProfileSystemData
+      , "properties" .= meshRevisionProfileProperties
+      ]
+
+-- | Construct a value of type 'MeshRevisionProfile' (by applying it's required fields, if any)
+mkMeshRevisionProfile
+  :: MeshRevisionProfile
+mkMeshRevisionProfile =
+  MeshRevisionProfile
+    { meshRevisionProfileId = Nothing
+    , meshRevisionProfileName = Nothing
+    , meshRevisionProfileType = Nothing
+    , meshRevisionProfileSystemData = Nothing
+    , meshRevisionProfileProperties = Nothing
+    }
+
+-- ** MeshRevisionProfileList
+
+-- | MeshRevisionProfileList
+-- Holds an array of MeshRevisionsProfiles
+data MeshRevisionProfileList = MeshRevisionProfileList
+  { meshRevisionProfileListValue :: !([MeshRevisionProfile])
+  -- ^ /Required/ "value" - The MeshRevisionProfile items on this page
+  , meshRevisionProfileListNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON MeshRevisionProfileList
+instance A.FromJSON MeshRevisionProfileList where
+  parseJSON = A.withObject "MeshRevisionProfileList" $ \o ->
+    MeshRevisionProfileList
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON MeshRevisionProfileList
+instance A.ToJSON MeshRevisionProfileList where
+  toJSON MeshRevisionProfileList{..} =
+    _omitNulls
+      [ "value" .= meshRevisionProfileListValue
+      , "nextLink" .= meshRevisionProfileListNextLink
+      ]
+
+-- | Construct a value of type 'MeshRevisionProfileList' (by applying it's required fields, if any)
+mkMeshRevisionProfileList
+  :: [MeshRevisionProfile]
+  -- ^ 'meshRevisionProfileListValue': The MeshRevisionProfile items on this page
+  -> MeshRevisionProfileList
+mkMeshRevisionProfileList meshRevisionProfileListValue =
+  MeshRevisionProfileList
+    { meshRevisionProfileListValue
+    , meshRevisionProfileListNextLink = Nothing
+    }
+
+-- ** MeshRevisionProfileProperties
+
+-- | MeshRevisionProfileProperties
+-- Mesh revision profile properties for a mesh
+data MeshRevisionProfileProperties = MeshRevisionProfileProperties
+  { meshRevisionProfilePropertiesMeshRevisions :: !(Maybe [MeshRevision])
+  -- ^ "meshRevisions" - Available mesh revisions.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON MeshRevisionProfileProperties
+instance A.FromJSON MeshRevisionProfileProperties where
+  parseJSON = A.withObject "MeshRevisionProfileProperties" $ \o ->
+    MeshRevisionProfileProperties
+      <$> (o .:? "meshRevisions")
+
+-- | ToJSON MeshRevisionProfileProperties
+instance A.ToJSON MeshRevisionProfileProperties where
+  toJSON MeshRevisionProfileProperties{..} =
+    _omitNulls
+      [ "meshRevisions" .= meshRevisionProfilePropertiesMeshRevisions
+      ]
+
+-- | Construct a value of type 'MeshRevisionProfileProperties' (by applying it's required fields, if any)
+mkMeshRevisionProfileProperties
+  :: MeshRevisionProfileProperties
+mkMeshRevisionProfileProperties =
+  MeshRevisionProfileProperties
+    { meshRevisionProfilePropertiesMeshRevisions = Nothing
+    }
+
+-- ** MeshUpgradeProfile
+
+-- | MeshUpgradeProfile
+data MeshUpgradeProfile = MeshUpgradeProfile
+  { meshUpgradeProfileId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , meshUpgradeProfileName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , meshUpgradeProfileType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , meshUpgradeProfileSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , meshUpgradeProfileProperties :: !(Maybe MeshUpgradeProfileProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON MeshUpgradeProfile
+instance A.FromJSON MeshUpgradeProfile where
+  parseJSON = A.withObject "MeshUpgradeProfile" $ \o ->
+    MeshUpgradeProfile
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "properties")
+
+-- | ToJSON MeshUpgradeProfile
+instance A.ToJSON MeshUpgradeProfile where
+  toJSON MeshUpgradeProfile{..} =
+    _omitNulls
+      [ "id" .= meshUpgradeProfileId
+      , "name" .= meshUpgradeProfileName
+      , "type" .= meshUpgradeProfileType
+      , "systemData" .= meshUpgradeProfileSystemData
+      , "properties" .= meshUpgradeProfileProperties
+      ]
+
+-- | Construct a value of type 'MeshUpgradeProfile' (by applying it's required fields, if any)
+mkMeshUpgradeProfile
+  :: MeshUpgradeProfile
+mkMeshUpgradeProfile =
+  MeshUpgradeProfile
+    { meshUpgradeProfileId = Nothing
+    , meshUpgradeProfileName = Nothing
+    , meshUpgradeProfileType = Nothing
+    , meshUpgradeProfileSystemData = Nothing
+    , meshUpgradeProfileProperties = Nothing
+    }
+
+-- ** MeshUpgradeProfileList
+
+-- | MeshUpgradeProfileList
+-- Holds an array of MeshUpgradeProfiles
+data MeshUpgradeProfileList = MeshUpgradeProfileList
+  { meshUpgradeProfileListValue :: !([MeshUpgradeProfile])
+  -- ^ /Required/ "value" - The MeshUpgradeProfile items on this page
+  , meshUpgradeProfileListNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON MeshUpgradeProfileList
+instance A.FromJSON MeshUpgradeProfileList where
+  parseJSON = A.withObject "MeshUpgradeProfileList" $ \o ->
+    MeshUpgradeProfileList
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON MeshUpgradeProfileList
+instance A.ToJSON MeshUpgradeProfileList where
+  toJSON MeshUpgradeProfileList{..} =
+    _omitNulls
+      [ "value" .= meshUpgradeProfileListValue
+      , "nextLink" .= meshUpgradeProfileListNextLink
+      ]
+
+-- | Construct a value of type 'MeshUpgradeProfileList' (by applying it's required fields, if any)
+mkMeshUpgradeProfileList
+  :: [MeshUpgradeProfile]
+  -- ^ 'meshUpgradeProfileListValue': The MeshUpgradeProfile items on this page
+  -> MeshUpgradeProfileList
+mkMeshUpgradeProfileList meshUpgradeProfileListValue =
+  MeshUpgradeProfileList
+    { meshUpgradeProfileListValue
+    , meshUpgradeProfileListNextLink = Nothing
+    }
+
+-- ** MeshUpgradeProfileProperties
+
+-- | MeshUpgradeProfileProperties
+-- Mesh upgrade profile properties for a major.minor release.
+data MeshUpgradeProfileProperties = MeshUpgradeProfileProperties
+  { meshUpgradeProfilePropertiesRevision :: !(Maybe Text)
+  -- ^ "revision" - The revision of the mesh release.
+  , meshUpgradeProfilePropertiesUpgrades :: !(Maybe [Text])
+  -- ^ "upgrades" - List of revisions available for upgrade of a specific mesh revision
+  , meshUpgradeProfilePropertiesCompatibleWith :: !(Maybe [CompatibleVersions])
+  -- ^ "compatibleWith" - List of items this revision of service mesh is compatible with, and their associated versions.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON MeshUpgradeProfileProperties
+instance A.FromJSON MeshUpgradeProfileProperties where
+  parseJSON = A.withObject "MeshUpgradeProfileProperties" $ \o ->
+    MeshUpgradeProfileProperties
+      <$> (o .:? "revision")
+      <*> (o .:? "upgrades")
+      <*> (o .:? "compatibleWith")
+
+-- | ToJSON MeshUpgradeProfileProperties
+instance A.ToJSON MeshUpgradeProfileProperties where
+  toJSON MeshUpgradeProfileProperties{..} =
+    _omitNulls
+      [ "revision" .= meshUpgradeProfilePropertiesRevision
+      , "upgrades" .= meshUpgradeProfilePropertiesUpgrades
+      , "compatibleWith" .= meshUpgradeProfilePropertiesCompatibleWith
+      ]
+
+-- | Construct a value of type 'MeshUpgradeProfileProperties' (by applying it's required fields, if any)
+mkMeshUpgradeProfileProperties
+  :: MeshUpgradeProfileProperties
+mkMeshUpgradeProfileProperties =
+  MeshUpgradeProfileProperties
+    { meshUpgradeProfilePropertiesRevision = Nothing
+    , meshUpgradeProfilePropertiesUpgrades = Nothing
+    , meshUpgradeProfilePropertiesCompatibleWith = Nothing
+    }
+
 -- ** NvidiaGPUProfile
 
 -- | NvidiaGPUProfile
@@ -5590,6 +6562,80 @@ mkNvidiaGPUProfile
 mkNvidiaGPUProfile =
   NvidiaGPUProfile
     { nvidiaGPUProfileManagementMode = Nothing
+    }
+
+-- ** OutboundEnvironmentEndpoint
+
+-- | OutboundEnvironmentEndpoint
+-- Egress endpoints which AKS agent nodes connect to for common purpose.
+data OutboundEnvironmentEndpoint = OutboundEnvironmentEndpoint
+  { outboundEnvironmentEndpointCategory :: !(Maybe Text)
+  -- ^ "category" - The category of endpoints accessed by the AKS agent node, e.g. azure-resource-management, apiserver, etc.
+  , outboundEnvironmentEndpointEndpoints :: !(Maybe [EndpointDependency])
+  -- ^ "endpoints" - The endpoints that AKS agent nodes connect to
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON OutboundEnvironmentEndpoint
+instance A.FromJSON OutboundEnvironmentEndpoint where
+  parseJSON = A.withObject "OutboundEnvironmentEndpoint" $ \o ->
+    OutboundEnvironmentEndpoint
+      <$> (o .:? "category")
+      <*> (o .:? "endpoints")
+
+-- | ToJSON OutboundEnvironmentEndpoint
+instance A.ToJSON OutboundEnvironmentEndpoint where
+  toJSON OutboundEnvironmentEndpoint{..} =
+    _omitNulls
+      [ "category" .= outboundEnvironmentEndpointCategory
+      , "endpoints" .= outboundEnvironmentEndpointEndpoints
+      ]
+
+-- | Construct a value of type 'OutboundEnvironmentEndpoint' (by applying it's required fields, if any)
+mkOutboundEnvironmentEndpoint
+  :: OutboundEnvironmentEndpoint
+mkOutboundEnvironmentEndpoint =
+  OutboundEnvironmentEndpoint
+    { outboundEnvironmentEndpointCategory = Nothing
+    , outboundEnvironmentEndpointEndpoints = Nothing
+    }
+
+-- ** OutboundEnvironmentEndpointCollection
+
+-- | OutboundEnvironmentEndpointCollection
+-- Collection of OutboundEnvironmentEndpoint
+data OutboundEnvironmentEndpointCollection = OutboundEnvironmentEndpointCollection
+  { outboundEnvironmentEndpointCollectionValue :: !([OutboundEnvironmentEndpoint])
+  -- ^ /Required/ "value" - The OutboundEnvironmentEndpoint items on this page
+  , outboundEnvironmentEndpointCollectionNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON OutboundEnvironmentEndpointCollection
+instance A.FromJSON OutboundEnvironmentEndpointCollection where
+  parseJSON = A.withObject "OutboundEnvironmentEndpointCollection" $ \o ->
+    OutboundEnvironmentEndpointCollection
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON OutboundEnvironmentEndpointCollection
+instance A.ToJSON OutboundEnvironmentEndpointCollection where
+  toJSON OutboundEnvironmentEndpointCollection{..} =
+    _omitNulls
+      [ "value" .= outboundEnvironmentEndpointCollectionValue
+      , "nextLink" .= outboundEnvironmentEndpointCollectionNextLink
+      ]
+
+-- | Construct a value of type 'OutboundEnvironmentEndpointCollection' (by applying it's required fields, if any)
+mkOutboundEnvironmentEndpointCollection
+  :: [OutboundEnvironmentEndpoint]
+  -- ^ 'outboundEnvironmentEndpointCollectionValue': The OutboundEnvironmentEndpoint items on this page
+  -> OutboundEnvironmentEndpointCollection
+mkOutboundEnvironmentEndpointCollection outboundEnvironmentEndpointCollectionValue =
+  OutboundEnvironmentEndpointCollection
+    { outboundEnvironmentEndpointCollectionValue
+    , outboundEnvironmentEndpointCollectionNextLink = Nothing
     }
 
 -- ** PortRange
@@ -5720,6 +6766,54 @@ mkPrivateLinkResource =
     , privateLinkResourcePrivateLinkServiceId = Nothing
     }
 
+-- ** ProxyResource
+
+-- | ProxyResource
+-- Proxy Resource
+--
+-- The resource model definition for a Azure Resource Manager proxy resource. It will not have tags and a location
+data ProxyResource = ProxyResource
+  { proxyResourceId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , proxyResourceName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , proxyResourceType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , proxyResourceSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ProxyResource
+instance A.FromJSON ProxyResource where
+  parseJSON = A.withObject "ProxyResource" $ \o ->
+    ProxyResource
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+
+-- | ToJSON ProxyResource
+instance A.ToJSON ProxyResource where
+  toJSON ProxyResource{..} =
+    _omitNulls
+      [ "id" .= proxyResourceId
+      , "name" .= proxyResourceName
+      , "type" .= proxyResourceType
+      , "systemData" .= proxyResourceSystemData
+      ]
+
+-- | Construct a value of type 'ProxyResource' (by applying it's required fields, if any)
+mkProxyResource
+  :: ProxyResource
+mkProxyResource =
+  ProxyResource
+    { proxyResourceId = Nothing
+    , proxyResourceName = Nothing
+    , proxyResourceType = Nothing
+    , proxyResourceSystemData = Nothing
+    }
+
 -- ** Resource
 
 -- | Resource
@@ -5797,6 +6891,85 @@ mkResourceReference
 mkResourceReference =
   ResourceReference
     { resourceReferenceId = Nothing
+    }
+
+-- ** RunCommandRequest
+
+-- | RunCommandRequest
+-- A run command request
+data RunCommandRequest = RunCommandRequest
+  { runCommandRequestCommand :: !(Text)
+  -- ^ /Required/ "command" - The command to run.
+  , runCommandRequestContext :: !(Maybe Text)
+  -- ^ "context" - A base64 encoded zip file containing the files required by the command.
+  , runCommandRequestClusterToken :: !(Maybe Text)
+  -- ^ "clusterToken" - AuthToken issued for AKS AAD Server App.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RunCommandRequest
+instance A.FromJSON RunCommandRequest where
+  parseJSON = A.withObject "RunCommandRequest" $ \o ->
+    RunCommandRequest
+      <$> (o .: "command")
+      <*> (o .:? "context")
+      <*> (o .:? "clusterToken")
+
+-- | ToJSON RunCommandRequest
+instance A.ToJSON RunCommandRequest where
+  toJSON RunCommandRequest{..} =
+    _omitNulls
+      [ "command" .= runCommandRequestCommand
+      , "context" .= runCommandRequestContext
+      , "clusterToken" .= runCommandRequestClusterToken
+      ]
+
+-- | Construct a value of type 'RunCommandRequest' (by applying it's required fields, if any)
+mkRunCommandRequest
+  :: Text
+  -- ^ 'runCommandRequestCommand': The command to run.
+  -> RunCommandRequest
+mkRunCommandRequest runCommandRequestCommand =
+  RunCommandRequest
+    { runCommandRequestCommand
+    , runCommandRequestContext = Nothing
+    , runCommandRequestClusterToken = Nothing
+    }
+
+-- ** RunCommandResult
+
+-- | RunCommandResult
+-- run command result.
+data RunCommandResult = RunCommandResult
+  { runCommandResultId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - The command id.
+  , runCommandResultProperties :: !(Maybe CommandResultProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RunCommandResult
+instance A.FromJSON RunCommandResult where
+  parseJSON = A.withObject "RunCommandResult" $ \o ->
+    RunCommandResult
+      <$> (o .:? "id")
+      <*> (o .:? "properties")
+
+-- | ToJSON RunCommandResult
+instance A.ToJSON RunCommandResult where
+  toJSON RunCommandResult{..} =
+    _omitNulls
+      [ "id" .= runCommandResultId
+      , "properties" .= runCommandResultProperties
+      ]
+
+-- | Construct a value of type 'RunCommandResult' (by applying it's required fields, if any)
+mkRunCommandResult
+  :: RunCommandResult
+mkRunCommandResult =
+  RunCommandResult
+    { runCommandResultId = Nothing
+    , runCommandResultProperties = Nothing
     }
 
 -- ** ScaleProfile
@@ -6155,6 +7328,37 @@ mkSystemData =
     , systemDataLastModifiedBy = Nothing
     , systemDataLastModifiedByType = Nothing
     , systemDataLastModifiedAt = Nothing
+    }
+
+-- ** TagsObject
+
+-- | TagsObject
+-- Tags object for patch operations.
+data TagsObject = TagsObject
+  { tagsObjectTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON TagsObject
+instance A.FromJSON TagsObject where
+  parseJSON = A.withObject "TagsObject" $ \o ->
+    TagsObject
+      <$> (o .:? "tags")
+
+-- | ToJSON TagsObject
+instance A.ToJSON TagsObject where
+  toJSON TagsObject{..} =
+    _omitNulls
+      [ "tags" .= tagsObjectTags
+      ]
+
+-- | Construct a value of type 'TagsObject' (by applying it's required fields, if any)
+mkTagsObject
+  :: TagsObject
+mkTagsObject =
+  TagsObject
+    { tagsObjectTags = Nothing
     }
 
 -- ** TrackedResource
@@ -6879,6 +8083,42 @@ toE'DefaultNodePools = \case
   "None" -> P.Right E'DefaultNodePools'None
   "Auto" -> P.Right E'DefaultNodePools'Auto
   s -> P.Left $ "toE'DefaultNodePools: enum parse failure: " P.++ P.show s
+
+-- ** E'Format
+
+-- | Enum of 'Text'
+data E'Format
+  = -- | @"azure"@
+    E'Format'Azure
+  | -- | @"exec"@
+    E'Format'Exec
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON E'Format where toJSON = A.toJSON . fromE'Format
+
+instance A.FromJSON E'Format where
+  parseJSON o = P.either P.fail (pure . P.id) . toE'Format =<< A.parseJSON o
+
+instance WH.ToHttpApiData E'Format where toQueryParam = WH.toQueryParam . fromE'Format
+
+instance WH.FromHttpApiData E'Format where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'Format
+
+instance MimeRender MimeMultipartFormData E'Format where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'Format' enum
+fromE'Format :: E'Format -> Text
+fromE'Format = \case
+  E'Format'Azure -> "azure"
+  E'Format'Exec -> "exec"
+
+-- | parse 'E'Format' enum
+toE'Format :: Text -> P.Either String E'Format
+toE'Format = \case
+  "azure" -> P.Right E'Format'Azure
+  "exec" -> P.Right E'Format'Exec
+  s -> P.Left $ "toE'Format: enum parse failure: " P.++ P.show s
 
 -- ** E'ForwardDestination
 

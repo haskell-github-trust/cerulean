@@ -75,6 +75,92 @@ import qualified Prelude as P
 
 -- ** StorageAccounts
 
+-- *** storageAccountsAbortHierarchicalNamespaceMigration
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Storage\/storageAccounts\/{accountName}\/aborthnsonmigration@
+--
+-- Abort live Migration of storage account to enable Hns
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+storageAccountsAbortHierarchicalNamespaceMigration
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> AccountName
+  -- ^ "accountName" -  The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
+  -> AzureRequest
+       StorageAccountsAbortHierarchicalNamespaceMigration
+       MimeNoContent
+       NoContent
+       MimeNoContent
+storageAccountsAbortHierarchicalNamespaceMigration (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (AccountName accountName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Storage/storageAccounts/"
+    , toPath accountName
+    , "/aborthnsonmigration"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data StorageAccountsAbortHierarchicalNamespaceMigration
+
+instance Produces StorageAccountsAbortHierarchicalNamespaceMigration MimeNoContent
+
+-- *** storageAccountsCheckNameAvailability
+
+-- | @POST \/subscriptions\/{subscriptionId}\/providers\/Microsoft.Storage\/checkNameAvailability@
+--
+-- Checks that the storage account name is valid and is not already in use.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+storageAccountsCheckNameAvailability
+  :: ( Consumes StorageAccountsCheckNameAvailability MimeJSON
+     , MimeRender MimeJSON StorageAccountCheckNameAvailabilityParameters
+     )
+  => StorageAccountCheckNameAvailabilityParameters
+  -- ^ "accountName" -  The request body
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> AzureRequest
+       StorageAccountsCheckNameAvailability
+       MimeJSON
+       CheckNameAvailabilityResult
+       MimeJSON
+storageAccountsCheckNameAvailability accountName (ApiVersion apiVersion) (SubscriptionId subscriptionId) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/providers/Microsoft.Storage/checkNameAvailability"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` accountName
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data StorageAccountsCheckNameAvailability
+
+-- | /Body Param/ "accountName" - The request body
+instance
+  HasBodyParam
+    StorageAccountsCheckNameAvailability
+    StorageAccountCheckNameAvailabilityParameters
+
+-- | @application/json@
+instance Consumes StorageAccountsCheckNameAvailability MimeJSON
+
+-- | @application/json@
+instance Produces StorageAccountsCheckNameAvailability MimeJSON
+
 -- *** storageAccountsCreate
 
 -- | @PUT \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Storage\/storageAccounts\/{accountName}@
@@ -122,6 +208,53 @@ instance Consumes StorageAccountsCreate MimeJSON
 -- | @application/json@
 instance Produces StorageAccountsCreate MimeJSON
 
+-- *** storageAccountsCustomerInitiatedMigration
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Storage\/storageAccounts\/{accountName}\/startAccountMigration@
+--
+-- Account Migration request can be triggered for a storage account to change its redundancy level. The migration updates the non-zonal redundant storage account to a zonal redundant account or vice-versa in order to have better reliability and availability. Zone-redundant storage (ZRS) replicates your storage account synchronously across three Azure availability zones in the primary region.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+storageAccountsCustomerInitiatedMigration
+  :: ( Consumes StorageAccountsCustomerInitiatedMigration MimeJSON
+     , MimeRender MimeJSON StorageAccountMigration
+     )
+  => StorageAccountMigration
+  -- ^ "parameters" -  The request parameters required to perform storage account migration.
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> AccountName
+  -- ^ "accountName" -  The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
+  -> AzureRequest StorageAccountsCustomerInitiatedMigration MimeJSON NoContent MimeNoContent
+storageAccountsCustomerInitiatedMigration parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (AccountName accountName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Storage/storageAccounts/"
+    , toPath accountName
+    , "/startAccountMigration"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data StorageAccountsCustomerInitiatedMigration
+
+-- | /Body Param/ "parameters" - The request parameters required to perform storage account migration.
+instance HasBodyParam StorageAccountsCustomerInitiatedMigration StorageAccountMigration
+
+-- | @application/json@
+instance Consumes StorageAccountsCustomerInitiatedMigration MimeJSON
+
+instance Produces StorageAccountsCustomerInitiatedMigration MimeNoContent
+
 -- *** storageAccountsDelete
 
 -- | @DELETE \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Storage\/storageAccounts\/{accountName}@
@@ -155,6 +288,46 @@ storageAccountsDelete (ApiVersion apiVersion) (SubscriptionId subscriptionId) (R
 data StorageAccountsDelete
 
 instance Produces StorageAccountsDelete MimeNoContent
+
+-- *** storageAccountsFailover
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Storage\/storageAccounts\/{accountName}\/failover@
+--
+-- A failover request can be triggered for a storage account in the event a primary endpoint becomes unavailable for any reason. The failover occurs from the storage account's primary cluster to the secondary cluster for RA-GRS accounts. The secondary cluster will become primary after failover and the account is converted to LRS. In the case of a Planned Failover, the primary and secondary clusters are swapped after failover and the account remains geo-replicated. Failover should continue to be used in the event of availability issues as Planned failover is only available while the primary and secondary endpoints are available. The primary use case of a Planned Failover is disaster recovery testing drills. This type of failover is invoked by setting FailoverType parameter to 'Planned'. Learn more about the failover options here- https://learn.microsoft.com/azure/storage/common/storage-disaster-recovery-guidance
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+storageAccountsFailover
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> AccountName
+  -- ^ "accountName" -  The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
+  -> AzureRequest StorageAccountsFailover MimeNoContent NoContent MimeNoContent
+storageAccountsFailover (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (AccountName accountName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Storage/storageAccounts/"
+    , toPath accountName
+    , "/failover"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data StorageAccountsFailover
+
+-- | /Optional Param/ "failoverType" - The parameter is set to 'Planned' to indicate whether a Planned failover is requested.
+instance HasOptionalParam StorageAccountsFailover FailoverType where
+  applyOptionalParam req (FailoverType xs) =
+    req `addQuery` toQuery ("failoverType", Just xs)
+
+instance Produces StorageAccountsFailover MimeNoContent
 
 -- *** storageAccountsGetProperties
 
@@ -196,6 +369,48 @@ instance HasOptionalParam StorageAccountsGetProperties Expand where
 -- | @application/json@
 instance Produces StorageAccountsGetProperties MimeJSON
 
+-- *** storageAccountsHierarchicalNamespaceMigration
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Storage\/storageAccounts\/{accountName}\/hnsonmigration@
+--
+-- Live Migration of storage account to enable Hns
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+storageAccountsHierarchicalNamespaceMigration
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> AccountName
+  -- ^ "accountName" -  The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
+  -> RequestType
+  -- ^ "requestType" -  Required. Hierarchical namespace migration type can either be a hierarchical namespace validation request 'HnsOnValidationRequest' or a hydration request 'HnsOnHydrationRequest'. The validation request will validate the migration whereas the hydration request will migrate the account.
+  -> AzureRequest
+       StorageAccountsHierarchicalNamespaceMigration
+       MimeNoContent
+       NoContent
+       MimeNoContent
+storageAccountsHierarchicalNamespaceMigration (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (AccountName accountName) (RequestType requestType) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Storage/storageAccounts/"
+    , toPath accountName
+    , "/hnsonmigration"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+    `addQuery` toQuery ("requestType", Just requestType)
+
+data StorageAccountsHierarchicalNamespaceMigration
+
+instance Produces StorageAccountsHierarchicalNamespaceMigration MimeNoContent
+
 -- *** storageAccountsList
 
 -- | @GET \/subscriptions\/{subscriptionId}\/providers\/Microsoft.Storage\/storageAccounts@
@@ -220,6 +435,54 @@ data StorageAccountsList
 
 -- | @application/json@
 instance Produces StorageAccountsList MimeJSON
+
+-- *** storageAccountsListAccountSAS
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Storage\/storageAccounts\/{accountName}\/listAccountSas@
+--
+-- List SAS credentials of a storage account.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+storageAccountsListAccountSAS
+  :: ( Consumes StorageAccountsListAccountSAS MimeJSON
+     , MimeRender MimeJSON AccountSasParameters
+     )
+  => AccountSasParameters
+  -- ^ "parameters" -  The parameters to provide to list SAS credentials for the storage account.
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> AccountName
+  -- ^ "accountName" -  The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
+  -> AzureRequest StorageAccountsListAccountSAS MimeJSON ListAccountSasResponse MimeJSON
+storageAccountsListAccountSAS parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (AccountName accountName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Storage/storageAccounts/"
+    , toPath accountName
+    , "/listAccountSas"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data StorageAccountsListAccountSAS
+
+-- | /Body Param/ "parameters" - The parameters to provide to list SAS credentials for the storage account.
+instance HasBodyParam StorageAccountsListAccountSAS AccountSasParameters
+
+-- | @application/json@
+instance Consumes StorageAccountsListAccountSAS MimeJSON
+
+-- | @application/json@
+instance Produces StorageAccountsListAccountSAS MimeJSON
 
 -- *** storageAccountsListByResourceGroup
 
@@ -297,6 +560,185 @@ instance HasOptionalParam StorageAccountsListKeys Expand2 where
 
 -- | @application/json@
 instance Produces StorageAccountsListKeys MimeJSON
+
+-- *** storageAccountsListServiceSAS
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Storage\/storageAccounts\/{accountName}\/listServiceSas@
+--
+-- List service SAS credentials of a specific resource.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+storageAccountsListServiceSAS
+  :: ( Consumes StorageAccountsListServiceSAS MimeJSON
+     , MimeRender MimeJSON ServiceSasParameters
+     )
+  => ServiceSasParameters
+  -- ^ "parameters" -  The parameters to provide to list service SAS credentials.
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> AccountName
+  -- ^ "accountName" -  The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
+  -> AzureRequest StorageAccountsListServiceSAS MimeJSON ListServiceSasResponse MimeJSON
+storageAccountsListServiceSAS parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (AccountName accountName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Storage/storageAccounts/"
+    , toPath accountName
+    , "/listServiceSas"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data StorageAccountsListServiceSAS
+
+-- | /Body Param/ "parameters" - The parameters to provide to list service SAS credentials.
+instance HasBodyParam StorageAccountsListServiceSAS ServiceSasParameters
+
+-- | @application/json@
+instance Consumes StorageAccountsListServiceSAS MimeJSON
+
+-- | @application/json@
+instance Produces StorageAccountsListServiceSAS MimeJSON
+
+-- *** storageAccountsRegenerateKey
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Storage\/storageAccounts\/{accountName}\/regenerateKey@
+--
+-- Regenerates one of the access keys or Kerberos keys for the specified storage account.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+storageAccountsRegenerateKey
+  :: ( Consumes StorageAccountsRegenerateKey MimeJSON
+     , MimeRender MimeJSON StorageAccountRegenerateKeyParameters
+     )
+  => StorageAccountRegenerateKeyParameters
+  -- ^ "regenerateKey" -  Specifies name of the key which should be regenerated -- key1, key2, kerb1, kerb2.
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> AccountName
+  -- ^ "accountName" -  The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
+  -> AzureRequest StorageAccountsRegenerateKey MimeJSON StorageAccountListKeysResult MimeJSON
+storageAccountsRegenerateKey regenerateKey (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (AccountName accountName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Storage/storageAccounts/"
+    , toPath accountName
+    , "/regenerateKey"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` regenerateKey
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data StorageAccountsRegenerateKey
+
+-- | /Body Param/ "regenerateKey" - Specifies name of the key which should be regenerated -- key1, key2, kerb1, kerb2.
+instance HasBodyParam StorageAccountsRegenerateKey StorageAccountRegenerateKeyParameters
+
+-- | @application/json@
+instance Consumes StorageAccountsRegenerateKey MimeJSON
+
+-- | @application/json@
+instance Produces StorageAccountsRegenerateKey MimeJSON
+
+-- *** storageAccountsRestoreBlobRanges
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Storage\/storageAccounts\/{accountName}\/restoreBlobRanges@
+--
+-- Restore blobs in the specified blob ranges
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+storageAccountsRestoreBlobRanges
+  :: ( Consumes StorageAccountsRestoreBlobRanges MimeJSON
+     , MimeRender MimeJSON BlobRestoreParameters
+     )
+  => BlobRestoreParameters
+  -- ^ "parameters" -  The parameters to provide for restore blob ranges.
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> AccountName
+  -- ^ "accountName" -  The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
+  -> AzureRequest StorageAccountsRestoreBlobRanges MimeJSON BlobRestoreStatus MimeJSON
+storageAccountsRestoreBlobRanges parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (AccountName accountName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Storage/storageAccounts/"
+    , toPath accountName
+    , "/restoreBlobRanges"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data StorageAccountsRestoreBlobRanges
+
+-- | /Body Param/ "parameters" - The parameters to provide for restore blob ranges.
+instance HasBodyParam StorageAccountsRestoreBlobRanges BlobRestoreParameters
+
+-- | @application/json@
+instance Consumes StorageAccountsRestoreBlobRanges MimeJSON
+
+-- | @application/json@
+instance Produces StorageAccountsRestoreBlobRanges MimeJSON
+
+-- *** storageAccountsRevokeUserDelegationKeys
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Storage\/storageAccounts\/{accountName}\/revokeUserDelegationKeys@
+--
+-- Revoke user delegation keys.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+storageAccountsRevokeUserDelegationKeys
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> AccountName
+  -- ^ "accountName" -  The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
+  -> AzureRequest StorageAccountsRevokeUserDelegationKeys MimeNoContent NoContent MimeNoContent
+storageAccountsRevokeUserDelegationKeys (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (AccountName accountName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Storage/storageAccounts/"
+    , toPath accountName
+    , "/revokeUserDelegationKeys"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data StorageAccountsRevokeUserDelegationKeys
+
+instance Produces StorageAccountsRevokeUserDelegationKeys MimeNoContent
 
 -- *** storageAccountsUpdate
 

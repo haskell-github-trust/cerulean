@@ -75,6 +75,43 @@ import qualified Prelude as P
 
 -- ** ManagedClusters
 
+-- *** managedClustersAbortLatestOperation
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ContainerService\/managedClusters\/{resourceName}\/abort@
+--
+-- Aborts last operation running on managed cluster.
+--
+-- Aborts the currently running operation on the managed cluster. The Managed Cluster will be moved to a Canceling state and eventually to a Canceled state when cancellation finishes. If the operation completes before cancellation can take place, a 409 error code is returned.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedClustersAbortLatestOperation
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ResourceName
+  -- ^ "resourceName" -  The name of the managed cluster resource.
+  -> AzureRequest ManagedClustersAbortLatestOperation MimeNoContent NoContent MimeNoContent
+managedClustersAbortLatestOperation (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ResourceName resourceName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ContainerService/managedClusters/"
+    , toPath resourceName
+    , "/abort"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedClustersAbortLatestOperation
+
+instance Produces ManagedClustersAbortLatestOperation MimeNoContent
+
 -- *** managedClustersCreateOrUpdate
 
 -- | @PUT \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ContainerService\/managedClusters\/{resourceName}@
@@ -204,6 +241,216 @@ data ManagedClustersGet
 -- | @application/json@
 instance Produces ManagedClustersGet MimeJSON
 
+-- *** managedClustersGetAccessProfile
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ContainerService\/managedClusters\/{resourceName}\/accessProfiles\/{roleName}\/listCredential@
+--
+-- Gets an access profile of a managed cluster.
+--
+-- **WARNING**: This API will be deprecated. Instead use [ListClusterUserCredentials](https://docs.microsoft.com/rest/api/aks/managedclusters/listclusterusercredentials) or [ListClusterAdminCredentials](https://docs.microsoft.com/rest/api/aks/managedclusters/listclusteradmincredentials) .
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedClustersGetAccessProfile
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ResourceName
+  -- ^ "resourceName" -  The name of the managed cluster resource.
+  -> RoleName
+  -- ^ "roleName" -  The name of the role for managed cluster accessProfile resource.
+  -> AzureRequest
+       ManagedClustersGetAccessProfile
+       MimeNoContent
+       ManagedClusterAccessProfile
+       MimeJSON
+managedClustersGetAccessProfile (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ResourceName resourceName) (RoleName roleName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ContainerService/managedClusters/"
+    , toPath resourceName
+    , "/accessProfiles/"
+    , toPath roleName
+    , "/listCredential"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+{-# DEPRECATED managedClustersGetAccessProfile "" #-}
+
+data ManagedClustersGetAccessProfile
+
+-- | @application/json@
+instance Produces ManagedClustersGetAccessProfile MimeJSON
+
+-- *** managedClustersGetCommandResult
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ContainerService\/managedClusters\/{resourceName}\/commandResults\/{commandId}@
+--
+-- Gets the results of a command which has been run on the Managed Cluster.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedClustersGetCommandResult
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ResourceName
+  -- ^ "resourceName" -  The name of the managed cluster resource.
+  -> CommandId
+  -- ^ "commandId" -  Id of the command.
+  -> AzureRequest ManagedClustersGetCommandResult MimeNoContent RunCommandResult MimeJSON
+managedClustersGetCommandResult (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ResourceName resourceName) (CommandId commandId) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ContainerService/managedClusters/"
+    , toPath resourceName
+    , "/commandResults/"
+    , toPath commandId
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedClustersGetCommandResult
+
+-- | @application/json@
+instance Produces ManagedClustersGetCommandResult MimeJSON
+
+-- *** managedClustersGetMeshRevisionProfile
+
+-- | @GET \/subscriptions\/{subscriptionId}\/providers\/Microsoft.ContainerService\/locations\/{location}\/meshRevisionProfiles\/{mode}@
+--
+-- Gets a mesh revision profile for a specified mesh in the specified location.
+--
+-- Contains extra metadata on the revision, including supported revisions, cluster compatibility and available upgrades
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedClustersGetMeshRevisionProfile
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> Location
+  -- ^ "location" -  The name of the Azure region.
+  -> Mode
+  -- ^ "mode" -  The mode of the mesh.
+  -> AzureRequest
+       ManagedClustersGetMeshRevisionProfile
+       MimeNoContent
+       MeshRevisionProfile
+       MimeJSON
+managedClustersGetMeshRevisionProfile (ApiVersion apiVersion) (SubscriptionId subscriptionId) (Location location) (Mode mode) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/providers/Microsoft.ContainerService/locations/"
+    , toPath location
+    , "/meshRevisionProfiles/"
+    , toPath mode
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedClustersGetMeshRevisionProfile
+
+-- | @application/json@
+instance Produces ManagedClustersGetMeshRevisionProfile MimeJSON
+
+-- *** managedClustersGetMeshUpgradeProfile
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ContainerService\/managedClusters\/{resourceName}\/meshUpgradeProfiles\/{mode}@
+--
+-- Gets available upgrades for a service mesh in a cluster.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedClustersGetMeshUpgradeProfile
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ResourceName
+  -- ^ "resourceName" -  The name of the managed cluster resource.
+  -> Mode
+  -- ^ "mode" -  The mode of the mesh.
+  -> AzureRequest
+       ManagedClustersGetMeshUpgradeProfile
+       MimeNoContent
+       MeshUpgradeProfile
+       MimeJSON
+managedClustersGetMeshUpgradeProfile (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ResourceName resourceName) (Mode mode) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ContainerService/managedClusters/"
+    , toPath resourceName
+    , "/meshUpgradeProfiles/"
+    , toPath mode
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedClustersGetMeshUpgradeProfile
+
+-- | @application/json@
+instance Produces ManagedClustersGetMeshUpgradeProfile MimeJSON
+
+-- *** managedClustersGetUpgradeProfile
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ContainerService\/managedClusters\/{resourceName}\/upgradeProfiles\/default@
+--
+-- Gets the upgrade profile of a managed cluster.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedClustersGetUpgradeProfile
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ResourceName
+  -- ^ "resourceName" -  The name of the managed cluster resource.
+  -> AzureRequest
+       ManagedClustersGetUpgradeProfile
+       MimeNoContent
+       ManagedClusterUpgradeProfile
+       MimeJSON
+managedClustersGetUpgradeProfile (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ResourceName resourceName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ContainerService/managedClusters/"
+    , toPath resourceName
+    , "/upgradeProfiles/default"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedClustersGetUpgradeProfile
+
+-- | @application/json@
+instance Produces ManagedClustersGetUpgradeProfile MimeJSON
+
 -- *** managedClustersList
 
 -- | @GET \/subscriptions\/{subscriptionId}\/providers\/Microsoft.ContainerService\/managedClusters@
@@ -267,3 +514,655 @@ data ManagedClustersListByResourceGroup
 
 -- | @application/json@
 instance Produces ManagedClustersListByResourceGroup MimeJSON
+
+-- *** managedClustersListClusterAdminCredentials
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ContainerService\/managedClusters\/{resourceName}\/listClusterAdminCredential@
+--
+-- Lists the admin credentials of a managed cluster.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedClustersListClusterAdminCredentials
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ResourceName
+  -- ^ "resourceName" -  The name of the managed cluster resource.
+  -> AzureRequest
+       ManagedClustersListClusterAdminCredentials
+       MimeNoContent
+       CredentialResults
+       MimeJSON
+managedClustersListClusterAdminCredentials (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ResourceName resourceName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ContainerService/managedClusters/"
+    , toPath resourceName
+    , "/listClusterAdminCredential"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedClustersListClusterAdminCredentials
+
+-- | /Optional Param/ "server-fqdn" - server fqdn type for credentials to be returned
+instance HasOptionalParam ManagedClustersListClusterAdminCredentials ServerFqdn where
+  applyOptionalParam req (ServerFqdn xs) =
+    req `addQuery` toQuery ("server-fqdn", Just xs)
+
+-- | @application/json@
+instance Produces ManagedClustersListClusterAdminCredentials MimeJSON
+
+-- *** managedClustersListClusterMonitoringUserCredentials
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ContainerService\/managedClusters\/{resourceName}\/listClusterMonitoringUserCredential@
+--
+-- Lists the cluster monitoring user credentials of a managed cluster.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedClustersListClusterMonitoringUserCredentials
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ResourceName
+  -- ^ "resourceName" -  The name of the managed cluster resource.
+  -> AzureRequest
+       ManagedClustersListClusterMonitoringUserCredentials
+       MimeNoContent
+       CredentialResults
+       MimeJSON
+managedClustersListClusterMonitoringUserCredentials (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ResourceName resourceName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ContainerService/managedClusters/"
+    , toPath resourceName
+    , "/listClusterMonitoringUserCredential"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedClustersListClusterMonitoringUserCredentials
+
+-- | /Optional Param/ "server-fqdn" - server fqdn type for credentials to be returned
+instance HasOptionalParam ManagedClustersListClusterMonitoringUserCredentials ServerFqdn where
+  applyOptionalParam req (ServerFqdn xs) =
+    req `addQuery` toQuery ("server-fqdn", Just xs)
+
+-- | @application/json@
+instance Produces ManagedClustersListClusterMonitoringUserCredentials MimeJSON
+
+-- *** managedClustersListClusterUserCredentials
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ContainerService\/managedClusters\/{resourceName}\/listClusterUserCredential@
+--
+-- Lists the user credentials of a managed cluster.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedClustersListClusterUserCredentials
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ResourceName
+  -- ^ "resourceName" -  The name of the managed cluster resource.
+  -> AzureRequest
+       ManagedClustersListClusterUserCredentials
+       MimeNoContent
+       CredentialResults
+       MimeJSON
+managedClustersListClusterUserCredentials (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ResourceName resourceName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ContainerService/managedClusters/"
+    , toPath resourceName
+    , "/listClusterUserCredential"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedClustersListClusterUserCredentials
+
+-- | /Optional Param/ "server-fqdn" - server fqdn type for credentials to be returned
+instance HasOptionalParam ManagedClustersListClusterUserCredentials ServerFqdn where
+  applyOptionalParam req (ServerFqdn xs) =
+    req `addQuery` toQuery ("server-fqdn", Just xs)
+
+-- | /Optional Param/ "format" - Only apply to AAD clusters, specifies the format of returned kubeconfig. Format 'azure' will return azure auth-provider kubeconfig; format 'exec' will return exec format kubeconfig, which requires kubelogin binary in the path.
+instance HasOptionalParam ManagedClustersListClusterUserCredentials Format where
+  applyOptionalParam req (Format xs) =
+    req `addQuery` toQuery ("format", Just xs)
+
+-- | @application/json@
+instance Produces ManagedClustersListClusterUserCredentials MimeJSON
+
+-- *** managedClustersListKubernetesVersions
+
+-- | @GET \/subscriptions\/{subscriptionId}\/providers\/Microsoft.ContainerService\/locations\/{location}\/kubernetesVersions@
+--
+-- Gets a list of supported Kubernetes versions in the specified subscription.
+--
+-- Contains extra metadata on the version, including supported patch versions, capabilities, available upgrades, and details on preview status of the version
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedClustersListKubernetesVersions
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> Location
+  -- ^ "location" -  The name of the Azure region.
+  -> AzureRequest
+       ManagedClustersListKubernetesVersions
+       MimeNoContent
+       KubernetesVersionListResult
+       MimeJSON
+managedClustersListKubernetesVersions (ApiVersion apiVersion) (SubscriptionId subscriptionId) (Location location) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/providers/Microsoft.ContainerService/locations/"
+    , toPath location
+    , "/kubernetesVersions"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedClustersListKubernetesVersions
+
+-- | @application/json@
+instance Produces ManagedClustersListKubernetesVersions MimeJSON
+
+-- *** managedClustersListMeshRevisionProfiles
+
+-- | @GET \/subscriptions\/{subscriptionId}\/providers\/Microsoft.ContainerService\/locations\/{location}\/meshRevisionProfiles@
+--
+-- Lists mesh revision profiles for all meshes in the specified location.
+--
+-- Contains extra metadata on each revision, including supported revisions, cluster compatibility and available upgrades
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedClustersListMeshRevisionProfiles
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> Location
+  -- ^ "location" -  The name of the Azure region.
+  -> AzureRequest
+       ManagedClustersListMeshRevisionProfiles
+       MimeNoContent
+       MeshRevisionProfileList
+       MimeJSON
+managedClustersListMeshRevisionProfiles (ApiVersion apiVersion) (SubscriptionId subscriptionId) (Location location) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/providers/Microsoft.ContainerService/locations/"
+    , toPath location
+    , "/meshRevisionProfiles"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedClustersListMeshRevisionProfiles
+
+-- | @application/json@
+instance Produces ManagedClustersListMeshRevisionProfiles MimeJSON
+
+-- *** managedClustersListMeshUpgradeProfiles
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ContainerService\/managedClusters\/{resourceName}\/meshUpgradeProfiles@
+--
+-- Lists available upgrades for all service meshes in a specific cluster.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedClustersListMeshUpgradeProfiles
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ResourceName
+  -- ^ "resourceName" -  The name of the managed cluster resource.
+  -> AzureRequest
+       ManagedClustersListMeshUpgradeProfiles
+       MimeNoContent
+       MeshUpgradeProfileList
+       MimeJSON
+managedClustersListMeshUpgradeProfiles (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ResourceName resourceName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ContainerService/managedClusters/"
+    , toPath resourceName
+    , "/meshUpgradeProfiles"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedClustersListMeshUpgradeProfiles
+
+-- | @application/json@
+instance Produces ManagedClustersListMeshUpgradeProfiles MimeJSON
+
+-- *** managedClustersListOutboundNetworkDependenciesEndpoints
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ContainerService\/managedClusters\/{resourceName}\/outboundNetworkDependenciesEndpoints@
+--
+-- Gets a list of egress endpoints (network endpoints of all outbound dependencies) in the specified managed cluster.
+--
+-- Gets a list of egress endpoints (network endpoints of all outbound dependencies) in the specified managed cluster. The operation returns properties of each egress endpoint.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedClustersListOutboundNetworkDependenciesEndpoints
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ResourceName
+  -- ^ "resourceName" -  The name of the managed cluster resource.
+  -> AzureRequest
+       ManagedClustersListOutboundNetworkDependenciesEndpoints
+       MimeNoContent
+       OutboundEnvironmentEndpointCollection
+       MimeJSON
+managedClustersListOutboundNetworkDependenciesEndpoints (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ResourceName resourceName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ContainerService/managedClusters/"
+    , toPath resourceName
+    , "/outboundNetworkDependenciesEndpoints"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedClustersListOutboundNetworkDependenciesEndpoints
+
+-- | @application/json@
+instance Produces ManagedClustersListOutboundNetworkDependenciesEndpoints MimeJSON
+
+-- *** managedClustersResetAADProfile
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ContainerService\/managedClusters\/{resourceName}\/resetAADProfile@
+--
+-- Reset the AAD Profile of a managed cluster.
+--
+-- **WARNING**: This API will be deprecated. Please see [AKS-managed Azure Active Directory integration](https://aka.ms/aks-managed-aad) to update your cluster with AKS-managed Azure AD.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedClustersResetAADProfile
+  :: ( Consumes ManagedClustersResetAADProfile MimeJSON
+     , MimeRender MimeJSON ManagedClusterAADProfile
+     )
+  => ManagedClusterAADProfile
+  -- ^ "parameters" -  The AAD profile to set on the Managed Cluster
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ResourceName
+  -- ^ "resourceName" -  The name of the managed cluster resource.
+  -> AzureRequest ManagedClustersResetAADProfile MimeJSON NoContent MimeNoContent
+managedClustersResetAADProfile parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ResourceName resourceName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ContainerService/managedClusters/"
+    , toPath resourceName
+    , "/resetAADProfile"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+{-# DEPRECATED managedClustersResetAADProfile "" #-}
+
+data ManagedClustersResetAADProfile
+
+-- | /Body Param/ "parameters" - The AAD profile to set on the Managed Cluster
+instance HasBodyParam ManagedClustersResetAADProfile ManagedClusterAADProfile
+
+-- | @application/json@
+instance Consumes ManagedClustersResetAADProfile MimeJSON
+
+instance Produces ManagedClustersResetAADProfile MimeNoContent
+
+-- *** managedClustersResetServicePrincipalProfile
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ContainerService\/managedClusters\/{resourceName}\/resetServicePrincipalProfile@
+--
+-- Reset the Service Principal Profile of a managed cluster.
+--
+-- This action cannot be performed on a cluster that is not using a service principal
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedClustersResetServicePrincipalProfile
+  :: ( Consumes ManagedClustersResetServicePrincipalProfile MimeJSON
+     , MimeRender MimeJSON ManagedClusterServicePrincipalProfile
+     )
+  => ManagedClusterServicePrincipalProfile
+  -- ^ "parameters" -  The service principal profile to set on the managed cluster.
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ResourceName
+  -- ^ "resourceName" -  The name of the managed cluster resource.
+  -> AzureRequest ManagedClustersResetServicePrincipalProfile MimeJSON NoContent MimeNoContent
+managedClustersResetServicePrincipalProfile parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ResourceName resourceName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ContainerService/managedClusters/"
+    , toPath resourceName
+    , "/resetServicePrincipalProfile"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedClustersResetServicePrincipalProfile
+
+-- | /Body Param/ "parameters" - The service principal profile to set on the managed cluster.
+instance
+  HasBodyParam
+    ManagedClustersResetServicePrincipalProfile
+    ManagedClusterServicePrincipalProfile
+
+-- | @application/json@
+instance Consumes ManagedClustersResetServicePrincipalProfile MimeJSON
+
+instance Produces ManagedClustersResetServicePrincipalProfile MimeNoContent
+
+-- *** managedClustersRotateClusterCertificates
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ContainerService\/managedClusters\/{resourceName}\/rotateClusterCertificates@
+--
+-- Rotates the certificates of a managed cluster.
+--
+-- See [Certificate rotation](https://docs.microsoft.com/azure/aks/certificate-rotation) for more details about rotating managed cluster certificates.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedClustersRotateClusterCertificates
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ResourceName
+  -- ^ "resourceName" -  The name of the managed cluster resource.
+  -> AzureRequest
+       ManagedClustersRotateClusterCertificates
+       MimeNoContent
+       NoContent
+       MimeNoContent
+managedClustersRotateClusterCertificates (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ResourceName resourceName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ContainerService/managedClusters/"
+    , toPath resourceName
+    , "/rotateClusterCertificates"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedClustersRotateClusterCertificates
+
+instance Produces ManagedClustersRotateClusterCertificates MimeNoContent
+
+-- *** managedClustersRotateServiceAccountSigningKeys
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ContainerService\/managedClusters\/{resourceName}\/rotateServiceAccountSigningKeys@
+--
+-- Rotates the service account signing keys of a managed cluster.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedClustersRotateServiceAccountSigningKeys
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ResourceName
+  -- ^ "resourceName" -  The name of the managed cluster resource.
+  -> AzureRequest
+       ManagedClustersRotateServiceAccountSigningKeys
+       MimeNoContent
+       NoContent
+       MimeNoContent
+managedClustersRotateServiceAccountSigningKeys (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ResourceName resourceName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ContainerService/managedClusters/"
+    , toPath resourceName
+    , "/rotateServiceAccountSigningKeys"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedClustersRotateServiceAccountSigningKeys
+
+instance Produces ManagedClustersRotateServiceAccountSigningKeys MimeNoContent
+
+-- *** managedClustersRunCommand
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ContainerService\/managedClusters\/{resourceName}\/runCommand@
+--
+-- Submits a command to run against the Managed Cluster.
+--
+-- AKS will create a pod to run the command. This is primarily useful for private clusters. For more information see [AKS Run Command](https://docs.microsoft.com/azure/aks/private-clusters#aks-run-command-preview).
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedClustersRunCommand
+  :: (Consumes ManagedClustersRunCommand MimeJSON, MimeRender MimeJSON RunCommandRequest)
+  => RunCommandRequest
+  -- ^ "requestPayload" -  The run command request
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ResourceName
+  -- ^ "resourceName" -  The name of the managed cluster resource.
+  -> AzureRequest ManagedClustersRunCommand MimeJSON RunCommandResult MimeJSON
+managedClustersRunCommand requestPayload (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ResourceName resourceName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ContainerService/managedClusters/"
+    , toPath resourceName
+    , "/runCommand"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` requestPayload
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedClustersRunCommand
+
+-- | /Body Param/ "requestPayload" - The run command request
+instance HasBodyParam ManagedClustersRunCommand RunCommandRequest
+
+-- | @application/json@
+instance Consumes ManagedClustersRunCommand MimeJSON
+
+-- | @application/json@
+instance Produces ManagedClustersRunCommand MimeJSON
+
+-- *** managedClustersStart
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ContainerService\/managedClusters\/{resourceName}\/start@
+--
+-- Starts a previously stopped Managed Cluster
+--
+-- See [starting a cluster](https://docs.microsoft.com/azure/aks/start-stop-cluster) for more details about starting a cluster.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedClustersStart
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ResourceName
+  -- ^ "resourceName" -  The name of the managed cluster resource.
+  -> AzureRequest ManagedClustersStart MimeNoContent NoContent MimeNoContent
+managedClustersStart (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ResourceName resourceName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ContainerService/managedClusters/"
+    , toPath resourceName
+    , "/start"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedClustersStart
+
+instance Produces ManagedClustersStart MimeNoContent
+
+-- *** managedClustersStop
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ContainerService\/managedClusters\/{resourceName}\/stop@
+--
+-- Stops a Managed Cluster
+--
+-- This can only be performed on Azure Virtual Machine Scale set backed clusters. Stopping a cluster stops the control plane and agent nodes entirely, while maintaining all object and cluster state. A cluster does not accrue charges while it is stopped. See [stopping a cluster](https://docs.microsoft.com/azure/aks/start-stop-cluster) for more details about stopping a cluster.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedClustersStop
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ResourceName
+  -- ^ "resourceName" -  The name of the managed cluster resource.
+  -> AzureRequest ManagedClustersStop MimeNoContent NoContent MimeNoContent
+managedClustersStop (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ResourceName resourceName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ContainerService/managedClusters/"
+    , toPath resourceName
+    , "/stop"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedClustersStop
+
+instance Produces ManagedClustersStop MimeNoContent
+
+-- *** managedClustersUpdateTags
+
+-- | @PATCH \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ContainerService\/managedClusters\/{resourceName}@
+--
+-- Updates tags on a managed cluster.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedClustersUpdateTags
+  :: (Consumes ManagedClustersUpdateTags MimeJSON, MimeRender MimeJSON TagsObject)
+  => TagsObject
+  -- ^ "parameters" -  Parameters supplied to the Update Managed Cluster Tags operation.
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ResourceName
+  -- ^ "resourceName" -  The name of the managed cluster resource.
+  -> AzureRequest ManagedClustersUpdateTags MimeJSON ManagedCluster MimeJSON
+managedClustersUpdateTags parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ResourceName resourceName) =
+  _mkRequest
+    "PATCH"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ContainerService/managedClusters/"
+    , toPath resourceName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedClustersUpdateTags
+
+-- | /Body Param/ "parameters" - Parameters supplied to the Update Managed Cluster Tags operation.
+instance HasBodyParam ManagedClustersUpdateTags TagsObject
+
+-- | /Optional Param/ "if-match" - The request should only proceed if an entity matches this string.
+instance HasOptionalParam ManagedClustersUpdateTags IfMatch where
+  applyOptionalParam req (IfMatch xs) =
+    req `addHeader` toHeader ("if-match", xs)
+
+-- | @application/json@
+instance Consumes ManagedClustersUpdateTags MimeJSON
+
+-- | @application/json@
+instance Produces ManagedClustersUpdateTags MimeJSON

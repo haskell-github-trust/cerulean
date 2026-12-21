@@ -75,6 +75,46 @@ import qualified Prelude as P
 
 -- ** Servers
 
+-- *** serversCheckNameAvailability
+
+-- | @POST \/subscriptions\/{subscriptionId}\/providers\/Microsoft.Sql\/checkNameAvailability@
+--
+-- Determines whether a resource can be created with the specified name.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+serversCheckNameAvailability
+  :: ( Consumes ServersCheckNameAvailability MimeJSON
+     , MimeRender MimeJSON CheckNameAvailabilityRequest
+     )
+  => CheckNameAvailabilityRequest
+  -- ^ "parameters" -  The request body
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> AzureRequest ServersCheckNameAvailability MimeJSON CheckNameAvailabilityResponse MimeJSON
+serversCheckNameAvailability parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/providers/Microsoft.Sql/checkNameAvailability"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ServersCheckNameAvailability
+
+-- | /Body Param/ "parameters" - The request body
+instance HasBodyParam ServersCheckNameAvailability CheckNameAvailabilityRequest
+
+-- | @application/json@
+instance Consumes ServersCheckNameAvailability MimeJSON
+
+-- | @application/json@
+instance Produces ServersCheckNameAvailability MimeJSON
+
 -- *** serversCreateOrUpdate
 
 -- | @PUT \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Sql\/servers\/{serverName}@
@@ -194,6 +234,52 @@ instance HasOptionalParam ServersGet Expand where
 -- | @application/json@
 instance Produces ServersGet MimeJSON
 
+-- *** serversImportDatabase
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Sql\/servers\/{serverName}\/import@
+--
+-- Imports a bacpac into a new database.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+serversImportDatabase
+  :: (Consumes ServersImportDatabase MimeJSON, MimeRender MimeJSON ImportNewDatabaseDefinition)
+  => ImportNewDatabaseDefinition
+  -- ^ "parameters" -  The database import request parameters.
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ServerName
+  -- ^ "serverName" -  The name of the server.
+  -> AzureRequest ServersImportDatabase MimeJSON ImportExportOperationResult MimeJSON
+serversImportDatabase parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ServerName serverName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Sql/servers/"
+    , toPath serverName
+    , "/import"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ServersImportDatabase
+
+-- | /Body Param/ "parameters" - The database import request parameters.
+instance HasBodyParam ServersImportDatabase ImportNewDatabaseDefinition
+
+-- | @application/json@
+instance Consumes ServersImportDatabase MimeJSON
+
+-- | @application/json@
+instance Produces ServersImportDatabase MimeJSON
+
 -- *** serversList
 
 -- | @GET \/subscriptions\/{subscriptionId}\/providers\/Microsoft.Sql\/servers@
@@ -260,6 +346,46 @@ instance HasOptionalParam ServersListByResourceGroup Expand where
 
 -- | @application/json@
 instance Produces ServersListByResourceGroup MimeJSON
+
+-- *** serversRefreshStatus
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Sql\/servers\/{serverName}\/refreshExternalGovernanceStatus@
+--
+-- Refresh external governance enablement status.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+serversRefreshStatus
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ServerName
+  -- ^ "serverName" -  The name of the server.
+  -> AzureRequest
+       ServersRefreshStatus
+       MimeNoContent
+       RefreshExternalGovernanceStatusOperationResult
+       MimeJSON
+serversRefreshStatus (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ServerName serverName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Sql/servers/"
+    , toPath serverName
+    , "/refreshExternalGovernanceStatus"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ServersRefreshStatus
+
+-- | @application/json@
+instance Produces ServersRefreshStatus MimeJSON
 
 -- *** serversUpdate
 

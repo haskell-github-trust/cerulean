@@ -101,6 +101,20 @@ newtype Expand = Expand {unExpand :: E'Expand} deriving (P.Eq, P.Show)
 
 newtype Expand2 = Expand2 {unExpand2 :: E'Expand2} deriving (P.Eq, P.Show)
 
+-- ** FailoverType
+
+newtype FailoverType = FailoverType {unFailoverType :: E'FailoverType}
+  deriving (P.Eq, P.Show)
+
+-- ** MigrationName
+
+newtype MigrationName = MigrationName {unMigrationName :: E'MigrationName}
+  deriving (P.Eq, P.Show)
+
+-- ** RequestType
+
+newtype RequestType = RequestType {unRequestType :: Text} deriving (P.Eq, P.Show)
+
 -- ** ResourceGroupName
 
 newtype ResourceGroupName = ResourceGroupName {unResourceGroupName :: Text}
@@ -154,6 +168,80 @@ mkAccountImmutabilityPolicyProperties =
     { accountImmutabilityPolicyPropertiesImmutabilityPeriodSinceCreationInDays = Nothing
     , accountImmutabilityPolicyPropertiesState = Nothing
     , accountImmutabilityPolicyPropertiesAllowProtectedAppendWrites = Nothing
+    }
+
+-- ** AccountSasParameters
+
+-- | AccountSasParameters
+-- The parameters to list SAS credentials of a storage account.
+data AccountSasParameters = AccountSasParameters
+  { accountSasParametersSignedServices :: !(Services)
+  -- ^ /Required/ "signedServices"
+  , accountSasParametersSignedResourceTypes :: !(SignedResourceTypes)
+  -- ^ /Required/ "signedResourceTypes"
+  , accountSasParametersSignedPermission :: !(Permissions)
+  -- ^ /Required/ "signedPermission"
+  , accountSasParametersSignedIp :: !(Maybe Text)
+  -- ^ "signedIp" - An IP address or a range of IP addresses from which to accept requests.
+  , accountSasParametersSignedProtocol :: !(Maybe HttpProtocol)
+  -- ^ "signedProtocol"
+  , accountSasParametersSignedStart :: !(Maybe DateTime)
+  -- ^ "signedStart" - The time at which the SAS becomes valid.
+  , accountSasParametersSignedExpiry :: !(DateTime)
+  -- ^ /Required/ "signedExpiry" - The time at which the shared access signature becomes invalid.
+  , accountSasParametersKeyToSign :: !(Maybe Text)
+  -- ^ "keyToSign" - The key to sign the account SAS token with.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AccountSasParameters
+instance A.FromJSON AccountSasParameters where
+  parseJSON = A.withObject "AccountSasParameters" $ \o ->
+    AccountSasParameters
+      <$> (o .: "signedServices")
+      <*> (o .: "signedResourceTypes")
+      <*> (o .: "signedPermission")
+      <*> (o .:? "signedIp")
+      <*> (o .:? "signedProtocol")
+      <*> (o .:? "signedStart")
+      <*> (o .: "signedExpiry")
+      <*> (o .:? "keyToSign")
+
+-- | ToJSON AccountSasParameters
+instance A.ToJSON AccountSasParameters where
+  toJSON AccountSasParameters{..} =
+    _omitNulls
+      [ "signedServices" .= accountSasParametersSignedServices
+      , "signedResourceTypes" .= accountSasParametersSignedResourceTypes
+      , "signedPermission" .= accountSasParametersSignedPermission
+      , "signedIp" .= accountSasParametersSignedIp
+      , "signedProtocol" .= accountSasParametersSignedProtocol
+      , "signedStart" .= accountSasParametersSignedStart
+      , "signedExpiry" .= accountSasParametersSignedExpiry
+      , "keyToSign" .= accountSasParametersKeyToSign
+      ]
+
+-- | Construct a value of type 'AccountSasParameters' (by applying it's required fields, if any)
+mkAccountSasParameters
+  :: Services
+  -- ^ 'accountSasParametersSignedServices'
+  -> SignedResourceTypes
+  -- ^ 'accountSasParametersSignedResourceTypes'
+  -> Permissions
+  -- ^ 'accountSasParametersSignedPermission'
+  -> DateTime
+  -- ^ 'accountSasParametersSignedExpiry': The time at which the shared access signature becomes invalid.
+  -> AccountSasParameters
+mkAccountSasParameters accountSasParametersSignedServices accountSasParametersSignedResourceTypes accountSasParametersSignedPermission accountSasParametersSignedExpiry =
+  AccountSasParameters
+    { accountSasParametersSignedServices
+    , accountSasParametersSignedResourceTypes
+    , accountSasParametersSignedPermission
+    , accountSasParametersSignedIp = Nothing
+    , accountSasParametersSignedProtocol = Nothing
+    , accountSasParametersSignedStart = Nothing
+    , accountSasParametersSignedExpiry
+    , accountSasParametersKeyToSign = Nothing
     }
 
 -- ** ActiveDirectoryProperties
@@ -397,6 +485,47 @@ mkBlobRestoreStatus =
     , blobRestoreStatusFailureReason = Nothing
     , blobRestoreStatusRestoreId = Nothing
     , blobRestoreStatusParameters = Nothing
+    }
+
+-- ** CheckNameAvailabilityResult
+
+-- | CheckNameAvailabilityResult
+-- The CheckNameAvailability operation response.
+data CheckNameAvailabilityResult = CheckNameAvailabilityResult
+  { checkNameAvailabilityResultNameAvailable :: !(Maybe Bool)
+  -- ^ /ReadOnly/ "nameAvailable" - Gets a boolean value that indicates whether the name is available for you to use. If true, the name is available. If false, the name has already been taken or is invalid and cannot be used.
+  , checkNameAvailabilityResultReason :: !(Maybe Reason)
+  -- ^ "reason"
+  , checkNameAvailabilityResultMessage :: !(Maybe Text)
+  -- ^ /ReadOnly/ "message" - Gets an error message explaining the Reason value in more detail.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CheckNameAvailabilityResult
+instance A.FromJSON CheckNameAvailabilityResult where
+  parseJSON = A.withObject "CheckNameAvailabilityResult" $ \o ->
+    CheckNameAvailabilityResult
+      <$> (o .:? "nameAvailable")
+      <*> (o .:? "reason")
+      <*> (o .:? "message")
+
+-- | ToJSON CheckNameAvailabilityResult
+instance A.ToJSON CheckNameAvailabilityResult where
+  toJSON CheckNameAvailabilityResult{..} =
+    _omitNulls
+      [ "nameAvailable" .= checkNameAvailabilityResultNameAvailable
+      , "reason" .= checkNameAvailabilityResultReason
+      , "message" .= checkNameAvailabilityResultMessage
+      ]
+
+-- | Construct a value of type 'CheckNameAvailabilityResult' (by applying it's required fields, if any)
+mkCheckNameAvailabilityResult
+  :: CheckNameAvailabilityResult
+mkCheckNameAvailabilityResult =
+  CheckNameAvailabilityResult
+    { checkNameAvailabilityResultNameAvailable = Nothing
+    , checkNameAvailabilityResultReason = Nothing
+    , checkNameAvailabilityResultMessage = Nothing
     }
 
 -- ** CustomDomain
@@ -1151,6 +1280,68 @@ mkKeyVaultProperties =
     , keyVaultPropertiesCurrentVersionedKeyExpirationTimestamp = Nothing
     }
 
+-- ** ListAccountSasResponse
+
+-- | ListAccountSasResponse
+-- The List SAS credentials operation response.
+data ListAccountSasResponse = ListAccountSasResponse
+  { listAccountSasResponseAccountSasToken :: !(Maybe Text)
+  -- ^ /ReadOnly/ "accountSasToken" - List SAS credentials of storage account.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ListAccountSasResponse
+instance A.FromJSON ListAccountSasResponse where
+  parseJSON = A.withObject "ListAccountSasResponse" $ \o ->
+    ListAccountSasResponse
+      <$> (o .:? "accountSasToken")
+
+-- | ToJSON ListAccountSasResponse
+instance A.ToJSON ListAccountSasResponse where
+  toJSON ListAccountSasResponse{..} =
+    _omitNulls
+      [ "accountSasToken" .= listAccountSasResponseAccountSasToken
+      ]
+
+-- | Construct a value of type 'ListAccountSasResponse' (by applying it's required fields, if any)
+mkListAccountSasResponse
+  :: ListAccountSasResponse
+mkListAccountSasResponse =
+  ListAccountSasResponse
+    { listAccountSasResponseAccountSasToken = Nothing
+    }
+
+-- ** ListServiceSasResponse
+
+-- | ListServiceSasResponse
+-- The List service SAS credentials operation response.
+data ListServiceSasResponse = ListServiceSasResponse
+  { listServiceSasResponseServiceSasToken :: !(Maybe Text)
+  -- ^ /ReadOnly/ "serviceSasToken" - List service SAS credentials of specific resource.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ListServiceSasResponse
+instance A.FromJSON ListServiceSasResponse where
+  parseJSON = A.withObject "ListServiceSasResponse" $ \o ->
+    ListServiceSasResponse
+      <$> (o .:? "serviceSasToken")
+
+-- | ToJSON ListServiceSasResponse
+instance A.ToJSON ListServiceSasResponse where
+  toJSON ListServiceSasResponse{..} =
+    _omitNulls
+      [ "serviceSasToken" .= listServiceSasResponseServiceSasToken
+      ]
+
+-- | Construct a value of type 'ListServiceSasResponse' (by applying it's required fields, if any)
+mkListServiceSasResponse
+  :: ListServiceSasResponse
+mkListServiceSasResponse =
+  ListServiceSasResponse
+    { listServiceSasResponseServiceSasToken = Nothing
+    }
+
 -- ** NetworkRuleSet
 
 -- | NetworkRuleSet
@@ -1632,6 +1823,124 @@ mkSasPolicy sasPolicySasExpirationPeriod sasPolicyExpirationAction =
     , sasPolicyRequireUserBoundUserDelegationSasAction = Nothing
     }
 
+-- ** ServiceSasParameters
+
+-- | ServiceSasParameters
+-- The parameters to list service SAS credentials of a specific resource.
+data ServiceSasParameters = ServiceSasParameters
+  { serviceSasParametersCanonicalizedResource :: !(Text)
+  -- ^ /Required/ "canonicalizedResource" - The canonical path to the signed resource.
+  , serviceSasParametersSignedResource :: !(Maybe SignedResource)
+  -- ^ "signedResource"
+  , serviceSasParametersSignedPermission :: !(Maybe Permissions)
+  -- ^ "signedPermission"
+  , serviceSasParametersSignedIp :: !(Maybe Text)
+  -- ^ "signedIp" - An IP address or a range of IP addresses from which to accept requests.
+  , serviceSasParametersSignedProtocol :: !(Maybe HttpProtocol)
+  -- ^ "signedProtocol"
+  , serviceSasParametersSignedStart :: !(Maybe DateTime)
+  -- ^ "signedStart" - The time at which the SAS becomes valid.
+  , serviceSasParametersSignedExpiry :: !(Maybe DateTime)
+  -- ^ "signedExpiry" - The time at which the shared access signature becomes invalid.
+  , serviceSasParametersSignedIdentifier :: !(Maybe Text)
+  -- ^ "signedIdentifier" - A unique value up to 64 characters in length that correlates to an access policy specified for the container, queue, or table.
+  , serviceSasParametersStartPk :: !(Maybe Text)
+  -- ^ "startPk" - The start of partition key.
+  , serviceSasParametersEndPk :: !(Maybe Text)
+  -- ^ "endPk" - The end of partition key.
+  , serviceSasParametersStartRk :: !(Maybe Text)
+  -- ^ "startRk" - The start of row key.
+  , serviceSasParametersEndRk :: !(Maybe Text)
+  -- ^ "endRk" - The end of row key.
+  , serviceSasParametersKeyToSign :: !(Maybe Text)
+  -- ^ "keyToSign" - The key to sign the account SAS token with.
+  , serviceSasParametersRscc :: !(Maybe Text)
+  -- ^ "rscc" - The response header override for cache control.
+  , serviceSasParametersRscd :: !(Maybe Text)
+  -- ^ "rscd" - The response header override for content disposition.
+  , serviceSasParametersRsce :: !(Maybe Text)
+  -- ^ "rsce" - The response header override for content encoding.
+  , serviceSasParametersRscl :: !(Maybe Text)
+  -- ^ "rscl" - The response header override for content language.
+  , serviceSasParametersRsct :: !(Maybe Text)
+  -- ^ "rsct" - The response header override for content type.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ServiceSasParameters
+instance A.FromJSON ServiceSasParameters where
+  parseJSON = A.withObject "ServiceSasParameters" $ \o ->
+    ServiceSasParameters
+      <$> (o .: "canonicalizedResource")
+      <*> (o .:? "signedResource")
+      <*> (o .:? "signedPermission")
+      <*> (o .:? "signedIp")
+      <*> (o .:? "signedProtocol")
+      <*> (o .:? "signedStart")
+      <*> (o .:? "signedExpiry")
+      <*> (o .:? "signedIdentifier")
+      <*> (o .:? "startPk")
+      <*> (o .:? "endPk")
+      <*> (o .:? "startRk")
+      <*> (o .:? "endRk")
+      <*> (o .:? "keyToSign")
+      <*> (o .:? "rscc")
+      <*> (o .:? "rscd")
+      <*> (o .:? "rsce")
+      <*> (o .:? "rscl")
+      <*> (o .:? "rsct")
+
+-- | ToJSON ServiceSasParameters
+instance A.ToJSON ServiceSasParameters where
+  toJSON ServiceSasParameters{..} =
+    _omitNulls
+      [ "canonicalizedResource" .= serviceSasParametersCanonicalizedResource
+      , "signedResource" .= serviceSasParametersSignedResource
+      , "signedPermission" .= serviceSasParametersSignedPermission
+      , "signedIp" .= serviceSasParametersSignedIp
+      , "signedProtocol" .= serviceSasParametersSignedProtocol
+      , "signedStart" .= serviceSasParametersSignedStart
+      , "signedExpiry" .= serviceSasParametersSignedExpiry
+      , "signedIdentifier" .= serviceSasParametersSignedIdentifier
+      , "startPk" .= serviceSasParametersStartPk
+      , "endPk" .= serviceSasParametersEndPk
+      , "startRk" .= serviceSasParametersStartRk
+      , "endRk" .= serviceSasParametersEndRk
+      , "keyToSign" .= serviceSasParametersKeyToSign
+      , "rscc" .= serviceSasParametersRscc
+      , "rscd" .= serviceSasParametersRscd
+      , "rsce" .= serviceSasParametersRsce
+      , "rscl" .= serviceSasParametersRscl
+      , "rsct" .= serviceSasParametersRsct
+      ]
+
+-- | Construct a value of type 'ServiceSasParameters' (by applying it's required fields, if any)
+mkServiceSasParameters
+  :: Text
+  -- ^ 'serviceSasParametersCanonicalizedResource': The canonical path to the signed resource.
+  -> ServiceSasParameters
+mkServiceSasParameters serviceSasParametersCanonicalizedResource =
+  ServiceSasParameters
+    { serviceSasParametersCanonicalizedResource
+    , serviceSasParametersSignedResource = Nothing
+    , serviceSasParametersSignedPermission = Nothing
+    , serviceSasParametersSignedIp = Nothing
+    , serviceSasParametersSignedProtocol = Nothing
+    , serviceSasParametersSignedStart = Nothing
+    , serviceSasParametersSignedExpiry = Nothing
+    , serviceSasParametersSignedIdentifier = Nothing
+    , serviceSasParametersStartPk = Nothing
+    , serviceSasParametersEndPk = Nothing
+    , serviceSasParametersStartRk = Nothing
+    , serviceSasParametersEndRk = Nothing
+    , serviceSasParametersKeyToSign = Nothing
+    , serviceSasParametersRscc = Nothing
+    , serviceSasParametersRscd = Nothing
+    , serviceSasParametersRsce = Nothing
+    , serviceSasParametersRscl = Nothing
+    , serviceSasParametersRsct = Nothing
+    }
+
 -- ** ServiceSharedKeyAccessProperties
 
 -- | ServiceSharedKeyAccessProperties
@@ -1822,6 +2131,46 @@ mkStorageAccount storageAccountLocation =
     , storageAccountExtendedLocation = Nothing
     , storageAccountZones = Nothing
     , storageAccountPlacement = Nothing
+    }
+
+-- ** StorageAccountCheckNameAvailabilityParameters
+
+-- | StorageAccountCheckNameAvailabilityParameters
+-- The parameters used to check the availability of the storage account name.
+data StorageAccountCheckNameAvailabilityParameters = StorageAccountCheckNameAvailabilityParameters
+  { storageAccountCheckNameAvailabilityParametersName :: !(Text)
+  -- ^ /Required/ "name" - The storage account name.
+  , storageAccountCheckNameAvailabilityParametersType :: !(E'Type)
+  -- ^ /Required/ "type" - The type of resource, Microsoft.Storage/storageAccounts
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON StorageAccountCheckNameAvailabilityParameters
+instance A.FromJSON StorageAccountCheckNameAvailabilityParameters where
+  parseJSON = A.withObject "StorageAccountCheckNameAvailabilityParameters" $ \o ->
+    StorageAccountCheckNameAvailabilityParameters
+      <$> (o .: "name")
+      <*> (o .: "type")
+
+-- | ToJSON StorageAccountCheckNameAvailabilityParameters
+instance A.ToJSON StorageAccountCheckNameAvailabilityParameters where
+  toJSON StorageAccountCheckNameAvailabilityParameters{..} =
+    _omitNulls
+      [ "name" .= storageAccountCheckNameAvailabilityParametersName
+      , "type" .= storageAccountCheckNameAvailabilityParametersType
+      ]
+
+-- | Construct a value of type 'StorageAccountCheckNameAvailabilityParameters' (by applying it's required fields, if any)
+mkStorageAccountCheckNameAvailabilityParameters
+  :: Text
+  -- ^ 'storageAccountCheckNameAvailabilityParametersName': The storage account name.
+  -> E'Type
+  -- ^ 'storageAccountCheckNameAvailabilityParametersType': The type of resource, Microsoft.Storage/storageAccounts
+  -> StorageAccountCheckNameAvailabilityParameters
+mkStorageAccountCheckNameAvailabilityParameters storageAccountCheckNameAvailabilityParametersName storageAccountCheckNameAvailabilityParametersType =
+  StorageAccountCheckNameAvailabilityParameters
+    { storageAccountCheckNameAvailabilityParametersName
+    , storageAccountCheckNameAvailabilityParametersType
     }
 
 -- ** StorageAccountCreateParameters
@@ -2183,6 +2532,107 @@ mkStorageAccountMicrosoftEndpoints =
     , storageAccountMicrosoftEndpointsFile = Nothing
     , storageAccountMicrosoftEndpointsWeb = Nothing
     , storageAccountMicrosoftEndpointsDfs = Nothing
+    }
+
+-- ** StorageAccountMigration
+
+-- | StorageAccountMigration
+data StorageAccountMigration = StorageAccountMigration
+  { storageAccountMigrationId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , storageAccountMigrationName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , storageAccountMigrationType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , storageAccountMigrationSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , storageAccountMigrationProperties :: !(StorageAccountMigrationProperties)
+  -- ^ /Required/ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON StorageAccountMigration
+instance A.FromJSON StorageAccountMigration where
+  parseJSON = A.withObject "StorageAccountMigration" $ \o ->
+    StorageAccountMigration
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .: "properties")
+
+-- | ToJSON StorageAccountMigration
+instance A.ToJSON StorageAccountMigration where
+  toJSON StorageAccountMigration{..} =
+    _omitNulls
+      [ "id" .= storageAccountMigrationId
+      , "name" .= storageAccountMigrationName
+      , "type" .= storageAccountMigrationType
+      , "systemData" .= storageAccountMigrationSystemData
+      , "properties" .= storageAccountMigrationProperties
+      ]
+
+-- | Construct a value of type 'StorageAccountMigration' (by applying it's required fields, if any)
+mkStorageAccountMigration
+  :: StorageAccountMigrationProperties
+  -- ^ 'storageAccountMigrationProperties'
+  -> StorageAccountMigration
+mkStorageAccountMigration storageAccountMigrationProperties =
+  StorageAccountMigration
+    { storageAccountMigrationId = Nothing
+    , storageAccountMigrationName = Nothing
+    , storageAccountMigrationType = Nothing
+    , storageAccountMigrationSystemData = Nothing
+    , storageAccountMigrationProperties
+    }
+
+-- ** StorageAccountMigrationProperties
+
+-- | StorageAccountMigrationProperties
+-- The properties of a storage account's ongoing or enqueued migration.
+data StorageAccountMigrationProperties = StorageAccountMigrationProperties
+  { storageAccountMigrationPropertiesTargetSkuName :: !(SkuName)
+  -- ^ /Required/ "targetSkuName"
+  , storageAccountMigrationPropertiesMigrationStatus :: !(Maybe MigrationStatus)
+  -- ^ "migrationStatus"
+  , storageAccountMigrationPropertiesMigrationFailedReason :: !(Maybe Text)
+  -- ^ /ReadOnly/ "migrationFailedReason" - Error code for migration failure
+  , storageAccountMigrationPropertiesMigrationFailedDetailedReason :: !(Maybe Text)
+  -- ^ /ReadOnly/ "migrationFailedDetailedReason" - Reason for migration failure
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON StorageAccountMigrationProperties
+instance A.FromJSON StorageAccountMigrationProperties where
+  parseJSON = A.withObject "StorageAccountMigrationProperties" $ \o ->
+    StorageAccountMigrationProperties
+      <$> (o .: "targetSkuName")
+      <*> (o .:? "migrationStatus")
+      <*> (o .:? "migrationFailedReason")
+      <*> (o .:? "migrationFailedDetailedReason")
+
+-- | ToJSON StorageAccountMigrationProperties
+instance A.ToJSON StorageAccountMigrationProperties where
+  toJSON StorageAccountMigrationProperties{..} =
+    _omitNulls
+      [ "targetSkuName" .= storageAccountMigrationPropertiesTargetSkuName
+      , "migrationStatus" .= storageAccountMigrationPropertiesMigrationStatus
+      , "migrationFailedReason" .= storageAccountMigrationPropertiesMigrationFailedReason
+      , "migrationFailedDetailedReason"
+          .= storageAccountMigrationPropertiesMigrationFailedDetailedReason
+      ]
+
+-- | Construct a value of type 'StorageAccountMigrationProperties' (by applying it's required fields, if any)
+mkStorageAccountMigrationProperties
+  :: SkuName
+  -- ^ 'storageAccountMigrationPropertiesTargetSkuName'
+  -> StorageAccountMigrationProperties
+mkStorageAccountMigrationProperties storageAccountMigrationPropertiesTargetSkuName =
+  StorageAccountMigrationProperties
+    { storageAccountMigrationPropertiesTargetSkuName
+    , storageAccountMigrationPropertiesMigrationStatus = Nothing
+    , storageAccountMigrationPropertiesMigrationFailedReason = Nothing
+    , storageAccountMigrationPropertiesMigrationFailedDetailedReason = Nothing
     }
 
 -- ** StorageAccountProperties
@@ -2832,6 +3282,39 @@ mkStorageAccountPropertiesUpdateParameters =
     , storageAccountPropertiesUpdateParametersAllowSharedKeyAccessForServices = Nothing
     , storageAccountPropertiesUpdateParametersDataCollaborationPolicyProperties = Nothing
     , storageAccountPropertiesUpdateParametersAllowCrossTenantDelegationSas = Nothing
+    }
+
+-- ** StorageAccountRegenerateKeyParameters
+
+-- | StorageAccountRegenerateKeyParameters
+-- The parameters used to regenerate the storage account key.
+data StorageAccountRegenerateKeyParameters = StorageAccountRegenerateKeyParameters
+  { storageAccountRegenerateKeyParametersKeyName :: !(Text)
+  -- ^ /Required/ "keyName" - The name of storage keys that want to be regenerated, possible values are key1, key2, kerb1, kerb2.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON StorageAccountRegenerateKeyParameters
+instance A.FromJSON StorageAccountRegenerateKeyParameters where
+  parseJSON = A.withObject "StorageAccountRegenerateKeyParameters" $ \o ->
+    StorageAccountRegenerateKeyParameters
+      <$> (o .: "keyName")
+
+-- | ToJSON StorageAccountRegenerateKeyParameters
+instance A.ToJSON StorageAccountRegenerateKeyParameters where
+  toJSON StorageAccountRegenerateKeyParameters{..} =
+    _omitNulls
+      [ "keyName" .= storageAccountRegenerateKeyParametersKeyName
+      ]
+
+-- | Construct a value of type 'StorageAccountRegenerateKeyParameters' (by applying it's required fields, if any)
+mkStorageAccountRegenerateKeyParameters
+  :: Text
+  -- ^ 'storageAccountRegenerateKeyParametersKeyName': The name of storage keys that want to be regenerated, possible values are key1, key2, kerb1, kerb2.
+  -> StorageAccountRegenerateKeyParameters
+mkStorageAccountRegenerateKeyParameters storageAccountRegenerateKeyParametersKeyName =
+  StorageAccountRegenerateKeyParameters
+    { storageAccountRegenerateKeyParametersKeyName
     }
 
 -- ** StorageAccountSharedKeyAccessProperties
@@ -3918,6 +4401,39 @@ toE'ExpirationAction = \case
   "Block" -> P.Right E'ExpirationAction'Block
   s -> P.Left $ "toE'ExpirationAction: enum parse failure: " P.++ P.show s
 
+-- ** E'FailoverType
+
+-- | Enum of 'Text'
+data E'FailoverType
+  = -- | @"Planned"@
+    E'FailoverType'Planned
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON E'FailoverType where toJSON = A.toJSON . fromE'FailoverType
+
+instance A.FromJSON E'FailoverType where
+  parseJSON o = P.either P.fail (pure . P.id) . toE'FailoverType =<< A.parseJSON o
+
+instance WH.ToHttpApiData E'FailoverType where
+  toQueryParam = WH.toQueryParam . fromE'FailoverType
+
+instance WH.FromHttpApiData E'FailoverType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'FailoverType
+
+instance MimeRender MimeMultipartFormData E'FailoverType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'FailoverType' enum
+fromE'FailoverType :: E'FailoverType -> Text
+fromE'FailoverType = \case
+  E'FailoverType'Planned -> "Planned"
+
+-- | parse 'E'FailoverType' enum
+toE'FailoverType :: Text -> P.Either String E'FailoverType
+toE'FailoverType = \case
+  "Planned" -> P.Right E'FailoverType'Planned
+  s -> P.Left $ "toE'FailoverType: enum parse failure: " P.++ P.show s
+
 -- ** E'KeySource
 
 -- | Enum of 'Text' .
@@ -3955,6 +4471,72 @@ toE'KeySource = \case
   "Microsoft.Storage" -> P.Right E'KeySource'Microsoft_Storage
   "Microsoft.Keyvault" -> P.Right E'KeySource'Microsoft_Keyvault
   s -> P.Left $ "toE'KeySource: enum parse failure: " P.++ P.show s
+
+-- ** E'MigrationName
+
+-- | Enum of 'Text'
+data E'MigrationName
+  = -- | @"default"@
+    E'MigrationName'Default
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON E'MigrationName where toJSON = A.toJSON . fromE'MigrationName
+
+instance A.FromJSON E'MigrationName where
+  parseJSON o = P.either P.fail (pure . P.id) . toE'MigrationName =<< A.parseJSON o
+
+instance WH.ToHttpApiData E'MigrationName where
+  toQueryParam = WH.toQueryParam . fromE'MigrationName
+
+instance WH.FromHttpApiData E'MigrationName where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'MigrationName
+
+instance MimeRender MimeMultipartFormData E'MigrationName where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'MigrationName' enum
+fromE'MigrationName :: E'MigrationName -> Text
+fromE'MigrationName = \case
+  E'MigrationName'Default -> "default"
+
+-- | parse 'E'MigrationName' enum
+toE'MigrationName :: Text -> P.Either String E'MigrationName
+toE'MigrationName = \case
+  "default" -> P.Right E'MigrationName'Default
+  s -> P.Left $ "toE'MigrationName: enum parse failure: " P.++ P.show s
+
+-- ** E'Type
+
+-- | Enum of 'Text' .
+-- The type of resource, Microsoft.Storage/storageAccounts
+data E'Type
+  = -- | @"Microsoft.Storage/storageAccounts"@
+    E'Type'Microsoft_Storage_storageAccounts
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON E'Type where toJSON = A.toJSON . fromE'Type
+
+instance A.FromJSON E'Type where
+  parseJSON o = P.either P.fail (pure . P.id) . toE'Type =<< A.parseJSON o
+
+instance WH.ToHttpApiData E'Type where toQueryParam = WH.toQueryParam . fromE'Type
+
+instance WH.FromHttpApiData E'Type where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'Type
+
+instance MimeRender MimeMultipartFormData E'Type where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'Type' enum
+fromE'Type :: E'Type -> Text
+fromE'Type = \case
+  E'Type'Microsoft_Storage_storageAccounts -> "Microsoft.Storage/storageAccounts"
+
+-- | parse 'E'Type' enum
+toE'Type :: Text -> P.Either String E'Type
+toE'Type = \case
+  "Microsoft.Storage/storageAccounts" -> P.Right E'Type'Microsoft_Storage_storageAccounts
+  s -> P.Left $ "toE'Type: enum parse failure: " P.++ P.show s
 
 -- ** ExtendedLocationTypes
 
@@ -4032,6 +4614,44 @@ toGeoReplicationStatus = \case
   "Bootstrap" -> P.Right GeoReplicationStatus'Bootstrap
   "Unavailable" -> P.Right GeoReplicationStatus'Unavailable
   s -> P.Left $ "toGeoReplicationStatus: enum parse failure: " P.++ P.show s
+
+-- ** HttpProtocol
+
+-- | Enum of 'Text' .
+-- The protocol permitted for a request made with the account SAS.
+data HttpProtocol
+  = -- | @"https,http"@
+    HttpProtocol'Httpshttp
+  | -- | @"https"@
+    HttpProtocol'Https
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON HttpProtocol where toJSON = A.toJSON . fromHttpProtocol
+
+instance A.FromJSON HttpProtocol where
+  parseJSON o = P.either P.fail (pure . P.id) . toHttpProtocol =<< A.parseJSON o
+
+instance WH.ToHttpApiData HttpProtocol where
+  toQueryParam = WH.toQueryParam . fromHttpProtocol
+
+instance WH.FromHttpApiData HttpProtocol where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toHttpProtocol
+
+instance MimeRender MimeMultipartFormData HttpProtocol where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'HttpProtocol' enum
+fromHttpProtocol :: HttpProtocol -> Text
+fromHttpProtocol = \case
+  HttpProtocol'Httpshttp -> "https,http"
+  HttpProtocol'Https -> "https"
+
+-- | parse 'HttpProtocol' enum
+toHttpProtocol :: Text -> P.Either String HttpProtocol
+toHttpProtocol = \case
+  "https,http" -> P.Right HttpProtocol'Httpshttp
+  "https" -> P.Right HttpProtocol'Https
+  s -> P.Left $ "toHttpProtocol: enum parse failure: " P.++ P.show s
 
 -- ** IdentityType
 
@@ -4241,6 +4861,56 @@ toLargeFileSharesState = \case
   "Enabled" -> P.Right LargeFileSharesState'Enabled
   s -> P.Left $ "toLargeFileSharesState: enum parse failure: " P.++ P.show s
 
+-- ** MigrationStatus
+
+-- | Enum of 'Text' .
+-- Current status of migration
+data MigrationStatus
+  = -- | @"Invalid"@
+    MigrationStatus'Invalid
+  | -- | @"SubmittedForConversion"@
+    MigrationStatus'SubmittedForConversion
+  | -- | @"InProgress"@
+    MigrationStatus'InProgress
+  | -- | @"Complete"@
+    MigrationStatus'Complete
+  | -- | @"Failed"@
+    MigrationStatus'Failed
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON MigrationStatus where toJSON = A.toJSON . fromMigrationStatus
+
+instance A.FromJSON MigrationStatus where
+  parseJSON o = P.either P.fail (pure . P.id) . toMigrationStatus =<< A.parseJSON o
+
+instance WH.ToHttpApiData MigrationStatus where
+  toQueryParam = WH.toQueryParam . fromMigrationStatus
+
+instance WH.FromHttpApiData MigrationStatus where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toMigrationStatus
+
+instance MimeRender MimeMultipartFormData MigrationStatus where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'MigrationStatus' enum
+fromMigrationStatus :: MigrationStatus -> Text
+fromMigrationStatus = \case
+  MigrationStatus'Invalid -> "Invalid"
+  MigrationStatus'SubmittedForConversion -> "SubmittedForConversion"
+  MigrationStatus'InProgress -> "InProgress"
+  MigrationStatus'Complete -> "Complete"
+  MigrationStatus'Failed -> "Failed"
+
+-- | parse 'MigrationStatus' enum
+toMigrationStatus :: Text -> P.Either String MigrationStatus
+toMigrationStatus = \case
+  "Invalid" -> P.Right MigrationStatus'Invalid
+  "SubmittedForConversion" -> P.Right MigrationStatus'SubmittedForConversion
+  "InProgress" -> P.Right MigrationStatus'InProgress
+  "Complete" -> P.Right MigrationStatus'Complete
+  "Failed" -> P.Right MigrationStatus'Failed
+  s -> P.Left $ "toMigrationStatus: enum parse failure: " P.++ P.show s
+
 -- ** MinimumTlsVersion
 
 -- | Enum of 'Text' .
@@ -4286,6 +4956,68 @@ toMinimumTlsVersion = \case
   "TLS1_2" -> P.Right MinimumTlsVersion'TLS1_2
   "TLS1_3" -> P.Right MinimumTlsVersion'TLS1_3
   s -> P.Left $ "toMinimumTlsVersion: enum parse failure: " P.++ P.show s
+
+-- ** Permissions
+
+-- | Enum of 'Text' .
+-- The signed permissions for the account SAS. Possible values include: Read (r), Write (w), Delete (d), List (l), Add (a), Create (c), Update (u) and Process (p).
+data Permissions
+  = -- | @"r"@
+    Permissions'R
+  | -- | @"d"@
+    Permissions'D
+  | -- | @"w"@
+    Permissions'W
+  | -- | @"l"@
+    Permissions'L
+  | -- | @"a"@
+    Permissions'A
+  | -- | @"c"@
+    Permissions'C
+  | -- | @"u"@
+    Permissions'U
+  | -- | @"p"@
+    Permissions'P
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON Permissions where toJSON = A.toJSON . fromPermissions
+
+instance A.FromJSON Permissions where
+  parseJSON o = P.either P.fail (pure . P.id) . toPermissions =<< A.parseJSON o
+
+instance WH.ToHttpApiData Permissions where
+  toQueryParam = WH.toQueryParam . fromPermissions
+
+instance WH.FromHttpApiData Permissions where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toPermissions
+
+instance MimeRender MimeMultipartFormData Permissions where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'Permissions' enum
+fromPermissions :: Permissions -> Text
+fromPermissions = \case
+  Permissions'R -> "r"
+  Permissions'D -> "d"
+  Permissions'W -> "w"
+  Permissions'L -> "l"
+  Permissions'A -> "a"
+  Permissions'C -> "c"
+  Permissions'U -> "u"
+  Permissions'P -> "p"
+
+-- | parse 'Permissions' enum
+toPermissions :: Text -> P.Either String Permissions
+toPermissions = \case
+  "r" -> P.Right Permissions'R
+  "d" -> P.Right Permissions'D
+  "w" -> P.Right Permissions'W
+  "l" -> P.Right Permissions'L
+  "a" -> P.Right Permissions'A
+  "c" -> P.Right Permissions'C
+  "u" -> P.Right Permissions'U
+  "p" -> P.Right Permissions'P
+  s -> P.Left $ "toPermissions: enum parse failure: " P.++ P.show s
 
 -- ** PolicyViolationAction
 
@@ -4600,6 +5332,43 @@ toPublicNetworkAccess = \case
   "SecuredByPerimeter" -> P.Right PublicNetworkAccess'SecuredByPerimeter
   s -> P.Left $ "toPublicNetworkAccess: enum parse failure: " P.++ P.show s
 
+-- ** Reason
+
+-- | Enum of 'Text' .
+-- Gets the reason that a storage account name could not be used. The Reason element is only returned if NameAvailable is false.
+data Reason
+  = -- | @"AccountNameInvalid"@
+    Reason'AccountNameInvalid
+  | -- | @"AlreadyExists"@
+    Reason'AlreadyExists
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON Reason where toJSON = A.toJSON . fromReason
+
+instance A.FromJSON Reason where
+  parseJSON o = P.either P.fail (pure . P.id) . toReason =<< A.parseJSON o
+
+instance WH.ToHttpApiData Reason where toQueryParam = WH.toQueryParam . fromReason
+
+instance WH.FromHttpApiData Reason where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toReason
+
+instance MimeRender MimeMultipartFormData Reason where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'Reason' enum
+fromReason :: Reason -> Text
+fromReason = \case
+  Reason'AccountNameInvalid -> "AccountNameInvalid"
+  Reason'AlreadyExists -> "AlreadyExists"
+
+-- | parse 'Reason' enum
+toReason :: Text -> P.Either String Reason
+toReason = \case
+  "AccountNameInvalid" -> P.Right Reason'AccountNameInvalid
+  "AlreadyExists" -> P.Right Reason'AlreadyExists
+  s -> P.Left $ "toReason: enum parse failure: " P.++ P.show s
+
 -- ** RoutingChoice
 
 -- | Enum of 'Text' .
@@ -4637,6 +5406,139 @@ toRoutingChoice = \case
   "MicrosoftRouting" -> P.Right RoutingChoice'MicrosoftRouting
   "InternetRouting" -> P.Right RoutingChoice'InternetRouting
   s -> P.Left $ "toRoutingChoice: enum parse failure: " P.++ P.show s
+
+-- ** Services
+
+-- | Enum of 'Text' .
+-- The signed services accessible with the account SAS. Possible values include: Blob (b), Queue (q), Table (t), File (f).
+data Services
+  = -- | @"b"@
+    Services'B
+  | -- | @"q"@
+    Services'Q
+  | -- | @"t"@
+    Services'T
+  | -- | @"f"@
+    Services'F
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON Services where toJSON = A.toJSON . fromServices
+
+instance A.FromJSON Services where
+  parseJSON o = P.either P.fail (pure . P.id) . toServices =<< A.parseJSON o
+
+instance WH.ToHttpApiData Services where toQueryParam = WH.toQueryParam . fromServices
+
+instance WH.FromHttpApiData Services where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toServices
+
+instance MimeRender MimeMultipartFormData Services where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'Services' enum
+fromServices :: Services -> Text
+fromServices = \case
+  Services'B -> "b"
+  Services'Q -> "q"
+  Services'T -> "t"
+  Services'F -> "f"
+
+-- | parse 'Services' enum
+toServices :: Text -> P.Either String Services
+toServices = \case
+  "b" -> P.Right Services'B
+  "q" -> P.Right Services'Q
+  "t" -> P.Right Services'T
+  "f" -> P.Right Services'F
+  s -> P.Left $ "toServices: enum parse failure: " P.++ P.show s
+
+-- ** SignedResource
+
+-- | Enum of 'Text' .
+-- The signed services accessible with the service SAS. Possible values include: Blob (b), Container (c), File (f), Share (s).
+data SignedResource
+  = -- | @"b"@
+    SignedResource'B
+  | -- | @"c"@
+    SignedResource'C
+  | -- | @"f"@
+    SignedResource'F
+  | -- | @"s"@
+    SignedResource'S
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON SignedResource where toJSON = A.toJSON . fromSignedResource
+
+instance A.FromJSON SignedResource where
+  parseJSON o = P.either P.fail (pure . P.id) . toSignedResource =<< A.parseJSON o
+
+instance WH.ToHttpApiData SignedResource where
+  toQueryParam = WH.toQueryParam . fromSignedResource
+
+instance WH.FromHttpApiData SignedResource where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toSignedResource
+
+instance MimeRender MimeMultipartFormData SignedResource where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'SignedResource' enum
+fromSignedResource :: SignedResource -> Text
+fromSignedResource = \case
+  SignedResource'B -> "b"
+  SignedResource'C -> "c"
+  SignedResource'F -> "f"
+  SignedResource'S -> "s"
+
+-- | parse 'SignedResource' enum
+toSignedResource :: Text -> P.Either String SignedResource
+toSignedResource = \case
+  "b" -> P.Right SignedResource'B
+  "c" -> P.Right SignedResource'C
+  "f" -> P.Right SignedResource'F
+  "s" -> P.Right SignedResource'S
+  s -> P.Left $ "toSignedResource: enum parse failure: " P.++ P.show s
+
+-- ** SignedResourceTypes
+
+-- | Enum of 'Text' .
+-- The signed resource types that are accessible with the account SAS. Service (s): Access to service-level APIs; Container (c): Access to container-level APIs; Object (o): Access to object-level APIs for blobs, queue messages, table entities, and files.
+data SignedResourceTypes
+  = -- | @"s"@
+    SignedResourceTypes'S
+  | -- | @"c"@
+    SignedResourceTypes'C
+  | -- | @"o"@
+    SignedResourceTypes'O
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON SignedResourceTypes where toJSON = A.toJSON . fromSignedResourceTypes
+
+instance A.FromJSON SignedResourceTypes where
+  parseJSON o = P.either P.fail (pure . P.id) . toSignedResourceTypes =<< A.parseJSON o
+
+instance WH.ToHttpApiData SignedResourceTypes where
+  toQueryParam = WH.toQueryParam . fromSignedResourceTypes
+
+instance WH.FromHttpApiData SignedResourceTypes where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toSignedResourceTypes
+
+instance MimeRender MimeMultipartFormData SignedResourceTypes where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'SignedResourceTypes' enum
+fromSignedResourceTypes :: SignedResourceTypes -> Text
+fromSignedResourceTypes = \case
+  SignedResourceTypes'S -> "s"
+  SignedResourceTypes'C -> "c"
+  SignedResourceTypes'O -> "o"
+
+-- | parse 'SignedResourceTypes' enum
+toSignedResourceTypes :: Text -> P.Either String SignedResourceTypes
+toSignedResourceTypes = \case
+  "s" -> P.Right SignedResourceTypes'S
+  "c" -> P.Right SignedResourceTypes'C
+  "o" -> P.Right SignedResourceTypes'O
+  s -> P.Left $ "toSignedResourceTypes: enum parse failure: " P.++ P.show s
 
 -- ** SkuConversionStatus
 

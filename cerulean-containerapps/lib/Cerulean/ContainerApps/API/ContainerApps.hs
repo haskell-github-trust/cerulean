@@ -195,6 +195,44 @@ data ContainerAppsGet
 -- | @application/json@
 instance Produces ContainerAppsGet MimeJSON
 
+-- *** containerAppsGetAuthToken
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/containerApps\/{containerAppName}\/getAuthtoken@
+--
+-- Get auth token for a container app
+--
+-- Get auth token for a container app
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+containerAppsGetAuthToken
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ContainerAppName
+  -- ^ "containerAppName" -  Name of the Container App.
+  -> AzureRequest ContainerAppsGetAuthToken MimeNoContent ContainerAppAuthToken MimeJSON
+containerAppsGetAuthToken (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ContainerAppName containerAppName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/containerApps/"
+    , toPath containerAppName
+    , "/getAuthtoken"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ContainerAppsGetAuthToken
+
+-- | @application/json@
+instance Produces ContainerAppsGetAuthToken MimeJSON
+
 -- *** containerAppsListByResourceGroup
 
 -- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/containerApps@
@@ -259,6 +297,167 @@ data ContainerAppsListBySubscription
 
 -- | @application/json@
 instance Produces ContainerAppsListBySubscription MimeJSON
+
+-- *** containerAppsListCustomHostNameAnalysis
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/containerApps\/{containerAppName}\/listCustomHostNameAnalysis@
+--
+-- Analyzes a custom hostname for a Container App
+--
+-- Analyzes a custom hostname for a Container App
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+containerAppsListCustomHostNameAnalysis
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ContainerAppName
+  -- ^ "containerAppName" -  Name of the Container App.
+  -> AzureRequest
+       ContainerAppsListCustomHostNameAnalysis
+       MimeNoContent
+       CustomHostnameAnalysisResult
+       MimeJSON
+containerAppsListCustomHostNameAnalysis (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ContainerAppName containerAppName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/containerApps/"
+    , toPath containerAppName
+    , "/listCustomHostNameAnalysis"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ContainerAppsListCustomHostNameAnalysis
+
+-- | /Optional Param/ "customHostname" - Custom hostname.
+instance HasOptionalParam ContainerAppsListCustomHostNameAnalysis CustomHostname where
+  applyOptionalParam req (CustomHostname xs) =
+    req `addQuery` toQuery ("customHostname", Just xs)
+
+-- | @application/json@
+instance Produces ContainerAppsListCustomHostNameAnalysis MimeJSON
+
+-- *** containerAppsListSecrets
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/containerApps\/{containerAppName}\/listSecrets@
+--
+-- List secrets for a container app
+--
+-- List secrets for a container app
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+containerAppsListSecrets
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ContainerAppName
+  -- ^ "containerAppName" -  Name of the Container App.
+  -> AzureRequest ContainerAppsListSecrets MimeNoContent SecretsCollection MimeJSON
+containerAppsListSecrets (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ContainerAppName containerAppName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/containerApps/"
+    , toPath containerAppName
+    , "/listSecrets"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ContainerAppsListSecrets
+
+-- | @application/json@
+instance Produces ContainerAppsListSecrets MimeJSON
+
+-- *** containerAppsStart
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/containerApps\/{containerAppName}\/start@
+--
+-- Start a container app
+--
+-- Start a container app
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+containerAppsStart
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ContainerAppName
+  -- ^ "containerAppName" -  Name of the Container App.
+  -> AzureRequest ContainerAppsStart MimeNoContent ContainerApp MimeJSON
+containerAppsStart (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ContainerAppName containerAppName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/containerApps/"
+    , toPath containerAppName
+    , "/start"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ContainerAppsStart
+
+-- | @application/json@
+instance Produces ContainerAppsStart MimeJSON
+
+-- *** containerAppsStop
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/containerApps\/{containerAppName}\/stop@
+--
+-- Stop a container app
+--
+-- Stop a container app
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+containerAppsStop
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ContainerAppName
+  -- ^ "containerAppName" -  Name of the Container App.
+  -> AzureRequest ContainerAppsStop MimeNoContent ContainerApp MimeJSON
+containerAppsStop (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ContainerAppName containerAppName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/containerApps/"
+    , toPath containerAppName
+    , "/stop"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ContainerAppsStop
+
+-- | @application/json@
+instance Produces ContainerAppsStop MimeJSON
 
 -- *** containerAppsUpdate
 

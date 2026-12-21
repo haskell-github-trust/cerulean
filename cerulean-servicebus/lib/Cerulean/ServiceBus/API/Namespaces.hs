@@ -120,6 +120,54 @@ instance Consumes NamespacesCreateOrUpdate MimeJSON
 -- | @application/json@
 instance Produces NamespacesCreateOrUpdate MimeJSON
 
+-- *** namespacesCreateOrUpdateNetworkRuleSet
+
+-- | @PUT \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ServiceBus\/namespaces\/{namespaceName}\/networkRuleSets\/default@
+--
+-- Create or update NetworkRuleSet for a Namespace.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+namespacesCreateOrUpdateNetworkRuleSet
+  :: ( Consumes NamespacesCreateOrUpdateNetworkRuleSet MimeJSON
+     , MimeRender MimeJSON NetworkRuleSet
+     )
+  => NetworkRuleSet
+  -- ^ "parameters" -  The Namespace IpFilterRule.
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> NamespaceName
+  -- ^ "namespaceName" -  The namespace name
+  -> AzureRequest NamespacesCreateOrUpdateNetworkRuleSet MimeJSON NetworkRuleSet MimeJSON
+namespacesCreateOrUpdateNetworkRuleSet parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (NamespaceName namespaceName) =
+  _mkRequest
+    "PUT"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ServiceBus/namespaces/"
+    , toPath namespaceName
+    , "/networkRuleSets/default"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data NamespacesCreateOrUpdateNetworkRuleSet
+
+-- | /Body Param/ "parameters" - The Namespace IpFilterRule.
+instance HasBodyParam NamespacesCreateOrUpdateNetworkRuleSet NetworkRuleSet
+
+-- | @application/json@
+instance Consumes NamespacesCreateOrUpdateNetworkRuleSet MimeJSON
+
+-- | @application/json@
+instance Produces NamespacesCreateOrUpdateNetworkRuleSet MimeJSON
+
 -- *** namespacesDelete
 
 -- | @DELETE \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ServiceBus\/namespaces\/{namespaceName}@
@@ -153,6 +201,51 @@ namespacesDelete (ApiVersion apiVersion) (SubscriptionId subscriptionId) (Resour
 data NamespacesDelete
 
 instance Produces NamespacesDelete MimeNoContent
+
+-- *** namespacesFailover
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ServiceBus\/namespaces\/{namespaceName}\/failover@
+--
+-- GeoDR Failover
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+namespacesFailover
+  :: (Consumes NamespacesFailover MimeJSON, MimeRender MimeJSON FailOver)
+  => FailOver
+  -- ^ "parameters" -  Parameters for updating a namespace resource.
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> NamespaceName
+  -- ^ "namespaceName" -  The namespace name
+  -> AzureRequest NamespacesFailover MimeJSON NoContent MimeNoContent
+namespacesFailover parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (NamespaceName namespaceName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ServiceBus/namespaces/"
+    , toPath namespaceName
+    , "/failover"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data NamespacesFailover
+
+-- | /Body Param/ "parameters" - Parameters for updating a namespace resource.
+instance HasBodyParam NamespacesFailover FailOver
+
+-- | @application/json@
+instance Consumes NamespacesFailover MimeJSON
+
+instance Produces NamespacesFailover MimeNoContent
 
 -- *** namespacesGet
 
@@ -188,6 +281,42 @@ data NamespacesGet
 
 -- | @application/json@
 instance Produces NamespacesGet MimeJSON
+
+-- *** namespacesGetNetworkRuleSet
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ServiceBus\/namespaces\/{namespaceName}\/networkRuleSets\/default@
+--
+-- Gets NetworkRuleSet for a Namespace.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+namespacesGetNetworkRuleSet
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> NamespaceName
+  -- ^ "namespaceName" -  The namespace name
+  -> AzureRequest NamespacesGetNetworkRuleSet MimeNoContent NetworkRuleSet MimeJSON
+namespacesGetNetworkRuleSet (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (NamespaceName namespaceName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ServiceBus/namespaces/"
+    , toPath namespaceName
+    , "/networkRuleSets/default"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data NamespacesGetNetworkRuleSet
+
+-- | @application/json@
+instance Produces NamespacesGetNetworkRuleSet MimeJSON
 
 -- *** namespacesList
 
@@ -245,6 +374,42 @@ data NamespacesListByResourceGroup
 
 -- | @application/json@
 instance Produces NamespacesListByResourceGroup MimeJSON
+
+-- *** namespacesListNetworkRuleSets
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ServiceBus\/namespaces\/{namespaceName}\/networkRuleSets@
+--
+-- Gets list of NetworkRuleSet for a Namespace.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+namespacesListNetworkRuleSets
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> NamespaceName
+  -- ^ "namespaceName" -  The namespace name
+  -> AzureRequest NamespacesListNetworkRuleSets MimeNoContent NetworkRuleSetListResult MimeJSON
+namespacesListNetworkRuleSets (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (NamespaceName namespaceName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ServiceBus/namespaces/"
+    , toPath namespaceName
+    , "/networkRuleSets"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data NamespacesListNetworkRuleSets
+
+-- | @application/json@
+instance Produces NamespacesListNetworkRuleSets MimeJSON
 
 -- *** namespacesUpdate
 

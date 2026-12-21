@@ -94,6 +94,11 @@ newtype ApiVersion = ApiVersion {unApiVersion :: Text} deriving (P.Eq, P.Show)
 newtype ContainerAppName = ContainerAppName {unContainerAppName :: Text}
   deriving (P.Eq, P.Show)
 
+-- ** CustomHostname
+
+newtype CustomHostname = CustomHostname {unCustomHostname :: Text}
+  deriving (P.Eq, P.Show)
+
 -- ** ResourceGroupName
 
 newtype ResourceGroupName = ResourceGroupName {unResourceGroupName :: Text}
@@ -383,6 +388,104 @@ mkContainerApp containerAppLocation =
     , containerAppIdentity = Nothing
     , containerAppManagedBy = Nothing
     , containerAppKind = Nothing
+    }
+
+-- ** ContainerAppAuthToken
+
+-- | ContainerAppAuthToken
+data ContainerAppAuthToken = ContainerAppAuthToken
+  { containerAppAuthTokenId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , containerAppAuthTokenName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , containerAppAuthTokenType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , containerAppAuthTokenSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , containerAppAuthTokenTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , containerAppAuthTokenLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , containerAppAuthTokenProperties :: !(Maybe ContainerAppAuthTokenProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ContainerAppAuthToken
+instance A.FromJSON ContainerAppAuthToken where
+  parseJSON = A.withObject "ContainerAppAuthToken" $ \o ->
+    ContainerAppAuthToken
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "tags")
+      <*> (o .: "location")
+      <*> (o .:? "properties")
+
+-- | ToJSON ContainerAppAuthToken
+instance A.ToJSON ContainerAppAuthToken where
+  toJSON ContainerAppAuthToken{..} =
+    _omitNulls
+      [ "id" .= containerAppAuthTokenId
+      , "name" .= containerAppAuthTokenName
+      , "type" .= containerAppAuthTokenType
+      , "systemData" .= containerAppAuthTokenSystemData
+      , "tags" .= containerAppAuthTokenTags
+      , "location" .= containerAppAuthTokenLocation
+      , "properties" .= containerAppAuthTokenProperties
+      ]
+
+-- | Construct a value of type 'ContainerAppAuthToken' (by applying it's required fields, if any)
+mkContainerAppAuthToken
+  :: Text
+  -- ^ 'containerAppAuthTokenLocation': The geo-location where the resource lives
+  -> ContainerAppAuthToken
+mkContainerAppAuthToken containerAppAuthTokenLocation =
+  ContainerAppAuthToken
+    { containerAppAuthTokenId = Nothing
+    , containerAppAuthTokenName = Nothing
+    , containerAppAuthTokenType = Nothing
+    , containerAppAuthTokenSystemData = Nothing
+    , containerAppAuthTokenTags = Nothing
+    , containerAppAuthTokenLocation
+    , containerAppAuthTokenProperties = Nothing
+    }
+
+-- ** ContainerAppAuthTokenProperties
+
+-- | ContainerAppAuthTokenProperties
+-- Container App auth token resource specific properties
+data ContainerAppAuthTokenProperties = ContainerAppAuthTokenProperties
+  { containerAppAuthTokenPropertiesToken :: !(Maybe Text)
+  -- ^ /ReadOnly/ "token" - Auth token value.
+  , containerAppAuthTokenPropertiesExpires :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "expires" - Token expiration date.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ContainerAppAuthTokenProperties
+instance A.FromJSON ContainerAppAuthTokenProperties where
+  parseJSON = A.withObject "ContainerAppAuthTokenProperties" $ \o ->
+    ContainerAppAuthTokenProperties
+      <$> (o .:? "token")
+      <*> (o .:? "expires")
+
+-- | ToJSON ContainerAppAuthTokenProperties
+instance A.ToJSON ContainerAppAuthTokenProperties where
+  toJSON ContainerAppAuthTokenProperties{..} =
+    _omitNulls
+      [ "token" .= containerAppAuthTokenPropertiesToken
+      , "expires" .= containerAppAuthTokenPropertiesExpires
+      ]
+
+-- | Construct a value of type 'ContainerAppAuthTokenProperties' (by applying it's required fields, if any)
+mkContainerAppAuthTokenProperties
+  :: ContainerAppAuthTokenProperties
+mkContainerAppAuthTokenProperties =
+  ContainerAppAuthTokenProperties
+    { containerAppAuthTokenPropertiesToken = Nothing
+    , containerAppAuthTokenPropertiesExpires = Nothing
     }
 
 -- ** ContainerAppCollection
@@ -752,6 +855,52 @@ mkContainerAppProperties =
     , containerAppPropertiesEventStreamEndpoint = Nothing
     }
 
+-- ** ContainerAppSecret
+
+-- | ContainerAppSecret
+-- Container App Secret.
+data ContainerAppSecret = ContainerAppSecret
+  { containerAppSecretName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Secret Name.
+  , containerAppSecretValue :: !(Maybe Text)
+  -- ^ /ReadOnly/ "value" - Secret Value.
+  , containerAppSecretIdentity :: !(Maybe Text)
+  -- ^ /ReadOnly/ "identity" - Resource ID of a managed identity to authenticate with Azure Key Vault, or System to use a system-assigned identity.
+  , containerAppSecretKeyVaultUrl :: !(Maybe Text)
+  -- ^ /ReadOnly/ "keyVaultUrl" - Azure Key Vault URL pointing to the secret referenced by the container app.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ContainerAppSecret
+instance A.FromJSON ContainerAppSecret where
+  parseJSON = A.withObject "ContainerAppSecret" $ \o ->
+    ContainerAppSecret
+      <$> (o .:? "name")
+      <*> (o .:? "value")
+      <*> (o .:? "identity")
+      <*> (o .:? "keyVaultUrl")
+
+-- | ToJSON ContainerAppSecret
+instance A.ToJSON ContainerAppSecret where
+  toJSON ContainerAppSecret{..} =
+    _omitNulls
+      [ "name" .= containerAppSecretName
+      , "value" .= containerAppSecretValue
+      , "identity" .= containerAppSecretIdentity
+      , "keyVaultUrl" .= containerAppSecretKeyVaultUrl
+      ]
+
+-- | Construct a value of type 'ContainerAppSecret' (by applying it's required fields, if any)
+mkContainerAppSecret
+  :: ContainerAppSecret
+mkContainerAppSecret =
+  ContainerAppSecret
+    { containerAppSecretName = Nothing
+    , containerAppSecretValue = Nothing
+    , containerAppSecretIdentity = Nothing
+    , containerAppSecretKeyVaultUrl = Nothing
+    }
+
 -- ** ContainerResources
 
 -- | ContainerResources
@@ -892,6 +1041,192 @@ mkCustomDomain customDomainName =
     { customDomainName
     , customDomainBindingType = Nothing
     , customDomainCertificateId = Nothing
+    }
+
+-- ** CustomHostnameAnalysisResult
+
+-- | CustomHostnameAnalysisResult
+-- Custom domain analysis.
+data CustomHostnameAnalysisResult = CustomHostnameAnalysisResult
+  { customHostnameAnalysisResultHostName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "hostName" - Host name that was analyzed
+  , customHostnameAnalysisResultIsHostnameAlreadyVerified :: !(Maybe Bool)
+  -- ^ /ReadOnly/ "isHostnameAlreadyVerified" - &lt;code&gt;true&lt;/code&gt; if hostname is already verified; otherwise, &lt;code&gt;false&lt;/code&gt;.
+  , customHostnameAnalysisResultCustomDomainVerificationTest
+      :: !(Maybe DnsVerificationTestResult)
+  -- ^ "customDomainVerificationTest"
+  , customHostnameAnalysisResultCustomDomainVerificationFailureInfo
+      :: !(Maybe CustomHostnameAnalysisResultCustomDomainVerificationFailureInfo)
+  -- ^ "customDomainVerificationFailureInfo"
+  , customHostnameAnalysisResultHasConflictOnManagedEnvironment :: !(Maybe Bool)
+  -- ^ /ReadOnly/ "hasConflictOnManagedEnvironment" - &lt;code&gt;true&lt;/code&gt; if there is a conflict on the Container App&#39;s managed environment; otherwise, &lt;code&gt;false&lt;/code&gt;.
+  , customHostnameAnalysisResultConflictWithEnvironmentCustomDomain :: !(Maybe Bool)
+  -- ^ /ReadOnly/ "conflictWithEnvironmentCustomDomain" - &lt;code&gt;true&lt;/code&gt; if there is a conflict on the Container App&#39;s managed environment level custom domain; otherwise, &lt;code&gt;false&lt;/code&gt;.
+  , customHostnameAnalysisResultConflictingContainerAppResourceId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "conflictingContainerAppResourceId" - Name of the conflicting Container App on the Managed Environment if it&#39;s within the same subscription.
+  , customHostnameAnalysisResultCNameRecords :: !(Maybe [Text])
+  -- ^ "cNameRecords" - CName records visible for this hostname.
+  , customHostnameAnalysisResultTxtRecords :: !(Maybe [Text])
+  -- ^ "txtRecords" - TXT records visible for this hostname.
+  , customHostnameAnalysisResultARecords :: !(Maybe [Text])
+  -- ^ "aRecords" - A records visible for this hostname.
+  , customHostnameAnalysisResultAlternateCNameRecords :: !(Maybe [Text])
+  -- ^ "alternateCNameRecords" - Alternate CName records visible for this hostname.
+  , customHostnameAnalysisResultAlternateTxtRecords :: !(Maybe [Text])
+  -- ^ "alternateTxtRecords" - Alternate TXT records visible for this hostname.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CustomHostnameAnalysisResult
+instance A.FromJSON CustomHostnameAnalysisResult where
+  parseJSON = A.withObject "CustomHostnameAnalysisResult" $ \o ->
+    CustomHostnameAnalysisResult
+      <$> (o .:? "hostName")
+      <*> (o .:? "isHostnameAlreadyVerified")
+      <*> (o .:? "customDomainVerificationTest")
+      <*> (o .:? "customDomainVerificationFailureInfo")
+      <*> (o .:? "hasConflictOnManagedEnvironment")
+      <*> (o .:? "conflictWithEnvironmentCustomDomain")
+      <*> (o .:? "conflictingContainerAppResourceId")
+      <*> (o .:? "cNameRecords")
+      <*> (o .:? "txtRecords")
+      <*> (o .:? "aRecords")
+      <*> (o .:? "alternateCNameRecords")
+      <*> (o .:? "alternateTxtRecords")
+
+-- | ToJSON CustomHostnameAnalysisResult
+instance A.ToJSON CustomHostnameAnalysisResult where
+  toJSON CustomHostnameAnalysisResult{..} =
+    _omitNulls
+      [ "hostName" .= customHostnameAnalysisResultHostName
+      , "isHostnameAlreadyVerified" .= customHostnameAnalysisResultIsHostnameAlreadyVerified
+      , "customDomainVerificationTest" .= customHostnameAnalysisResultCustomDomainVerificationTest
+      , "customDomainVerificationFailureInfo"
+          .= customHostnameAnalysisResultCustomDomainVerificationFailureInfo
+      , "hasConflictOnManagedEnvironment"
+          .= customHostnameAnalysisResultHasConflictOnManagedEnvironment
+      , "conflictWithEnvironmentCustomDomain"
+          .= customHostnameAnalysisResultConflictWithEnvironmentCustomDomain
+      , "conflictingContainerAppResourceId"
+          .= customHostnameAnalysisResultConflictingContainerAppResourceId
+      , "cNameRecords" .= customHostnameAnalysisResultCNameRecords
+      , "txtRecords" .= customHostnameAnalysisResultTxtRecords
+      , "aRecords" .= customHostnameAnalysisResultARecords
+      , "alternateCNameRecords" .= customHostnameAnalysisResultAlternateCNameRecords
+      , "alternateTxtRecords" .= customHostnameAnalysisResultAlternateTxtRecords
+      ]
+
+-- | Construct a value of type 'CustomHostnameAnalysisResult' (by applying it's required fields, if any)
+mkCustomHostnameAnalysisResult
+  :: CustomHostnameAnalysisResult
+mkCustomHostnameAnalysisResult =
+  CustomHostnameAnalysisResult
+    { customHostnameAnalysisResultHostName = Nothing
+    , customHostnameAnalysisResultIsHostnameAlreadyVerified = Nothing
+    , customHostnameAnalysisResultCustomDomainVerificationTest = Nothing
+    , customHostnameAnalysisResultCustomDomainVerificationFailureInfo = Nothing
+    , customHostnameAnalysisResultHasConflictOnManagedEnvironment = Nothing
+    , customHostnameAnalysisResultConflictWithEnvironmentCustomDomain = Nothing
+    , customHostnameAnalysisResultConflictingContainerAppResourceId = Nothing
+    , customHostnameAnalysisResultCNameRecords = Nothing
+    , customHostnameAnalysisResultTxtRecords = Nothing
+    , customHostnameAnalysisResultARecords = Nothing
+    , customHostnameAnalysisResultAlternateCNameRecords = Nothing
+    , customHostnameAnalysisResultAlternateTxtRecords = Nothing
+    }
+
+-- ** CustomHostnameAnalysisResultCustomDomainVerificationFailureInfo
+
+-- | CustomHostnameAnalysisResultCustomDomainVerificationFailureInfo
+-- Raw failure information if DNS verification fails.
+data CustomHostnameAnalysisResultCustomDomainVerificationFailureInfo = CustomHostnameAnalysisResultCustomDomainVerificationFailureInfo
+  { customHostnameAnalysisResultCustomDomainVerificationFailureInfoCode :: !(Maybe Text)
+  -- ^ /ReadOnly/ "code" - Standardized string to programmatically identify the error.
+  , customHostnameAnalysisResultCustomDomainVerificationFailureInfoMessage :: !(Maybe Text)
+  -- ^ /ReadOnly/ "message" - Detailed error description and debugging information.
+  , customHostnameAnalysisResultCustomDomainVerificationFailureInfoTarget :: !(Maybe Text)
+  -- ^ /ReadOnly/ "target" - Detailed error description and debugging information.
+  , customHostnameAnalysisResultCustomDomainVerificationFailureInfoDetails
+      :: !(Maybe [CustomHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItem])
+  -- ^ "details" - Details or the error
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CustomHostnameAnalysisResultCustomDomainVerificationFailureInfo
+instance A.FromJSON CustomHostnameAnalysisResultCustomDomainVerificationFailureInfo where
+  parseJSON = A.withObject "CustomHostnameAnalysisResultCustomDomainVerificationFailureInfo" $ \o ->
+    CustomHostnameAnalysisResultCustomDomainVerificationFailureInfo
+      <$> (o .:? "code")
+      <*> (o .:? "message")
+      <*> (o .:? "target")
+      <*> (o .:? "details")
+
+-- | ToJSON CustomHostnameAnalysisResultCustomDomainVerificationFailureInfo
+instance A.ToJSON CustomHostnameAnalysisResultCustomDomainVerificationFailureInfo where
+  toJSON CustomHostnameAnalysisResultCustomDomainVerificationFailureInfo{..} =
+    _omitNulls
+      [ "code" .= customHostnameAnalysisResultCustomDomainVerificationFailureInfoCode
+      , "message" .= customHostnameAnalysisResultCustomDomainVerificationFailureInfoMessage
+      , "target" .= customHostnameAnalysisResultCustomDomainVerificationFailureInfoTarget
+      , "details" .= customHostnameAnalysisResultCustomDomainVerificationFailureInfoDetails
+      ]
+
+-- | Construct a value of type 'CustomHostnameAnalysisResultCustomDomainVerificationFailureInfo' (by applying it's required fields, if any)
+mkCustomHostnameAnalysisResultCustomDomainVerificationFailureInfo
+  :: CustomHostnameAnalysisResultCustomDomainVerificationFailureInfo
+mkCustomHostnameAnalysisResultCustomDomainVerificationFailureInfo =
+  CustomHostnameAnalysisResultCustomDomainVerificationFailureInfo
+    { customHostnameAnalysisResultCustomDomainVerificationFailureInfoCode = Nothing
+    , customHostnameAnalysisResultCustomDomainVerificationFailureInfoMessage = Nothing
+    , customHostnameAnalysisResultCustomDomainVerificationFailureInfoTarget = Nothing
+    , customHostnameAnalysisResultCustomDomainVerificationFailureInfoDetails = Nothing
+    }
+
+-- ** CustomHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItem
+
+-- | CustomHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItem
+-- Detailed errors.
+data CustomHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItem = CustomHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItem
+  { customHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItemCode
+      :: !(Maybe Text)
+  -- ^ /ReadOnly/ "code" - Standardized string to programmatically identify the error.
+  , customHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItemMessage
+      :: !(Maybe Text)
+  -- ^ /ReadOnly/ "message" - Detailed error description and debugging information.
+  , customHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItemTarget
+      :: !(Maybe Text)
+  -- ^ /ReadOnly/ "target" - Detailed error description and debugging information.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CustomHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItem
+instance A.FromJSON CustomHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItem where
+  parseJSON = A.withObject "CustomHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItem" $ \o ->
+    CustomHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItem
+      <$> (o .:? "code")
+      <*> (o .:? "message")
+      <*> (o .:? "target")
+
+-- | ToJSON CustomHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItem
+instance A.ToJSON CustomHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItem where
+  toJSON CustomHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItem{..} =
+    _omitNulls
+      [ "code" .= customHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItemCode
+      , "message"
+          .= customHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItemMessage
+      , "target"
+          .= customHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItemTarget
+      ]
+
+-- | Construct a value of type 'CustomHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItem' (by applying it's required fields, if any)
+mkCustomHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItem
+  :: CustomHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItem
+mkCustomHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItem =
+  CustomHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItem
+    { customHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItemCode = Nothing
+    , customHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItemMessage =
+        Nothing
+    , customHostnameAnalysisResultCustomDomainVerificationFailureInfoDetailsItemTarget = Nothing
     }
 
 -- ** CustomScaleRule
@@ -2104,6 +2439,39 @@ mkSecretVolumeItem =
     , secretVolumeItemPath = Nothing
     }
 
+-- ** SecretsCollection
+
+-- | SecretsCollection
+-- Container App Secrets Collection ARM resource.
+data SecretsCollection = SecretsCollection
+  { secretsCollectionValue :: !([ContainerAppSecret])
+  -- ^ /Required/ "value" - Collection of resources.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SecretsCollection
+instance A.FromJSON SecretsCollection where
+  parseJSON = A.withObject "SecretsCollection" $ \o ->
+    SecretsCollection
+      <$> (o .: "value")
+
+-- | ToJSON SecretsCollection
+instance A.ToJSON SecretsCollection where
+  toJSON SecretsCollection{..} =
+    _omitNulls
+      [ "value" .= secretsCollectionValue
+      ]
+
+-- | Construct a value of type 'SecretsCollection' (by applying it's required fields, if any)
+mkSecretsCollection
+  :: [ContainerAppSecret]
+  -- ^ 'secretsCollectionValue': Collection of resources.
+  -> SecretsCollection
+mkSecretsCollection secretsCollectionValue =
+  SecretsCollection
+    { secretsCollectionValue
+    }
+
 -- ** Service
 
 -- | Service
@@ -2827,6 +3195,49 @@ toContainerAppRunningStatus = \case
   "Suspended" -> P.Right ContainerAppRunningStatus'Suspended
   "Ready" -> P.Right ContainerAppRunningStatus'Ready
   s -> P.Left $ "toContainerAppRunningStatus: enum parse failure: " P.++ P.show s
+
+-- ** DnsVerificationTestResult
+
+-- | Enum of 'Text' .
+-- DNS verification test result.
+data DnsVerificationTestResult
+  = -- | @"Passed"@
+    DnsVerificationTestResult'Passed
+  | -- | @"Failed"@
+    DnsVerificationTestResult'Failed
+  | -- | @"Skipped"@
+    DnsVerificationTestResult'Skipped
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON DnsVerificationTestResult where
+  toJSON = A.toJSON . fromDnsVerificationTestResult
+
+instance A.FromJSON DnsVerificationTestResult where
+  parseJSON o = P.either P.fail (pure . P.id) . toDnsVerificationTestResult =<< A.parseJSON o
+
+instance WH.ToHttpApiData DnsVerificationTestResult where
+  toQueryParam = WH.toQueryParam . fromDnsVerificationTestResult
+
+instance WH.FromHttpApiData DnsVerificationTestResult where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toDnsVerificationTestResult
+
+instance MimeRender MimeMultipartFormData DnsVerificationTestResult where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'DnsVerificationTestResult' enum
+fromDnsVerificationTestResult :: DnsVerificationTestResult -> Text
+fromDnsVerificationTestResult = \case
+  DnsVerificationTestResult'Passed -> "Passed"
+  DnsVerificationTestResult'Failed -> "Failed"
+  DnsVerificationTestResult'Skipped -> "Skipped"
+
+-- | parse 'DnsVerificationTestResult' enum
+toDnsVerificationTestResult :: Text -> P.Either String DnsVerificationTestResult
+toDnsVerificationTestResult = \case
+  "Passed" -> P.Right DnsVerificationTestResult'Passed
+  "Failed" -> P.Right DnsVerificationTestResult'Failed
+  "Skipped" -> P.Right DnsVerificationTestResult'Skipped
+  s -> P.Left $ "toDnsVerificationTestResult: enum parse failure: " P.++ P.show s
 
 -- ** E'ActiveRevisionsMode
 

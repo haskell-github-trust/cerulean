@@ -11,7 +11,11 @@
 -- |
 -- Module : Cerulean.ServiceBus.API
 module Cerulean.ServiceBus.API (
+  module Cerulean.ServiceBus.API.ApiDefault,
   module Cerulean.ServiceBus.API.Namespaces,
+  module Cerulean.ServiceBus.API.NamespacesAuthorizationRule,
 ) where
 
+import Cerulean.ServiceBus.API.ApiDefault
 import Cerulean.ServiceBus.API.Namespaces
+import Cerulean.ServiceBus.API.NamespacesAuthorizationRule
