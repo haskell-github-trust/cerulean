@@ -1,5 +1,19 @@
 Changelog
 
+# [1.1.0](https://github.com/haskell-github-trust/cerulean/compare/1.0.0...1.1.0) (2026-12-21)
+
+
+### Bug Fixes
+
+* specify package upper bounds ([69ef5e6](https://github.com/haskell-github-trust/cerulean/commit/69ef5e69f63695a759a3703153db081bbfeadf293456169fc3c257b9c70336b6))
+
+
+### Features
+
+* add all operations ([ca0d025](https://github.com/haskell-github-trust/cerulean/commit/ca0d02579c5b5feff6e0743f142250390afedf420ea611bfc298abb71ea237a7))
+* add more operations to existing resources ([fc2b49a](https://github.com/haskell-github-trust/cerulean/commit/fc2b49a891fb9ee402142d92116a39dde4f5d2e8daa8e73b0c4002e5f171a888))
+* add mutating operations ([e13610c](https://github.com/haskell-github-trust/cerulean/commit/e13610c58574379f8ea9a7f7c1f580329b163cfe1123beea5101e77f8b9a57f7))
+
 # 1.0.0 (2026-12-21)
 
 
