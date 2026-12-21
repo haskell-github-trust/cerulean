@@ -16,12 +16,12 @@ mkdir -p "$cache_dir"
 # key|spec_file (path under specification/)|ops (operationIds to keep: only these paths and the
 # schemas they reach are generated, to keep Model.hs small)|module suffix
 services=(
-	'compute|compute/resource-manager/Microsoft.Compute/Compute/stable/2026-04-01/ComputeRP.json|["VirtualMachines_ListAll","VirtualMachines_List","VirtualMachines_Get","VirtualMachines_InstanceView"]|Compute'
-	'containerservice|containerservice/resource-manager/Microsoft.ContainerService/aks/stable/2026-09-01/managedClusters.json|["ManagedClusters_List","ManagedClusters_ListByResourceGroup","ManagedClusters_Get"]|ContainerService'
-	'sql|sql/resource-manager/Microsoft.Sql/SQL/stable/2025-01-01/servers.json|["Servers_List","Servers_ListByResourceGroup","Servers_Get"]|Sql'
-	'storage|storage/resource-manager/Microsoft.Storage/Storage/stable/2026-09-01/openapi.json|["StorageAccounts_List","StorageAccounts_ListByResourceGroup","StorageAccounts_GetProperties","StorageAccounts_ListKeys"]|Storage'
-	'containerapps|app/resource-manager/Microsoft.App/ContainerApps/stable/2026-07-01/openapi.json|["ContainerApps_ListBySubscription","ContainerApps_ListByResourceGroup","ContainerApps_Get"]|ContainerApps'
-	'servicebus|servicebus/resource-manager/Microsoft.ServiceBus/ServiceBus/stable/2026-01-01/servicebus.json|["Namespaces_List","Namespaces_ListByResourceGroup","Namespaces_Get"]|ServiceBus'
+	'compute|compute/resource-manager/Microsoft.Compute/Compute/stable/2026-04-01/ComputeRP.json|["VirtualMachines_ListAll","VirtualMachines_List","VirtualMachines_Get","VirtualMachines_InstanceView","VirtualMachines_CreateOrUpdate","VirtualMachines_Update","VirtualMachines_Delete"]|Compute'
+	'containerservice|containerservice/resource-manager/Microsoft.ContainerService/aks/stable/2026-09-01/managedClusters.json|["ManagedClusters_List","ManagedClusters_ListByResourceGroup","ManagedClusters_Get","ManagedClusters_CreateOrUpdate","ManagedClusters_Delete"]|ContainerService'
+	'sql|sql/resource-manager/Microsoft.Sql/SQL/stable/2025-01-01/servers.json|["Servers_List","Servers_ListByResourceGroup","Servers_Get","Servers_CreateOrUpdate","Servers_Update","Servers_Delete"]|Sql'
+	'storage|storage/resource-manager/Microsoft.Storage/Storage/stable/2026-09-01/openapi.json|["StorageAccounts_List","StorageAccounts_ListByResourceGroup","StorageAccounts_GetProperties","StorageAccounts_ListKeys","StorageAccounts_Create","StorageAccounts_Update","StorageAccounts_Delete"]|Storage'
+	'containerapps|app/resource-manager/Microsoft.App/ContainerApps/stable/2026-07-01/openapi.json|["ContainerApps_ListBySubscription","ContainerApps_ListByResourceGroup","ContainerApps_Get","ContainerApps_CreateOrUpdate","ContainerApps_Update","ContainerApps_Delete"]|ContainerApps'
+	'servicebus|servicebus/resource-manager/Microsoft.ServiceBus/ServiceBus/stable/2026-01-01/servicebus.json|["Namespaces_List","Namespaces_ListByResourceGroup","Namespaces_Get","Namespaces_CreateOrUpdate","Namespaces_Update","Namespaces_Delete"]|ServiceBus'
 )
 
 if test "$#" -eq 0; then
@@ -192,3 +192,4 @@ library:
   dependencies:
     - cerulean-core == $core_version
 EOF
+fourmolu -q -i "$client_dir" "$core_dir"

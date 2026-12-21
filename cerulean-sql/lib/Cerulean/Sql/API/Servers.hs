@@ -75,6 +75,85 @@ import qualified Prelude as P
 
 -- ** Servers
 
+-- *** serversCreateOrUpdate
+
+-- | @PUT \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Sql\/servers\/{serverName}@
+--
+-- Creates or updates a server.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+serversCreateOrUpdate
+  :: (Consumes ServersCreateOrUpdate MimeJSON, MimeRender MimeJSON Server)
+  => Server
+  -- ^ "parameters" -  The requested server resource state.
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ServerName
+  -- ^ "serverName" -  The name of the server.
+  -> AzureRequest ServersCreateOrUpdate MimeJSON Server MimeJSON
+serversCreateOrUpdate parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ServerName serverName) =
+  _mkRequest
+    "PUT"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Sql/servers/"
+    , toPath serverName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ServersCreateOrUpdate
+
+-- | /Body Param/ "parameters" - The requested server resource state.
+instance HasBodyParam ServersCreateOrUpdate Server
+
+-- | @application/json@
+instance Consumes ServersCreateOrUpdate MimeJSON
+
+-- | @application/json@
+instance Produces ServersCreateOrUpdate MimeJSON
+
+-- *** serversDelete
+
+-- | @DELETE \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Sql\/servers\/{serverName}@
+--
+-- Deletes a server.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+serversDelete
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ServerName
+  -- ^ "serverName" -  The name of the server.
+  -> AzureRequest ServersDelete MimeNoContent NoContent MimeNoContent
+serversDelete (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ServerName serverName) =
+  _mkRequest
+    "DELETE"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Sql/servers/"
+    , toPath serverName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ServersDelete
+
+instance Produces ServersDelete MimeNoContent
+
 -- *** serversGet
 
 -- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Sql\/servers\/{serverName}@
@@ -181,3 +260,48 @@ instance HasOptionalParam ServersListByResourceGroup Expand where
 
 -- | @application/json@
 instance Produces ServersListByResourceGroup MimeJSON
+
+-- *** serversUpdate
+
+-- | @PATCH \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Sql\/servers\/{serverName}@
+--
+-- Updates a server.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+serversUpdate
+  :: (Consumes ServersUpdate MimeJSON, MimeRender MimeJSON ServerUpdate)
+  => ServerUpdate
+  -- ^ "parameters" -  The requested server resource state.
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ServerName
+  -- ^ "serverName" -  The name of the server.
+  -> AzureRequest ServersUpdate MimeJSON Server MimeJSON
+serversUpdate parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ServerName serverName) =
+  _mkRequest
+    "PATCH"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Sql/servers/"
+    , toPath serverName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ServersUpdate
+
+-- | /Body Param/ "parameters" - The requested server resource state.
+instance HasBodyParam ServersUpdate ServerUpdate
+
+-- | @application/json@
+instance Consumes ServersUpdate MimeJSON
+
+-- | @application/json@
+instance Produces ServersUpdate MimeJSON

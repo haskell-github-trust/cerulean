@@ -75,6 +75,85 @@ import qualified Prelude as P
 
 -- ** Namespaces
 
+-- *** namespacesCreateOrUpdate
+
+-- | @PUT \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ServiceBus\/namespaces\/{namespaceName}@
+--
+-- Creates or updates a service namespace. Once created, this namespace's resource manifest is immutable. This operation is idempotent.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+namespacesCreateOrUpdate
+  :: (Consumes NamespacesCreateOrUpdate MimeJSON, MimeRender MimeJSON SBNamespace)
+  => SBNamespace
+  -- ^ "parameters" -  Parameters supplied to create a namespace resource.
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> NamespaceName
+  -- ^ "namespaceName" -  The namespace name
+  -> AzureRequest NamespacesCreateOrUpdate MimeJSON SBNamespace MimeJSON
+namespacesCreateOrUpdate parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (NamespaceName namespaceName) =
+  _mkRequest
+    "PUT"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ServiceBus/namespaces/"
+    , toPath namespaceName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data NamespacesCreateOrUpdate
+
+-- | /Body Param/ "parameters" - Parameters supplied to create a namespace resource.
+instance HasBodyParam NamespacesCreateOrUpdate SBNamespace
+
+-- | @application/json@
+instance Consumes NamespacesCreateOrUpdate MimeJSON
+
+-- | @application/json@
+instance Produces NamespacesCreateOrUpdate MimeJSON
+
+-- *** namespacesDelete
+
+-- | @DELETE \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ServiceBus\/namespaces\/{namespaceName}@
+--
+-- Deletes an existing namespace. This operation also removes all associated resources under the namespace.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+namespacesDelete
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> NamespaceName
+  -- ^ "namespaceName" -  The namespace name
+  -> AzureRequest NamespacesDelete MimeNoContent NoContent MimeNoContent
+namespacesDelete (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (NamespaceName namespaceName) =
+  _mkRequest
+    "DELETE"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ServiceBus/namespaces/"
+    , toPath namespaceName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data NamespacesDelete
+
+instance Produces NamespacesDelete MimeNoContent
+
 -- *** namespacesGet
 
 -- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ServiceBus\/namespaces\/{namespaceName}@
@@ -166,3 +245,48 @@ data NamespacesListByResourceGroup
 
 -- | @application/json@
 instance Produces NamespacesListByResourceGroup MimeJSON
+
+-- *** namespacesUpdate
+
+-- | @PATCH \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ServiceBus\/namespaces\/{namespaceName}@
+--
+-- Updates a service namespace. Once created, this namespace's resource manifest is immutable. This operation is idempotent.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+namespacesUpdate
+  :: (Consumes NamespacesUpdate MimeJSON, MimeRender MimeJSON SBNamespaceUpdateParameters)
+  => SBNamespaceUpdateParameters
+  -- ^ "parameters" -  Parameters supplied to update a namespace resource.
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> NamespaceName
+  -- ^ "namespaceName" -  The namespace name
+  -> AzureRequest NamespacesUpdate MimeJSON SBNamespace MimeJSON
+namespacesUpdate parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (NamespaceName namespaceName) =
+  _mkRequest
+    "PATCH"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ServiceBus/namespaces/"
+    , toPath namespaceName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data NamespacesUpdate
+
+-- | /Body Param/ "parameters" - Parameters supplied to update a namespace resource.
+instance HasBodyParam NamespacesUpdate SBNamespaceUpdateParameters
+
+-- | @application/json@
+instance Consumes NamespacesUpdate MimeJSON
+
+-- | @application/json@
+instance Produces NamespacesUpdate MimeJSON

@@ -766,6 +766,47 @@ mkServerProperties =
     , serverPropertiesCreateMode = Nothing
     }
 
+-- ** ServerUpdate
+
+-- | ServerUpdate
+-- An update request for an Azure SQL Database server.
+data ServerUpdate = ServerUpdate
+  { serverUpdateIdentity :: !(Maybe ResourceIdentity)
+  -- ^ "identity"
+  , serverUpdateProperties :: !(Maybe ServerProperties)
+  -- ^ "properties"
+  , serverUpdateTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ServerUpdate
+instance A.FromJSON ServerUpdate where
+  parseJSON = A.withObject "ServerUpdate" $ \o ->
+    ServerUpdate
+      <$> (o .:? "identity")
+      <*> (o .:? "properties")
+      <*> (o .:? "tags")
+
+-- | ToJSON ServerUpdate
+instance A.ToJSON ServerUpdate where
+  toJSON ServerUpdate{..} =
+    _omitNulls
+      [ "identity" .= serverUpdateIdentity
+      , "properties" .= serverUpdateProperties
+      , "tags" .= serverUpdateTags
+      ]
+
+-- | Construct a value of type 'ServerUpdate' (by applying it's required fields, if any)
+mkServerUpdate
+  :: ServerUpdate
+mkServerUpdate =
+  ServerUpdate
+    { serverUpdateIdentity = Nothing
+    , serverUpdateProperties = Nothing
+    , serverUpdateTags = Nothing
+    }
+
 -- ** SystemData
 
 -- | SystemData
