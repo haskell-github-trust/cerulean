@@ -31,7 +31,7 @@ export default {
     [
       "@semantic-release/git",
       {
-        assets: ["_common.yaml", "cerulean-*/package.yaml", "CHANGELOG.md"],
+        assets: ["_common.yaml", "cerulean-*/package.yaml", "cerulean-*/README.md", "cerulean-*/CHANGELOG.md", "CHANGELOG.md"],
       },
     ],
     "@semantic-release/github",

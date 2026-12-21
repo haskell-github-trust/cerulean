@@ -2,6 +2,9 @@
 version: 0.1.0.0
 license: BSD-3-Clause
 license-file: LICENSE
+extra-doc-files:
+  - README.md
+  - CHANGELOG.md
 author: haskell-github-trust
 maintainer: drlkf@drlkf.net
 copyright: 2026 haskell-github-trust
