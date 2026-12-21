@@ -1,0 +1,10 @@
+<<: !include "../_common.yaml"
+name: cerulean-containerservice
+synopsis: Client for the Azure ContainerService resource management API
+description: |
+  Generated client for the Azure ContainerService resource management API (a subset of operations),
+  built on cerulean-core.
+library:
+  source-dirs: lib
+  dependencies:
+    - cerulean-core == 0.1.0.0

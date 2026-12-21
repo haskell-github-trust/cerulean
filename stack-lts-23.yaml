@@ -1,0 +1,11 @@
+---
+resolver: lts-23.28
+packages:
+  - cerulean-core
+  - cerulean-compute
+  - cerulean-containerservice
+  - cerulean-sql
+  - cerulean-storage
+  - cerulean-containerapps
+  - cerulean-servicebus
+...

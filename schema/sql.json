@@ -1,0 +1,952 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "SqlManagementClient",
+    "version": "0",
+    "description": "The Azure SQL Database management API provides a RESTful set of web APIs that interact with Azure SQL Database services to manage your databases. The API enables users to create, retrieve, update, and delete databases, servers, and other entities.",
+    "x-typespec-generated": [
+      {
+        "emitter": "@azure-tools/typespec-autorest"
+      }
+    ]
+  },
+  "schemes": [
+    "https"
+  ],
+  "host": "management.azure.com",
+  "produces": [
+    "application/json"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "security": [
+    {
+      "azure_auth": [
+        "user_impersonation"
+      ]
+    }
+  ],
+  "securityDefinitions": {
+    "azure_auth": {
+      "type": "oauth2",
+      "description": "Azure Active Directory OAuth2 Flow.",
+      "flow": "implicit",
+      "authorizationUrl": "https://login.microsoftonline.com/common/oauth2/authorize",
+      "scopes": {
+        "user_impersonation": "impersonate your user account"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Servers"
+    }
+  ],
+  "paths": {
+    "/subscriptions/{subscriptionId}/providers/Microsoft.Sql/servers": {
+      "get": {
+        "operationId": "Servers_List",
+        "tags": [
+          "Servers"
+        ],
+        "description": "Gets a list of all servers in the subscription.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "The child resources to include in the response.",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/ServerListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Server": {
+      "type": "object",
+      "description": "An Azure SQL Database server.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/ServerProperties",
+          "description": "Resource properties.",
+          "x-ms-client-flatten": true
+        },
+        "identity": {
+          "$ref": "#/definitions/ResourceIdentity",
+          "description": "The Azure Active Directory identity of the server."
+        },
+        "kind": {
+          "type": "string",
+          "description": "Kind of sql server. This is metadata used for the Azure portal experience.",
+          "readOnly": true
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/TrackedResource"
+        }
+      ]
+    },
+    "ServerExternalAdministrator": {
+      "type": "object",
+      "description": "Properties of a active directory administrator.",
+      "properties": {
+        "administratorType": {
+          "$ref": "#/definitions/AdministratorType",
+          "description": "Type of the sever administrator."
+        },
+        "principalType": {
+          "$ref": "#/definitions/PrincipalType",
+          "description": "Principal Type of the sever administrator."
+        },
+        "login": {
+          "type": "string",
+          "description": "Login name of the server administrator."
+        },
+        "sid": {
+          "$ref": "#/definitions/Azure.Core.uuid",
+          "description": "SID (object ID) of the server administrator."
+        },
+        "tenantId": {
+          "$ref": "#/definitions/Azure.Core.uuid",
+          "description": "Tenant ID of the administrator."
+        },
+        "azureADOnlyAuthentication": {
+          "type": "boolean",
+          "description": "Azure Active Directory only Authentication enabled."
+        }
+      }
+    },
+    "ServerListResult": {
+      "type": "object",
+      "description": "The response of a Server list operation.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The Server items on this page",
+          "items": {
+            "$ref": "#/definitions/Server"
+          }
+        },
+        "nextLink": {
+          "type": "string",
+          "format": "uri",
+          "description": "The link to the next page of items"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "ServerPrivateEndpointConnection": {
+      "type": "object",
+      "description": "A private endpoint connection under a server",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Resource ID.",
+          "readOnly": true
+        },
+        "properties": {
+          "$ref": "#/definitions/PrivateEndpointConnectionProperties",
+          "description": "Private endpoint connection properties",
+          "readOnly": true
+        }
+      }
+    },
+    "ServerProperties": {
+      "type": "object",
+      "description": "The properties of a server.",
+      "properties": {
+        "administratorLogin": {
+          "type": "string",
+          "description": "Administrator username for the server. Once created it cannot be changed.",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
+        },
+        "administratorLoginPassword": {
+          "type": "string",
+          "format": "password",
+          "description": "The administrator login password (required for server creation).",
+          "x-ms-mutability": [
+            "update",
+            "create"
+          ],
+          "x-ms-secret": true
+        },
+        "version": {
+          "type": "string",
+          "description": "The version of the server."
+        },
+        "state": {
+          "type": "string",
+          "description": "The state of the server.",
+          "readOnly": true
+        },
+        "fullyQualifiedDomainName": {
+          "type": "string",
+          "description": "The fully qualified domain name of the server.",
+          "readOnly": true
+        },
+        "privateEndpointConnections": {
+          "type": "array",
+          "description": "List of private endpoint connections on a server",
+          "items": {
+            "$ref": "#/definitions/ServerPrivateEndpointConnection"
+          },
+          "readOnly": true
+        },
+        "minimalTlsVersion": {
+          "$ref": "#/definitions/MinimalTlsVersion",
+          "description": "Minimal TLS version. Allowed values: 'None', 1.0', '1.1', '1.2', '1.3'"
+        },
+        "publicNetworkAccess": {
+          "$ref": "#/definitions/ServerPublicNetworkAccessFlag",
+          "description": "Whether or not public endpoint access is allowed for this server.  Value is optional but if passed in, must be 'Enabled' or 'Disabled' or 'SecuredByPerimeter'"
+        },
+        "workspaceFeature": {
+          "$ref": "#/definitions/ServerWorkspaceFeature",
+          "description": "Whether or not existing server has a workspace created and if it allows connection from workspace",
+          "readOnly": true
+        },
+        "primaryUserAssignedIdentityId": {
+          "type": "string",
+          "description": "The resource id of a user assigned identity to be used by default."
+        },
+        "federatedClientId": {
+          "$ref": "#/definitions/Azure.Core.uuid",
+          "description": "The Client id used for cross tenant CMK scenario"
+        },
+        "keyId": {
+          "type": "string",
+          "description": "A CMK URI of the key to use for encryption."
+        },
+        "administrators": {
+          "$ref": "#/definitions/ServerExternalAdministrator",
+          "description": "The Azure Active Directory administrator can be utilized during server creation and for server updates, except for the azureADOnlyAuthentication property. To update the azureADOnlyAuthentication property, individual API must be used.",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
+        },
+        "restrictOutboundNetworkAccess": {
+          "$ref": "#/definitions/ServerNetworkAccessFlag",
+          "description": "Whether or not to restrict outbound network access for this server.  Value is optional but if passed in, must be 'Enabled' or 'Disabled'"
+        },
+        "isIPv6Enabled": {
+          "$ref": "#/definitions/ServerNetworkAccessFlag",
+          "description": "Whether or not to enable IPv6 support for this server.  Value is optional but if passed in, must be 'Enabled' or 'Disabled'"
+        },
+        "externalGovernanceStatus": {
+          "$ref": "#/definitions/ExternalGovernanceStatus",
+          "description": "Status of external governance.",
+          "readOnly": true
+        },
+        "retentionDays": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Number of days this server will stay soft-deleted."
+        },
+        "createMode": {
+          "$ref": "#/definitions/ServerCreateMode",
+          "description": "Create mode for server, only valid values for this are Normal and Restore.",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
+        }
+      }
+    },
+    "AdministratorType": {
+      "type": "string",
+      "description": "Type of the sever administrator.",
+      "enum": [
+        "ActiveDirectory"
+      ],
+      "x-ms-enum": {
+        "name": "AdministratorType",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "ActiveDirectory",
+            "value": "ActiveDirectory",
+            "description": "ActiveDirectory"
+          }
+        ]
+      }
+    },
+    "Azure.Core.uuid": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Universally Unique Identifier"
+    },
+    "ErrorResponse": {
+      "type": "object",
+      "title": "Error response",
+      "description": "Common error response for all Azure Resource Manager APIs to return error details for failed operations. (This also follows the OData error response format.).",
+      "properties": {
+        "error": {
+          "$ref": "#/definitions/ErrorDetail",
+          "description": "The error object."
+        }
+      }
+    },
+    "ExternalGovernanceStatus": {
+      "type": "string",
+      "description": "Status of external governance.",
+      "enum": [
+        "Enabled",
+        "Disabled"
+      ],
+      "x-ms-enum": {
+        "name": "ExternalGovernanceStatus",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Enabled",
+            "value": "Enabled",
+            "description": "Enabled"
+          },
+          {
+            "name": "Disabled",
+            "value": "Disabled",
+            "description": "Disabled"
+          }
+        ]
+      }
+    },
+    "MinimalTlsVersion": {
+      "type": "string",
+      "description": "Minimal TLS version. Allowed values: 'None', 1.0', '1.1', '1.2', '1.3'",
+      "enum": [
+        "None",
+        "1.0",
+        "1.1",
+        "1.2",
+        "1.3"
+      ],
+      "x-ms-enum": {
+        "name": "MinimalTlsVersion",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "None",
+            "value": "None",
+            "description": "None"
+          },
+          {
+            "name": "1.0",
+            "value": "1.0",
+            "description": "1.0"
+          },
+          {
+            "name": "1.1",
+            "value": "1.1",
+            "description": "1.1"
+          },
+          {
+            "name": "1.2",
+            "value": "1.2",
+            "description": "1.2"
+          },
+          {
+            "name": "1.3",
+            "value": "1.3",
+            "description": "1.3"
+          }
+        ]
+      }
+    },
+    "PrincipalType": {
+      "type": "string",
+      "description": "Principal Type of the sever administrator.",
+      "enum": [
+        "User",
+        "Group",
+        "Application"
+      ],
+      "x-ms-enum": {
+        "name": "PrincipalType",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "User",
+            "value": "User",
+            "description": "User"
+          },
+          {
+            "name": "Group",
+            "value": "Group",
+            "description": "Group"
+          },
+          {
+            "name": "Application",
+            "value": "Application",
+            "description": "Application"
+          }
+        ]
+      }
+    },
+    "PrivateEndpointConnectionProperties": {
+      "type": "object",
+      "description": "Properties of a private endpoint connection.",
+      "properties": {
+        "privateEndpoint": {
+          "$ref": "#/definitions/PrivateEndpointProperty",
+          "description": "Private endpoint which the connection belongs to."
+        },
+        "groupIds": {
+          "type": "array",
+          "description": "Group IDs.",
+          "items": {
+            "type": "string"
+          },
+          "readOnly": true
+        },
+        "privateLinkServiceConnectionState": {
+          "$ref": "#/definitions/PrivateLinkServiceConnectionStateProperty",
+          "description": "Connection state of the private endpoint connection."
+        },
+        "provisioningState": {
+          "$ref": "#/definitions/PrivateEndpointProvisioningState",
+          "description": "State of the private endpoint connection.",
+          "readOnly": true
+        }
+      }
+    },
+    "ResourceIdentity": {
+      "type": "object",
+      "description": "Azure Active Directory identity configuration for a resource.",
+      "properties": {
+        "userAssignedIdentities": {
+          "type": "object",
+          "description": "The resource ids of the user assigned identities to use",
+          "additionalProperties": {
+            "$ref": "#/definitions/UserIdentity"
+          }
+        },
+        "principalId": {
+          "$ref": "#/definitions/Azure.Core.uuid",
+          "description": "The Azure Active Directory principal id.",
+          "readOnly": true
+        },
+        "type": {
+          "$ref": "#/definitions/IdentityType",
+          "description": "The identity type. Set this to 'SystemAssigned' in order to automatically create and assign an Azure Active Directory principal for the resource."
+        },
+        "tenantId": {
+          "$ref": "#/definitions/Azure.Core.uuid",
+          "description": "The Azure Active Directory tenant id.",
+          "readOnly": true
+        }
+      }
+    },
+    "ServerCreateMode": {
+      "type": "string",
+      "description": "Create mode for server, only valid values for this are Normal and Restore.",
+      "enum": [
+        "Normal",
+        "Restore"
+      ],
+      "x-ms-enum": {
+        "name": "ServerCreateMode",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Normal",
+            "value": "Normal",
+            "description": "Normal"
+          },
+          {
+            "name": "Restore",
+            "value": "Restore",
+            "description": "Restore"
+          }
+        ]
+      }
+    },
+    "ServerNetworkAccessFlag": {
+      "type": "string",
+      "description": "Whether or not to restrict outbound network access for this server.  Value is optional but if passed in, must be 'Enabled' or 'Disabled'",
+      "enum": [
+        "Enabled",
+        "Disabled",
+        "SecuredByPerimeter"
+      ],
+      "x-ms-enum": {
+        "name": "ServerNetworkAccessFlag",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Enabled",
+            "value": "Enabled",
+            "description": "Enabled"
+          },
+          {
+            "name": "Disabled",
+            "value": "Disabled",
+            "description": "Disabled"
+          },
+          {
+            "name": "SecuredByPerimeter",
+            "value": "SecuredByPerimeter",
+            "description": "SecuredByPerimeter"
+          }
+        ]
+      }
+    },
+    "ServerPublicNetworkAccessFlag": {
+      "type": "string",
+      "description": "Whether or not public endpoint access is allowed for this server.  Value is optional but if passed in, must be 'Enabled' or 'Disabled' or 'SecuredByPerimeter'",
+      "enum": [
+        "Enabled",
+        "Disabled",
+        "SecuredByPerimeter"
+      ],
+      "x-ms-enum": {
+        "name": "ServerPublicNetworkAccessFlag",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Enabled",
+            "value": "Enabled",
+            "description": "Enabled"
+          },
+          {
+            "name": "Disabled",
+            "value": "Disabled",
+            "description": "Disabled"
+          },
+          {
+            "name": "SecuredByPerimeter",
+            "value": "SecuredByPerimeter",
+            "description": "SecuredByPerimeter"
+          }
+        ]
+      }
+    },
+    "ServerWorkspaceFeature": {
+      "type": "string",
+      "description": "Whether or not existing server has a workspace created and if it allows connection from workspace",
+      "enum": [
+        "Connected",
+        "Disconnected"
+      ],
+      "x-ms-enum": {
+        "name": "ServerWorkspaceFeature",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Connected",
+            "value": "Connected",
+            "description": "Connected"
+          },
+          {
+            "name": "Disconnected",
+            "value": "Disconnected",
+            "description": "Disconnected"
+          }
+        ]
+      }
+    },
+    "TrackedResource": {
+      "type": "object",
+      "title": "Tracked Resource",
+      "description": "The resource model definition for an Azure Resource Manager tracked top level resource which has 'tags' and a 'location'",
+      "properties": {
+        "tags": {
+          "type": "object",
+          "description": "Resource tags.",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "x-ms-mutability": [
+            "read",
+            "create",
+            "update"
+          ]
+        },
+        "location": {
+          "type": "string",
+          "description": "The geo-location where the resource lives",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
+        }
+      },
+      "required": [
+        "location"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/definitions/Resource"
+        }
+      ]
+    },
+    "ErrorDetail": {
+      "type": "object",
+      "description": "The error detail.",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "The error code.",
+          "readOnly": true
+        },
+        "message": {
+          "type": "string",
+          "description": "The error message.",
+          "readOnly": true
+        },
+        "target": {
+          "type": "string",
+          "description": "The error target.",
+          "readOnly": true
+        },
+        "details": {
+          "type": "array",
+          "description": "The error details.",
+          "items": {
+            "$ref": "#/definitions/ErrorDetail"
+          },
+          "readOnly": true,
+          "x-ms-identifiers": [
+            "message",
+            "target"
+          ]
+        },
+        "additionalInfo": {
+          "type": "array",
+          "description": "The error additional info.",
+          "items": {
+            "$ref": "#/definitions/ErrorAdditionalInfo"
+          },
+          "readOnly": true,
+          "x-ms-identifiers": []
+        }
+      }
+    },
+    "IdentityType": {
+      "type": "string",
+      "description": "The identity type. Set this to 'SystemAssigned' in order to automatically create and assign an Azure Active Directory principal for the resource.",
+      "enum": [
+        "None",
+        "SystemAssigned",
+        "UserAssigned",
+        "SystemAssigned,UserAssigned"
+      ],
+      "x-ms-enum": {
+        "name": "IdentityType",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "None",
+            "value": "None",
+            "description": "None"
+          },
+          {
+            "name": "SystemAssigned",
+            "value": "SystemAssigned",
+            "description": "SystemAssigned"
+          },
+          {
+            "name": "UserAssigned",
+            "value": "UserAssigned",
+            "description": "UserAssigned"
+          },
+          {
+            "name": "SystemAssigned,UserAssigned",
+            "value": "SystemAssigned,UserAssigned",
+            "description": "SystemAssigned,UserAssigned"
+          }
+        ]
+      }
+    },
+    "PrivateEndpointProperty": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Resource id of the private endpoint."
+        }
+      }
+    },
+    "PrivateEndpointProvisioningState": {
+      "type": "string",
+      "description": "State of the private endpoint connection.",
+      "enum": [
+        "Approving",
+        "Ready",
+        "Dropping",
+        "Failed",
+        "Rejecting"
+      ],
+      "x-ms-enum": {
+        "name": "PrivateEndpointProvisioningState",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Approving",
+            "value": "Approving",
+            "description": "Approving"
+          },
+          {
+            "name": "Ready",
+            "value": "Ready",
+            "description": "Ready"
+          },
+          {
+            "name": "Dropping",
+            "value": "Dropping",
+            "description": "Dropping"
+          },
+          {
+            "name": "Failed",
+            "value": "Failed",
+            "description": "Failed"
+          },
+          {
+            "name": "Rejecting",
+            "value": "Rejecting",
+            "description": "Rejecting"
+          }
+        ]
+      }
+    },
+    "PrivateLinkServiceConnectionStateProperty": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/PrivateLinkServiceConnectionStateStatus",
+          "description": "The private link service connection status."
+        },
+        "description": {
+          "type": "string",
+          "description": "The private link service connection description."
+        },
+        "actionsRequired": {
+          "$ref": "#/definitions/PrivateLinkServiceConnectionStateActionsRequire",
+          "description": "The actions required for private link service connection.",
+          "readOnly": true
+        }
+      },
+      "required": [
+        "status",
+        "description"
+      ]
+    },
+    "Resource": {
+      "type": "object",
+      "title": "Resource",
+      "description": "Common fields that are returned in the response for all Azure Resource Manager resources",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "arm-id",
+          "description": "Fully qualified resource ID for the resource. E.g. \"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\"",
+          "readOnly": true
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the resource",
+          "readOnly": true
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\"",
+          "readOnly": true
+        },
+        "systemData": {
+          "$ref": "#/definitions/systemData",
+          "description": "Azure Resource Manager metadata containing createdBy and modifiedBy information.",
+          "readOnly": true
+        }
+      },
+      "x-ms-azure-resource": true
+    },
+    "UserIdentity": {
+      "type": "object",
+      "description": "Azure Active Directory identity configuration for a resource.",
+      "properties": {
+        "principalId": {
+          "$ref": "#/definitions/Azure.Core.uuid",
+          "description": "The Azure Active Directory principal id.",
+          "readOnly": true
+        },
+        "clientId": {
+          "$ref": "#/definitions/Azure.Core.uuid",
+          "description": "The Azure Active Directory client id.",
+          "readOnly": true
+        }
+      }
+    },
+    "ErrorAdditionalInfo": {
+      "type": "object",
+      "description": "The resource management error additional info.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "The additional info type.",
+          "readOnly": true
+        },
+        "info": {
+          "type": "object",
+          "description": "The additional info.",
+          "readOnly": true
+        }
+      }
+    },
+    "PrivateLinkServiceConnectionStateActionsRequire": {
+      "type": "string",
+      "description": "The actions required for private link service connection.",
+      "enum": [
+        "None"
+      ],
+      "x-ms-enum": {
+        "name": "PrivateLinkServiceConnectionStateActionsRequire",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "None",
+            "value": "None",
+            "description": "None"
+          }
+        ]
+      }
+    },
+    "PrivateLinkServiceConnectionStateStatus": {
+      "type": "string",
+      "description": "The private link service connection status.",
+      "enum": [
+        "Approved",
+        "Pending",
+        "Rejected",
+        "Disconnected"
+      ],
+      "x-ms-enum": {
+        "name": "PrivateLinkServiceConnectionStateStatus",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Approved",
+            "value": "Approved",
+            "description": "Approved"
+          },
+          {
+            "name": "Pending",
+            "value": "Pending",
+            "description": "Pending"
+          },
+          {
+            "name": "Rejected",
+            "value": "Rejected",
+            "description": "Rejected"
+          },
+          {
+            "name": "Disconnected",
+            "value": "Disconnected",
+            "description": "Disconnected"
+          }
+        ]
+      }
+    },
+    "systemData": {
+      "type": "object",
+      "description": "Metadata pertaining to creation and last modification of the resource.",
+      "properties": {
+        "createdBy": {
+          "type": "string",
+          "description": "The identity that created the resource."
+        },
+        "createdByType": {
+          "type": "string",
+          "description": "The type of identity that created the resource.",
+          "enum": [
+            "User",
+            "Application",
+            "ManagedIdentity",
+            "Key"
+          ],
+          "x-ms-enum": {
+            "name": "createdByType",
+            "modelAsString": true
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp of resource creation (UTC)."
+        },
+        "lastModifiedBy": {
+          "type": "string",
+          "description": "The identity that last modified the resource."
+        },
+        "lastModifiedByType": {
+          "type": "string",
+          "description": "The type of identity that last modified the resource.",
+          "enum": [
+            "User",
+            "Application",
+            "ManagedIdentity",
+            "Key"
+          ],
+          "x-ms-enum": {
+            "name": "createdByType",
+            "modelAsString": true
+          }
+        },
+        "lastModifiedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp of resource last modification (UTC)"
+        }
+      },
+      "readOnly": true
+    }
+  },
+  "parameters": {
+    "ApiVersionParameter": {
+      "name": "api-version",
+      "in": "query",
+      "description": "The API version to use for this operation.",
+      "required": true,
+      "type": "string",
+      "minLength": 1
+    },
+    "SubscriptionIdParameter": {
+      "name": "subscriptionId",
+      "in": "path",
+      "description": "The ID of the target subscription. The value must be an UUID.",
+      "required": true,
+      "type": "string",
+      "format": "uuid"
+    }
+  }
+}

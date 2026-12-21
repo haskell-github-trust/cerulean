@@ -1,0 +1,46 @@
+---
+name: stack-build
+on:
+  push:
+    branches: main
+  pull_request:
+    branches: main
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    name: Generate matrix
+    runs-on: ubuntu-latest
+    outputs:
+      stack-yamls: ${{ steps.generate.outputs.stack-yamls }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: generate
+        uses: freckle/stack-action/generate-matrix@v5
+
+  build:
+    name: ${{ matrix.stack-yaml }} / ${{ matrix.os }}
+    needs: generate
+    runs-on: ${{ matrix.os == 'macos' && 'macos-15' || format('{0}-latest', matrix.os) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu, macos, windows]
+        stack-yaml: ${{ fromJSON(needs.generate.outputs.stack-yamls) }}
+    env:
+      STACK_YAML: ${{ matrix.stack-yaml }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: freckle/stack-action@v5
+
+      - name: Check cabal files
+        shell: bash
+        run: for p in cerulean-*/; do (cd "$p" && stack exec -- cabal check); done
+        continue-on-error: true
+
+      - name: Build documentation
+        run: stack haddock --no-haddock-deps
+...

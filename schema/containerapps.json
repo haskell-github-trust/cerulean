@@ -1,0 +1,2154 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "ContainerApps API Client",
+    "version": "0",
+    "description": "Functions is an extension resource to revisions and the api listed is used to proxy the call from Web RP to the function app's host process, this api is not exposed to users and only Web RP is allowed to invoke functions extension resource.",
+    "x-typespec-generated": [
+      {
+        "emitter": "@azure-tools/typespec-autorest"
+      }
+    ]
+  },
+  "schemes": [
+    "https"
+  ],
+  "host": "management.azure.com",
+  "produces": [
+    "application/json"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "security": [
+    {
+      "azure_auth": [
+        "user_impersonation"
+      ]
+    }
+  ],
+  "securityDefinitions": {
+    "azure_auth": {
+      "type": "oauth2",
+      "description": "Azure Active Directory OAuth2 Flow.",
+      "flow": "implicit",
+      "authorizationUrl": "https://login.microsoftonline.com/common/oauth2/authorize",
+      "scopes": {
+        "user_impersonation": "impersonate your user account"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Subscriptions"
+    },
+    {
+      "name": "Operations"
+    },
+    {
+      "name": "ContainerAppsSessionPools"
+    },
+    {
+      "name": "SandboxGroups"
+    },
+    {
+      "name": "VnetConnections"
+    },
+    {
+      "name": "ContainerAppsSourceControls"
+    },
+    {
+      "name": "ContainerApps"
+    },
+    {
+      "name": "AzureFunctionsOnContainerApps"
+    },
+    {
+      "name": "ContainerAppsRevisions"
+    },
+    {
+      "name": "FunctionsExtension"
+    },
+    {
+      "name": "ContainerAppsLabelHistory"
+    },
+    {
+      "name": "ContainerAppsRevisionReplicas"
+    },
+    {
+      "name": "DotNetComponents"
+    },
+    {
+      "name": "JavaComponents"
+    },
+    {
+      "name": "LogicApps"
+    },
+    {
+      "name": "ContainerAppsAuthConfigs"
+    },
+    {
+      "name": "ConnectedEnvironments"
+    },
+    {
+      "name": "Certificates"
+    },
+    {
+      "name": "ManagedEnvironments"
+    },
+    {
+      "name": "PrivateLinkResources"
+    },
+    {
+      "name": "DaprComponents"
+    },
+    {
+      "name": "ConnectedEnvironmentsStorages"
+    },
+    {
+      "name": "ManagedCertificates"
+    },
+    {
+      "name": "PrivateEndpointConnections"
+    },
+    {
+      "name": "DaprComponentResiliencyPolicies"
+    },
+    {
+      "name": "HttpRouteConfig"
+    },
+    {
+      "name": "MaintenanceConfigurations"
+    },
+    {
+      "name": "ManagedEnvironmentsStorages"
+    },
+    {
+      "name": "Jobs"
+    },
+    {
+      "name": "Diagnostics"
+    },
+    {
+      "name": "AvailableWorkloadProfiles"
+    },
+    {
+      "name": "AvailableEnvironmentModes"
+    },
+    {
+      "name": "BillingMeters"
+    },
+    {
+      "name": "Usages"
+    }
+  ],
+  "paths": {
+    "/subscriptions/{subscriptionId}/providers/Microsoft.App/containerApps": {
+      "get": {
+        "operationId": "ContainerApps_ListBySubscription",
+        "tags": [
+          "ContainerApps"
+        ],
+        "summary": "Get the Container Apps in a given subscription.",
+        "description": "Get the Container Apps in a given subscription.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/ContainerAppCollection"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Action": {
+      "type": "string",
+      "description": "Allow or Deny rules to determine for incoming IP. Note: Rules can only consist of ALL Allow or ALL Deny",
+      "enum": [
+        "Allow",
+        "Deny"
+      ],
+      "x-ms-enum": {
+        "name": "Action",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Allow",
+            "value": "Allow",
+            "description": "Allow"
+          },
+          {
+            "name": "Deny",
+            "value": "Deny",
+            "description": "Deny"
+          }
+        ]
+      }
+    },
+    "Affinity": {
+      "type": "string",
+      "description": "Sticky Session Affinity",
+      "enum": [
+        "sticky",
+        "none"
+      ],
+      "x-ms-enum": {
+        "name": "Affinity",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "sticky",
+            "value": "sticky",
+            "description": "sticky"
+          },
+          {
+            "name": "none",
+            "value": "none",
+            "description": "none"
+          }
+        ]
+      }
+    },
+    "BaseContainer": {
+      "type": "object",
+      "description": "Container App base container definition.",
+      "properties": {
+        "image": {
+          "type": "string",
+          "description": "Container image tag."
+        },
+        "name": {
+          "type": "string",
+          "description": "Custom container name."
+        },
+        "command": {
+          "type": "array",
+          "description": "Container start command.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "args": {
+          "type": "array",
+          "description": "Container start command arguments.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "env": {
+          "type": "array",
+          "description": "Container environment variables.",
+          "items": {
+            "$ref": "#/definitions/EnvironmentVar"
+          },
+          "x-ms-identifiers": [
+            "name"
+          ]
+        },
+        "resources": {
+          "$ref": "#/definitions/ContainerResources",
+          "description": "Container resource requirements."
+        },
+        "volumeMounts": {
+          "type": "array",
+          "description": "Container volume mounts.",
+          "items": {
+            "$ref": "#/definitions/VolumeMount"
+          },
+          "x-ms-identifiers": [
+            "volumeName"
+          ]
+        }
+      }
+    },
+    "BindingType": {
+      "type": "string",
+      "description": "Custom Domain binding type.",
+      "enum": [
+        "Disabled",
+        "SniEnabled",
+        "Auto"
+      ],
+      "x-ms-enum": {
+        "name": "BindingType",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Disabled",
+            "value": "Disabled",
+            "description": "Disabled"
+          },
+          {
+            "name": "SniEnabled",
+            "value": "SniEnabled",
+            "description": "SniEnabled"
+          },
+          {
+            "name": "Auto",
+            "value": "Auto",
+            "description": "Auto"
+          }
+        ]
+      }
+    },
+    "Configuration": {
+      "type": "object",
+      "description": "Non versioned Container App configuration properties that define the mutable settings of a Container app",
+      "properties": {
+        "secrets": {
+          "type": "array",
+          "description": "Collection of secrets used by a Container app",
+          "items": {
+            "$ref": "#/definitions/Secret"
+          },
+          "x-ms-identifiers": [
+            "name"
+          ]
+        },
+        "activeRevisionsMode": {
+          "type": "string",
+          "description": "ActiveRevisionsMode controls how active revisions are handled for the Container app:\n<list><item>Multiple: multiple revisions can be active.</item><item>Single: Only one revision can be active at a time. Revision weights can not be used in this mode. If no value if provided, this is the default.</item></list>",
+          "default": "Single",
+          "enum": [
+            "Multiple",
+            "Single"
+          ],
+          "x-ms-enum": {
+            "name": "ActiveRevisionsMode",
+            "modelAsString": true,
+            "values": [
+              {
+                "name": "Multiple",
+                "value": "Multiple",
+                "description": "Multiple"
+              },
+              {
+                "name": "Single",
+                "value": "Single",
+                "description": "Single"
+              }
+            ]
+          }
+        },
+        "ingress": {
+          "$ref": "#/definitions/Ingress",
+          "description": "Ingress configurations."
+        },
+        "registries": {
+          "type": "array",
+          "description": "Collection of private container registry credentials for containers used by the Container app",
+          "items": {
+            "$ref": "#/definitions/RegistryCredentials"
+          },
+          "x-ms-identifiers": [
+            "server"
+          ]
+        },
+        "dapr": {
+          "$ref": "#/definitions/Dapr",
+          "description": "Dapr configuration for the Container App."
+        },
+        "runtime": {
+          "$ref": "#/definitions/Runtime",
+          "description": "App runtime configuration for the Container App."
+        },
+        "maxInactiveRevisions": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. Max inactive revisions a Container App can have."
+        },
+        "service": {
+          "$ref": "#/definitions/Service",
+          "description": "Container App to be a dev Container App Service"
+        },
+        "identitySettings": {
+          "type": "array",
+          "description": "Optional settings for Managed Identities that are assigned to the Container App. If a Managed Identity is not specified here, default settings will be used.",
+          "items": {
+            "$ref": "#/definitions/IdentitySettings"
+          },
+          "x-ms-identifiers": [
+            "identity"
+          ]
+        }
+      }
+    },
+    "Container": {
+      "type": "object",
+      "description": "Container App container definition",
+      "properties": {
+        "probes": {
+          "type": "array",
+          "description": "List of probes for the container.",
+          "items": {
+            "$ref": "#/definitions/ContainerAppProbe"
+          },
+          "x-ms-identifiers": [
+            "type"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/BaseContainer"
+        }
+      ]
+    },
+    "ContainerApp": {
+      "type": "object",
+      "description": "Container App.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/ContainerAppProperties",
+          "description": "ContainerApp resource specific properties",
+          "x-ms-client-flatten": true
+        },
+        "extendedLocation": {
+          "$ref": "#/definitions/ExtendedLocation",
+          "description": "The complex type of the extended location."
+        },
+        "identity": {
+          "$ref": "#/definitions/ManagedServiceIdentity",
+          "description": "managed identities for the Container App to interact with other Azure services without maintaining any secrets or credentials in code."
+        },
+        "managedBy": {
+          "type": "string",
+          "description": "The fully qualified resource ID of the resource that manages this resource. Indicates if this resource is managed by another Azure resource. If this is present, complete mode deployment will not delete the resource if it is removed from the template since it is managed by another resource.",
+          "x-ms-mutability": [
+            "read",
+            "update",
+            "create"
+          ]
+        },
+        "kind": {
+          "$ref": "#/definitions/Kind",
+          "description": "Metadata to represent the container app kind, representing if a container app is workflowapp or functionapp.",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/TrackedResource"
+        }
+      ]
+    },
+    "ContainerAppCollection": {
+      "type": "object",
+      "description": "Container App collection ARM resource.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The ContainerApp items on this page",
+          "items": {
+            "$ref": "#/definitions/ContainerApp"
+          }
+        },
+        "nextLink": {
+          "type": "string",
+          "format": "uri",
+          "description": "The link to the next page of items"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "ContainerAppNetworkingConfiguration": {
+      "type": "object",
+      "description": "Networking configuration for a Container App. Only supported for Container Apps deployed into an Express managed environment.",
+      "properties": {
+        "outboundVnetSubnetId": {
+          "type": "string",
+          "description": "Resource ID of a subnet used for outbound (egress) traffic from this Container App. Only supported for Container Apps in an Express managed environment. Mutually exclusive with the environment-level VNet configuration and immutable after the Container App is created.",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
+        }
+      }
+    },
+    "ContainerAppProbe": {
+      "type": "object",
+      "description": "Probe describes a health check to be performed against a container to determine whether it is alive or ready to receive traffic.",
+      "properties": {
+        "failureThreshold": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Minimum consecutive failures for the probe to be considered failed after having succeeded. Defaults to 3. Minimum value is 1. Maximum value is 10."
+        },
+        "httpGet": {
+          "$ref": "#/definitions/ContainerAppProbeHttpGet",
+          "description": "HTTPGet specifies the http request to perform."
+        },
+        "initialDelaySeconds": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Number of seconds after the container has started before liveness probes are initiated. Minimum value is 1. Maximum value is 60."
+        },
+        "periodSeconds": {
+          "type": "integer",
+          "format": "int32",
+          "description": "How often (in seconds) to perform the probe. Default to 10 seconds. Minimum value is 1. Maximum value is 240."
+        },
+        "successThreshold": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Minimum consecutive successes for the probe to be considered successful after having failed. Defaults to 1. Must be 1 for liveness and startup. Minimum value is 1. Maximum value is 10."
+        },
+        "tcpSocket": {
+          "$ref": "#/definitions/ContainerAppProbeTcpSocket",
+          "description": "TCPSocket specifies an action involving a TCP port. TCP hooks not yet supported."
+        },
+        "terminationGracePeriodSeconds": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Optional duration in seconds the pod needs to terminate gracefully upon probe failure. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. If this value is nil, the pod's terminationGracePeriodSeconds will be used. Otherwise, this value overrides the value provided by the pod spec. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). This is an alpha field and requires enabling ProbeTerminationGracePeriod feature gate. Maximum value is 3600 seconds (1 hour)"
+        },
+        "timeoutSeconds": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. Maximum value is 240."
+        },
+        "type": {
+          "$ref": "#/definitions/Type",
+          "description": "The type of probe."
+        }
+      }
+    },
+    "ContainerAppProbeHttpGet": {
+      "type": "object",
+      "description": "HTTPGet specifies the http request to perform.",
+      "properties": {
+        "host": {
+          "type": "string",
+          "description": "Host name to connect to, defaults to the pod IP. You probably want to set \"Host\" in httpHeaders instead."
+        },
+        "httpHeaders": {
+          "type": "array",
+          "description": "Custom headers to set in the request. HTTP allows repeated headers.",
+          "items": {
+            "$ref": "#/definitions/ContainerAppProbeHttpGetHttpHeadersItem"
+          },
+          "x-ms-identifiers": [
+            "name"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "description": "Path to access on the HTTP server."
+        },
+        "port": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME."
+        },
+        "scheme": {
+          "$ref": "#/definitions/Scheme",
+          "description": "Scheme to use for connecting to the host. Defaults to HTTP."
+        }
+      },
+      "required": [
+        "port"
+      ]
+    },
+    "ContainerAppProbeHttpGetHttpHeadersItem": {
+      "type": "object",
+      "description": "HTTPHeader describes a custom header to be used in HTTP probes",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The header field name"
+        },
+        "value": {
+          "type": "string",
+          "description": "The header field value"
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ]
+    },
+    "ContainerAppProbeTcpSocket": {
+      "type": "object",
+      "description": "TCPSocket specifies an action involving a TCP port. TCP hooks not yet supported.",
+      "properties": {
+        "host": {
+          "type": "string",
+          "description": "Optional: Host name to connect to, defaults to the pod IP."
+        },
+        "port": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME."
+        }
+      },
+      "required": [
+        "port"
+      ]
+    },
+    "ContainerAppProperties": {
+      "type": "object",
+      "description": "ContainerApp resource specific properties",
+      "properties": {
+        "provisioningState": {
+          "$ref": "#/definitions/ContainerAppProvisioningState",
+          "description": "Provisioning state of the Container App.",
+          "readOnly": true
+        },
+        "runningStatus": {
+          "$ref": "#/definitions/ContainerAppRunningStatus",
+          "description": "Running status of the Container App.",
+          "readOnly": true
+        },
+        "managedEnvironmentId": {
+          "type": "string",
+          "description": "Deprecated. Resource ID of the Container App's environment.",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
+        },
+        "environmentId": {
+          "type": "string",
+          "description": "Resource ID of environment.",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
+        },
+        "networking": {
+          "$ref": "#/definitions/ContainerAppNetworkingConfiguration",
+          "description": "Networking configuration for the Container App."
+        },
+        "workloadProfileName": {
+          "type": "string",
+          "description": "Workload profile name to pin for container app execution."
+        },
+        "latestRevisionName": {
+          "type": "string",
+          "description": "Name of the latest revision of the Container App.",
+          "readOnly": true
+        },
+        "latestReadyRevisionName": {
+          "type": "string",
+          "description": "Name of the latest ready revision of the Container App.",
+          "readOnly": true
+        },
+        "latestRevisionFqdn": {
+          "type": "string",
+          "description": "Fully Qualified Domain Name of the latest revision of the Container App.",
+          "readOnly": true
+        },
+        "customDomainVerificationId": {
+          "type": "string",
+          "description": "Id used to verify domain name ownership",
+          "readOnly": true
+        },
+        "configuration": {
+          "$ref": "#/definitions/Configuration",
+          "description": "Non versioned Container App configuration properties."
+        },
+        "template": {
+          "$ref": "#/definitions/Template",
+          "description": "Container App versioned application definition."
+        },
+        "outboundIpAddresses": {
+          "type": "array",
+          "description": "Outbound IP Addresses for container app.",
+          "items": {
+            "type": "string"
+          },
+          "readOnly": true
+        },
+        "eventStreamEndpoint": {
+          "type": "string",
+          "description": "The endpoint of the eventstream of the container app.",
+          "readOnly": true
+        }
+      }
+    },
+    "ContainerAppProvisioningState": {
+      "type": "string",
+      "description": "Provisioning state of the Container App.",
+      "enum": [
+        "InProgress",
+        "Succeeded",
+        "Failed",
+        "Canceled",
+        "Deleting"
+      ],
+      "x-ms-enum": {
+        "name": "ContainerAppProvisioningState",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "InProgress",
+            "value": "InProgress",
+            "description": "InProgress"
+          },
+          {
+            "name": "Succeeded",
+            "value": "Succeeded",
+            "description": "Succeeded"
+          },
+          {
+            "name": "Failed",
+            "value": "Failed",
+            "description": "Failed"
+          },
+          {
+            "name": "Canceled",
+            "value": "Canceled",
+            "description": "Canceled"
+          },
+          {
+            "name": "Deleting",
+            "value": "Deleting",
+            "description": "Deleting"
+          }
+        ]
+      }
+    },
+    "ContainerAppRunningStatus": {
+      "type": "string",
+      "description": "Running status of the Container App.",
+      "enum": [
+        "Progressing",
+        "Running",
+        "Stopped",
+        "Suspended",
+        "Ready"
+      ],
+      "x-ms-enum": {
+        "name": "ContainerAppRunningStatus",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Progressing",
+            "value": "Progressing",
+            "description": "Container App is transitioning between Stopped and Running states."
+          },
+          {
+            "name": "Running",
+            "value": "Running",
+            "description": "Container App is in Running state."
+          },
+          {
+            "name": "Stopped",
+            "value": "Stopped",
+            "description": "Container App is in Stopped state."
+          },
+          {
+            "name": "Suspended",
+            "value": "Suspended",
+            "description": "Container App Job is in Suspended state."
+          },
+          {
+            "name": "Ready",
+            "value": "Ready",
+            "description": "Container App Job is in Ready state."
+          }
+        ]
+      }
+    },
+    "ContainerResources": {
+      "type": "object",
+      "description": "Container App container resource requirements.",
+      "properties": {
+        "cpu": {
+          "type": "number",
+          "format": "double",
+          "description": "Required CPU in cores, e.g. 0.5"
+        },
+        "memory": {
+          "type": "string",
+          "description": "Required memory, e.g. \"250Mb\""
+        },
+        "ephemeralStorage": {
+          "type": "string",
+          "description": "Ephemeral Storage, e.g. \"1Gi\"",
+          "readOnly": true
+        }
+      }
+    },
+    "CorsPolicy": {
+      "type": "object",
+      "description": "Cross-Origin-Resource-Sharing policy",
+      "properties": {
+        "allowedOrigins": {
+          "type": "array",
+          "description": "Specifies the content for the access-control-allow-origins header",
+          "items": {
+            "type": "string"
+          }
+        },
+        "allowedMethods": {
+          "type": "array",
+          "description": "Specifies the content for the access-control-allow-methods header",
+          "items": {
+            "type": "string"
+          }
+        },
+        "allowedHeaders": {
+          "type": "array",
+          "description": "Specifies the content for the access-control-allow-headers header",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exposeHeaders": {
+          "type": "array",
+          "description": "Specifies the content for the access-control-expose-headers header",
+          "items": {
+            "type": "string"
+          }
+        },
+        "maxAge": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Specifies the content for the access-control-max-age header"
+        },
+        "allowCredentials": {
+          "type": "boolean",
+          "description": "Specifies whether the resource allows credentials"
+        }
+      },
+      "required": [
+        "allowedOrigins"
+      ]
+    },
+    "CustomDomain": {
+      "type": "object",
+      "description": "Custom Domain of a Container App",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Hostname."
+        },
+        "bindingType": {
+          "$ref": "#/definitions/BindingType",
+          "description": "Custom Domain binding type."
+        },
+        "certificateId": {
+          "type": "string",
+          "description": "Resource Id of the Certificate to be bound to this hostname. Must exist in the Managed Environment."
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "CustomScaleRule": {
+      "type": "object",
+      "description": "Container App container Custom scaling rule.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Type of the custom scale rule\neg: azure-servicebus, redis etc."
+        },
+        "metadata": {
+          "type": "object",
+          "description": "Metadata properties to describe custom scale rule.",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "auth": {
+          "type": "array",
+          "description": "Authentication secrets for the custom scale rule.",
+          "items": {
+            "$ref": "#/definitions/ScaleRuleAuth"
+          },
+          "x-ms-identifiers": [
+            "triggerParameter"
+          ]
+        },
+        "identity": {
+          "type": "string",
+          "description": "The resource ID of a user-assigned managed identity that is assigned to the Container App, or 'system' for system-assigned identity."
+        }
+      }
+    },
+    "Dapr": {
+      "type": "object",
+      "description": "Container App Dapr configuration.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Boolean indicating if the Dapr side car is enabled",
+          "default": false
+        },
+        "appId": {
+          "type": "string",
+          "description": "Dapr application identifier"
+        },
+        "appProtocol": {
+          "type": "string",
+          "description": "Tells Dapr which protocol your application is using. Valid options are http and grpc. Default is http",
+          "default": "http",
+          "enum": [
+            "http",
+            "grpc"
+          ],
+          "x-ms-enum": {
+            "name": "AppProtocol",
+            "modelAsString": true,
+            "values": [
+              {
+                "name": "http",
+                "value": "http",
+                "description": "http"
+              },
+              {
+                "name": "grpc",
+                "value": "grpc",
+                "description": "grpc"
+              }
+            ]
+          }
+        },
+        "appPort": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Tells Dapr which port your application is listening on"
+        },
+        "httpReadBufferSize": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Dapr max size of http header read buffer in KB to handle when sending multi-KB headers. Default is 65KB."
+        },
+        "httpMaxRequestSize": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Increasing max size of request body http and grpc servers parameter in MB to handle uploading of big files. Default is 4 MB."
+        },
+        "logLevel": {
+          "$ref": "#/definitions/AzureLogLevel",
+          "description": "Sets the log level for the Dapr sidecar. Allowed values are debug, info, warn, error. Default is info."
+        },
+        "enableApiLogging": {
+          "type": "boolean",
+          "description": "Enables API logging for the Dapr sidecar"
+        },
+        "appHealth": {
+          "$ref": "#/definitions/DaprAppHealth",
+          "description": "Dapr application health check configuration"
+        },
+        "maxConcurrency": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Maximum number of concurrent requests, events handled by the Dapr sidecar"
+        }
+      }
+    },
+    "DaprAppHealth": {
+      "type": "object",
+      "description": "Dapr application health check configuration",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Boolean indicating if the health probe is enabled"
+        },
+        "path": {
+          "type": "string",
+          "description": "Path for the health probe"
+        },
+        "probeIntervalSeconds": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Interval for the health probe in seconds",
+          "minimum": 1
+        },
+        "probeTimeoutMilliseconds": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Timeout for the health probe in milliseconds",
+          "minimum": 1
+        },
+        "threshold": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Threshold for the health probe",
+          "minimum": 1
+        }
+      }
+    },
+    "EnvironmentVar": {
+      "type": "object",
+      "description": "Container App container environment variable.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Environment variable name."
+        },
+        "value": {
+          "type": "string",
+          "description": "Non-secret environment variable value."
+        },
+        "secretRef": {
+          "type": "string",
+          "description": "Name of the Container App secret from which to pull the environment variable value."
+        }
+      }
+    },
+    "ExtendedLocation": {
+      "type": "object",
+      "description": "The complex type of the extended location.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the extended location."
+        },
+        "type": {
+          "$ref": "#/definitions/ExtendedLocationTypes",
+          "description": "The type of the extended location."
+        }
+      }
+    },
+    "ExtendedLocationTypes": {
+      "type": "string",
+      "description": "The type of extendedLocation.",
+      "enum": [
+        "CustomLocation"
+      ],
+      "x-ms-enum": {
+        "name": "ExtendedLocationTypes",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "CustomLocation",
+            "value": "CustomLocation",
+            "description": "CustomLocation"
+          }
+        ]
+      }
+    },
+    "HttpScaleRule": {
+      "type": "object",
+      "description": "Container App container Http scaling rule.",
+      "properties": {
+        "metadata": {
+          "type": "object",
+          "description": "Metadata properties to describe http scale rule.",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "auth": {
+          "type": "array",
+          "description": "Authentication secrets for the custom scale rule.",
+          "items": {
+            "$ref": "#/definitions/ScaleRuleAuth"
+          },
+          "x-ms-identifiers": [
+            "triggerParameter"
+          ]
+        },
+        "identity": {
+          "type": "string",
+          "description": "The resource ID of a user-assigned managed identity that is assigned to the Container App, or 'system' for system-assigned identity."
+        }
+      }
+    },
+    "IdentitySettings": {
+      "type": "object",
+      "description": "Optional settings for a Managed Identity that is assigned to the Container App.",
+      "properties": {
+        "identity": {
+          "type": "string",
+          "description": "The resource ID of a user-assigned managed identity that is assigned to the Container App, or 'system' for system-assigned identity."
+        },
+        "lifecycle": {
+          "type": "string",
+          "description": "Use to select the lifecycle stages of a Container App during which the Managed Identity should be available.",
+          "default": "All",
+          "enum": [
+            "None",
+            "Main",
+            "Init",
+            "All"
+          ],
+          "x-ms-enum": {
+            "name": "IdentitySettingsLifeCycle",
+            "modelAsString": true,
+            "values": [
+              {
+                "name": "None",
+                "value": "None",
+                "description": "Do not use managed identity during any lifecycle stage."
+              },
+              {
+                "name": "Main",
+                "value": "Main",
+                "description": "Use managed identity during the main stage of the Container App lifecycle."
+              },
+              {
+                "name": "Init",
+                "value": "Init",
+                "description": "Use managed identity during the init stage of the Container App lifecycle."
+              },
+              {
+                "name": "All",
+                "value": "All",
+                "description": "Use managed identity during all lifecycle stages of the Container App."
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "identity"
+      ]
+    },
+    "Ingress": {
+      "type": "object",
+      "description": "Container App Ingress configuration.",
+      "properties": {
+        "fqdn": {
+          "type": "string",
+          "description": "Hostname.",
+          "readOnly": true
+        },
+        "external": {
+          "type": "boolean",
+          "description": "Bool indicating if app exposes an external http endpoint",
+          "default": false
+        },
+        "targetPort": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Target Port in containers for traffic from ingress"
+        },
+        "exposedPort": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Exposed Port in containers for TCP traffic from ingress"
+        },
+        "transport": {
+          "type": "string",
+          "description": "Ingress transport protocol",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "http",
+            "http2",
+            "tcp"
+          ],
+          "x-ms-enum": {
+            "name": "IngressTransportMethod",
+            "modelAsString": true,
+            "values": [
+              {
+                "name": "auto",
+                "value": "auto",
+                "description": "auto"
+              },
+              {
+                "name": "http",
+                "value": "http",
+                "description": "http"
+              },
+              {
+                "name": "http2",
+                "value": "http2",
+                "description": "http2"
+              },
+              {
+                "name": "tcp",
+                "value": "tcp",
+                "description": "tcp"
+              }
+            ]
+          }
+        },
+        "traffic": {
+          "type": "array",
+          "description": "Traffic weights for app's revisions",
+          "items": {
+            "$ref": "#/definitions/TrafficWeight"
+          },
+          "x-ms-identifiers": [
+            "revisionName"
+          ]
+        },
+        "customDomains": {
+          "type": "array",
+          "description": "custom domain bindings for Container Apps' hostnames.",
+          "items": {
+            "$ref": "#/definitions/CustomDomain"
+          },
+          "x-ms-identifiers": [
+            "name"
+          ]
+        },
+        "allowInsecure": {
+          "type": "boolean",
+          "description": "Bool indicating if HTTP connections to is allowed. If set to false HTTP connections are automatically redirected to HTTPS connections",
+          "default": false
+        },
+        "ipSecurityRestrictions": {
+          "type": "array",
+          "description": "Rules to restrict incoming IP address.",
+          "items": {
+            "$ref": "#/definitions/IpSecurityRestrictionRule"
+          },
+          "x-ms-identifiers": [
+            "name"
+          ]
+        },
+        "stickySessions": {
+          "$ref": "#/definitions/IngressStickySessions",
+          "description": "Sticky Sessions for Single Revision Mode"
+        },
+        "clientCertificateMode": {
+          "$ref": "#/definitions/IngressClientCertificateMode",
+          "description": "Client certificate mode for mTLS authentication. Ignore indicates server drops client certificate on forwarding. Accept indicates server forwards client certificate but does not require a client certificate. Require indicates server requires a client certificate."
+        },
+        "corsPolicy": {
+          "$ref": "#/definitions/CorsPolicy",
+          "description": "CORS policy for container app"
+        },
+        "additionalPortMappings": {
+          "type": "array",
+          "description": "Settings to expose additional ports on container app",
+          "items": {
+            "$ref": "#/definitions/IngressPortMapping"
+          },
+          "x-ms-identifiers": [
+            "targetPort"
+          ]
+        }
+      }
+    },
+    "IngressClientCertificateMode": {
+      "type": "string",
+      "description": "Client certificate mode for mTLS authentication. Ignore indicates server drops client certificate on forwarding. Accept indicates server forwards client certificate but does not require a client certificate. Require indicates server requires a client certificate.",
+      "enum": [
+        "ignore",
+        "accept",
+        "require"
+      ],
+      "x-ms-enum": {
+        "name": "IngressClientCertificateMode",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "ignore",
+            "value": "ignore",
+            "description": "ignore"
+          },
+          {
+            "name": "accept",
+            "value": "accept",
+            "description": "accept"
+          },
+          {
+            "name": "require",
+            "value": "require",
+            "description": "require"
+          }
+        ]
+      }
+    },
+    "IngressPortMapping": {
+      "type": "object",
+      "description": "Port mappings of container app ingress",
+      "properties": {
+        "external": {
+          "type": "boolean",
+          "description": "Specifies whether the app port is accessible outside of the environment"
+        },
+        "targetPort": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Specifies the port user's container listens on"
+        },
+        "exposedPort": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Specifies the exposed port for the target port. If not specified, it defaults to target port"
+        }
+      },
+      "required": [
+        "external",
+        "targetPort"
+      ]
+    },
+    "IngressStickySessions": {
+      "type": "object",
+      "description": "Sticky Sessions for Single Revision Mode",
+      "properties": {
+        "affinity": {
+          "$ref": "#/definitions/Affinity",
+          "description": "Sticky Session Affinity"
+        }
+      }
+    },
+    "InitContainer": {
+      "type": "object",
+      "description": "Container App init container definition",
+      "allOf": [
+        {
+          "$ref": "#/definitions/BaseContainer"
+        }
+      ]
+    },
+    "IpSecurityRestrictionRule": {
+      "type": "object",
+      "description": "Rule to restrict incoming IP address.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name for the IP restriction rule."
+        },
+        "description": {
+          "type": "string",
+          "description": "Describe the IP restriction rule that is being sent to the container-app. This is an optional field."
+        },
+        "ipAddressRange": {
+          "type": "string",
+          "description": "CIDR notation to match incoming IP address"
+        },
+        "action": {
+          "$ref": "#/definitions/Action",
+          "description": "Allow or Deny rules to determine for incoming IP. Note: Rules can only consist of ALL Allow or ALL Deny"
+        }
+      },
+      "required": [
+        "name",
+        "ipAddressRange",
+        "action"
+      ]
+    },
+    "Kind": {
+      "type": "string",
+      "description": "Metadata to represent the container app kind, representing if a container app is workflowapp or functionapp.",
+      "enum": [
+        "workflowapp",
+        "functionapp"
+      ],
+      "x-ms-enum": {
+        "name": "Kind",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "workflowapp",
+            "value": "workflowapp",
+            "description": "workflowapp"
+          },
+          {
+            "name": "functionapp",
+            "value": "functionapp",
+            "description": "functionapp"
+          }
+        ]
+      }
+    },
+    "AzureLogLevel": {
+      "type": "string",
+      "description": "Sets the log level for the Dapr sidecar. Allowed values are debug, info, warn, error. Default is info.",
+      "enum": [
+        "info",
+        "debug",
+        "warn",
+        "error"
+      ],
+      "x-ms-enum": {
+        "name": "LogLevel",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "info",
+            "value": "info",
+            "description": "info"
+          },
+          {
+            "name": "debug",
+            "value": "debug",
+            "description": "debug"
+          },
+          {
+            "name": "warn",
+            "value": "warn",
+            "description": "warn"
+          },
+          {
+            "name": "error",
+            "value": "error",
+            "description": "error"
+          }
+        ]
+      }
+    },
+    "QueueScaleRule": {
+      "type": "object",
+      "description": "Container App container Azure Queue based scaling rule.",
+      "properties": {
+        "accountName": {
+          "type": "string",
+          "description": "Storage account name. required if using managed identity to authenticate"
+        },
+        "queueName": {
+          "type": "string",
+          "description": "Queue name."
+        },
+        "queueLength": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Queue length."
+        },
+        "auth": {
+          "type": "array",
+          "description": "Authentication secrets for the queue scale rule.",
+          "items": {
+            "$ref": "#/definitions/ScaleRuleAuth"
+          },
+          "x-ms-identifiers": [
+            "triggerParameter"
+          ]
+        },
+        "identity": {
+          "type": "string",
+          "description": "The resource ID of a user-assigned managed identity that is assigned to the Container App, or 'system' for system-assigned identity."
+        }
+      }
+    },
+    "RegistryCredentials": {
+      "type": "object",
+      "description": "Container App Private Registry",
+      "properties": {
+        "server": {
+          "type": "string",
+          "description": "Container Registry Server"
+        },
+        "username": {
+          "type": "string",
+          "description": "Container Registry Username"
+        },
+        "passwordSecretRef": {
+          "type": "string",
+          "description": "The name of the Secret that contains the registry login password"
+        },
+        "identity": {
+          "type": "string",
+          "description": "A Managed Identity to use to authenticate with Azure Container Registry. For user-assigned identities, use the full user-assigned identity Resource ID. For system-assigned identities, use 'system'"
+        }
+      }
+    },
+    "Runtime": {
+      "type": "object",
+      "description": "Container App Runtime configuration.",
+      "properties": {
+        "java": {
+          "$ref": "#/definitions/RuntimeJava",
+          "description": "Java app configuration"
+        }
+      }
+    },
+    "RuntimeJava": {
+      "type": "object",
+      "description": "Java app configuration",
+      "properties": {
+        "enableMetrics": {
+          "type": "boolean",
+          "description": "Enable jmx core metrics for the java app"
+        }
+      }
+    },
+    "Scale": {
+      "type": "object",
+      "description": "Container App scaling configurations.",
+      "properties": {
+        "minReplicas": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. Minimum number of container replicas."
+        },
+        "maxReplicas": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. Maximum number of container replicas. Defaults to 10 if not set.",
+          "default": 10
+        },
+        "cooldownPeriod": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. KEDA Cooldown Period in seconds. Defaults to 300 seconds if not set."
+        },
+        "pollingInterval": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. KEDA Polling Interval in seconds. Defaults to 30 seconds if not set."
+        },
+        "allowScalingRuleOverride": {
+          "type": "boolean",
+          "description": "Optional. Whether custom scale rules can override the automatic scale rules. This property is only applicable to Function Apps."
+        },
+        "rules": {
+          "type": "array",
+          "description": "Scaling rules.",
+          "items": {
+            "$ref": "#/definitions/ScaleRule"
+          },
+          "x-ms-identifiers": [
+            "name"
+          ]
+        }
+      }
+    },
+    "ScaleRule": {
+      "type": "object",
+      "description": "Container App container scaling rule.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Scale Rule Name"
+        },
+        "azureQueue": {
+          "$ref": "#/definitions/QueueScaleRule",
+          "description": "Azure Queue based scaling."
+        },
+        "custom": {
+          "$ref": "#/definitions/CustomScaleRule",
+          "description": "Custom scale rule."
+        },
+        "http": {
+          "$ref": "#/definitions/HttpScaleRule",
+          "description": "HTTP requests based scaling."
+        },
+        "tcp": {
+          "$ref": "#/definitions/TcpScaleRule",
+          "description": "Tcp requests based scaling."
+        }
+      }
+    },
+    "ScaleRuleAuth": {
+      "type": "object",
+      "description": "Auth Secrets for Scale Rule",
+      "properties": {
+        "secretRef": {
+          "type": "string",
+          "description": "Name of the secret from which to pull the auth params."
+        },
+        "triggerParameter": {
+          "type": "string",
+          "description": "Trigger Parameter that uses the secret"
+        }
+      }
+    },
+    "Scheme": {
+      "type": "string",
+      "description": "Scheme to use for connecting to the host. Defaults to HTTP.",
+      "enum": [
+        "HTTP",
+        "HTTPS"
+      ],
+      "x-ms-enum": {
+        "name": "Scheme",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "HTTP",
+            "value": "HTTP",
+            "description": "HTTP"
+          },
+          {
+            "name": "HTTPS",
+            "value": "HTTPS",
+            "description": "HTTPS"
+          }
+        ]
+      }
+    },
+    "Secret": {
+      "type": "object",
+      "description": "Secret definition.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Secret Name."
+        },
+        "value": {
+          "type": "string",
+          "format": "password",
+          "description": "Secret Value.",
+          "x-ms-mutability": [
+            "update",
+            "create"
+          ],
+          "x-ms-secret": true
+        },
+        "identity": {
+          "type": "string",
+          "description": "Resource ID of a managed identity to authenticate with Azure Key Vault, or System to use a system-assigned identity."
+        },
+        "keyVaultUrl": {
+          "type": "string",
+          "description": "Azure Key Vault URL pointing to the secret referenced by the container app."
+        }
+      }
+    },
+    "SecretVolumeItem": {
+      "type": "object",
+      "description": "Secret to be added to volume.",
+      "properties": {
+        "secretRef": {
+          "type": "string",
+          "description": "Name of the Container App secret from which to pull the secret value."
+        },
+        "path": {
+          "type": "string",
+          "description": "Path to project secret to. If no path is provided, path defaults to name of secret listed in secretRef."
+        }
+      }
+    },
+    "Service": {
+      "type": "object",
+      "description": "Container App to be a dev service",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Dev ContainerApp service type"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "ServiceBind": {
+      "type": "object",
+      "description": "Configuration to bind a ContainerApp to a dev ContainerApp Service",
+      "properties": {
+        "serviceId": {
+          "type": "string",
+          "description": "Resource id of the target service"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the service bind"
+        }
+      }
+    },
+    "StorageType": {
+      "type": "string",
+      "description": "Storage type for the volume. If not provided, use EmptyDir.",
+      "enum": [
+        "AzureFile",
+        "EmptyDir",
+        "Secret",
+        "NfsAzureFile"
+      ],
+      "x-ms-enum": {
+        "name": "StorageType",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "AzureFile",
+            "value": "AzureFile",
+            "description": "AzureFile"
+          },
+          {
+            "name": "EmptyDir",
+            "value": "EmptyDir",
+            "description": "EmptyDir"
+          },
+          {
+            "name": "Secret",
+            "value": "Secret",
+            "description": "Secret"
+          },
+          {
+            "name": "NfsAzureFile",
+            "value": "NfsAzureFile",
+            "description": "NfsAzureFile"
+          }
+        ]
+      }
+    },
+    "TcpScaleRule": {
+      "type": "object",
+      "description": "Container App container Tcp scaling rule.",
+      "properties": {
+        "metadata": {
+          "type": "object",
+          "description": "Metadata properties to describe tcp scale rule.",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "auth": {
+          "type": "array",
+          "description": "Authentication secrets for the tcp scale rule.",
+          "items": {
+            "$ref": "#/definitions/ScaleRuleAuth"
+          },
+          "x-ms-identifiers": [
+            "triggerParameter"
+          ]
+        },
+        "identity": {
+          "type": "string",
+          "description": "The resource ID of a user-assigned managed identity that is assigned to the Container App, or 'system' for system-assigned identity."
+        }
+      }
+    },
+    "Template": {
+      "type": "object",
+      "description": "Container App versioned application definition.\nDefines the desired state of an immutable revision.\nAny changes to this section Will result in a new revision being created",
+      "properties": {
+        "revisionSuffix": {
+          "type": "string",
+          "description": "User friendly suffix that is appended to the revision name"
+        },
+        "terminationGracePeriodSeconds": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Optional duration in seconds the Container App Instance needs to terminate gracefully. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). If this value is nil, the default grace period will be used instead. Set this value longer than the expected cleanup time for your process. Defaults to 30 seconds."
+        },
+        "initContainers": {
+          "type": "array",
+          "description": "List of specialized containers that run before app containers.",
+          "items": {
+            "$ref": "#/definitions/InitContainer"
+          },
+          "x-ms-identifiers": [
+            "name"
+          ]
+        },
+        "containers": {
+          "type": "array",
+          "description": "List of container definitions for the Container App.",
+          "items": {
+            "$ref": "#/definitions/Container"
+          },
+          "x-ms-identifiers": [
+            "name"
+          ]
+        },
+        "scale": {
+          "$ref": "#/definitions/Scale",
+          "description": "Scaling properties for the Container App."
+        },
+        "volumes": {
+          "type": "array",
+          "description": "List of volume definitions for the Container App.",
+          "items": {
+            "$ref": "#/definitions/Volume"
+          },
+          "x-ms-identifiers": [
+            "name"
+          ]
+        },
+        "serviceBinds": {
+          "type": "array",
+          "description": "List of container app services bound to the app",
+          "items": {
+            "$ref": "#/definitions/ServiceBind"
+          },
+          "x-ms-identifiers": [
+            "name"
+          ]
+        }
+      }
+    },
+    "TrafficWeight": {
+      "type": "object",
+      "description": "Traffic weight assigned to a revision",
+      "properties": {
+        "revisionName": {
+          "type": "string",
+          "description": "Name of a revision"
+        },
+        "weight": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Traffic weight assigned to a revision"
+        },
+        "latestRevision": {
+          "type": "boolean",
+          "description": "Indicates that the traffic weight belongs to a latest stable revision",
+          "default": false
+        },
+        "label": {
+          "type": "string",
+          "description": "Associates a traffic label with a revision"
+        }
+      }
+    },
+    "Type": {
+      "type": "string",
+      "description": "The type of probe.",
+      "enum": [
+        "Liveness",
+        "Readiness",
+        "Startup"
+      ],
+      "x-ms-enum": {
+        "name": "Type",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Liveness",
+            "value": "Liveness",
+            "description": "Liveness"
+          },
+          {
+            "name": "Readiness",
+            "value": "Readiness",
+            "description": "Readiness"
+          },
+          {
+            "name": "Startup",
+            "value": "Startup",
+            "description": "Startup"
+          }
+        ]
+      }
+    },
+    "Volume": {
+      "type": "object",
+      "description": "Volume definitions for the Container App.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Volume name."
+        },
+        "storageType": {
+          "$ref": "#/definitions/StorageType",
+          "description": "Storage type for the volume. If not provided, use EmptyDir."
+        },
+        "storageName": {
+          "type": "string",
+          "description": "Name of storage resource. No need to provide for EmptyDir and Secret."
+        },
+        "secrets": {
+          "type": "array",
+          "description": "List of secrets to be added in volume. If no secrets are provided, all secrets in collection will be added to volume.",
+          "items": {
+            "$ref": "#/definitions/SecretVolumeItem"
+          },
+          "x-ms-identifiers": [
+            "secretRef"
+          ]
+        },
+        "mountOptions": {
+          "type": "string",
+          "description": "Mount options used while mounting the Azure file share or NFS Azure file share. Must be a comma-separated string."
+        }
+      }
+    },
+    "VolumeMount": {
+      "type": "object",
+      "description": "Volume mount for the Container App.",
+      "properties": {
+        "volumeName": {
+          "type": "string",
+          "description": "This must match the Name of a Volume."
+        },
+        "mountPath": {
+          "type": "string",
+          "description": "Path within the container at which the volume should be mounted.Must not contain ':'."
+        },
+        "subPath": {
+          "type": "string",
+          "description": "Path within the volume from which the container's volume should be mounted. Defaults to \"\" (volume's root)."
+        }
+      }
+    },
+    "ErrorResponse": {
+      "type": "object",
+      "title": "Error response",
+      "description": "Common error response for all Azure Resource Manager APIs to return error details for failed operations. (This also follows the OData error response format.).",
+      "properties": {
+        "error": {
+          "$ref": "#/definitions/ErrorDetail",
+          "description": "The error object."
+        }
+      }
+    },
+    "ManagedServiceIdentity": {
+      "type": "object",
+      "description": "Managed service identity (system assigned and/or user assigned identities)",
+      "properties": {
+        "principalId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The service principal ID of the system assigned identity. This property will only be provided for a system assigned identity.",
+          "readOnly": true
+        },
+        "tenantId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The tenant ID of the system assigned identity. This property will only be provided for a system assigned identity.",
+          "readOnly": true
+        },
+        "type": {
+          "$ref": "#/definitions/ManagedServiceIdentityType"
+        },
+        "userAssignedIdentities": {
+          "$ref": "#/definitions/UserAssignedIdentities"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "TrackedResource": {
+      "type": "object",
+      "title": "Tracked Resource",
+      "description": "The resource model definition for an Azure Resource Manager tracked top level resource which has 'tags' and a 'location'",
+      "properties": {
+        "tags": {
+          "type": "object",
+          "description": "Resource tags.",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "x-ms-mutability": [
+            "read",
+            "create",
+            "update"
+          ]
+        },
+        "location": {
+          "type": "string",
+          "description": "The geo-location where the resource lives",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
+        }
+      },
+      "required": [
+        "location"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/definitions/Resource"
+        }
+      ]
+    },
+    "ErrorDetail": {
+      "type": "object",
+      "description": "The error detail.",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "The error code.",
+          "readOnly": true
+        },
+        "message": {
+          "type": "string",
+          "description": "The error message.",
+          "readOnly": true
+        },
+        "target": {
+          "type": "string",
+          "description": "The error target.",
+          "readOnly": true
+        },
+        "details": {
+          "type": "array",
+          "description": "The error details.",
+          "items": {
+            "$ref": "#/definitions/ErrorDetail"
+          },
+          "readOnly": true,
+          "x-ms-identifiers": [
+            "message",
+            "target"
+          ]
+        },
+        "additionalInfo": {
+          "type": "array",
+          "description": "The error additional info.",
+          "items": {
+            "$ref": "#/definitions/ErrorAdditionalInfo"
+          },
+          "readOnly": true,
+          "x-ms-identifiers": []
+        }
+      }
+    },
+    "ManagedServiceIdentityType": {
+      "type": "string",
+      "description": "Type of managed service identity (where both SystemAssigned and UserAssigned types are allowed).",
+      "enum": [
+        "None",
+        "SystemAssigned",
+        "UserAssigned",
+        "SystemAssigned,UserAssigned"
+      ],
+      "x-ms-enum": {
+        "name": "ManagedServiceIdentityType",
+        "modelAsString": true
+      }
+    },
+    "Resource": {
+      "type": "object",
+      "title": "Resource",
+      "description": "Common fields that are returned in the response for all Azure Resource Manager resources",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "arm-id",
+          "description": "Fully qualified resource ID for the resource. E.g. \"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\"",
+          "readOnly": true
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the resource",
+          "readOnly": true
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\"",
+          "readOnly": true
+        },
+        "systemData": {
+          "$ref": "#/definitions/systemData",
+          "description": "Azure Resource Manager metadata containing createdBy and modifiedBy information.",
+          "readOnly": true
+        }
+      },
+      "x-ms-azure-resource": true
+    },
+    "UserAssignedIdentities": {
+      "type": "object",
+      "title": "User-Assigned Identities",
+      "description": "The set of user assigned identities associated with the resource. The userAssignedIdentities dictionary keys will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}. The dictionary values can be empty objects ({}) in requests.",
+      "additionalProperties": {
+        "$ref": "#/definitions/UserAssignedIdentity",
+        "x-nullable": true
+      }
+    },
+    "ErrorAdditionalInfo": {
+      "type": "object",
+      "description": "The resource management error additional info.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "The additional info type.",
+          "readOnly": true
+        },
+        "info": {
+          "type": "object",
+          "description": "The additional info.",
+          "readOnly": true
+        }
+      }
+    },
+    "UserAssignedIdentity": {
+      "type": "object",
+      "description": "User assigned identity properties",
+      "properties": {
+        "principalId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The principal ID of the assigned identity.",
+          "readOnly": true
+        },
+        "clientId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The client ID of the assigned identity.",
+          "readOnly": true
+        }
+      }
+    },
+    "systemData": {
+      "type": "object",
+      "description": "Metadata pertaining to creation and last modification of the resource.",
+      "properties": {
+        "createdBy": {
+          "type": "string",
+          "description": "The identity that created the resource."
+        },
+        "createdByType": {
+          "type": "string",
+          "description": "The type of identity that created the resource.",
+          "enum": [
+            "User",
+            "Application",
+            "ManagedIdentity",
+            "Key"
+          ],
+          "x-ms-enum": {
+            "name": "createdByType",
+            "modelAsString": true
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp of resource creation (UTC)."
+        },
+        "lastModifiedBy": {
+          "type": "string",
+          "description": "The identity that last modified the resource."
+        },
+        "lastModifiedByType": {
+          "type": "string",
+          "description": "The type of identity that last modified the resource.",
+          "enum": [
+            "User",
+            "Application",
+            "ManagedIdentity",
+            "Key"
+          ],
+          "x-ms-enum": {
+            "name": "createdByType",
+            "modelAsString": true
+          }
+        },
+        "lastModifiedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp of resource last modification (UTC)"
+        }
+      },
+      "readOnly": true
+    }
+  },
+  "parameters": {
+    "ApiVersionParameter": {
+      "name": "api-version",
+      "in": "query",
+      "description": "The API version to use for this operation.",
+      "required": true,
+      "type": "string",
+      "minLength": 1
+    },
+    "SubscriptionIdParameter": {
+      "name": "subscriptionId",
+      "in": "path",
+      "description": "The ID of the target subscription. The value must be an UUID.",
+      "required": true,
+      "type": "string",
+      "format": "uuid"
+    }
+  }
+}

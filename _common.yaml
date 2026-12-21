@@ -1,0 +1,47 @@
+---
+version: 0.1.0.0
+license: BSD-3-Clause
+license-file: LICENSE
+author: haskell-github-trust
+maintainer: drlkf@drlkf.net
+copyright: 2026 haskell-github-trust
+github: haskell-github-trust/cerulean
+homepage: https://github.com/haskell-github-trust/cerulean
+bug-reports: https://github.com/haskell-github-trust/cerulean/issues
+category: Web, Cloud
+tested-with:
+  - GHC == 9.10
+  - GHC == 9.8
+  - GHC == 9.6
+
+ghc-options:
+  - -Wall
+  - -funbox-strict-fields
+
+dependencies:
+  - base >= 4.7 && < 5
+  - aeson >= 1.0 && < 3
+  - base64-bytestring >= 1.0 && < 2
+  - bytestring >= 0.10
+  - case-insensitive
+  - containers >= 0.5 && < 0.9
+  - deepseq >= 1.4 && < 1.6
+  - exceptions >= 0.4
+  - http-api-data >= 0.3.4 && < 0.7
+  - http-client >= 0.5 && < 0.8
+  - http-client-tls
+  - http-media >= 0.4 && < 0.9
+  - http-types >= 0.8 && < 0.13
+  - iso8601-time >= 0.1.3 && < 0.2
+  - microlens >= 0.4.3
+  - monad-logger >= 0.3 && < 0.4
+  - mtl >= 2.2.1
+  - network >= 2.6.2 && < 3.9
+  - random >= 1.1
+  - safe-exceptions < 0.2
+  - text >= 0.11 && < 3
+  - time >= 1.5
+  - transformers >= 0.4
+  - unordered-containers
+  - vector >= 0.10.9 && < 0.14
+...

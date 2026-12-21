@@ -1,0 +1,2520 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "StorageManagementClient",
+    "version": "0",
+    "description": "The Azure Storage Management API.",
+    "x-typespec-generated": [
+      {
+        "emitter": "@azure-tools/typespec-autorest"
+      }
+    ]
+  },
+  "schemes": [
+    "https"
+  ],
+  "host": "management.azure.com",
+  "produces": [
+    "application/json"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "security": [
+    {
+      "azure_auth": [
+        "user_impersonation"
+      ]
+    }
+  ],
+  "securityDefinitions": {
+    "azure_auth": {
+      "type": "oauth2",
+      "description": "Azure Active Directory OAuth2 Flow.",
+      "flow": "implicit",
+      "authorizationUrl": "https://login.microsoftonline.com/common/oauth2/authorize",
+      "scopes": {
+        "user_impersonation": "impersonate your user account"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Operations"
+    },
+    {
+      "name": "BlobContainers"
+    },
+    {
+      "name": "BlobServices"
+    },
+    {
+      "name": "StorageAccounts"
+    },
+    {
+      "name": "ImmutabilityPolicies"
+    },
+    {
+      "name": "FileShares"
+    },
+    {
+      "name": "FileServices"
+    },
+    {
+      "name": "FileServiceUsageOperationGroup"
+    },
+    {
+      "name": "QueueServices"
+    },
+    {
+      "name": "StorageQueues"
+    },
+    {
+      "name": "StorageAccountMigrations"
+    },
+    {
+      "name": "DeletedAccounts"
+    },
+    {
+      "name": "ManagementPolicies"
+    },
+    {
+      "name": "BlobInventoryPolicies"
+    },
+    {
+      "name": "PrivateEndpointConnections"
+    },
+    {
+      "name": "ObjectReplicationPolicyOperationGroup"
+    },
+    {
+      "name": "LocalUserOperationGroup"
+    },
+    {
+      "name": "EncryptionScopes"
+    },
+    {
+      "name": "TableServices"
+    },
+    {
+      "name": "Tables"
+    },
+    {
+      "name": "NetworkSecurityPerimeterConfigurations"
+    },
+    {
+      "name": "StorageTaskAssignments"
+    },
+    {
+      "name": "Connectors"
+    },
+    {
+      "name": "DataShares"
+    },
+    {
+      "name": "ContextCaches"
+    },
+    {
+      "name": "ContextCacheContainers"
+    },
+    {
+      "name": "BlobAccessPointConfigurations"
+    },
+    {
+      "name": "BlobAccessPointConnectionTests"
+    },
+    {
+      "name": "AdvancedPlatformMetrics"
+    }
+  ],
+  "paths": {
+    "/subscriptions/{subscriptionId}/providers/Microsoft.Storage/storageAccounts": {
+      "get": {
+        "operationId": "StorageAccounts_List",
+        "tags": [
+          "StorageAccounts"
+        ],
+        "description": "Lists all the storage accounts available under the subscription. Note that storage keys are not returned; use the ListKeys operation for this.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/StorageAccountListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    }
+  },
+  "definitions": {
+    "AccessTier": {
+      "type": "string",
+      "description": "The default access tier for block blobs in the storage account. Required for storage accounts where kind = BlobStorage. See more details in: https://learn.microsoft.com/azure/storage/blobs/access-tiers-overview.",
+      "enum": [
+        "Hot",
+        "Cool",
+        "Premium",
+        "Cold",
+        "Smart"
+      ],
+      "x-ms-enum": {
+        "name": "AccessTier",
+        "modelAsString": false
+      }
+    },
+    "AccountImmutabilityPolicyProperties": {
+      "type": "object",
+      "description": "This defines account-level immutability policy properties.",
+      "properties": {
+        "immutabilityPeriodSinceCreationInDays": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The immutability period for the blobs in the container since the policy creation, in days.",
+          "minimum": 1,
+          "maximum": 146000
+        },
+        "state": {
+          "$ref": "#/definitions/AccountImmutabilityPolicyState",
+          "description": "The ImmutabilityPolicy state defines the mode of the policy. Disabled state disables the policy, Unlocked state allows increase and decrease of immutability retention time and also allows toggling allowProtectedAppendWrites property, Locked state only allows the increase of the immutability retention time. A policy can only be created in a Disabled or Unlocked state and can be toggled between the two states. Only a policy in an Unlocked state can transition to a Locked state which cannot be reverted."
+        },
+        "allowProtectedAppendWrites": {
+          "type": "boolean",
+          "description": "This property can only be changed for disabled and unlocked time-based retention policies. When enabled, new blocks can be written to an append blob while maintaining immutability protection and compliance. Only new blocks can be added and any existing blocks cannot be modified or deleted."
+        }
+      }
+    },
+    "AccountImmutabilityPolicyState": {
+      "type": "string",
+      "description": "The ImmutabilityPolicy state defines the mode of the policy. Disabled state disables the policy, Unlocked state allows increase and decrease of immutability retention time and also allows toggling allowProtectedAppendWrites property, Locked state only allows the increase of the immutability retention time. A policy can only be created in a Disabled or Unlocked state and can be toggled between the two states. Only a policy in an Unlocked state can transition to a Locked state which cannot be reverted.",
+      "enum": [
+        "Unlocked",
+        "Locked",
+        "Disabled"
+      ],
+      "x-ms-enum": {
+        "name": "AccountImmutabilityPolicyState",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Unlocked",
+            "value": "Unlocked"
+          },
+          {
+            "name": "Locked",
+            "value": "Locked"
+          },
+          {
+            "name": "Disabled",
+            "value": "Disabled"
+          }
+        ]
+      }
+    },
+    "AccountStatus": {
+      "type": "string",
+      "description": "Gets the status indicating whether the primary location of the storage account is available or unavailable.",
+      "enum": [
+        "available",
+        "unavailable"
+      ],
+      "x-ms-enum": {
+        "name": "AccountStatus",
+        "modelAsString": false
+      }
+    },
+    "AccountType": {
+      "type": "string",
+      "description": "Specifies the Active Directory account type for Azure Storage. If directoryServiceOptions is set to AD (AD DS authentication), this property is optional. If provided, samAccountName should also be provided. For directoryServiceOptions AADDS (Entra DS authentication) or AADKERB (Entra authentication), this property can be omitted.",
+      "enum": [
+        "User",
+        "Computer"
+      ],
+      "x-ms-enum": {
+        "name": "AccountType",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "User",
+            "value": "User"
+          },
+          {
+            "name": "Computer",
+            "value": "Computer"
+          }
+        ]
+      }
+    },
+    "ActiveDirectoryProperties": {
+      "type": "object",
+      "description": "Settings properties for Active Directory (AD).",
+      "properties": {
+        "domainName": {
+          "type": "string",
+          "description": "Specifies the primary domain that the AD DNS server is authoritative for. This property is required if directoryServiceOptions is set to AD (AD DS authentication). If directoryServiceOptions is set to AADDS (Entra DS authentication), providing this property is optional, as it will be inferred automatically if omitted. If directoryServiceOptions is set to AADKERB (Entra authentication), this property is optional; it is needed to support configuration of directory- and file-level permissions via Windows File Explorer, but is not required for authentication."
+        },
+        "netBiosDomainName": {
+          "type": "string",
+          "description": "Specifies the NetBIOS domain name. If directoryServiceOptions is set to AD (AD DS authentication), this property is required. Otherwise, it can be omitted."
+        },
+        "forestName": {
+          "type": "string",
+          "description": "Specifies the Active Directory forest to get. If directoryServiceOptions is set to AD (AD DS authentication), this property is required. Otherwise, it can be omitted."
+        },
+        "domainGuid": {
+          "type": "string",
+          "description": "Specifies the domain GUID. If directoryServiceOptions is set to AD (AD DS authentication), this property is required. If directoryServiceOptions is set to AADDS (Entra DS authentication), this property can be omitted. If directoryServiceOptions is set to AADKERB (Entra authentication), this property is optional; it is needed to support configuration of directory- and file-level permissions via Windows File Explorer, but is not required for authentication."
+        },
+        "domainSid": {
+          "type": "string",
+          "description": "Specifies the security identifier (SID) of the AD domain. If directoryServiceOptions is set to AD (AD DS authentication), this property is required. Otherwise, it can be omitted."
+        },
+        "azureStorageSid": {
+          "type": "string",
+          "description": "Specifies the security identifier (SID) for Azure Storage. If directoryServiceOptions is set to AD (AD DS authentication), this property is required. Otherwise, it can be omitted."
+        },
+        "samAccountName": {
+          "type": "string",
+          "description": "Specifies the Active Directory SAMAccountName for Azure Storage. If directoryServiceOptions is set to AD (AD DS authentication), this property is optional. If provided, accountType should also be provided. For directoryServiceOptions AADDS (Entra DS authentication) or AADKERB (Entra authentication), this property can be omitted."
+        },
+        "accountType": {
+          "$ref": "#/definitions/AccountType",
+          "description": "Specifies the Active Directory account type for Azure Storage. If directoryServiceOptions is set to AD (AD DS authentication), this property is optional. If provided, samAccountName should also be provided. For directoryServiceOptions AADDS (Entra DS authentication) or AADKERB (Entra authentication), this property can be omitted."
+        }
+      }
+    },
+    "AllowedCopyScope": {
+      "type": "string",
+      "description": "Restrict copy to and from Storage Accounts within an AAD tenant or with Private Links to the same VNet.",
+      "enum": [
+        "PrivateLink",
+        "AAD",
+        "All"
+      ],
+      "x-ms-enum": {
+        "name": "AllowedCopyScope",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "PrivateLink",
+            "value": "PrivateLink"
+          },
+          {
+            "name": "AAD",
+            "value": "AAD"
+          },
+          {
+            "name": "All",
+            "value": "All"
+          }
+        ]
+      }
+    },
+    "AzureFilesIdentityBasedAuthentication": {
+      "type": "object",
+      "description": "Settings for Azure Files identity based authentication.",
+      "properties": {
+        "directoryServiceOptions": {
+          "$ref": "#/definitions/DirectoryServiceOptions",
+          "description": "Indicates the directory service used. Note that this enum may be extended in the future."
+        },
+        "activeDirectoryProperties": {
+          "$ref": "#/definitions/ActiveDirectoryProperties",
+          "description": "Additional information about the directory service. Required if directoryServiceOptions is AD (AD DS authentication). Optional for directoryServiceOptions AADDS (Entra DS authentication) and AADKERB (Entra authentication)."
+        },
+        "defaultSharePermission": {
+          "$ref": "#/definitions/DefaultSharePermission",
+          "description": "Default share permission for users using Kerberos authentication if RBAC role is not assigned."
+        },
+        "smbOAuthSettings": {
+          "$ref": "#/definitions/SmbOAuthSettings",
+          "description": "Required for Managed Identities access using OAuth over SMB."
+        }
+      },
+      "required": [
+        "directoryServiceOptions"
+      ]
+    },
+    "BlobRestoreParameters": {
+      "type": "object",
+      "description": "Blob restore parameters",
+      "properties": {
+        "timeToRestore": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Restore blob to the specified time."
+        },
+        "blobRanges": {
+          "type": "array",
+          "description": "Blob ranges to restore.",
+          "items": {
+            "$ref": "#/definitions/BlobRestoreRange"
+          },
+          "x-ms-identifiers": []
+        }
+      },
+      "required": [
+        "timeToRestore",
+        "blobRanges"
+      ]
+    },
+    "BlobRestoreProgressStatus": {
+      "type": "string",
+      "description": "The status of blob restore progress. Possible values are: - InProgress: Indicates that blob restore is ongoing. - Complete: Indicates that blob restore has been completed successfully. - Failed: Indicates that blob restore is failed.",
+      "enum": [
+        "InProgress",
+        "Complete",
+        "Failed"
+      ],
+      "x-ms-enum": {
+        "name": "BlobRestoreProgressStatus",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "InProgress",
+            "value": "InProgress"
+          },
+          {
+            "name": "Complete",
+            "value": "Complete"
+          },
+          {
+            "name": "Failed",
+            "value": "Failed"
+          }
+        ]
+      }
+    },
+    "BlobRestoreRange": {
+      "type": "object",
+      "description": "Blob range",
+      "properties": {
+        "startRange": {
+          "type": "string",
+          "description": "Blob start range. This is inclusive. Empty means account start."
+        },
+        "endRange": {
+          "type": "string",
+          "description": "Blob end range. This is exclusive. Empty means account end."
+        }
+      },
+      "required": [
+        "startRange",
+        "endRange"
+      ]
+    },
+    "BlobRestoreStatus": {
+      "type": "object",
+      "description": "Blob restore status.",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/BlobRestoreProgressStatus",
+          "description": "The status of blob restore progress. Possible values are: - InProgress: Indicates that blob restore is ongoing. - Complete: Indicates that blob restore has been completed successfully. - Failed: Indicates that blob restore is failed.",
+          "readOnly": true
+        },
+        "failureReason": {
+          "type": "string",
+          "description": "Failure reason when blob restore is failed.",
+          "readOnly": true
+        },
+        "restoreId": {
+          "type": "string",
+          "description": "Id for tracking blob restore request.",
+          "readOnly": true
+        },
+        "parameters": {
+          "$ref": "#/definitions/BlobRestoreParameters",
+          "description": "Blob restore request parameters.",
+          "readOnly": true
+        }
+      }
+    },
+    "CustomDomain": {
+      "type": "object",
+      "description": "The custom domain assigned to this storage account. This can be set via Update.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Gets or sets the custom domain name assigned to the storage account. Name is the CNAME source."
+        },
+        "useSubDomainName": {
+          "type": "boolean",
+          "description": "Indicates whether indirect CName validation is enabled. Default value is false. This should only be set on updates."
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "DefaultSharePermission": {
+      "type": "string",
+      "description": "Default share permission for users using Kerberos authentication if RBAC role is not assigned.",
+      "enum": [
+        "None",
+        "StorageFileDataSmbShareReader",
+        "StorageFileDataSmbShareContributor",
+        "StorageFileDataSmbShareElevatedContributor"
+      ],
+      "x-ms-enum": {
+        "name": "DefaultSharePermission",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "None",
+            "value": "None"
+          },
+          {
+            "name": "StorageFileDataSmbShareReader",
+            "value": "StorageFileDataSmbShareReader"
+          },
+          {
+            "name": "StorageFileDataSmbShareContributor",
+            "value": "StorageFileDataSmbShareContributor"
+          },
+          {
+            "name": "StorageFileDataSmbShareElevatedContributor",
+            "value": "StorageFileDataSmbShareElevatedContributor"
+          }
+        ]
+      }
+    },
+    "DirectoryServiceOptions": {
+      "type": "string",
+      "description": "Indicates the directory service used. Note that this enum may be extended in the future.",
+      "enum": [
+        "None",
+        "AADDS",
+        "AD",
+        "AADKERB"
+      ],
+      "x-ms-enum": {
+        "name": "DirectoryServiceOptions",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "None",
+            "value": "None"
+          },
+          {
+            "name": "AADDS",
+            "value": "AADDS"
+          },
+          {
+            "name": "AD",
+            "value": "AD"
+          },
+          {
+            "name": "AADKERB",
+            "value": "AADKERB"
+          }
+        ]
+      }
+    },
+    "DnsEndpointType": {
+      "type": "string",
+      "description": "Allows you to specify the type of endpoint. Set this to AzureDNSZone to create a large number of accounts in a single subscription, which creates accounts in an Azure DNS Zone and the endpoint URL will have an alphanumeric DNS Zone identifier.",
+      "enum": [
+        "Standard",
+        "AzureDnsZone"
+      ],
+      "x-ms-enum": {
+        "name": "DnsEndpointType",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Standard",
+            "value": "Standard"
+          },
+          {
+            "name": "AzureDnsZone",
+            "value": "AzureDnsZone"
+          }
+        ]
+      }
+    },
+    "DualStackEndpointPreference": {
+      "type": "object",
+      "description": "Dual-stack endpoint preference defines whether IPv6 endpoints are going to be published.",
+      "properties": {
+        "publishIpv6Endpoint": {
+          "type": "boolean",
+          "description": "A boolean flag which indicates whether IPv6 storage endpoints are to be published."
+        }
+      }
+    },
+    "Encryption": {
+      "type": "object",
+      "description": "The encryption settings on the storage account.",
+      "properties": {
+        "services": {
+          "$ref": "#/definitions/EncryptionServices",
+          "description": "List of services which support encryption."
+        },
+        "keySource": {
+          "type": "string",
+          "description": "The encryption keySource (provider). Possible values (case-insensitive):  Microsoft.Storage, Microsoft.Keyvault",
+          "default": "Microsoft.Storage",
+          "enum": [
+            "Microsoft.Storage",
+            "Microsoft.Keyvault"
+          ],
+          "x-ms-enum": {
+            "name": "KeySource",
+            "modelAsString": true,
+            "values": [
+              {
+                "name": "Microsoft.Storage",
+                "value": "Microsoft.Storage"
+              },
+              {
+                "name": "Microsoft.Keyvault",
+                "value": "Microsoft.Keyvault"
+              }
+            ]
+          }
+        },
+        "requireInfrastructureEncryption": {
+          "type": "boolean",
+          "description": "A boolean indicating whether or not the service applies a secondary layer of encryption with platform managed keys for data at rest.",
+          "x-ms-client-name": "RequireInfrastructureEncryption"
+        },
+        "keyvaultproperties": {
+          "$ref": "#/definitions/KeyVaultProperties",
+          "description": "Properties provided by key vault.",
+          "x-ms-client-name": "KeyVaultProperties"
+        },
+        "identity": {
+          "$ref": "#/definitions/EncryptionIdentity",
+          "description": "The identity to be used with service-side encryption at rest.",
+          "x-ms-client-name": "EncryptionIdentity"
+        }
+      }
+    },
+    "EncryptionIdentity": {
+      "type": "object",
+      "description": "Encryption identity for the storage account.",
+      "properties": {
+        "userAssignedIdentity": {
+          "type": "string",
+          "description": "Resource identifier of the UserAssigned identity to be associated with server-side encryption on the storage account.",
+          "x-ms-client-name": "EncryptionUserAssignedIdentity"
+        },
+        "federatedIdentityClientId": {
+          "type": "string",
+          "description": "ClientId of the multi-tenant application to be used in conjunction with the user-assigned identity for cross-tenant customer-managed-keys server-side encryption on the storage account.",
+          "x-ms-client-name": "EncryptionFederatedIdentityClientId"
+        }
+      }
+    },
+    "EncryptionService": {
+      "type": "object",
+      "description": "A service that allows server-side encryption to be used.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "A boolean indicating whether or not the service encrypts the data as it is stored. Encryption at rest is enabled by default today and cannot be disabled."
+        },
+        "lastEnabledTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Gets a rough estimate of the date/time when the encryption was last enabled by the user. Data is encrypted at rest by default today and cannot be disabled.",
+          "readOnly": true
+        },
+        "keyType": {
+          "$ref": "#/definitions/KeyType",
+          "description": "Encryption key type to be used for the encryption service. 'Account' key type implies that an account-scoped encryption key will be used. 'Service' key type implies that a default service key is used.",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
+        }
+      }
+    },
+    "EncryptionServices": {
+      "type": "object",
+      "description": "A list of services that support encryption.",
+      "properties": {
+        "blob": {
+          "$ref": "#/definitions/EncryptionService",
+          "description": "The encryption function of the blob storage service."
+        },
+        "file": {
+          "$ref": "#/definitions/EncryptionService",
+          "description": "The encryption function of the file storage service."
+        },
+        "table": {
+          "$ref": "#/definitions/EncryptionService",
+          "description": "The encryption function of the table storage service."
+        },
+        "queue": {
+          "$ref": "#/definitions/EncryptionService",
+          "description": "The encryption function of the queue storage service."
+        }
+      }
+    },
+    "Endpoints": {
+      "type": "object",
+      "description": "The URIs that are used to perform a retrieval of a public blob, queue, table, web or dfs object.",
+      "properties": {
+        "blob": {
+          "type": "string",
+          "description": "Gets the blob endpoint.",
+          "readOnly": true
+        },
+        "queue": {
+          "type": "string",
+          "description": "Gets the queue endpoint.",
+          "readOnly": true
+        },
+        "table": {
+          "type": "string",
+          "description": "Gets the table endpoint.",
+          "readOnly": true
+        },
+        "file": {
+          "type": "string",
+          "description": "Gets the file endpoint.",
+          "readOnly": true
+        },
+        "web": {
+          "type": "string",
+          "description": "Gets the web endpoint.",
+          "readOnly": true
+        },
+        "dfs": {
+          "type": "string",
+          "description": "Gets the dfs endpoint.",
+          "readOnly": true
+        },
+        "microsoftEndpoints": {
+          "$ref": "#/definitions/StorageAccountMicrosoftEndpoints",
+          "description": "Gets the microsoft routing storage endpoints."
+        },
+        "internetEndpoints": {
+          "$ref": "#/definitions/StorageAccountInternetEndpoints",
+          "description": "Gets the internet routing storage endpoints"
+        },
+        "ipv6Endpoints": {
+          "$ref": "#/definitions/StorageAccountIpv6Endpoints",
+          "description": "Gets the IPv6 storage endpoints."
+        }
+      }
+    },
+    "ErrorResponse": {
+      "type": "object",
+      "description": "An error response from the storage resource provider.",
+      "properties": {
+        "error": {
+          "$ref": "#/definitions/ErrorResponseBody",
+          "description": "Azure Storage Resource Provider error response body."
+        }
+      }
+    },
+    "ErrorResponseBody": {
+      "type": "object",
+      "description": "Error response body contract.",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "An identifier for the error. Codes are invariant and are intended to be consumed programmatically."
+        },
+        "message": {
+          "type": "string",
+          "description": "A message describing the error, intended to be suitable for display in a user interface."
+        }
+      }
+    },
+    "ExtendedLocation": {
+      "type": "object",
+      "description": "The complex type of the extended location.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the extended location."
+        },
+        "type": {
+          "$ref": "#/definitions/ExtendedLocationTypes",
+          "description": "The type of the extended location."
+        }
+      }
+    },
+    "ExtendedLocationTypes": {
+      "type": "string",
+      "description": "The type of extendedLocation.",
+      "enum": [
+        "EdgeZone"
+      ],
+      "x-ms-enum": {
+        "name": "ExtendedLocationTypes",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "EdgeZone",
+            "value": "EdgeZone"
+          }
+        ]
+      }
+    },
+    "GeoPriorityReplicationStatus": {
+      "type": "object",
+      "description": "Geo Priority Replication enablement status for the storage account.",
+      "properties": {
+        "isBlobEnabled": {
+          "type": "boolean",
+          "description": "Indicates whether Blob Geo Priority Replication is enabled for the storage account."
+        }
+      }
+    },
+    "GeoReplicationStats": {
+      "type": "object",
+      "description": "Statistics related to replication for storage account's Blob, Table, Queue and File services. It is only available when geo-redundant replication is enabled for the storage account.",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/GeoReplicationStatus",
+          "description": "The status of the secondary location. Possible values are: - Live: Indicates that the secondary location is active and operational. - Bootstrap: Indicates initial synchronization from the primary location to the secondary location is in progress.This typically occurs when replication is first enabled. - Unavailable: Indicates that the secondary location is temporarily unavailable.",
+          "readOnly": true
+        },
+        "lastSyncTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "All primary writes preceding this UTC date/time value are guaranteed to be available for read operations. Primary writes following this point in time may or may not be available for reads. Element may be default value if value of LastSyncTime is not available, this can happen if secondary is offline or we are in bootstrap.",
+          "readOnly": true
+        },
+        "canFailover": {
+          "type": "boolean",
+          "description": "A boolean flag which indicates whether or not account failover is supported for the account.",
+          "readOnly": true
+        },
+        "canPlannedFailover": {
+          "type": "boolean",
+          "description": "A boolean flag which indicates whether or not planned account failover is supported for the account.",
+          "readOnly": true
+        },
+        "postFailoverRedundancy": {
+          "$ref": "#/definitions/PostFailoverRedundancy",
+          "description": "The redundancy type of the account after an account failover is performed.",
+          "readOnly": true
+        },
+        "postPlannedFailoverRedundancy": {
+          "$ref": "#/definitions/PostPlannedFailoverRedundancy",
+          "description": "The redundancy type of the account after a planned account failover is performed.",
+          "readOnly": true
+        }
+      }
+    },
+    "GeoReplicationStatus": {
+      "type": "string",
+      "description": "The status of the secondary location. Possible values are: - Live: Indicates that the secondary location is active and operational. - Bootstrap: Indicates initial synchronization from the primary location to the secondary location is in progress.This typically occurs when replication is first enabled. - Unavailable: Indicates that the secondary location is temporarily unavailable.",
+      "enum": [
+        "Live",
+        "Bootstrap",
+        "Unavailable"
+      ],
+      "x-ms-enum": {
+        "name": "GeoReplicationStatus",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Live",
+            "value": "Live"
+          },
+          {
+            "name": "Bootstrap",
+            "value": "Bootstrap"
+          },
+          {
+            "name": "Unavailable",
+            "value": "Unavailable"
+          }
+        ]
+      }
+    },
+    "IPRule": {
+      "type": "object",
+      "description": "IP rule with specific IP or IP range in CIDR format.",
+      "properties": {
+        "value": {
+          "type": "string",
+          "description": "Specifies the IP or IP range in CIDR format.",
+          "x-ms-client-name": "IPAddressOrRange"
+        },
+        "action": {
+          "type": "string",
+          "description": "The action of IP ACL rule.",
+          "enum": [
+            "Allow"
+          ],
+          "x-ms-enum": {
+            "modelAsString": false
+          }
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "Identity": {
+      "type": "object",
+      "description": "Identity for the resource.",
+      "properties": {
+        "principalId": {
+          "type": "string",
+          "description": "The principal ID of resource identity.",
+          "readOnly": true
+        },
+        "tenantId": {
+          "type": "string",
+          "description": "The tenant ID of resource.",
+          "readOnly": true
+        },
+        "type": {
+          "$ref": "#/definitions/IdentityType",
+          "description": "The identity type."
+        },
+        "userAssignedIdentities": {
+          "type": "object",
+          "description": "Gets or sets a list of key value pairs that describe the set of User Assigned identities that will be used with this storage account. The key is the ARM resource identifier of the identity. Only 1 User Assigned identity is permitted here.",
+          "additionalProperties": {
+            "$ref": "#/definitions/UserAssignedIdentity"
+          }
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "IdentityType": {
+      "type": "string",
+      "description": "The identity type.",
+      "enum": [
+        "None",
+        "SystemAssigned",
+        "UserAssigned",
+        "SystemAssigned,UserAssigned"
+      ],
+      "x-ms-enum": {
+        "name": "IdentityType",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "None",
+            "value": "None"
+          },
+          {
+            "name": "SystemAssigned",
+            "value": "SystemAssigned"
+          },
+          {
+            "name": "UserAssigned",
+            "value": "UserAssigned"
+          },
+          {
+            "name": "SystemAssigned,UserAssigned",
+            "value": "SystemAssigned,UserAssigned"
+          }
+        ]
+      }
+    },
+    "ImmutableStorageAccount": {
+      "type": "object",
+      "description": "This property enables and defines account-level immutability. Enabling the feature auto-enables Blob Versioning.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "A boolean flag which enables account-level immutability. All the containers under such an account have object-level immutability enabled by default."
+        },
+        "immutabilityPolicy": {
+          "$ref": "#/definitions/AccountImmutabilityPolicyProperties",
+          "description": "Specifies the default account-level immutability policy which is inherited and applied to objects that do not possess an explicit immutability policy at the object level. The object-level immutability policy has higher precedence than the container-level immutability policy, which has a higher precedence than the account-level immutability policy."
+        }
+      }
+    },
+    "KeyCreationTime": {
+      "type": "object",
+      "description": "Storage account keys creation time.",
+      "properties": {
+        "key1": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "key2": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "KeyPolicy": {
+      "type": "object",
+      "description": "KeyPolicy assigned to the storage account.",
+      "properties": {
+        "keyExpirationPeriodInDays": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The key expiration period in days."
+        }
+      },
+      "required": [
+        "keyExpirationPeriodInDays"
+      ]
+    },
+    "KeyType": {
+      "type": "string",
+      "description": "Encryption key type to be used for the encryption service. 'Account' key type implies that an account-scoped encryption key will be used. 'Service' key type implies that a default service key is used.",
+      "enum": [
+        "Service",
+        "Account"
+      ],
+      "x-ms-enum": {
+        "name": "KeyType",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Service",
+            "value": "Service"
+          },
+          {
+            "name": "Account",
+            "value": "Account"
+          }
+        ]
+      }
+    },
+    "KeyVaultProperties": {
+      "type": "object",
+      "description": "Properties of key vault.",
+      "properties": {
+        "keyname": {
+          "type": "string",
+          "description": "The name of KeyVault key.",
+          "x-ms-client-name": "KeyName"
+        },
+        "keyversion": {
+          "type": "string",
+          "description": "The version of KeyVault key.",
+          "x-ms-client-name": "KeyVersion"
+        },
+        "keyvaulturi": {
+          "type": "string",
+          "description": "The Uri of KeyVault.",
+          "x-ms-client-name": "KeyVaultUri"
+        },
+        "currentVersionedKeyIdentifier": {
+          "type": "string",
+          "description": "The object identifier of the current versioned Key Vault Key in use.",
+          "readOnly": true,
+          "x-ms-client-name": "CurrentVersionedKeyIdentifier"
+        },
+        "lastKeyRotationTimestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of last rotation of the Key Vault Key.",
+          "readOnly": true,
+          "x-ms-client-name": "LastKeyRotationTimestamp"
+        },
+        "currentVersionedKeyExpirationTimestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "This is a read only property that represents the expiration time of the current version of the customer managed key used for encryption.",
+          "readOnly": true,
+          "x-ms-client-name": "CurrentVersionedKeyExpirationTimestamp"
+        }
+      }
+    },
+    "Kind": {
+      "type": "string",
+      "description": "Indicates the type of storage account.",
+      "enum": [
+        "Storage",
+        "StorageV2",
+        "BlobStorage",
+        "FileStorage",
+        "BlockBlobStorage"
+      ],
+      "x-ms-enum": {
+        "name": "Kind",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Storage",
+            "value": "Storage"
+          },
+          {
+            "name": "StorageV2",
+            "value": "StorageV2"
+          },
+          {
+            "name": "BlobStorage",
+            "value": "BlobStorage"
+          },
+          {
+            "name": "FileStorage",
+            "value": "FileStorage"
+          },
+          {
+            "name": "BlockBlobStorage",
+            "value": "BlockBlobStorage"
+          }
+        ]
+      }
+    },
+    "LargeFileSharesState": {
+      "type": "string",
+      "description": "Allow large file shares if sets to Enabled. It cannot be disabled once it is enabled.",
+      "enum": [
+        "Disabled",
+        "Enabled"
+      ],
+      "x-ms-enum": {
+        "name": "LargeFileSharesState",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Disabled",
+            "value": "Disabled"
+          },
+          {
+            "name": "Enabled",
+            "value": "Enabled"
+          }
+        ]
+      }
+    },
+    "MinimumTlsVersion": {
+      "type": "string",
+      "description": "Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.0 for this property. Minimum TLS version 1.3 version is not supported.",
+      "enum": [
+        "TLS1_0",
+        "TLS1_1",
+        "TLS1_2",
+        "TLS1_3"
+      ],
+      "x-ms-enum": {
+        "name": "MinimumTlsVersion",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "TLS1_0",
+            "value": "TLS1_0"
+          },
+          {
+            "name": "TLS1_1",
+            "value": "TLS1_1"
+          },
+          {
+            "name": "TLS1_2",
+            "value": "TLS1_2"
+          },
+          {
+            "name": "TLS1_3",
+            "value": "TLS1_3"
+          }
+        ]
+      }
+    },
+    "NetworkRuleSet": {
+      "type": "object",
+      "description": "Network rule set",
+      "properties": {
+        "bypass": {
+          "type": "string",
+          "description": "Specifies whether traffic is bypassed for Logging/Metrics/AzureServices. Possible values are any combination of Logging|Metrics|AzureServices (For example, \"Logging, Metrics\"), or None to bypass none of those traffics.",
+          "default": "AzureServices",
+          "enum": [
+            "None",
+            "Logging",
+            "Metrics",
+            "AzureServices"
+          ],
+          "x-ms-enum": {
+            "name": "Bypass",
+            "modelAsString": true,
+            "values": [
+              {
+                "name": "None",
+                "value": "None"
+              },
+              {
+                "name": "Logging",
+                "value": "Logging"
+              },
+              {
+                "name": "Metrics",
+                "value": "Metrics"
+              },
+              {
+                "name": "AzureServices",
+                "value": "AzureServices"
+              }
+            ]
+          },
+          "x-ms-client-name": "Bypass"
+        },
+        "resourceAccessRules": {
+          "type": "array",
+          "description": "Sets the resource access rules",
+          "items": {
+            "$ref": "#/definitions/ResourceAccessRule"
+          },
+          "x-ms-identifiers": []
+        },
+        "virtualNetworkRules": {
+          "type": "array",
+          "description": "Sets the virtual network rules",
+          "items": {
+            "$ref": "#/definitions/VirtualNetworkRule"
+          }
+        },
+        "ipRules": {
+          "type": "array",
+          "description": "Sets the IP ACL rules",
+          "items": {
+            "$ref": "#/definitions/IPRule"
+          },
+          "x-ms-identifiers": []
+        },
+        "ipv6Rules": {
+          "type": "array",
+          "description": "Sets the IPv6 ACL rules.",
+          "items": {
+            "$ref": "#/definitions/IPRule"
+          },
+          "x-ms-identifiers": []
+        },
+        "defaultAction": {
+          "type": "string",
+          "description": "Specifies the default action of allow or deny when no other rules match.",
+          "default": "Allow",
+          "enum": [
+            "Allow",
+            "Deny"
+          ],
+          "x-ms-enum": {
+            "name": "DefaultAction",
+            "modelAsString": false
+          }
+        }
+      },
+      "required": [
+        "defaultAction"
+      ]
+    },
+    "Placement": {
+      "type": "object",
+      "description": "The complex type of the zonal placement details.",
+      "properties": {
+        "zonePlacementPolicy": {
+          "$ref": "#/definitions/ZonePlacementPolicy",
+          "description": "The availability zone pinning policy for the storage account."
+        }
+      }
+    },
+    "PolicyViolationAction": {
+      "type": "string",
+      "description": "The action to perform when a user delegation SAS (shared access signature) policy requirement is violated.",
+      "enum": [
+        "None",
+        "Log",
+        "Block"
+      ],
+      "x-ms-enum": {
+        "name": "PolicyViolationAction",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "None",
+            "value": "None",
+            "description": "No action is taken when the policy requirement is violated."
+          },
+          {
+            "name": "Log",
+            "value": "Log",
+            "description": "The policy violation is logged for audit purposes."
+          },
+          {
+            "name": "Block",
+            "value": "Block",
+            "description": "The request is blocked and denied when the policy requirement is violated."
+          }
+        ]
+      }
+    },
+    "PostFailoverRedundancy": {
+      "type": "string",
+      "description": "The redundancy type of the account after an account failover is performed.",
+      "enum": [
+        "Standard_LRS",
+        "Standard_ZRS"
+      ],
+      "x-ms-enum": {
+        "name": "PostFailoverRedundancy",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Standard_LRS",
+            "value": "Standard_LRS"
+          },
+          {
+            "name": "Standard_ZRS",
+            "value": "Standard_ZRS"
+          }
+        ]
+      }
+    },
+    "PostPlannedFailoverRedundancy": {
+      "type": "string",
+      "description": "The redundancy type of the account after a planned account failover is performed.",
+      "enum": [
+        "Standard_GRS",
+        "Standard_GZRS",
+        "Standard_RAGRS",
+        "Standard_RAGZRS"
+      ],
+      "x-ms-enum": {
+        "name": "PostPlannedFailoverRedundancy",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Standard_GRS",
+            "value": "Standard_GRS"
+          },
+          {
+            "name": "Standard_GZRS",
+            "value": "Standard_GZRS"
+          },
+          {
+            "name": "Standard_RAGRS",
+            "value": "Standard_RAGRS"
+          },
+          {
+            "name": "Standard_RAGZRS",
+            "value": "Standard_RAGZRS"
+          }
+        ]
+      }
+    },
+    "PrivateEndpoint": {
+      "type": "object",
+      "description": "The Private Endpoint resource.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The ARM identifier for Private Endpoint",
+          "readOnly": true
+        }
+      }
+    },
+    "PrivateEndpointConnection": {
+      "type": "object",
+      "description": "The Private Endpoint Connection resource.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/PrivateEndpointConnectionProperties",
+          "description": "Resource properties.",
+          "x-ms-client-flatten": true
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/ProxyResource"
+        }
+      ]
+    },
+    "PrivateEndpointConnectionProperties": {
+      "type": "object",
+      "description": "Properties of the PrivateEndpointConnectProperties.",
+      "properties": {
+        "privateEndpoint": {
+          "$ref": "#/definitions/PrivateEndpoint",
+          "description": "The resource of private end point."
+        },
+        "privateLinkServiceConnectionState": {
+          "$ref": "#/definitions/PrivateLinkServiceConnectionState",
+          "description": "A collection of information about the state of the connection between service consumer and provider."
+        },
+        "provisioningState": {
+          "$ref": "#/definitions/PrivateEndpointConnectionProvisioningState",
+          "description": "The provisioning state of the private endpoint connection resource.",
+          "readOnly": true
+        }
+      },
+      "required": [
+        "privateLinkServiceConnectionState"
+      ]
+    },
+    "PrivateEndpointConnectionProvisioningState": {
+      "type": "string",
+      "description": "The current provisioning state.",
+      "enum": [
+        "Succeeded",
+        "Creating",
+        "Deleting",
+        "Failed"
+      ],
+      "x-ms-enum": {
+        "name": "PrivateEndpointConnectionProvisioningState",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Succeeded",
+            "value": "Succeeded"
+          },
+          {
+            "name": "Creating",
+            "value": "Creating"
+          },
+          {
+            "name": "Deleting",
+            "value": "Deleting"
+          },
+          {
+            "name": "Failed",
+            "value": "Failed"
+          }
+        ]
+      },
+      "readOnly": true
+    },
+    "PrivateEndpointServiceConnectionStatus": {
+      "type": "string",
+      "description": "The private endpoint connection status.",
+      "enum": [
+        "Pending",
+        "Approved",
+        "Rejected"
+      ],
+      "x-ms-enum": {
+        "name": "PrivateEndpointServiceConnectionStatus",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Pending",
+            "value": "Pending"
+          },
+          {
+            "name": "Approved",
+            "value": "Approved"
+          },
+          {
+            "name": "Rejected",
+            "value": "Rejected"
+          }
+        ]
+      }
+    },
+    "PrivateLinkServiceConnectionState": {
+      "type": "object",
+      "description": "A collection of information about the state of the connection between service consumer and provider.",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/PrivateEndpointServiceConnectionStatus",
+          "description": "Indicates whether the connection has been Approved/Rejected/Removed by the owner of the service."
+        },
+        "description": {
+          "type": "string",
+          "description": "The reason for approval/rejection of the connection."
+        },
+        "actionRequired": {
+          "type": "string",
+          "description": "A message indicating if changes on the service provider require any updates on the consumer."
+        }
+      }
+    },
+    "ProvisioningState": {
+      "type": "string",
+      "description": "Gets the status of the storage account at the time the operation was called.",
+      "enum": [
+        "Creating",
+        "ResolvingDNS",
+        "Succeeded"
+      ],
+      "x-ms-enum": {
+        "name": "ProvisioningState",
+        "modelAsString": false,
+        "values": [
+          {
+            "name": "Creating",
+            "value": "Creating"
+          },
+          {
+            "name": "ResolvingDNS",
+            "value": "ResolvingDNS"
+          },
+          {
+            "name": "Succeeded",
+            "value": "Succeeded"
+          }
+        ]
+      }
+    },
+    "PublicNetworkAccess": {
+      "type": "string",
+      "description": "Allow, disallow, or let Network Security Perimeter configuration to evaluate public network access to Storage Account. Value is optional but if passed in, must be 'Enabled', 'Disabled' or 'SecuredByPerimeter'.",
+      "enum": [
+        "Enabled",
+        "Disabled",
+        "SecuredByPerimeter"
+      ],
+      "x-ms-enum": {
+        "name": "PublicNetworkAccess",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Enabled",
+            "value": "Enabled"
+          },
+          {
+            "name": "Disabled",
+            "value": "Disabled"
+          },
+          {
+            "name": "SecuredByPerimeter",
+            "value": "SecuredByPerimeter"
+          }
+        ]
+      }
+    },
+    "ResourceAccessRule": {
+      "type": "object",
+      "description": "Resource Access Rule.",
+      "properties": {
+        "tenantId": {
+          "type": "string",
+          "description": "Tenant Id"
+        },
+        "resourceId": {
+          "type": "string",
+          "description": "Resource Id"
+        }
+      }
+    },
+    "RoutingChoice": {
+      "type": "string",
+      "description": "Routing Choice defines the kind of network routing opted by the user.",
+      "enum": [
+        "MicrosoftRouting",
+        "InternetRouting"
+      ],
+      "x-ms-enum": {
+        "name": "RoutingChoice",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "MicrosoftRouting",
+            "value": "MicrosoftRouting"
+          },
+          {
+            "name": "InternetRouting",
+            "value": "InternetRouting"
+          }
+        ]
+      }
+    },
+    "RoutingPreference": {
+      "type": "object",
+      "description": "Routing preference defines the type of network, either microsoft or internet routing to be used to deliver the user data, the default option is microsoft routing",
+      "properties": {
+        "routingChoice": {
+          "$ref": "#/definitions/RoutingChoice",
+          "description": "Routing Choice defines the kind of network routing opted by the user."
+        },
+        "publishMicrosoftEndpoints": {
+          "type": "boolean",
+          "description": "A boolean flag which indicates whether microsoft routing storage endpoints are to be published"
+        },
+        "publishInternetEndpoints": {
+          "type": "boolean",
+          "description": "A boolean flag which indicates whether internet routing storage endpoints are to be published"
+        }
+      }
+    },
+    "SasPolicy": {
+      "type": "object",
+      "description": "SasPolicy assigned to the storage account.",
+      "properties": {
+        "sasExpirationPeriod": {
+          "type": "string",
+          "description": "The SAS expiration period, DD.HH:MM:SS."
+        },
+        "expirationAction": {
+          "type": "string",
+          "description": "The SAS Expiration Action defines the action to be performed when sasPolicy.sasExpirationPeriod is violated. The 'Log' action can be used for audit purposes and the 'Block' action can be used to block and deny the usage of SAS tokens that do not adhere to the sas policy expiration period.",
+          "default": "Log",
+          "enum": [
+            "Log",
+            "Block"
+          ],
+          "x-ms-enum": {
+            "name": "ExpirationAction",
+            "modelAsString": true,
+            "values": [
+              {
+                "name": "Log",
+                "value": "Log"
+              },
+              {
+                "name": "Block",
+                "value": "Block"
+              }
+            ]
+          }
+        },
+        "requireUserBoundUserDelegationSas": {
+          "type": "boolean",
+          "description": "Indicates whether user delegation SAS (shared access signature) tokens are required to be bound to a specific user. The default interpretation is false for this property."
+        },
+        "requireUserBoundUserDelegationSasAction": {
+          "$ref": "#/definitions/PolicyViolationAction",
+          "description": "The action to perform when a user delegation SAS (shared access signature) token is not bound to a user as required by requireUserBoundUserDelegationSas."
+        }
+      },
+      "required": [
+        "sasExpirationPeriod",
+        "expirationAction"
+      ]
+    },
+    "ServiceSharedKeyAccessProperties": {
+      "type": "object",
+      "description": "Defines shared key access settings for an individual storage service.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Indicates whether shared key access is enabled for the service."
+        }
+      }
+    },
+    "Sku": {
+      "type": "object",
+      "description": "The SKU of the storage account.",
+      "properties": {
+        "name": {
+          "$ref": "#/definitions/SkuName",
+          "description": "The SKU name. Required for account creation; optional for update. Note that in older versions, SKU name was called accountType."
+        },
+        "tier": {
+          "$ref": "#/definitions/SkuTier",
+          "description": "The SKU tier. This is based on the SKU name.",
+          "readOnly": true
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "SkuConversionStatus": {
+      "type": "string",
+      "description": "This property indicates the current sku conversion status.",
+      "enum": [
+        "InProgress",
+        "Succeeded",
+        "Failed"
+      ],
+      "x-ms-enum": {
+        "name": "SkuConversionStatus",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "InProgress",
+            "value": "InProgress"
+          },
+          {
+            "name": "Succeeded",
+            "value": "Succeeded"
+          },
+          {
+            "name": "Failed",
+            "value": "Failed"
+          }
+        ]
+      },
+      "readOnly": true
+    },
+    "SkuName": {
+      "type": "string",
+      "description": "The SKU name. Required for account creation; optional for update. Note that in older versions, SKU name was called accountType.",
+      "enum": [
+        "Standard_LRS",
+        "Standard_GRS",
+        "Standard_RAGRS",
+        "Standard_ZRS",
+        "Premium_LRS",
+        "Premium_ZRS",
+        "Standard_GZRS",
+        "Standard_RAGZRS",
+        "StandardV2_LRS",
+        "StandardV2_GRS",
+        "StandardV2_ZRS",
+        "StandardV2_GZRS",
+        "PremiumV2_LRS",
+        "PremiumV2_ZRS"
+      ],
+      "x-ms-enum": {
+        "name": "SkuName",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Standard_LRS",
+            "value": "Standard_LRS"
+          },
+          {
+            "name": "Standard_GRS",
+            "value": "Standard_GRS"
+          },
+          {
+            "name": "Standard_RAGRS",
+            "value": "Standard_RAGRS"
+          },
+          {
+            "name": "Standard_ZRS",
+            "value": "Standard_ZRS"
+          },
+          {
+            "name": "Premium_LRS",
+            "value": "Premium_LRS"
+          },
+          {
+            "name": "Premium_ZRS",
+            "value": "Premium_ZRS"
+          },
+          {
+            "name": "Standard_GZRS",
+            "value": "Standard_GZRS"
+          },
+          {
+            "name": "Standard_RAGZRS",
+            "value": "Standard_RAGZRS"
+          },
+          {
+            "name": "StandardV2_LRS",
+            "value": "StandardV2_LRS"
+          },
+          {
+            "name": "StandardV2_GRS",
+            "value": "StandardV2_GRS"
+          },
+          {
+            "name": "StandardV2_ZRS",
+            "value": "StandardV2_ZRS"
+          },
+          {
+            "name": "StandardV2_GZRS",
+            "value": "StandardV2_GZRS"
+          },
+          {
+            "name": "PremiumV2_LRS",
+            "value": "PremiumV2_LRS"
+          },
+          {
+            "name": "PremiumV2_ZRS",
+            "value": "PremiumV2_ZRS"
+          }
+        ]
+      }
+    },
+    "SkuTier": {
+      "type": "string",
+      "description": "The SKU tier. This is based on the SKU name.",
+      "enum": [
+        "Standard",
+        "Premium"
+      ],
+      "x-ms-enum": {
+        "name": "SkuTier",
+        "modelAsString": false
+      }
+    },
+    "SmbOAuthSettings": {
+      "type": "object",
+      "description": "Setting property for Managed Identity access over SMB using OAuth",
+      "properties": {
+        "isSmbOAuthEnabled": {
+          "type": "boolean",
+          "description": "Specifies if managed identities can access SMB shares using OAuth. The default interpretation is false for this property."
+        }
+      }
+    },
+    "State": {
+      "type": "string",
+      "description": "Gets the state of virtual network rule.",
+      "enum": [
+        "Provisioning",
+        "Deprovisioning",
+        "Succeeded",
+        "Failed",
+        "NetworkSourceDeleted"
+      ],
+      "x-ms-enum": {
+        "name": "State",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Provisioning",
+            "value": "Provisioning"
+          },
+          {
+            "name": "Deprovisioning",
+            "value": "Deprovisioning"
+          },
+          {
+            "name": "Succeeded",
+            "value": "Succeeded"
+          },
+          {
+            "name": "Failed",
+            "value": "Failed"
+          },
+          {
+            "name": "NetworkSourceDeleted",
+            "value": "NetworkSourceDeleted"
+          }
+        ]
+      },
+      "readOnly": true
+    },
+    "StorageAccount": {
+      "type": "object",
+      "description": "The storage account.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/StorageAccountProperties",
+          "description": "Properties of the storage account.",
+          "x-ms-client-flatten": true
+        },
+        "sku": {
+          "$ref": "#/definitions/Sku",
+          "description": "Gets the SKU.",
+          "readOnly": true
+        },
+        "kind": {
+          "$ref": "#/definitions/Kind",
+          "description": "Gets the Kind.",
+          "readOnly": true
+        },
+        "identity": {
+          "$ref": "#/definitions/Identity",
+          "description": "The identity of the resource."
+        },
+        "extendedLocation": {
+          "$ref": "#/definitions/ExtendedLocation",
+          "description": "The extendedLocation of the resource."
+        },
+        "zones": {
+          "type": "array",
+          "description": "The availability zones.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "placement": {
+          "$ref": "#/definitions/Placement",
+          "description": "Optional. Gets or sets the zonal placement details for the storage account."
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/TrackedResource"
+        }
+      ]
+    },
+    "StorageAccountInternetEndpoints": {
+      "type": "object",
+      "description": "The URIs that are used to perform a retrieval of a public blob, file, web or dfs object via a internet routing endpoint.",
+      "properties": {
+        "blob": {
+          "type": "string",
+          "description": "Gets the blob endpoint.",
+          "readOnly": true
+        },
+        "file": {
+          "type": "string",
+          "description": "Gets the file endpoint.",
+          "readOnly": true
+        },
+        "web": {
+          "type": "string",
+          "description": "Gets the web endpoint.",
+          "readOnly": true
+        },
+        "dfs": {
+          "type": "string",
+          "description": "Gets the dfs endpoint.",
+          "readOnly": true
+        }
+      }
+    },
+    "StorageAccountIpv6Endpoints": {
+      "type": "object",
+      "description": "The URIs that are used to perform a retrieval of a public blob, queue, table, web or dfs object via an IPv6 endpoint.",
+      "properties": {
+        "blob": {
+          "type": "string",
+          "description": "Gets the blob endpoint.",
+          "readOnly": true
+        },
+        "queue": {
+          "type": "string",
+          "description": "Gets the queue endpoint.",
+          "readOnly": true
+        },
+        "table": {
+          "type": "string",
+          "description": "Gets the table endpoint.",
+          "readOnly": true
+        },
+        "file": {
+          "type": "string",
+          "description": "Gets the file endpoint.",
+          "readOnly": true
+        },
+        "web": {
+          "type": "string",
+          "description": "Gets the web endpoint.",
+          "readOnly": true
+        },
+        "dfs": {
+          "type": "string",
+          "description": "Gets the dfs endpoint.",
+          "readOnly": true
+        },
+        "microsoftEndpoints": {
+          "$ref": "#/definitions/StorageAccountMicrosoftEndpoints",
+          "description": "Gets the microsoft routing storage endpoints."
+        },
+        "internetEndpoints": {
+          "$ref": "#/definitions/StorageAccountInternetEndpoints",
+          "description": "Gets the internet routing storage endpoints"
+        }
+      }
+    },
+    "StorageAccountListResult": {
+      "type": "object",
+      "description": "The response of a StorageAccount list operation.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The StorageAccount items on this page",
+          "items": {
+            "$ref": "#/definitions/StorageAccount"
+          }
+        },
+        "nextLink": {
+          "type": "string",
+          "format": "uri",
+          "description": "The link to the next page of items"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "StorageAccountMicrosoftEndpoints": {
+      "type": "object",
+      "description": "The URIs that are used to perform a retrieval of a public blob, queue, table, web or dfs object via a microsoft routing endpoint.",
+      "properties": {
+        "blob": {
+          "type": "string",
+          "description": "Gets the blob endpoint.",
+          "readOnly": true
+        },
+        "queue": {
+          "type": "string",
+          "description": "Gets the queue endpoint.",
+          "readOnly": true
+        },
+        "table": {
+          "type": "string",
+          "description": "Gets the table endpoint.",
+          "readOnly": true
+        },
+        "file": {
+          "type": "string",
+          "description": "Gets the file endpoint.",
+          "readOnly": true
+        },
+        "web": {
+          "type": "string",
+          "description": "Gets the web endpoint.",
+          "readOnly": true
+        },
+        "dfs": {
+          "type": "string",
+          "description": "Gets the dfs endpoint.",
+          "readOnly": true
+        }
+      }
+    },
+    "StorageAccountProperties": {
+      "type": "object",
+      "description": "Properties of the storage account.",
+      "properties": {
+        "provisioningState": {
+          "$ref": "#/definitions/ProvisioningState",
+          "description": "Gets the status of the storage account at the time the operation was called.",
+          "readOnly": true
+        },
+        "primaryEndpoints": {
+          "$ref": "#/definitions/Endpoints",
+          "description": "Gets the URLs that are used to perform a retrieval of a public blob, queue, or table object. Note that Standard_ZRS and Premium_LRS accounts only return the blob endpoint.",
+          "readOnly": true
+        },
+        "primaryLocation": {
+          "type": "string",
+          "description": "Gets the location of the primary data center for the storage account.",
+          "readOnly": true
+        },
+        "statusOfPrimary": {
+          "$ref": "#/definitions/AccountStatus",
+          "description": "Gets the status indicating whether the primary location of the storage account is available or unavailable.",
+          "readOnly": true
+        },
+        "lastGeoFailoverTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Gets the timestamp of the most recent instance of a failover to the secondary location. Only the most recent timestamp is retained. This element is not returned if there has never been a failover instance. Only available if the accountType is Standard_GRS or Standard_RAGRS.",
+          "readOnly": true
+        },
+        "secondaryLocation": {
+          "type": "string",
+          "description": "Gets the location of the geo-replicated secondary for the storage account. Only available if the accountType is Standard_GRS or Standard_RAGRS.",
+          "readOnly": true
+        },
+        "statusOfSecondary": {
+          "$ref": "#/definitions/AccountStatus",
+          "description": "Gets the status indicating whether the secondary location of the storage account is available or unavailable. Only available if the SKU name is Standard_GRS or Standard_RAGRS.",
+          "readOnly": true
+        },
+        "creationTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Gets the creation date and time of the storage account in UTC.",
+          "readOnly": true
+        },
+        "customDomain": {
+          "$ref": "#/definitions/CustomDomain",
+          "description": "Gets the custom domain the user assigned to this storage account.",
+          "readOnly": true
+        },
+        "sasPolicy": {
+          "$ref": "#/definitions/SasPolicy",
+          "description": "SasPolicy assigned to the storage account.",
+          "readOnly": true
+        },
+        "keyPolicy": {
+          "$ref": "#/definitions/KeyPolicy",
+          "description": "KeyPolicy assigned to the storage account.",
+          "readOnly": true
+        },
+        "keyCreationTime": {
+          "$ref": "#/definitions/KeyCreationTime",
+          "description": "Storage account keys creation time.",
+          "readOnly": true
+        },
+        "secondaryEndpoints": {
+          "$ref": "#/definitions/Endpoints",
+          "description": "Gets the URLs that are used to perform a retrieval of a public blob, queue, or table object from the secondary location of the storage account. Only available if the SKU name is Standard_RAGRS.",
+          "readOnly": true
+        },
+        "encryption": {
+          "$ref": "#/definitions/Encryption",
+          "description": "Encryption settings to be used for server-side encryption for the storage account.",
+          "readOnly": true
+        },
+        "accessTier": {
+          "$ref": "#/definitions/AccessTier",
+          "description": "Required for storage accounts where kind = BlobStorage. The access tier is used for billing. The 'Premium' access tier is the default value for premium block blobs storage account type and it cannot be changed for the premium block blobs storage account type.",
+          "readOnly": true
+        },
+        "turboTier": {
+          "$ref": "#/definitions/TurboTier",
+          "description": "Configures Turbo Tier for the storage account."
+        },
+        "azureFilesIdentityBasedAuthentication": {
+          "$ref": "#/definitions/AzureFilesIdentityBasedAuthentication",
+          "description": "Provides the identity based authentication settings for Azure Files."
+        },
+        "supportsHttpsTrafficOnly": {
+          "type": "boolean",
+          "description": "Allows https traffic only to storage service if sets to true.",
+          "x-ms-client-name": "EnableHttpsTrafficOnly"
+        },
+        "networkAcls": {
+          "$ref": "#/definitions/NetworkRuleSet",
+          "description": "Network rule set",
+          "readOnly": true,
+          "x-ms-client-name": "NetworkRuleSet"
+        },
+        "isSftpEnabled": {
+          "type": "boolean",
+          "description": "Enables Secure File Transfer Protocol, if set to true",
+          "x-ms-client-name": "IsSftpEnabled"
+        },
+        "isLocalUserEnabled": {
+          "type": "boolean",
+          "description": "Enables local users feature, if set to true",
+          "x-ms-client-name": "IsLocalUserEnabled"
+        },
+        "enableExtendedGroups": {
+          "type": "boolean",
+          "description": "Enables extended group support with local users feature, if set to true",
+          "x-ms-client-name": "EnableExtendedGroups"
+        },
+        "isHnsEnabled": {
+          "type": "boolean",
+          "description": "Account HierarchicalNamespace enabled if sets to true.",
+          "x-ms-client-name": "IsHnsEnabled"
+        },
+        "geoReplicationStats": {
+          "$ref": "#/definitions/GeoReplicationStats",
+          "description": "Geo Replication Stats",
+          "readOnly": true,
+          "x-ms-client-name": "GeoReplicationStats"
+        },
+        "failoverInProgress": {
+          "type": "boolean",
+          "description": "If the failover is in progress, the value will be true, otherwise, it will be null.",
+          "readOnly": true,
+          "x-ms-client-name": "FailoverInProgress"
+        },
+        "largeFileSharesState": {
+          "$ref": "#/definitions/LargeFileSharesState",
+          "description": "Allow large file shares if sets to Enabled. It cannot be disabled once it is enabled."
+        },
+        "privateEndpointConnections": {
+          "type": "array",
+          "description": "List of private endpoint connection associated with the specified storage account",
+          "items": {
+            "$ref": "#/definitions/PrivateEndpointConnection"
+          },
+          "readOnly": true
+        },
+        "routingPreference": {
+          "$ref": "#/definitions/RoutingPreference",
+          "description": "Maintains information about the network routing choice opted by the user for data transfer",
+          "x-ms-client-name": "RoutingPreference"
+        },
+        "dualStackEndpointPreference": {
+          "$ref": "#/definitions/DualStackEndpointPreference",
+          "description": "Maintains information about the Internet protocol opted by the user."
+        },
+        "blobRestoreStatus": {
+          "$ref": "#/definitions/BlobRestoreStatus",
+          "description": "Blob restore status",
+          "readOnly": true,
+          "x-ms-client-name": "BlobRestoreStatus"
+        },
+        "allowBlobPublicAccess": {
+          "type": "boolean",
+          "description": "Allow or disallow public access to all blobs or containers in the storage account. The default interpretation is false for this property.",
+          "x-ms-client-name": "AllowBlobPublicAccess"
+        },
+        "minimumTlsVersion": {
+          "$ref": "#/definitions/MinimumTlsVersion",
+          "description": "Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.0 for this property. Minimum TLS version 1.3 version is not supported."
+        },
+        "allowSharedKeyAccess": {
+          "type": "boolean",
+          "description": "Indicates whether the storage account permits requests to be authorized with the account access key via Shared Key. If false, then all requests, including shared access signatures, must be authorized with Azure Active Directory (Azure AD). The default value is null, which is equivalent to true."
+        },
+        "isNfsV3Enabled": {
+          "type": "boolean",
+          "description": "NFS 3.0 protocol support enabled if set to true.",
+          "x-ms-client-name": "EnableNfsV3"
+        },
+        "allowCrossTenantReplication": {
+          "type": "boolean",
+          "description": "Allow or disallow cross AAD tenant object replication. Set this property to true for new or existing accounts only if object replication policies will involve storage accounts in different AAD tenants. The default interpretation is false for new accounts to follow best security practices by default."
+        },
+        "defaultToOAuthAuthentication": {
+          "type": "boolean",
+          "description": "A boolean flag which indicates whether the default authentication is OAuth or not. The default interpretation is false for this property."
+        },
+        "publicNetworkAccess": {
+          "$ref": "#/definitions/PublicNetworkAccess",
+          "description": "Allow, disallow, or let Network Security Perimeter configuration to evaluate public network access to Storage Account."
+        },
+        "immutableStorageWithVersioning": {
+          "$ref": "#/definitions/ImmutableStorageAccount",
+          "description": "The property is immutable and can only be set to true at the account creation time. When set to true, it enables object level immutability for all the containers in the account by default.",
+          "x-ms-client-name": "ImmutableStorageWithVersioning"
+        },
+        "allowedCopyScope": {
+          "$ref": "#/definitions/AllowedCopyScope",
+          "description": "Restrict copy to and from Storage Accounts within an AAD tenant or with Private Links to the same VNet."
+        },
+        "storageAccountSkuConversionStatus": {
+          "$ref": "#/definitions/StorageAccountSkuConversionStatus",
+          "description": "This property is readOnly and is set by server during asynchronous storage account sku conversion operations.",
+          "x-ms-client-name": "StorageAccountSkuConversionStatus"
+        },
+        "dnsEndpointType": {
+          "$ref": "#/definitions/DnsEndpointType",
+          "description": "Allows you to specify the type of endpoint. Set this to AzureDNSZone to create a large number of accounts in a single subscription, which creates accounts in an Azure DNS Zone and the endpoint URL will have an alphanumeric DNS Zone identifier."
+        },
+        "isSkuConversionBlocked": {
+          "type": "boolean",
+          "description": "This property will be set to true or false on an event of ongoing migration. Default value is null.",
+          "readOnly": true,
+          "x-ms-client-name": "IsSkuConversionBlocked"
+        },
+        "accountMigrationInProgress": {
+          "type": "boolean",
+          "description": "If customer initiated account migration is in progress, the value will be true else it will be null.",
+          "readOnly": true,
+          "x-ms-client-name": "AccountMigrationInProgress"
+        },
+        "geoPriorityReplicationStatus": {
+          "$ref": "#/definitions/GeoPriorityReplicationStatus",
+          "description": "Status indicating whether Geo Priority Replication is enabled for the account."
+        },
+        "allowSharedKeyAccessForServices": {
+          "$ref": "#/definitions/StorageAccountSharedKeyAccessProperties",
+          "description": "Indicate shared key access properties at service level"
+        },
+        "dataCollaborationPolicyProperties": {
+          "$ref": "#/definitions/StorageDataCollaborationPolicyProperties",
+          "description": "Data Collaboration policy for the storage account."
+        },
+        "allowCrossTenantDelegationSas": {
+          "type": "boolean",
+          "description": "Allow or disallow cross AAD tenant user delegation SAS (shared access signature). The default interpretation is false for this property."
+        }
+      }
+    },
+    "StorageAccountSharedKeyAccessProperties": {
+      "type": "object",
+      "description": "Defines shared key access properties for a storage account.",
+      "properties": {
+        "blob": {
+          "$ref": "#/definitions/ServiceSharedKeyAccessProperties",
+          "description": "Shared key access settings for Blob service."
+        },
+        "file": {
+          "$ref": "#/definitions/ServiceSharedKeyAccessProperties",
+          "description": "Shared key access settings for File service."
+        },
+        "table": {
+          "$ref": "#/definitions/ServiceSharedKeyAccessProperties",
+          "description": "Shared key access settings for Table service."
+        },
+        "queue": {
+          "$ref": "#/definitions/ServiceSharedKeyAccessProperties",
+          "description": "Shared key access settings for Queue service."
+        }
+      }
+    },
+    "StorageAccountSkuConversionStatus": {
+      "type": "object",
+      "description": "This defines the sku conversion status object for asynchronous sku conversions.",
+      "properties": {
+        "skuConversionStatus": {
+          "$ref": "#/definitions/SkuConversionStatus",
+          "description": "This property indicates the current sku conversion status.",
+          "readOnly": true
+        },
+        "targetSkuName": {
+          "$ref": "#/definitions/SkuName",
+          "description": "This property represents the target sku name to which the account sku is being converted asynchronously."
+        },
+        "startTime": {
+          "type": "string",
+          "description": "This property represents the sku conversion start time.",
+          "readOnly": true
+        },
+        "endTime": {
+          "type": "string",
+          "description": "This property represents the sku conversion end time.",
+          "readOnly": true
+        }
+      }
+    },
+    "StorageDataCollaborationPolicyProperties": {
+      "type": "object",
+      "description": "Defines Data Collaboration Policy for a storage account.",
+      "properties": {
+        "allowStorageConnectors": {
+          "type": "boolean",
+          "description": "Indicates whether storage connectors are allowed to created or managed on the storage account."
+        },
+        "allowBlobAccessPoints": {
+          "type": "boolean",
+          "description": "Indicates whether Blob Access Point configurations are allowed to be created or managed on the storage account."
+        },
+        "allowStorageDataShares": {
+          "type": "boolean",
+          "description": "Indicates whether data shares are allowed to be created or managed on the storage account."
+        },
+        "allowCrossTenantDataSharing": {
+          "type": "boolean",
+          "description": "Indicates whether cross-entra tenant data sharing is allowed on the storage account."
+        }
+      }
+    },
+    "TurboTier": {
+      "type": "object",
+      "description": "Configures Turbo Tier for a storage account.",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/TurboTierStatus",
+          "description": "Indicates whether Turbo Tier is enabled or disabled."
+        },
+        "targetPercent": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The target fill percentage used for placement. The valid range is 10 to 100. When status is Enabled and this property is omitted, the default value is 20.",
+          "minimum": 10,
+          "maximum": 100
+        }
+      }
+    },
+    "TurboTierStatus": {
+      "type": "string",
+      "description": "Indicates whether Turbo Tier is enabled or disabled.",
+      "enum": [
+        "Enabled",
+        "Disabled"
+      ],
+      "x-ms-enum": {
+        "name": "TurboTierStatus",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Enabled",
+            "value": "Enabled",
+            "description": "Turbo Tier is enabled."
+          },
+          {
+            "name": "Disabled",
+            "value": "Disabled",
+            "description": "Turbo Tier is disabled."
+          }
+        ]
+      }
+    },
+    "UserAssignedIdentity": {
+      "type": "object",
+      "description": "UserAssignedIdentity for the resource.",
+      "properties": {
+        "principalId": {
+          "type": "string",
+          "description": "The principal ID of the identity.",
+          "readOnly": true
+        },
+        "clientId": {
+          "type": "string",
+          "description": "The client ID of the identity.",
+          "readOnly": true
+        }
+      }
+    },
+    "VirtualNetworkRule": {
+      "type": "object",
+      "description": "Virtual Network rule.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Resource ID of a subnet, for example: /subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.Network/virtualNetworks/{vnetName}/subnets/{subnetName}.",
+          "x-ms-client-name": "VirtualNetworkResourceId"
+        },
+        "action": {
+          "type": "string",
+          "description": "The action of virtual network rule.",
+          "enum": [
+            "Allow"
+          ],
+          "x-ms-enum": {
+            "modelAsString": false
+          }
+        },
+        "state": {
+          "$ref": "#/definitions/State",
+          "description": "Gets the state of virtual network rule."
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "ZonePlacementPolicy": {
+      "type": "string",
+      "description": "The availability zone pinning policy for the storage account.",
+      "enum": [
+        "Any",
+        "None"
+      ],
+      "x-ms-enum": {
+        "name": "ZonePlacementPolicy",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Any",
+            "value": "Any"
+          },
+          {
+            "name": "None",
+            "value": "None"
+          }
+        ]
+      }
+    },
+    "ProxyResource": {
+      "type": "object",
+      "title": "Proxy Resource",
+      "description": "The resource model definition for a Azure Resource Manager proxy resource. It will not have tags and a location",
+      "allOf": [
+        {
+          "$ref": "#/definitions/Resource"
+        }
+      ]
+    },
+    "TrackedResource": {
+      "type": "object",
+      "title": "Tracked Resource",
+      "description": "The resource model definition for an Azure Resource Manager tracked top level resource which has 'tags' and a 'location'",
+      "properties": {
+        "tags": {
+          "type": "object",
+          "description": "Resource tags.",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "x-ms-mutability": [
+            "read",
+            "create",
+            "update"
+          ]
+        },
+        "location": {
+          "type": "string",
+          "description": "The geo-location where the resource lives",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
+        }
+      },
+      "required": [
+        "location"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/definitions/Resource"
+        }
+      ]
+    },
+    "Resource": {
+      "type": "object",
+      "title": "Resource",
+      "description": "Common fields that are returned in the response for all Azure Resource Manager resources",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "arm-id",
+          "description": "Fully qualified resource ID for the resource. E.g. \"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\"",
+          "readOnly": true
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the resource",
+          "readOnly": true
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\"",
+          "readOnly": true
+        },
+        "systemData": {
+          "$ref": "#/definitions/systemData",
+          "description": "Azure Resource Manager metadata containing createdBy and modifiedBy information.",
+          "readOnly": true
+        }
+      },
+      "x-ms-azure-resource": true
+    },
+    "systemData": {
+      "type": "object",
+      "description": "Metadata pertaining to creation and last modification of the resource.",
+      "properties": {
+        "createdBy": {
+          "type": "string",
+          "description": "The identity that created the resource."
+        },
+        "createdByType": {
+          "type": "string",
+          "description": "The type of identity that created the resource.",
+          "enum": [
+            "User",
+            "Application",
+            "ManagedIdentity",
+            "Key"
+          ],
+          "x-ms-enum": {
+            "name": "createdByType",
+            "modelAsString": true
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp of resource creation (UTC)."
+        },
+        "lastModifiedBy": {
+          "type": "string",
+          "description": "The identity that last modified the resource."
+        },
+        "lastModifiedByType": {
+          "type": "string",
+          "description": "The type of identity that last modified the resource.",
+          "enum": [
+            "User",
+            "Application",
+            "ManagedIdentity",
+            "Key"
+          ],
+          "x-ms-enum": {
+            "name": "createdByType",
+            "modelAsString": true
+          }
+        },
+        "lastModifiedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp of resource last modification (UTC)"
+        }
+      },
+      "readOnly": true
+    }
+  },
+  "parameters": {
+    "ApiVersionParameter": {
+      "name": "api-version",
+      "in": "query",
+      "description": "The API version to use for this operation.",
+      "required": true,
+      "type": "string",
+      "minLength": 1
+    },
+    "SubscriptionIdParameter": {
+      "name": "subscriptionId",
+      "in": "path",
+      "description": "The ID of the target subscription. The value must be an UUID.",
+      "required": true,
+      "type": "string",
+      "format": "uuid"
+    }
+  }
+}
