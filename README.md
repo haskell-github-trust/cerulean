@@ -1,4 +1,5 @@
 # cerulean
+
 Haskell clients for the [Azure Resource Manager](https://learn.microsoft.com/rest/api/azure/)
 REST API, generated from the
 [azure-rest-api-specs](https://github.com/Azure/azure-rest-api-specs) OpenAPI
@@ -7,6 +8,7 @@ descriptions with [openapi-generator](https://openapi-generator.tech)
 (see `schema/refresh.sh`).
 
 # Packages
+
 All packages are versioned in lockstep; clients depend on `cerulean-core` at the
 same version.
 
@@ -21,6 +23,7 @@ same version.
 | `cerulean-servicebus` | `Cerulean.ServiceBus` | Service Bus namespaces |
 
 # Regenerating
+
 Sources under `cerulean-*/lib` and `schema/*.json` are generated, do not edit
 them. Requires `java`, `jq` and `curl`.
 
@@ -35,10 +38,12 @@ To add a service, add a row to the `services` table in that script and the
 package to the `stack*.yaml` files.
 
 # Running tests
+
 Make sure your build passes using [Stack](https://docs.haskellstack.org/en/stable/),
 `stack build` (also with `--stack-yaml stack-lts-22.yaml` / `stack-lts-23.yaml`).
 
 # Contributing
+
 This repository uses [Conventional
 Commits](https://www.conventionalcommits.org/en/v1.0.0/) to generate versions
 with [Semantic Release](https://github.com/semantic-release/semantic-release),
@@ -47,6 +52,6 @@ squashed, so make sure your commits make sense as well. Releases bump every
 package to the same version (`scripts/bump-version.sh`); `just candidate` and
 `just release` upload them to Hackage.
 
-It is preferrable that you format hand-written code using
+It is preferable that you format hand-written code using
 [fourmolu](https://github.com/fourmolu/fourmolu), a configuration is available
 at the root of the repository.
