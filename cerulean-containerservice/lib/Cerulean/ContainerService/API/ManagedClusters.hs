@@ -1166,3 +1166,24 @@ instance Consumes ManagedClustersUpdateTags MimeJSON
 
 -- | @application/json@
 instance Produces ManagedClustersUpdateTags MimeJSON
+
+-- *** operationsList
+
+-- | @GET \/providers\/Microsoft.ContainerService\/operations@
+--
+-- Gets a list of operations.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+operationsList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> AzureRequest OperationsList MimeNoContent OperationListResult MimeJSON
+operationsList (ApiVersion apiVersion) =
+  _mkRequest "GET" ["/providers/Microsoft.ContainerService/operations"]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data OperationsList
+
+-- | @application/json@
+instance Produces OperationsList MimeJSON

@@ -12,18 +12,76 @@
 -- Module : Cerulean.Compute.API
 module Cerulean.Compute.API (
   module Cerulean.Compute.API.AvailabilitySets,
+  module Cerulean.Compute.API.CapacityReservation,
+  module Cerulean.Compute.API.CapacityReservationGroups,
+  module Cerulean.Compute.API.CapacityReservations,
+  module Cerulean.Compute.API.ComputeOperations,
+  module Cerulean.Compute.API.DedicatedHost,
+  module Cerulean.Compute.API.DedicatedHostGroups,
+  module Cerulean.Compute.API.DedicatedHosts,
+  module Cerulean.Compute.API.ApiDefault,
+  module Cerulean.Compute.API.DiskAccesses,
+  module Cerulean.Compute.API.DiskEncryptionSets,
   module Cerulean.Compute.API.Disks,
   module Cerulean.Compute.API.Images,
+  module Cerulean.Compute.API.IncrementalRestorePoints,
+  module Cerulean.Compute.API.InterconnectBlocks,
+  module Cerulean.Compute.API.LogAnalytics,
+  module Cerulean.Compute.API.ProximityPlacementGroups,
+  module Cerulean.Compute.API.RestorePointCollections,
   module Cerulean.Compute.API.Snapshots,
+  module Cerulean.Compute.API.SshPublicKeys,
+  module Cerulean.Compute.API.Usage,
+  module Cerulean.Compute.API.VirtualMachineDiagnosticRunCommands,
+  module Cerulean.Compute.API.VirtualMachineExtensionImages,
+  module Cerulean.Compute.API.VirtualMachineExtensions,
+  module Cerulean.Compute.API.VirtualMachineImages,
+  module Cerulean.Compute.API.VirtualMachineRunCommands,
+  module Cerulean.Compute.API.VirtualMachineScaleSetExtensions,
+  module Cerulean.Compute.API.VirtualMachineScaleSetLifeCycleHookEvents,
+  module Cerulean.Compute.API.VirtualMachineScaleSetRollingUpgrades,
+  module Cerulean.Compute.API.VirtualMachineScaleSetVMDiagnosticRunCommands,
+  module Cerulean.Compute.API.VirtualMachineScaleSetVMExtensions,
+  module Cerulean.Compute.API.VirtualMachineScaleSetVMRunCommands,
   module Cerulean.Compute.API.VirtualMachineScaleSetVMs,
   module Cerulean.Compute.API.VirtualMachineScaleSets,
+  module Cerulean.Compute.API.VirtualMachineSizes,
   module Cerulean.Compute.API.VirtualMachines,
 ) where
 
+import Cerulean.Compute.API.ApiDefault
 import Cerulean.Compute.API.AvailabilitySets
+import Cerulean.Compute.API.CapacityReservation
+import Cerulean.Compute.API.CapacityReservationGroups
+import Cerulean.Compute.API.CapacityReservations
+import Cerulean.Compute.API.ComputeOperations
+import Cerulean.Compute.API.DedicatedHost
+import Cerulean.Compute.API.DedicatedHostGroups
+import Cerulean.Compute.API.DedicatedHosts
+import Cerulean.Compute.API.DiskAccesses
+import Cerulean.Compute.API.DiskEncryptionSets
 import Cerulean.Compute.API.Disks
 import Cerulean.Compute.API.Images
+import Cerulean.Compute.API.IncrementalRestorePoints
+import Cerulean.Compute.API.InterconnectBlocks
+import Cerulean.Compute.API.LogAnalytics
+import Cerulean.Compute.API.ProximityPlacementGroups
+import Cerulean.Compute.API.RestorePointCollections
 import Cerulean.Compute.API.Snapshots
+import Cerulean.Compute.API.SshPublicKeys
+import Cerulean.Compute.API.Usage
+import Cerulean.Compute.API.VirtualMachineDiagnosticRunCommands
+import Cerulean.Compute.API.VirtualMachineExtensionImages
+import Cerulean.Compute.API.VirtualMachineExtensions
+import Cerulean.Compute.API.VirtualMachineImages
+import Cerulean.Compute.API.VirtualMachineRunCommands
+import Cerulean.Compute.API.VirtualMachineScaleSetExtensions
+import Cerulean.Compute.API.VirtualMachineScaleSetLifeCycleHookEvents
+import Cerulean.Compute.API.VirtualMachineScaleSetRollingUpgrades
+import Cerulean.Compute.API.VirtualMachineScaleSetVMDiagnosticRunCommands
+import Cerulean.Compute.API.VirtualMachineScaleSetVMExtensions
+import Cerulean.Compute.API.VirtualMachineScaleSetVMRunCommands
 import Cerulean.Compute.API.VirtualMachineScaleSetVMs
 import Cerulean.Compute.API.VirtualMachineScaleSets
+import Cerulean.Compute.API.VirtualMachineSizes
 import Cerulean.Compute.API.VirtualMachines

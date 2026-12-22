@@ -85,13 +85,33 @@ import qualified Prelude as P
 
 -- * Parameter newtypes
 
+-- ** AddressPrefixSetName
+
+newtype AddressPrefixSetName = AddressPrefixSetName {unAddressPrefixSetName :: Text}
+  deriving (P.Eq, P.Show)
+
 -- ** ApiVersion
 
 newtype ApiVersion = ApiVersion {unApiVersion :: Text} deriving (P.Eq, P.Show)
 
+-- ** ApplicationSecurityGroupName
+
+newtype ApplicationSecurityGroupName = ApplicationSecurityGroupName {unApplicationSecurityGroupName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** BackendAddressPoolName
+
+newtype BackendAddressPoolName = BackendAddressPoolName {unBackendAddressPoolName :: Text}
+  deriving (P.Eq, P.Show)
+
 -- ** BackendPoolName
 
 newtype BackendPoolName = BackendPoolName {unBackendPoolName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** BastionHostName
+
+newtype BastionHostName = BastionHostName {unBastionHostName :: Text}
   deriving (P.Eq, P.Show)
 
 -- ** CloudServiceName
@@ -99,40 +119,113 @@ newtype BackendPoolName = BackendPoolName {unBackendPoolName :: Text}
 newtype CloudServiceName = CloudServiceName {unCloudServiceName :: Text}
   deriving (P.Eq, P.Show)
 
+-- ** CustomIpPrefixName
+
+newtype CustomIpPrefixName = CustomIpPrefixName {unCustomIpPrefixName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** DdosCustomPolicyName
+
+newtype DdosCustomPolicyName = DdosCustomPolicyName {unDdosCustomPolicyName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** DdosProtectionPlanName
+
+newtype DdosProtectionPlanName = DdosProtectionPlanName {unDdosProtectionPlanName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** DefaultSecurityRuleName
+
+newtype DefaultSecurityRuleName = DefaultSecurityRuleName {unDefaultSecurityRuleName :: Text}
+  deriving (P.Eq, P.Show)
+
 -- ** DetailLevel
 
 newtype DetailLevel = DetailLevel {unDetailLevel :: E'DetailLevel}
+  deriving (P.Eq, P.Show)
+
+-- ** DomainNameLabel
+
+newtype DomainNameLabel = DomainNameLabel {unDomainNameLabel :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** DscpConfigurationName
+
+newtype DscpConfigurationName = DscpConfigurationName {unDscpConfigurationName :: Text}
   deriving (P.Eq, P.Show)
 
 -- ** Expand
 
 newtype Expand = Expand {unExpand :: Text} deriving (P.Eq, P.Show)
 
+-- ** FrontendIpConfigurationName
+
+newtype FrontendIpConfigurationName = FrontendIpConfigurationName {unFrontendIpConfigurationName :: Text}
+  deriving (P.Eq, P.Show)
+
 -- ** GroupName
 
 newtype GroupName = GroupName {unGroupName :: Text} deriving (P.Eq, P.Show)
 
+-- ** IfMatch
+
+newtype IfMatch = IfMatch {unIfMatch :: Text} deriving (P.Eq, P.Show)
+
+-- ** InboundNatRuleName
+
+newtype InboundNatRuleName = InboundNatRuleName {unInboundNatRuleName :: Text}
+  deriving (P.Eq, P.Show)
+
 -- ** IpAddress
 
 newtype IpAddress = IpAddress {unIpAddress :: Text} deriving (P.Eq, P.Show)
+
+-- ** IpAllocationName
+
+newtype IpAllocationName = IpAllocationName {unIpAllocationName :: Text}
+  deriving (P.Eq, P.Show)
 
 -- ** IpConfigurationName
 
 newtype IpConfigurationName = IpConfigurationName {unIpConfigurationName :: Text}
   deriving (P.Eq, P.Show)
 
+-- ** IpGroupsName
+
+newtype IpGroupsName = IpGroupsName {unIpGroupsName :: Text} deriving (P.Eq, P.Show)
+
 -- ** LoadBalancerName
 
 newtype LoadBalancerName = LoadBalancerName {unLoadBalancerName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** LoadBalancingRuleName
+
+newtype LoadBalancingRuleName = LoadBalancingRuleName {unLoadBalancingRuleName :: Text}
   deriving (P.Eq, P.Show)
 
 -- ** Location
 
 newtype Location = Location {unLocation :: Text} deriving (P.Eq, P.Show)
 
+-- ** NatGatewayName
+
+newtype NatGatewayName = NatGatewayName {unNatGatewayName :: Text}
+  deriving (P.Eq, P.Show)
+
 -- ** NetworkInterfaceName
 
 newtype NetworkInterfaceName = NetworkInterfaceName {unNetworkInterfaceName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** NetworkManagerName
+
+newtype NetworkManagerName = NetworkManagerName {unNetworkManagerName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** NetworkProfileName
+
+newtype NetworkProfileName = NetworkProfileName {unNetworkProfileName :: Text}
   deriving (P.Eq, P.Show)
 
 -- ** NetworkSecurityGroupName
@@ -140,9 +233,66 @@ newtype NetworkInterfaceName = NetworkInterfaceName {unNetworkInterfaceName :: T
 newtype NetworkSecurityGroupName = NetworkSecurityGroupName {unNetworkSecurityGroupName :: Text}
   deriving (P.Eq, P.Show)
 
+-- ** NetworkVirtualApplianceName
+
+newtype NetworkVirtualApplianceName = NetworkVirtualApplianceName {unNetworkVirtualApplianceName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** NoAddressPrefixes
+
+newtype NoAddressPrefixes = NoAddressPrefixes {unNoAddressPrefixes :: Bool}
+  deriving (P.Eq, P.Show)
+
+-- ** OutboundRuleName
+
+newtype OutboundRuleName = OutboundRuleName {unOutboundRuleName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** PeConnectionName
+
+newtype PeConnectionName = PeConnectionName {unPeConnectionName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** PeeringName
+
+newtype PeeringName = PeeringName {unPeeringName :: Text} deriving (P.Eq, P.Show)
+
+-- ** PoolName
+
+newtype PoolName = PoolName {unPoolName :: Text} deriving (P.Eq, P.Show)
+
+-- ** PrivateDnsZoneGroupName
+
+newtype PrivateDnsZoneGroupName = PrivateDnsZoneGroupName {unPrivateDnsZoneGroupName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** PrivateEndpointName
+
+newtype PrivateEndpointName = PrivateEndpointName {unPrivateEndpointName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** ProbeName
+
+newtype ProbeName = ProbeName {unProbeName :: Text} deriving (P.Eq, P.Show)
+
 -- ** PublicIpAddressName
 
 newtype PublicIpAddressName = PublicIpAddressName {unPublicIpAddressName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** PublicIpPrefixName
+
+newtype PublicIpPrefixName = PublicIpPrefixName {unPublicIpPrefixName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** ReachabilityAnalysisIntentName
+
+newtype ReachabilityAnalysisIntentName = ReachabilityAnalysisIntentName {unReachabilityAnalysisIntentName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** ReachabilityAnalysisRunName
+
+newtype ReachabilityAnalysisRunName = ReachabilityAnalysisRunName {unReachabilityAnalysisRunName :: Text}
   deriving (P.Eq, P.Show)
 
 -- ** ResourceGroupName
@@ -150,9 +300,32 @@ newtype PublicIpAddressName = PublicIpAddressName {unPublicIpAddressName :: Text
 newtype ResourceGroupName = ResourceGroupName {unResourceGroupName :: Text}
   deriving (P.Eq, P.Show)
 
+-- ** ResourceName
+
+newtype ResourceName = ResourceName {unResourceName :: Text} deriving (P.Eq, P.Show)
+
 -- ** RoleInstanceName
 
 newtype RoleInstanceName = RoleInstanceName {unRoleInstanceName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** RouteName
+
+newtype RouteName = RouteName {unRouteName :: Text} deriving (P.Eq, P.Show)
+
+-- ** RouteTableName
+
+newtype RouteTableName = RouteTableName {unRouteTableName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** RuleCollectionName
+
+newtype RuleCollectionName = RuleCollectionName {unRuleCollectionName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** SecurityPartnerProviderName
+
+newtype SecurityPartnerProviderName = SecurityPartnerProviderName {unSecurityPartnerProviderName :: Text}
   deriving (P.Eq, P.Show)
 
 -- ** SecurityRuleName
@@ -160,9 +333,43 @@ newtype RoleInstanceName = RoleInstanceName {unRoleInstanceName :: Text}
 newtype SecurityRuleName = SecurityRuleName {unSecurityRuleName :: Text}
   deriving (P.Eq, P.Show)
 
+-- ** ServiceName
+
+newtype ServiceName = ServiceName {unServiceName :: Text} deriving (P.Eq, P.Show)
+
+-- ** SingletonResource
+
+newtype SingletonResource = SingletonResource {unSingletonResource :: E'SingletonResource}
+  deriving (P.Eq, P.Show)
+
+-- ** SiteName
+
+newtype SiteName = SiteName {unSiteName :: Text} deriving (P.Eq, P.Show)
+
+-- ** Skip
+
+newtype Skip = Skip {unSkip :: Int} deriving (P.Eq, P.Show)
+
 -- ** SkipToken
 
 newtype SkipToken = SkipToken {unSkipToken :: Text} deriving (P.Eq, P.Show)
+
+-- ** SkuName
+
+newtype SkuName = SkuName {unSkuName :: Text} deriving (P.Eq, P.Show)
+
+-- ** SortKey
+
+newtype SortKey = SortKey {unSortKey :: Text} deriving (P.Eq, P.Show)
+
+-- ** SortValue
+
+newtype SortValue = SortValue {unSortValue :: Text} deriving (P.Eq, P.Show)
+
+-- ** StaticCidrName
+
+newtype StaticCidrName = StaticCidrName {unStaticCidrName :: Text}
+  deriving (P.Eq, P.Show)
 
 -- ** SubnetName
 
@@ -171,6 +378,20 @@ newtype SubnetName = SubnetName {unSubnetName :: Text} deriving (P.Eq, P.Show)
 -- ** SubscriptionId
 
 newtype SubscriptionId = SubscriptionId {unSubscriptionId :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** SyncRemoteAddressSpace
+
+newtype SyncRemoteAddressSpace = SyncRemoteAddressSpace {unSyncRemoteAddressSpace :: E'SyncRemoteAddressSpace}
+  deriving (P.Eq, P.Show)
+
+-- ** TagName
+
+newtype TagName = TagName {unTagName :: Text} deriving (P.Eq, P.Show)
+
+-- ** TapConfigurationName
+
+newtype TapConfigurationName = TapConfigurationName {unTapConfigurationName :: Text}
   deriving (P.Eq, P.Show)
 
 -- ** Top
@@ -182,7 +403,147 @@ newtype Top = Top {unTop :: Int} deriving (P.Eq, P.Show)
 newtype VirtualNetworkName = VirtualNetworkName {unVirtualNetworkName :: Text}
   deriving (P.Eq, P.Show)
 
+-- ** VirtualNetworkPeeringName
+
+newtype VirtualNetworkPeeringName = VirtualNetworkPeeringName {unVirtualNetworkPeeringName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** VirtualRouterName
+
+newtype VirtualRouterName = VirtualRouterName {unVirtualRouterName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** WorkspaceName
+
+newtype WorkspaceName = WorkspaceName {unWorkspaceName :: Text} deriving (P.Eq, P.Show)
+
 -- * Models
+
+-- ** AddressPrefixSet
+
+-- | AddressPrefixSet
+data AddressPrefixSet = AddressPrefixSet
+  { addressPrefixSetId :: !(Maybe Text)
+  -- ^ "id" - Resource ID.
+  , addressPrefixSetName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name.
+  , addressPrefixSetType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type.
+  , addressPrefixSetEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  , addressPrefixSetProperties :: !(Maybe AddressPrefixSetPropertiesFormat)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AddressPrefixSet
+instance A.FromJSON AddressPrefixSet where
+  parseJSON = A.withObject "AddressPrefixSet" $ \o ->
+    AddressPrefixSet
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "etag")
+      <*> (o .:? "properties")
+
+-- | ToJSON AddressPrefixSet
+instance A.ToJSON AddressPrefixSet where
+  toJSON AddressPrefixSet{..} =
+    _omitNulls
+      [ "id" .= addressPrefixSetId
+      , "name" .= addressPrefixSetName
+      , "type" .= addressPrefixSetType
+      , "etag" .= addressPrefixSetEtag
+      , "properties" .= addressPrefixSetProperties
+      ]
+
+-- | Construct a value of type 'AddressPrefixSet' (by applying it's required fields, if any)
+mkAddressPrefixSet
+  :: AddressPrefixSet
+mkAddressPrefixSet =
+  AddressPrefixSet
+    { addressPrefixSetId = Nothing
+    , addressPrefixSetName = Nothing
+    , addressPrefixSetType = Nothing
+    , addressPrefixSetEtag = Nothing
+    , addressPrefixSetProperties = Nothing
+    }
+
+-- ** AddressPrefixSetListResult
+
+-- | AddressPrefixSetListResult
+-- The response of a AddressPrefixSet list operation.
+data AddressPrefixSetListResult = AddressPrefixSetListResult
+  { addressPrefixSetListResultValue :: !([AddressPrefixSet])
+  -- ^ /Required/ "value" - The AddressPrefixSet items on this page
+  , addressPrefixSetListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AddressPrefixSetListResult
+instance A.FromJSON AddressPrefixSetListResult where
+  parseJSON = A.withObject "AddressPrefixSetListResult" $ \o ->
+    AddressPrefixSetListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON AddressPrefixSetListResult
+instance A.ToJSON AddressPrefixSetListResult where
+  toJSON AddressPrefixSetListResult{..} =
+    _omitNulls
+      [ "value" .= addressPrefixSetListResultValue
+      , "nextLink" .= addressPrefixSetListResultNextLink
+      ]
+
+-- | Construct a value of type 'AddressPrefixSetListResult' (by applying it's required fields, if any)
+mkAddressPrefixSetListResult
+  :: [AddressPrefixSet]
+  -- ^ 'addressPrefixSetListResultValue': The AddressPrefixSet items on this page
+  -> AddressPrefixSetListResult
+mkAddressPrefixSetListResult addressPrefixSetListResultValue =
+  AddressPrefixSetListResult
+    { addressPrefixSetListResultValue
+    , addressPrefixSetListResultNextLink = Nothing
+    }
+
+-- ** AddressPrefixSetPropertiesFormat
+
+-- | AddressPrefixSetPropertiesFormat
+-- Properties of address prefix set.
+data AddressPrefixSetPropertiesFormat = AddressPrefixSetPropertiesFormat
+  { addressPrefixSetPropertiesFormatAddressPrefixes :: !([Text])
+  -- ^ /Required/ "addressPrefixes" - The list of address prefixes in CIDR notation. Supports both IPv4 and IPv6 CIDR notation (e.g. &#39;10.0.0.0/16&#39;, &#39;2001:db8::/32&#39;).
+  , addressPrefixSetPropertiesFormatProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AddressPrefixSetPropertiesFormat
+instance A.FromJSON AddressPrefixSetPropertiesFormat where
+  parseJSON = A.withObject "AddressPrefixSetPropertiesFormat" $ \o ->
+    AddressPrefixSetPropertiesFormat
+      <$> (o .: "addressPrefixes")
+      <*> (o .:? "provisioningState")
+
+-- | ToJSON AddressPrefixSetPropertiesFormat
+instance A.ToJSON AddressPrefixSetPropertiesFormat where
+  toJSON AddressPrefixSetPropertiesFormat{..} =
+    _omitNulls
+      [ "addressPrefixes" .= addressPrefixSetPropertiesFormatAddressPrefixes
+      , "provisioningState" .= addressPrefixSetPropertiesFormatProvisioningState
+      ]
+
+-- | Construct a value of type 'AddressPrefixSetPropertiesFormat' (by applying it's required fields, if any)
+mkAddressPrefixSetPropertiesFormat
+  :: [Text]
+  -- ^ 'addressPrefixSetPropertiesFormatAddressPrefixes': The list of address prefixes in CIDR notation. Supports both IPv4 and IPv6 CIDR notation (e.g. '10.0.0.0/16', '2001:db8::/32').
+  -> AddressPrefixSetPropertiesFormat
+mkAddressPrefixSetPropertiesFormat addressPrefixSetPropertiesFormatAddressPrefixes =
+  AddressPrefixSetPropertiesFormat
+    { addressPrefixSetPropertiesFormatAddressPrefixes
+    , addressPrefixSetPropertiesFormatProvisioningState = Nothing
+    }
 
 -- ** AddressSpace
 
@@ -501,6 +862,44 @@ mkApplicationSecurityGroup =
     , applicationSecurityGroupEtag = Nothing
     }
 
+-- ** ApplicationSecurityGroupListResult
+
+-- | ApplicationSecurityGroupListResult
+-- The response of a ApplicationSecurityGroup list operation.
+data ApplicationSecurityGroupListResult = ApplicationSecurityGroupListResult
+  { applicationSecurityGroupListResultValue :: !([ApplicationSecurityGroup])
+  -- ^ /Required/ "value" - The ApplicationSecurityGroup items on this page
+  , applicationSecurityGroupListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ApplicationSecurityGroupListResult
+instance A.FromJSON ApplicationSecurityGroupListResult where
+  parseJSON = A.withObject "ApplicationSecurityGroupListResult" $ \o ->
+    ApplicationSecurityGroupListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON ApplicationSecurityGroupListResult
+instance A.ToJSON ApplicationSecurityGroupListResult where
+  toJSON ApplicationSecurityGroupListResult{..} =
+    _omitNulls
+      [ "value" .= applicationSecurityGroupListResultValue
+      , "nextLink" .= applicationSecurityGroupListResultNextLink
+      ]
+
+-- | Construct a value of type 'ApplicationSecurityGroupListResult' (by applying it's required fields, if any)
+mkApplicationSecurityGroupListResult
+  :: [ApplicationSecurityGroup]
+  -- ^ 'applicationSecurityGroupListResultValue': The ApplicationSecurityGroup items on this page
+  -> ApplicationSecurityGroupListResult
+mkApplicationSecurityGroupListResult applicationSecurityGroupListResultValue =
+  ApplicationSecurityGroupListResult
+    { applicationSecurityGroupListResultValue
+    , applicationSecurityGroupListResultNextLink = Nothing
+    }
+
 -- ** ApplicationSecurityGroupPropertiesFormat
 
 -- | ApplicationSecurityGroupPropertiesFormat
@@ -566,6 +965,337 @@ mkApprovalReference
 mkApprovalReference =
   ApprovalReference
     { approvalReferencePrivateEndpointId = Nothing
+    }
+
+-- ** AutoApprovedPrivateLinkService
+
+-- | AutoApprovedPrivateLinkService
+-- The information of an AutoApprovedPrivateLinkService.
+data AutoApprovedPrivateLinkService = AutoApprovedPrivateLinkService
+  { autoApprovedPrivateLinkServicePrivateLinkService :: !(Maybe Text)
+  -- ^ "privateLinkService" - The id of the private link service resource.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AutoApprovedPrivateLinkService
+instance A.FromJSON AutoApprovedPrivateLinkService where
+  parseJSON = A.withObject "AutoApprovedPrivateLinkService" $ \o ->
+    AutoApprovedPrivateLinkService
+      <$> (o .:? "privateLinkService")
+
+-- | ToJSON AutoApprovedPrivateLinkService
+instance A.ToJSON AutoApprovedPrivateLinkService where
+  toJSON AutoApprovedPrivateLinkService{..} =
+    _omitNulls
+      [ "privateLinkService" .= autoApprovedPrivateLinkServicePrivateLinkService
+      ]
+
+-- | Construct a value of type 'AutoApprovedPrivateLinkService' (by applying it's required fields, if any)
+mkAutoApprovedPrivateLinkService
+  :: AutoApprovedPrivateLinkService
+mkAutoApprovedPrivateLinkService =
+  AutoApprovedPrivateLinkService
+    { autoApprovedPrivateLinkServicePrivateLinkService = Nothing
+    }
+
+-- ** AutoApprovedPrivateLinkServicesResult
+
+-- | AutoApprovedPrivateLinkServicesResult
+-- An array of private link service id that can be linked to a private end point with auto approved.
+data AutoApprovedPrivateLinkServicesResult = AutoApprovedPrivateLinkServicesResult
+  { autoApprovedPrivateLinkServicesResultValue :: !([AutoApprovedPrivateLinkService])
+  -- ^ /Required/ "value" - The AutoApprovedPrivateLinkService items on this page
+  , autoApprovedPrivateLinkServicesResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AutoApprovedPrivateLinkServicesResult
+instance A.FromJSON AutoApprovedPrivateLinkServicesResult where
+  parseJSON = A.withObject "AutoApprovedPrivateLinkServicesResult" $ \o ->
+    AutoApprovedPrivateLinkServicesResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON AutoApprovedPrivateLinkServicesResult
+instance A.ToJSON AutoApprovedPrivateLinkServicesResult where
+  toJSON AutoApprovedPrivateLinkServicesResult{..} =
+    _omitNulls
+      [ "value" .= autoApprovedPrivateLinkServicesResultValue
+      , "nextLink" .= autoApprovedPrivateLinkServicesResultNextLink
+      ]
+
+-- | Construct a value of type 'AutoApprovedPrivateLinkServicesResult' (by applying it's required fields, if any)
+mkAutoApprovedPrivateLinkServicesResult
+  :: [AutoApprovedPrivateLinkService]
+  -- ^ 'autoApprovedPrivateLinkServicesResultValue': The AutoApprovedPrivateLinkService items on this page
+  -> AutoApprovedPrivateLinkServicesResult
+mkAutoApprovedPrivateLinkServicesResult autoApprovedPrivateLinkServicesResultValue =
+  AutoApprovedPrivateLinkServicesResult
+    { autoApprovedPrivateLinkServicesResultValue
+    , autoApprovedPrivateLinkServicesResultNextLink = Nothing
+    }
+
+-- ** AvailableDelegation
+
+-- | AvailableDelegation
+-- The serviceName of an AvailableDelegation indicates a possible delegation for a subnet.
+data AvailableDelegation = AvailableDelegation
+  { availableDelegationName :: !(Maybe Text)
+  -- ^ "name" - The name of the AvailableDelegation resource.
+  , availableDelegationId :: !(Maybe Text)
+  -- ^ "id" - A unique identifier of the AvailableDelegation resource.
+  , availableDelegationType :: !(Maybe Text)
+  -- ^ "type" - Resource type.
+  , availableDelegationServiceName :: !(Maybe Text)
+  -- ^ "serviceName" - The name of the service and resource.
+  , availableDelegationActions :: !(Maybe [Text])
+  -- ^ "actions" - The actions permitted to the service upon delegation.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AvailableDelegation
+instance A.FromJSON AvailableDelegation where
+  parseJSON = A.withObject "AvailableDelegation" $ \o ->
+    AvailableDelegation
+      <$> (o .:? "name")
+      <*> (o .:? "id")
+      <*> (o .:? "type")
+      <*> (o .:? "serviceName")
+      <*> (o .:? "actions")
+
+-- | ToJSON AvailableDelegation
+instance A.ToJSON AvailableDelegation where
+  toJSON AvailableDelegation{..} =
+    _omitNulls
+      [ "name" .= availableDelegationName
+      , "id" .= availableDelegationId
+      , "type" .= availableDelegationType
+      , "serviceName" .= availableDelegationServiceName
+      , "actions" .= availableDelegationActions
+      ]
+
+-- | Construct a value of type 'AvailableDelegation' (by applying it's required fields, if any)
+mkAvailableDelegation
+  :: AvailableDelegation
+mkAvailableDelegation =
+  AvailableDelegation
+    { availableDelegationName = Nothing
+    , availableDelegationId = Nothing
+    , availableDelegationType = Nothing
+    , availableDelegationServiceName = Nothing
+    , availableDelegationActions = Nothing
+    }
+
+-- ** AvailableDelegationsResult
+
+-- | AvailableDelegationsResult
+-- An array of available delegations.
+data AvailableDelegationsResult = AvailableDelegationsResult
+  { availableDelegationsResultValue :: !([AvailableDelegation])
+  -- ^ /Required/ "value" - The AvailableDelegation items on this page
+  , availableDelegationsResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AvailableDelegationsResult
+instance A.FromJSON AvailableDelegationsResult where
+  parseJSON = A.withObject "AvailableDelegationsResult" $ \o ->
+    AvailableDelegationsResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON AvailableDelegationsResult
+instance A.ToJSON AvailableDelegationsResult where
+  toJSON AvailableDelegationsResult{..} =
+    _omitNulls
+      [ "value" .= availableDelegationsResultValue
+      , "nextLink" .= availableDelegationsResultNextLink
+      ]
+
+-- | Construct a value of type 'AvailableDelegationsResult' (by applying it's required fields, if any)
+mkAvailableDelegationsResult
+  :: [AvailableDelegation]
+  -- ^ 'availableDelegationsResultValue': The AvailableDelegation items on this page
+  -> AvailableDelegationsResult
+mkAvailableDelegationsResult availableDelegationsResultValue =
+  AvailableDelegationsResult
+    { availableDelegationsResultValue
+    , availableDelegationsResultNextLink = Nothing
+    }
+
+-- ** AvailablePrivateEndpointType
+
+-- | AvailablePrivateEndpointType
+-- The information of an AvailablePrivateEndpointType.
+data AvailablePrivateEndpointType = AvailablePrivateEndpointType
+  { availablePrivateEndpointTypeName :: !(Maybe Text)
+  -- ^ "name" - The name of the service and resource.
+  , availablePrivateEndpointTypeId :: !(Maybe Text)
+  -- ^ "id" - A unique identifier of the AvailablePrivateEndpoint Type resource.
+  , availablePrivateEndpointTypeType :: !(Maybe Text)
+  -- ^ "type" - Resource type.
+  , availablePrivateEndpointTypeResourceName :: !(Maybe Text)
+  -- ^ "resourceName" - The name of the service and resource.
+  , availablePrivateEndpointTypeDisplayName :: !(Maybe Text)
+  -- ^ "displayName" - Display name of the resource.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AvailablePrivateEndpointType
+instance A.FromJSON AvailablePrivateEndpointType where
+  parseJSON = A.withObject "AvailablePrivateEndpointType" $ \o ->
+    AvailablePrivateEndpointType
+      <$> (o .:? "name")
+      <*> (o .:? "id")
+      <*> (o .:? "type")
+      <*> (o .:? "resourceName")
+      <*> (o .:? "displayName")
+
+-- | ToJSON AvailablePrivateEndpointType
+instance A.ToJSON AvailablePrivateEndpointType where
+  toJSON AvailablePrivateEndpointType{..} =
+    _omitNulls
+      [ "name" .= availablePrivateEndpointTypeName
+      , "id" .= availablePrivateEndpointTypeId
+      , "type" .= availablePrivateEndpointTypeType
+      , "resourceName" .= availablePrivateEndpointTypeResourceName
+      , "displayName" .= availablePrivateEndpointTypeDisplayName
+      ]
+
+-- | Construct a value of type 'AvailablePrivateEndpointType' (by applying it's required fields, if any)
+mkAvailablePrivateEndpointType
+  :: AvailablePrivateEndpointType
+mkAvailablePrivateEndpointType =
+  AvailablePrivateEndpointType
+    { availablePrivateEndpointTypeName = Nothing
+    , availablePrivateEndpointTypeId = Nothing
+    , availablePrivateEndpointTypeType = Nothing
+    , availablePrivateEndpointTypeResourceName = Nothing
+    , availablePrivateEndpointTypeDisplayName = Nothing
+    }
+
+-- ** AvailablePrivateEndpointTypesResult
+
+-- | AvailablePrivateEndpointTypesResult
+-- An array of available PrivateEndpoint types.
+data AvailablePrivateEndpointTypesResult = AvailablePrivateEndpointTypesResult
+  { availablePrivateEndpointTypesResultValue :: !([AvailablePrivateEndpointType])
+  -- ^ /Required/ "value" - The AvailablePrivateEndpointType items on this page
+  , availablePrivateEndpointTypesResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AvailablePrivateEndpointTypesResult
+instance A.FromJSON AvailablePrivateEndpointTypesResult where
+  parseJSON = A.withObject "AvailablePrivateEndpointTypesResult" $ \o ->
+    AvailablePrivateEndpointTypesResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON AvailablePrivateEndpointTypesResult
+instance A.ToJSON AvailablePrivateEndpointTypesResult where
+  toJSON AvailablePrivateEndpointTypesResult{..} =
+    _omitNulls
+      [ "value" .= availablePrivateEndpointTypesResultValue
+      , "nextLink" .= availablePrivateEndpointTypesResultNextLink
+      ]
+
+-- | Construct a value of type 'AvailablePrivateEndpointTypesResult' (by applying it's required fields, if any)
+mkAvailablePrivateEndpointTypesResult
+  :: [AvailablePrivateEndpointType]
+  -- ^ 'availablePrivateEndpointTypesResultValue': The AvailablePrivateEndpointType items on this page
+  -> AvailablePrivateEndpointTypesResult
+mkAvailablePrivateEndpointTypesResult availablePrivateEndpointTypesResultValue =
+  AvailablePrivateEndpointTypesResult
+    { availablePrivateEndpointTypesResultValue
+    , availablePrivateEndpointTypesResultNextLink = Nothing
+    }
+
+-- ** AvailableServiceAlias
+
+-- | AvailableServiceAlias
+-- The available service alias.
+data AvailableServiceAlias = AvailableServiceAlias
+  { availableServiceAliasName :: !(Maybe Text)
+  -- ^ "name" - The name of the service alias.
+  , availableServiceAliasId :: !(Maybe Text)
+  -- ^ "id" - The ID of the service alias.
+  , availableServiceAliasType :: !(Maybe Text)
+  -- ^ "type" - The type of the resource.
+  , availableServiceAliasResourceName :: !(Maybe Text)
+  -- ^ "resourceName" - The resource name of the service alias.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AvailableServiceAlias
+instance A.FromJSON AvailableServiceAlias where
+  parseJSON = A.withObject "AvailableServiceAlias" $ \o ->
+    AvailableServiceAlias
+      <$> (o .:? "name")
+      <*> (o .:? "id")
+      <*> (o .:? "type")
+      <*> (o .:? "resourceName")
+
+-- | ToJSON AvailableServiceAlias
+instance A.ToJSON AvailableServiceAlias where
+  toJSON AvailableServiceAlias{..} =
+    _omitNulls
+      [ "name" .= availableServiceAliasName
+      , "id" .= availableServiceAliasId
+      , "type" .= availableServiceAliasType
+      , "resourceName" .= availableServiceAliasResourceName
+      ]
+
+-- | Construct a value of type 'AvailableServiceAlias' (by applying it's required fields, if any)
+mkAvailableServiceAlias
+  :: AvailableServiceAlias
+mkAvailableServiceAlias =
+  AvailableServiceAlias
+    { availableServiceAliasName = Nothing
+    , availableServiceAliasId = Nothing
+    , availableServiceAliasType = Nothing
+    , availableServiceAliasResourceName = Nothing
+    }
+
+-- ** AvailableServiceAliasesResult
+
+-- | AvailableServiceAliasesResult
+-- An array of available service aliases.
+data AvailableServiceAliasesResult = AvailableServiceAliasesResult
+  { availableServiceAliasesResultValue :: !([AvailableServiceAlias])
+  -- ^ /Required/ "value" - The AvailableServiceAlias items on this page
+  , availableServiceAliasesResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AvailableServiceAliasesResult
+instance A.FromJSON AvailableServiceAliasesResult where
+  parseJSON = A.withObject "AvailableServiceAliasesResult" $ \o ->
+    AvailableServiceAliasesResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON AvailableServiceAliasesResult
+instance A.ToJSON AvailableServiceAliasesResult where
+  toJSON AvailableServiceAliasesResult{..} =
+    _omitNulls
+      [ "value" .= availableServiceAliasesResultValue
+      , "nextLink" .= availableServiceAliasesResultNextLink
+      ]
+
+-- | Construct a value of type 'AvailableServiceAliasesResult' (by applying it's required fields, if any)
+mkAvailableServiceAliasesResult
+  :: [AvailableServiceAlias]
+  -- ^ 'availableServiceAliasesResultValue': The AvailableServiceAlias items on this page
+  -> AvailableServiceAliasesResult
+mkAvailableServiceAliasesResult availableServiceAliasesResultValue =
+  AvailableServiceAliasesResult
+    { availableServiceAliasesResultValue
+    , availableServiceAliasesResultNextLink = Nothing
     }
 
 -- ** BackendAddressInboundNatRulePortMappings
@@ -741,6 +1471,848 @@ mkBackendAddressPoolPropertiesFormat =
     , backendAddressPoolPropertiesFormatSyncMode = Nothing
     }
 
+-- ** BastionActiveSession
+
+-- | BastionActiveSession
+-- The session detail for a target.
+data BastionActiveSession = BastionActiveSession
+  { bastionActiveSessionSessionId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "sessionId" - A unique id for the session.
+  , bastionActiveSessionStartTime :: !(Maybe A.Value)
+  -- ^ /ReadOnly/ "startTime" - The time when the session started.
+  , bastionActiveSessionTargetSubscriptionId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "targetSubscriptionId" - The subscription id for the target virtual machine.
+  , bastionActiveSessionResourceType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "resourceType" - The type of the resource.
+  , bastionActiveSessionTargetHostName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "targetHostName" - The host name of the target.
+  , bastionActiveSessionTargetResourceGroup :: !(Maybe Text)
+  -- ^ /ReadOnly/ "targetResourceGroup" - The resource group of the target.
+  , bastionActiveSessionUserName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "userName" - The user name who is active on this session.
+  , bastionActiveSessionTargetIpAddress :: !(Maybe Text)
+  -- ^ /ReadOnly/ "targetIpAddress" - The IP Address of the target.
+  , bastionActiveSessionProtocol :: !(Maybe BastionConnectProtocol)
+  -- ^ "protocol"
+  , bastionActiveSessionTargetResourceId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "targetResourceId" - The resource id of the target.
+  , bastionActiveSessionSessionDurationInMins :: !(Maybe Float)
+  -- ^ /ReadOnly/ "sessionDurationInMins" - Duration in mins the session has been active.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON BastionActiveSession
+instance A.FromJSON BastionActiveSession where
+  parseJSON = A.withObject "BastionActiveSession" $ \o ->
+    BastionActiveSession
+      <$> (o .:? "sessionId")
+      <*> (o .:? "startTime")
+      <*> (o .:? "targetSubscriptionId")
+      <*> (o .:? "resourceType")
+      <*> (o .:? "targetHostName")
+      <*> (o .:? "targetResourceGroup")
+      <*> (o .:? "userName")
+      <*> (o .:? "targetIpAddress")
+      <*> (o .:? "protocol")
+      <*> (o .:? "targetResourceId")
+      <*> (o .:? "sessionDurationInMins")
+
+-- | ToJSON BastionActiveSession
+instance A.ToJSON BastionActiveSession where
+  toJSON BastionActiveSession{..} =
+    _omitNulls
+      [ "sessionId" .= bastionActiveSessionSessionId
+      , "startTime" .= bastionActiveSessionStartTime
+      , "targetSubscriptionId" .= bastionActiveSessionTargetSubscriptionId
+      , "resourceType" .= bastionActiveSessionResourceType
+      , "targetHostName" .= bastionActiveSessionTargetHostName
+      , "targetResourceGroup" .= bastionActiveSessionTargetResourceGroup
+      , "userName" .= bastionActiveSessionUserName
+      , "targetIpAddress" .= bastionActiveSessionTargetIpAddress
+      , "protocol" .= bastionActiveSessionProtocol
+      , "targetResourceId" .= bastionActiveSessionTargetResourceId
+      , "sessionDurationInMins" .= bastionActiveSessionSessionDurationInMins
+      ]
+
+-- | Construct a value of type 'BastionActiveSession' (by applying it's required fields, if any)
+mkBastionActiveSession
+  :: BastionActiveSession
+mkBastionActiveSession =
+  BastionActiveSession
+    { bastionActiveSessionSessionId = Nothing
+    , bastionActiveSessionStartTime = Nothing
+    , bastionActiveSessionTargetSubscriptionId = Nothing
+    , bastionActiveSessionResourceType = Nothing
+    , bastionActiveSessionTargetHostName = Nothing
+    , bastionActiveSessionTargetResourceGroup = Nothing
+    , bastionActiveSessionUserName = Nothing
+    , bastionActiveSessionTargetIpAddress = Nothing
+    , bastionActiveSessionProtocol = Nothing
+    , bastionActiveSessionTargetResourceId = Nothing
+    , bastionActiveSessionSessionDurationInMins = Nothing
+    }
+
+-- ** BastionActiveSessionListResult
+
+-- | BastionActiveSessionListResult
+-- Response for GetActiveSessions.
+data BastionActiveSessionListResult = BastionActiveSessionListResult
+  { bastionActiveSessionListResultValue :: !([BastionActiveSession])
+  -- ^ /Required/ "value" - The BastionActiveSession items on this page
+  , bastionActiveSessionListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON BastionActiveSessionListResult
+instance A.FromJSON BastionActiveSessionListResult where
+  parseJSON = A.withObject "BastionActiveSessionListResult" $ \o ->
+    BastionActiveSessionListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON BastionActiveSessionListResult
+instance A.ToJSON BastionActiveSessionListResult where
+  toJSON BastionActiveSessionListResult{..} =
+    _omitNulls
+      [ "value" .= bastionActiveSessionListResultValue
+      , "nextLink" .= bastionActiveSessionListResultNextLink
+      ]
+
+-- | Construct a value of type 'BastionActiveSessionListResult' (by applying it's required fields, if any)
+mkBastionActiveSessionListResult
+  :: [BastionActiveSession]
+  -- ^ 'bastionActiveSessionListResultValue': The BastionActiveSession items on this page
+  -> BastionActiveSessionListResult
+mkBastionActiveSessionListResult bastionActiveSessionListResultValue =
+  BastionActiveSessionListResult
+    { bastionActiveSessionListResultValue
+    , bastionActiveSessionListResultNextLink = Nothing
+    }
+
+-- ** BastionHost
+
+-- | BastionHost
+data BastionHost = BastionHost
+  { bastionHostId :: !(Maybe Text)
+  -- ^ "id" - Resource ID.
+  , bastionHostName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name.
+  , bastionHostType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type.
+  , bastionHostLocation :: !(Maybe Text)
+  -- ^ "location" - Resource location.
+  , bastionHostTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , bastionHostProperties :: !(Maybe BastionHostPropertiesFormat)
+  -- ^ "properties"
+  , bastionHostZones :: !(Maybe [Text])
+  -- ^ "zones" - A list of availability zones denoting where the resource needs to come from.
+  , bastionHostEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  , bastionHostSku :: !(Maybe Sku)
+  -- ^ "sku"
+  , bastionHostIdentity :: !(Maybe ManagedServiceIdentity)
+  -- ^ "identity"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON BastionHost
+instance A.FromJSON BastionHost where
+  parseJSON = A.withObject "BastionHost" $ \o ->
+    BastionHost
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "zones")
+      <*> (o .:? "etag")
+      <*> (o .:? "sku")
+      <*> (o .:? "identity")
+
+-- | ToJSON BastionHost
+instance A.ToJSON BastionHost where
+  toJSON BastionHost{..} =
+    _omitNulls
+      [ "id" .= bastionHostId
+      , "name" .= bastionHostName
+      , "type" .= bastionHostType
+      , "location" .= bastionHostLocation
+      , "tags" .= bastionHostTags
+      , "properties" .= bastionHostProperties
+      , "zones" .= bastionHostZones
+      , "etag" .= bastionHostEtag
+      , "sku" .= bastionHostSku
+      , "identity" .= bastionHostIdentity
+      ]
+
+-- | Construct a value of type 'BastionHost' (by applying it's required fields, if any)
+mkBastionHost
+  :: BastionHost
+mkBastionHost =
+  BastionHost
+    { bastionHostId = Nothing
+    , bastionHostName = Nothing
+    , bastionHostType = Nothing
+    , bastionHostLocation = Nothing
+    , bastionHostTags = Nothing
+    , bastionHostProperties = Nothing
+    , bastionHostZones = Nothing
+    , bastionHostEtag = Nothing
+    , bastionHostSku = Nothing
+    , bastionHostIdentity = Nothing
+    }
+
+-- ** BastionHostIPConfiguration
+
+-- | BastionHostIPConfiguration
+data BastionHostIPConfiguration = BastionHostIPConfiguration
+  { bastionHostIPConfigurationId :: !(Maybe Text)
+  -- ^ "id" - Resource ID.
+  , bastionHostIPConfigurationProperties
+      :: !(Maybe BastionHostIPConfigurationPropertiesFormat)
+  -- ^ "properties"
+  , bastionHostIPConfigurationName :: !(Maybe Text)
+  -- ^ "name" - Name of the resource that is unique within a resource group. This name can be used to access the resource.
+  , bastionHostIPConfigurationEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  , bastionHostIPConfigurationType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Ip configuration type.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON BastionHostIPConfiguration
+instance A.FromJSON BastionHostIPConfiguration where
+  parseJSON = A.withObject "BastionHostIPConfiguration" $ \o ->
+    BastionHostIPConfiguration
+      <$> (o .:? "id")
+      <*> (o .:? "properties")
+      <*> (o .:? "name")
+      <*> (o .:? "etag")
+      <*> (o .:? "type")
+
+-- | ToJSON BastionHostIPConfiguration
+instance A.ToJSON BastionHostIPConfiguration where
+  toJSON BastionHostIPConfiguration{..} =
+    _omitNulls
+      [ "id" .= bastionHostIPConfigurationId
+      , "properties" .= bastionHostIPConfigurationProperties
+      , "name" .= bastionHostIPConfigurationName
+      , "etag" .= bastionHostIPConfigurationEtag
+      , "type" .= bastionHostIPConfigurationType
+      ]
+
+-- | Construct a value of type 'BastionHostIPConfiguration' (by applying it's required fields, if any)
+mkBastionHostIPConfiguration
+  :: BastionHostIPConfiguration
+mkBastionHostIPConfiguration =
+  BastionHostIPConfiguration
+    { bastionHostIPConfigurationId = Nothing
+    , bastionHostIPConfigurationProperties = Nothing
+    , bastionHostIPConfigurationName = Nothing
+    , bastionHostIPConfigurationEtag = Nothing
+    , bastionHostIPConfigurationType = Nothing
+    }
+
+-- ** BastionHostIPConfigurationPropertiesFormat
+
+-- | BastionHostIPConfigurationPropertiesFormat
+-- Properties of IP configuration of an Bastion Host.
+data BastionHostIPConfigurationPropertiesFormat = BastionHostIPConfigurationPropertiesFormat
+  { bastionHostIPConfigurationPropertiesFormatSubnet :: !(SubResource)
+  -- ^ /Required/ "subnet"
+  , bastionHostIPConfigurationPropertiesFormatPublicIpAddress :: !(Maybe SubResource)
+  -- ^ "publicIPAddress"
+  , bastionHostIPConfigurationPropertiesFormatProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  , bastionHostIPConfigurationPropertiesFormatPrivateIpAllocationMethod
+      :: !(Maybe IPAllocationMethod)
+  -- ^ "privateIPAllocationMethod"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON BastionHostIPConfigurationPropertiesFormat
+instance A.FromJSON BastionHostIPConfigurationPropertiesFormat where
+  parseJSON = A.withObject "BastionHostIPConfigurationPropertiesFormat" $ \o ->
+    BastionHostIPConfigurationPropertiesFormat
+      <$> (o .: "subnet")
+      <*> (o .:? "publicIPAddress")
+      <*> (o .:? "provisioningState")
+      <*> (o .:? "privateIPAllocationMethod")
+
+-- | ToJSON BastionHostIPConfigurationPropertiesFormat
+instance A.ToJSON BastionHostIPConfigurationPropertiesFormat where
+  toJSON BastionHostIPConfigurationPropertiesFormat{..} =
+    _omitNulls
+      [ "subnet" .= bastionHostIPConfigurationPropertiesFormatSubnet
+      , "publicIPAddress" .= bastionHostIPConfigurationPropertiesFormatPublicIpAddress
+      , "provisioningState" .= bastionHostIPConfigurationPropertiesFormatProvisioningState
+      , "privateIPAllocationMethod"
+          .= bastionHostIPConfigurationPropertiesFormatPrivateIpAllocationMethod
+      ]
+
+-- | Construct a value of type 'BastionHostIPConfigurationPropertiesFormat' (by applying it's required fields, if any)
+mkBastionHostIPConfigurationPropertiesFormat
+  :: SubResource
+  -- ^ 'bastionHostIPConfigurationPropertiesFormatSubnet'
+  -> BastionHostIPConfigurationPropertiesFormat
+mkBastionHostIPConfigurationPropertiesFormat bastionHostIPConfigurationPropertiesFormatSubnet =
+  BastionHostIPConfigurationPropertiesFormat
+    { bastionHostIPConfigurationPropertiesFormatSubnet
+    , bastionHostIPConfigurationPropertiesFormatPublicIpAddress = Nothing
+    , bastionHostIPConfigurationPropertiesFormatProvisioningState = Nothing
+    , bastionHostIPConfigurationPropertiesFormatPrivateIpAllocationMethod = Nothing
+    }
+
+-- ** BastionHostListResult
+
+-- | BastionHostListResult
+-- The response of a BastionHost list operation.
+data BastionHostListResult = BastionHostListResult
+  { bastionHostListResultValue :: !([BastionHost])
+  -- ^ /Required/ "value" - The BastionHost items on this page
+  , bastionHostListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON BastionHostListResult
+instance A.FromJSON BastionHostListResult where
+  parseJSON = A.withObject "BastionHostListResult" $ \o ->
+    BastionHostListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON BastionHostListResult
+instance A.ToJSON BastionHostListResult where
+  toJSON BastionHostListResult{..} =
+    _omitNulls
+      [ "value" .= bastionHostListResultValue
+      , "nextLink" .= bastionHostListResultNextLink
+      ]
+
+-- | Construct a value of type 'BastionHostListResult' (by applying it's required fields, if any)
+mkBastionHostListResult
+  :: [BastionHost]
+  -- ^ 'bastionHostListResultValue': The BastionHost items on this page
+  -> BastionHostListResult
+mkBastionHostListResult bastionHostListResultValue =
+  BastionHostListResult
+    { bastionHostListResultValue
+    , bastionHostListResultNextLink = Nothing
+    }
+
+-- ** BastionHostPropertiesFormat
+
+-- | BastionHostPropertiesFormat
+-- Properties of the Bastion Host.
+data BastionHostPropertiesFormat = BastionHostPropertiesFormat
+  { bastionHostPropertiesFormatIpConfigurations :: !(Maybe [BastionHostIPConfiguration])
+  -- ^ "ipConfigurations" - IP configuration of the Bastion Host resource.
+  , bastionHostPropertiesFormatDnsName :: !(Maybe Text)
+  -- ^ "dnsName" - FQDN for the endpoint on which bastion host is accessible.
+  , bastionHostPropertiesFormatVirtualNetwork :: !(Maybe SubResource)
+  -- ^ "virtualNetwork"
+  , bastionHostPropertiesFormatNetworkAcls :: !(Maybe BastionHostPropertiesFormatNetworkAcls)
+  -- ^ "networkAcls"
+  , bastionHostPropertiesFormatProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  , bastionHostPropertiesFormatScaleUnits :: !(Maybe Int)
+  -- ^ "scaleUnits" - The scale units for the Bastion Host resource.
+  , bastionHostPropertiesFormatDisableCopyPaste :: !(Maybe Bool)
+  -- ^ "disableCopyPaste" - Enable/Disable Copy/Paste feature of the Bastion Host resource.
+  , bastionHostPropertiesFormatEnableFileCopy :: !(Maybe Bool)
+  -- ^ "enableFileCopy" - Enable/Disable File Copy feature of the Bastion Host resource.
+  , bastionHostPropertiesFormatEnableIpConnect :: !(Maybe Bool)
+  -- ^ "enableIpConnect" - Enable/Disable IP Connect feature of the Bastion Host resource.
+  , bastionHostPropertiesFormatEnableShareableLink :: !(Maybe Bool)
+  -- ^ "enableShareableLink" - Enable/Disable Shareable Link of the Bastion Host resource.
+  , bastionHostPropertiesFormatEnableTunneling :: !(Maybe Bool)
+  -- ^ "enableTunneling" - Enable/Disable Tunneling feature of the Bastion Host resource.
+  , bastionHostPropertiesFormatEnableKerberos :: !(Maybe Bool)
+  -- ^ "enableKerberos" - Enable/Disable Kerberos feature of the Bastion Host resource.
+  , bastionHostPropertiesFormatEnableSessionRecording :: !(Maybe Bool)
+  -- ^ "enableSessionRecording" - Enable/Disable Session Recording feature of the Bastion Host resource.
+  , bastionHostPropertiesFormatEnablePrivateOnlyBastion :: !(Maybe Bool)
+  -- ^ "enablePrivateOnlyBastion" - Enable/Disable Private Only feature of the Bastion Host resource.
+  , bastionHostPropertiesFormatSessionRecordingConfiguration
+      :: !(Maybe BastionSessionRecordingConfiguration)
+  -- ^ "sessionRecordingConfiguration"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON BastionHostPropertiesFormat
+instance A.FromJSON BastionHostPropertiesFormat where
+  parseJSON = A.withObject "BastionHostPropertiesFormat" $ \o ->
+    BastionHostPropertiesFormat
+      <$> (o .:? "ipConfigurations")
+      <*> (o .:? "dnsName")
+      <*> (o .:? "virtualNetwork")
+      <*> (o .:? "networkAcls")
+      <*> (o .:? "provisioningState")
+      <*> (o .:? "scaleUnits")
+      <*> (o .:? "disableCopyPaste")
+      <*> (o .:? "enableFileCopy")
+      <*> (o .:? "enableIpConnect")
+      <*> (o .:? "enableShareableLink")
+      <*> (o .:? "enableTunneling")
+      <*> (o .:? "enableKerberos")
+      <*> (o .:? "enableSessionRecording")
+      <*> (o .:? "enablePrivateOnlyBastion")
+      <*> (o .:? "sessionRecordingConfiguration")
+
+-- | ToJSON BastionHostPropertiesFormat
+instance A.ToJSON BastionHostPropertiesFormat where
+  toJSON BastionHostPropertiesFormat{..} =
+    _omitNulls
+      [ "ipConfigurations" .= bastionHostPropertiesFormatIpConfigurations
+      , "dnsName" .= bastionHostPropertiesFormatDnsName
+      , "virtualNetwork" .= bastionHostPropertiesFormatVirtualNetwork
+      , "networkAcls" .= bastionHostPropertiesFormatNetworkAcls
+      , "provisioningState" .= bastionHostPropertiesFormatProvisioningState
+      , "scaleUnits" .= bastionHostPropertiesFormatScaleUnits
+      , "disableCopyPaste" .= bastionHostPropertiesFormatDisableCopyPaste
+      , "enableFileCopy" .= bastionHostPropertiesFormatEnableFileCopy
+      , "enableIpConnect" .= bastionHostPropertiesFormatEnableIpConnect
+      , "enableShareableLink" .= bastionHostPropertiesFormatEnableShareableLink
+      , "enableTunneling" .= bastionHostPropertiesFormatEnableTunneling
+      , "enableKerberos" .= bastionHostPropertiesFormatEnableKerberos
+      , "enableSessionRecording" .= bastionHostPropertiesFormatEnableSessionRecording
+      , "enablePrivateOnlyBastion" .= bastionHostPropertiesFormatEnablePrivateOnlyBastion
+      , "sessionRecordingConfiguration"
+          .= bastionHostPropertiesFormatSessionRecordingConfiguration
+      ]
+
+-- | Construct a value of type 'BastionHostPropertiesFormat' (by applying it's required fields, if any)
+mkBastionHostPropertiesFormat
+  :: BastionHostPropertiesFormat
+mkBastionHostPropertiesFormat =
+  BastionHostPropertiesFormat
+    { bastionHostPropertiesFormatIpConfigurations = Nothing
+    , bastionHostPropertiesFormatDnsName = Nothing
+    , bastionHostPropertiesFormatVirtualNetwork = Nothing
+    , bastionHostPropertiesFormatNetworkAcls = Nothing
+    , bastionHostPropertiesFormatProvisioningState = Nothing
+    , bastionHostPropertiesFormatScaleUnits = Nothing
+    , bastionHostPropertiesFormatDisableCopyPaste = Nothing
+    , bastionHostPropertiesFormatEnableFileCopy = Nothing
+    , bastionHostPropertiesFormatEnableIpConnect = Nothing
+    , bastionHostPropertiesFormatEnableShareableLink = Nothing
+    , bastionHostPropertiesFormatEnableTunneling = Nothing
+    , bastionHostPropertiesFormatEnableKerberos = Nothing
+    , bastionHostPropertiesFormatEnableSessionRecording = Nothing
+    , bastionHostPropertiesFormatEnablePrivateOnlyBastion = Nothing
+    , bastionHostPropertiesFormatSessionRecordingConfiguration = Nothing
+    }
+
+-- ** BastionHostPropertiesFormatNetworkAcls
+
+-- | BastionHostPropertiesFormatNetworkAcls
+data BastionHostPropertiesFormatNetworkAcls = BastionHostPropertiesFormatNetworkAcls
+  { bastionHostPropertiesFormatNetworkAclsIpRules :: !(Maybe [IPRule])
+  -- ^ "ipRules" - Sets the IP ACL rules for Developer Bastion Host.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON BastionHostPropertiesFormatNetworkAcls
+instance A.FromJSON BastionHostPropertiesFormatNetworkAcls where
+  parseJSON = A.withObject "BastionHostPropertiesFormatNetworkAcls" $ \o ->
+    BastionHostPropertiesFormatNetworkAcls
+      <$> (o .:? "ipRules")
+
+-- | ToJSON BastionHostPropertiesFormatNetworkAcls
+instance A.ToJSON BastionHostPropertiesFormatNetworkAcls where
+  toJSON BastionHostPropertiesFormatNetworkAcls{..} =
+    _omitNulls
+      [ "ipRules" .= bastionHostPropertiesFormatNetworkAclsIpRules
+      ]
+
+-- | Construct a value of type 'BastionHostPropertiesFormatNetworkAcls' (by applying it's required fields, if any)
+mkBastionHostPropertiesFormatNetworkAcls
+  :: BastionHostPropertiesFormatNetworkAcls
+mkBastionHostPropertiesFormatNetworkAcls =
+  BastionHostPropertiesFormatNetworkAcls
+    { bastionHostPropertiesFormatNetworkAclsIpRules = Nothing
+    }
+
+-- ** BastionHostUpdate
+
+-- | BastionHostUpdate
+-- Parameters supplied to update the Bastion Host identity or tags.
+data BastionHostUpdate = BastionHostUpdate
+  { bastionHostUpdateIdentity :: !(Maybe ManagedServiceIdentity)
+  -- ^ "identity"
+  , bastionHostUpdateTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON BastionHostUpdate
+instance A.FromJSON BastionHostUpdate where
+  parseJSON = A.withObject "BastionHostUpdate" $ \o ->
+    BastionHostUpdate
+      <$> (o .:? "identity")
+      <*> (o .:? "tags")
+
+-- | ToJSON BastionHostUpdate
+instance A.ToJSON BastionHostUpdate where
+  toJSON BastionHostUpdate{..} =
+    _omitNulls
+      [ "identity" .= bastionHostUpdateIdentity
+      , "tags" .= bastionHostUpdateTags
+      ]
+
+-- | Construct a value of type 'BastionHostUpdate' (by applying it's required fields, if any)
+mkBastionHostUpdate
+  :: BastionHostUpdate
+mkBastionHostUpdate =
+  BastionHostUpdate
+    { bastionHostUpdateIdentity = Nothing
+    , bastionHostUpdateTags = Nothing
+    }
+
+-- ** BastionSessionDeleteResult
+
+-- | BastionSessionDeleteResult
+-- Response for DisconnectActiveSessions.
+data BastionSessionDeleteResult = BastionSessionDeleteResult
+  { bastionSessionDeleteResultValue :: !([BastionSessionState])
+  -- ^ /Required/ "value" - The BastionSessionState items on this page
+  , bastionSessionDeleteResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON BastionSessionDeleteResult
+instance A.FromJSON BastionSessionDeleteResult where
+  parseJSON = A.withObject "BastionSessionDeleteResult" $ \o ->
+    BastionSessionDeleteResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON BastionSessionDeleteResult
+instance A.ToJSON BastionSessionDeleteResult where
+  toJSON BastionSessionDeleteResult{..} =
+    _omitNulls
+      [ "value" .= bastionSessionDeleteResultValue
+      , "nextLink" .= bastionSessionDeleteResultNextLink
+      ]
+
+-- | Construct a value of type 'BastionSessionDeleteResult' (by applying it's required fields, if any)
+mkBastionSessionDeleteResult
+  :: [BastionSessionState]
+  -- ^ 'bastionSessionDeleteResultValue': The BastionSessionState items on this page
+  -> BastionSessionDeleteResult
+mkBastionSessionDeleteResult bastionSessionDeleteResultValue =
+  BastionSessionDeleteResult
+    { bastionSessionDeleteResultValue
+    , bastionSessionDeleteResultNextLink = Nothing
+    }
+
+-- ** BastionSessionRecordingConfiguration
+
+-- | BastionSessionRecordingConfiguration
+-- Bastion Session Recording Configuration.
+data BastionSessionRecordingConfiguration = BastionSessionRecordingConfiguration
+  { bastionSessionRecordingConfigurationIdentity :: !(SessionRecordingIdentity)
+  -- ^ /Required/ "identity"
+  , bastionSessionRecordingConfigurationBlobContainerUri :: !(Text)
+  -- ^ /Required/ "blobContainerUri" - The blob container to store the recordings. Ex: https://contosostorage.blob.core.windows.net/contosorecordings.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON BastionSessionRecordingConfiguration
+instance A.FromJSON BastionSessionRecordingConfiguration where
+  parseJSON = A.withObject "BastionSessionRecordingConfiguration" $ \o ->
+    BastionSessionRecordingConfiguration
+      <$> (o .: "identity")
+      <*> (o .: "blobContainerUri")
+
+-- | ToJSON BastionSessionRecordingConfiguration
+instance A.ToJSON BastionSessionRecordingConfiguration where
+  toJSON BastionSessionRecordingConfiguration{..} =
+    _omitNulls
+      [ "identity" .= bastionSessionRecordingConfigurationIdentity
+      , "blobContainerUri" .= bastionSessionRecordingConfigurationBlobContainerUri
+      ]
+
+-- | Construct a value of type 'BastionSessionRecordingConfiguration' (by applying it's required fields, if any)
+mkBastionSessionRecordingConfiguration
+  :: SessionRecordingIdentity
+  -- ^ 'bastionSessionRecordingConfigurationIdentity'
+  -> Text
+  -- ^ 'bastionSessionRecordingConfigurationBlobContainerUri': The blob container to store the recordings. Ex: https://contosostorage.blob.core.windows.net/contosorecordings.
+  -> BastionSessionRecordingConfiguration
+mkBastionSessionRecordingConfiguration bastionSessionRecordingConfigurationIdentity bastionSessionRecordingConfigurationBlobContainerUri =
+  BastionSessionRecordingConfiguration
+    { bastionSessionRecordingConfigurationIdentity
+    , bastionSessionRecordingConfigurationBlobContainerUri
+    }
+
+-- ** BastionSessionState
+
+-- | BastionSessionState
+-- The session state detail for a target.
+data BastionSessionState = BastionSessionState
+  { bastionSessionStateSessionId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "sessionId" - A unique id for the session.
+  , bastionSessionStateMessage :: !(Maybe Text)
+  -- ^ /ReadOnly/ "message" - Used for extra information.
+  , bastionSessionStateState :: !(Maybe Text)
+  -- ^ /ReadOnly/ "state" - The state of the session. Disconnected/Failed/NotFound.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON BastionSessionState
+instance A.FromJSON BastionSessionState where
+  parseJSON = A.withObject "BastionSessionState" $ \o ->
+    BastionSessionState
+      <$> (o .:? "sessionId")
+      <*> (o .:? "message")
+      <*> (o .:? "state")
+
+-- | ToJSON BastionSessionState
+instance A.ToJSON BastionSessionState where
+  toJSON BastionSessionState{..} =
+    _omitNulls
+      [ "sessionId" .= bastionSessionStateSessionId
+      , "message" .= bastionSessionStateMessage
+      , "state" .= bastionSessionStateState
+      ]
+
+-- | Construct a value of type 'BastionSessionState' (by applying it's required fields, if any)
+mkBastionSessionState
+  :: BastionSessionState
+mkBastionSessionState =
+  BastionSessionState
+    { bastionSessionStateSessionId = Nothing
+    , bastionSessionStateMessage = Nothing
+    , bastionSessionStateState = Nothing
+    }
+
+-- ** BastionShareableLink
+
+-- | BastionShareableLink
+-- Bastion Shareable Link.
+data BastionShareableLink = BastionShareableLink
+  { bastionShareableLinkVm :: !(VM)
+  -- ^ /Required/ "vm"
+  , bastionShareableLinkBsl :: !(Maybe Text)
+  -- ^ /ReadOnly/ "bsl" - The unique Bastion Shareable Link to the virtual machine.
+  , bastionShareableLinkCreatedAt :: !(Maybe Text)
+  -- ^ /ReadOnly/ "createdAt" - The time when the link was created.
+  , bastionShareableLinkMessage :: !(Maybe Text)
+  -- ^ /ReadOnly/ "message" - Optional field indicating the warning or error message related to the vm in case of partial failure.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON BastionShareableLink
+instance A.FromJSON BastionShareableLink where
+  parseJSON = A.withObject "BastionShareableLink" $ \o ->
+    BastionShareableLink
+      <$> (o .: "vm")
+      <*> (o .:? "bsl")
+      <*> (o .:? "createdAt")
+      <*> (o .:? "message")
+
+-- | ToJSON BastionShareableLink
+instance A.ToJSON BastionShareableLink where
+  toJSON BastionShareableLink{..} =
+    _omitNulls
+      [ "vm" .= bastionShareableLinkVm
+      , "bsl" .= bastionShareableLinkBsl
+      , "createdAt" .= bastionShareableLinkCreatedAt
+      , "message" .= bastionShareableLinkMessage
+      ]
+
+-- | Construct a value of type 'BastionShareableLink' (by applying it's required fields, if any)
+mkBastionShareableLink
+  :: VM
+  -- ^ 'bastionShareableLinkVm'
+  -> BastionShareableLink
+mkBastionShareableLink bastionShareableLinkVm =
+  BastionShareableLink
+    { bastionShareableLinkVm
+    , bastionShareableLinkBsl = Nothing
+    , bastionShareableLinkCreatedAt = Nothing
+    , bastionShareableLinkMessage = Nothing
+    }
+
+-- ** BastionShareableLinkListRequest
+
+-- | BastionShareableLinkListRequest
+-- Post request for Create/Delete/Get Bastion Shareable Link endpoints.
+data BastionShareableLinkListRequest = BastionShareableLinkListRequest
+  { bastionShareableLinkListRequestVms :: !(Maybe [BastionShareableLink])
+  -- ^ "vms" - List of VM references.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON BastionShareableLinkListRequest
+instance A.FromJSON BastionShareableLinkListRequest where
+  parseJSON = A.withObject "BastionShareableLinkListRequest" $ \o ->
+    BastionShareableLinkListRequest
+      <$> (o .:? "vms")
+
+-- | ToJSON BastionShareableLinkListRequest
+instance A.ToJSON BastionShareableLinkListRequest where
+  toJSON BastionShareableLinkListRequest{..} =
+    _omitNulls
+      [ "vms" .= bastionShareableLinkListRequestVms
+      ]
+
+-- | Construct a value of type 'BastionShareableLinkListRequest' (by applying it's required fields, if any)
+mkBastionShareableLinkListRequest
+  :: BastionShareableLinkListRequest
+mkBastionShareableLinkListRequest =
+  BastionShareableLinkListRequest
+    { bastionShareableLinkListRequestVms = Nothing
+    }
+
+-- ** BastionShareableLinkListResult
+
+-- | BastionShareableLinkListResult
+-- Response for all the Bastion Shareable Link endpoints.
+data BastionShareableLinkListResult = BastionShareableLinkListResult
+  { bastionShareableLinkListResultValue :: !([BastionShareableLink])
+  -- ^ /Required/ "value" - The BastionShareableLink items on this page
+  , bastionShareableLinkListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON BastionShareableLinkListResult
+instance A.FromJSON BastionShareableLinkListResult where
+  parseJSON = A.withObject "BastionShareableLinkListResult" $ \o ->
+    BastionShareableLinkListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON BastionShareableLinkListResult
+instance A.ToJSON BastionShareableLinkListResult where
+  toJSON BastionShareableLinkListResult{..} =
+    _omitNulls
+      [ "value" .= bastionShareableLinkListResultValue
+      , "nextLink" .= bastionShareableLinkListResultNextLink
+      ]
+
+-- | Construct a value of type 'BastionShareableLinkListResult' (by applying it's required fields, if any)
+mkBastionShareableLinkListResult
+  :: [BastionShareableLink]
+  -- ^ 'bastionShareableLinkListResultValue': The BastionShareableLink items on this page
+  -> BastionShareableLinkListResult
+mkBastionShareableLinkListResult bastionShareableLinkListResultValue =
+  BastionShareableLinkListResult
+    { bastionShareableLinkListResultValue
+    , bastionShareableLinkListResultNextLink = Nothing
+    }
+
+-- ** BastionShareableLinkTokenListRequest
+
+-- | BastionShareableLinkTokenListRequest
+-- Post request for Delete Bastion Shareable Link By Token endpoint.
+data BastionShareableLinkTokenListRequest = BastionShareableLinkTokenListRequest
+  { bastionShareableLinkTokenListRequestTokens :: !(Maybe [Text])
+  -- ^ "tokens" - List of Bastion Shareable Link Token.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON BastionShareableLinkTokenListRequest
+instance A.FromJSON BastionShareableLinkTokenListRequest where
+  parseJSON = A.withObject "BastionShareableLinkTokenListRequest" $ \o ->
+    BastionShareableLinkTokenListRequest
+      <$> (o .:? "tokens")
+
+-- | ToJSON BastionShareableLinkTokenListRequest
+instance A.ToJSON BastionShareableLinkTokenListRequest where
+  toJSON BastionShareableLinkTokenListRequest{..} =
+    _omitNulls
+      [ "tokens" .= bastionShareableLinkTokenListRequestTokens
+      ]
+
+-- | Construct a value of type 'BastionShareableLinkTokenListRequest' (by applying it's required fields, if any)
+mkBastionShareableLinkTokenListRequest
+  :: BastionShareableLinkTokenListRequest
+mkBastionShareableLinkTokenListRequest =
+  BastionShareableLinkTokenListRequest
+    { bastionShareableLinkTokenListRequestTokens = Nothing
+    }
+
+-- ** BreakOutCategoryPolicies
+
+-- | BreakOutCategoryPolicies
+-- Network Virtual Appliance Sku Properties.
+data BreakOutCategoryPolicies = BreakOutCategoryPolicies
+  { breakOutCategoryPoliciesAllow :: !(Maybe Bool)
+  -- ^ "allow" - Flag to control breakout of o365 allow category.
+  , breakOutCategoryPoliciesOptimize :: !(Maybe Bool)
+  -- ^ "optimize" - Flag to control breakout of o365 optimize category.
+  , breakOutCategoryPoliciesDefault :: !(Maybe Bool)
+  -- ^ "default" - Flag to control breakout of o365 default category.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON BreakOutCategoryPolicies
+instance A.FromJSON BreakOutCategoryPolicies where
+  parseJSON = A.withObject "BreakOutCategoryPolicies" $ \o ->
+    BreakOutCategoryPolicies
+      <$> (o .:? "allow")
+      <*> (o .:? "optimize")
+      <*> (o .:? "default")
+
+-- | ToJSON BreakOutCategoryPolicies
+instance A.ToJSON BreakOutCategoryPolicies where
+  toJSON BreakOutCategoryPolicies{..} =
+    _omitNulls
+      [ "allow" .= breakOutCategoryPoliciesAllow
+      , "optimize" .= breakOutCategoryPoliciesOptimize
+      , "default" .= breakOutCategoryPoliciesDefault
+      ]
+
+-- | Construct a value of type 'BreakOutCategoryPolicies' (by applying it's required fields, if any)
+mkBreakOutCategoryPolicies
+  :: BreakOutCategoryPolicies
+mkBreakOutCategoryPolicies =
+  BreakOutCategoryPolicies
+    { breakOutCategoryPoliciesAllow = Nothing
+    , breakOutCategoryPoliciesOptimize = Nothing
+    , breakOutCategoryPoliciesDefault = Nothing
+    }
+
+-- ** CheckPrivateLinkServiceVisibilityRequest
+
+-- | CheckPrivateLinkServiceVisibilityRequest
+-- Request body of the CheckPrivateLinkServiceVisibility API service call.
+data CheckPrivateLinkServiceVisibilityRequest = CheckPrivateLinkServiceVisibilityRequest
+  { checkPrivateLinkServiceVisibilityRequestPrivateLinkServiceAlias :: !(Maybe Text)
+  -- ^ "privateLinkServiceAlias" - The alias of the private link service.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CheckPrivateLinkServiceVisibilityRequest
+instance A.FromJSON CheckPrivateLinkServiceVisibilityRequest where
+  parseJSON = A.withObject "CheckPrivateLinkServiceVisibilityRequest" $ \o ->
+    CheckPrivateLinkServiceVisibilityRequest
+      <$> (o .:? "privateLinkServiceAlias")
+
+-- | ToJSON CheckPrivateLinkServiceVisibilityRequest
+instance A.ToJSON CheckPrivateLinkServiceVisibilityRequest where
+  toJSON CheckPrivateLinkServiceVisibilityRequest{..} =
+    _omitNulls
+      [ "privateLinkServiceAlias"
+          .= checkPrivateLinkServiceVisibilityRequestPrivateLinkServiceAlias
+      ]
+
+-- | Construct a value of type 'CheckPrivateLinkServiceVisibilityRequest' (by applying it's required fields, if any)
+mkCheckPrivateLinkServiceVisibilityRequest
+  :: CheckPrivateLinkServiceVisibilityRequest
+mkCheckPrivateLinkServiceVisibilityRequest =
+  CheckPrivateLinkServiceVisibilityRequest
+    { checkPrivateLinkServiceVisibilityRequestPrivateLinkServiceAlias = Nothing
+    }
+
 -- ** CloudError
 
 -- | CloudError
@@ -818,6 +2390,587 @@ mkCloudErrorBody =
     , cloudErrorBodyDetails = Nothing
     }
 
+-- ** CommonErrorAdditionalInfo
+
+-- | CommonErrorAdditionalInfo
+-- The resource management error additional info.
+data CommonErrorAdditionalInfo = CommonErrorAdditionalInfo
+  { commonErrorAdditionalInfoType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The additional info type.
+  , commonErrorAdditionalInfoInfo :: !(Maybe A.Value)
+  -- ^ /ReadOnly/ "info" - The additional info.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CommonErrorAdditionalInfo
+instance A.FromJSON CommonErrorAdditionalInfo where
+  parseJSON = A.withObject "CommonErrorAdditionalInfo" $ \o ->
+    CommonErrorAdditionalInfo
+      <$> (o .:? "type")
+      <*> (o .:? "info")
+
+-- | ToJSON CommonErrorAdditionalInfo
+instance A.ToJSON CommonErrorAdditionalInfo where
+  toJSON CommonErrorAdditionalInfo{..} =
+    _omitNulls
+      [ "type" .= commonErrorAdditionalInfoType
+      , "info" .= commonErrorAdditionalInfoInfo
+      ]
+
+-- | Construct a value of type 'CommonErrorAdditionalInfo' (by applying it's required fields, if any)
+mkCommonErrorAdditionalInfo
+  :: CommonErrorAdditionalInfo
+mkCommonErrorAdditionalInfo =
+  CommonErrorAdditionalInfo
+    { commonErrorAdditionalInfoType = Nothing
+    , commonErrorAdditionalInfoInfo = Nothing
+    }
+
+-- ** CommonErrorDetail
+
+-- | CommonErrorDetail
+-- The error detail.
+data CommonErrorDetail = CommonErrorDetail
+  { commonErrorDetailCode :: !(Maybe Text)
+  -- ^ /ReadOnly/ "code" - The error code.
+  , commonErrorDetailMessage :: !(Maybe Text)
+  -- ^ /ReadOnly/ "message" - The error message.
+  , commonErrorDetailTarget :: !(Maybe Text)
+  -- ^ /ReadOnly/ "target" - The error target.
+  , commonErrorDetailDetails :: !(Maybe [CommonErrorDetail])
+  -- ^ /ReadOnly/ "details" - The error details.
+  , commonErrorDetailAdditionalInfo :: !(Maybe [CommonErrorAdditionalInfo])
+  -- ^ /ReadOnly/ "additionalInfo" - The error additional info.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CommonErrorDetail
+instance A.FromJSON CommonErrorDetail where
+  parseJSON = A.withObject "CommonErrorDetail" $ \o ->
+    CommonErrorDetail
+      <$> (o .:? "code")
+      <*> (o .:? "message")
+      <*> (o .:? "target")
+      <*> (o .:? "details")
+      <*> (o .:? "additionalInfo")
+
+-- | ToJSON CommonErrorDetail
+instance A.ToJSON CommonErrorDetail where
+  toJSON CommonErrorDetail{..} =
+    _omitNulls
+      [ "code" .= commonErrorDetailCode
+      , "message" .= commonErrorDetailMessage
+      , "target" .= commonErrorDetailTarget
+      , "details" .= commonErrorDetailDetails
+      , "additionalInfo" .= commonErrorDetailAdditionalInfo
+      ]
+
+-- | Construct a value of type 'CommonErrorDetail' (by applying it's required fields, if any)
+mkCommonErrorDetail
+  :: CommonErrorDetail
+mkCommonErrorDetail =
+  CommonErrorDetail
+    { commonErrorDetailCode = Nothing
+    , commonErrorDetailMessage = Nothing
+    , commonErrorDetailTarget = Nothing
+    , commonErrorDetailDetails = Nothing
+    , commonErrorDetailAdditionalInfo = Nothing
+    }
+
+-- ** CommonErrorResponse
+
+-- | CommonErrorResponse
+-- Error response
+--
+-- Common error response for all Azure Resource Manager APIs to return error details for failed operations. (This also follows the OData error response format.).
+data CommonErrorResponse = CommonErrorResponse
+  { commonErrorResponseError :: !(Maybe CommonErrorDetail)
+  -- ^ "error"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CommonErrorResponse
+instance A.FromJSON CommonErrorResponse where
+  parseJSON = A.withObject "CommonErrorResponse" $ \o ->
+    CommonErrorResponse
+      <$> (o .:? "error")
+
+-- | ToJSON CommonErrorResponse
+instance A.ToJSON CommonErrorResponse where
+  toJSON CommonErrorResponse{..} =
+    _omitNulls
+      [ "error" .= commonErrorResponseError
+      ]
+
+-- | Construct a value of type 'CommonErrorResponse' (by applying it's required fields, if any)
+mkCommonErrorResponse
+  :: CommonErrorResponse
+mkCommonErrorResponse =
+  CommonErrorResponse
+    { commonErrorResponseError = Nothing
+    }
+
+-- ** CommonProxyResource
+
+-- | CommonProxyResource
+-- Proxy Resource
+--
+-- The resource model definition for a Azure Resource Manager proxy resource. It will not have tags and a location
+data CommonProxyResource = CommonProxyResource
+  { commonProxyResourceId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , commonProxyResourceName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , commonProxyResourceType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , commonProxyResourceSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CommonProxyResource
+instance A.FromJSON CommonProxyResource where
+  parseJSON = A.withObject "CommonProxyResource" $ \o ->
+    CommonProxyResource
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+
+-- | ToJSON CommonProxyResource
+instance A.ToJSON CommonProxyResource where
+  toJSON CommonProxyResource{..} =
+    _omitNulls
+      [ "id" .= commonProxyResourceId
+      , "name" .= commonProxyResourceName
+      , "type" .= commonProxyResourceType
+      , "systemData" .= commonProxyResourceSystemData
+      ]
+
+-- | Construct a value of type 'CommonProxyResource' (by applying it's required fields, if any)
+mkCommonProxyResource
+  :: CommonProxyResource
+mkCommonProxyResource =
+  CommonProxyResource
+    { commonProxyResourceId = Nothing
+    , commonProxyResourceName = Nothing
+    , commonProxyResourceType = Nothing
+    , commonProxyResourceSystemData = Nothing
+    }
+
+-- ** CommonResource
+
+-- | CommonResource
+-- Resource
+--
+-- Common fields that are returned in the response for all Azure Resource Manager resources
+data CommonResource = CommonResource
+  { commonResourceId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , commonResourceName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , commonResourceType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , commonResourceSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CommonResource
+instance A.FromJSON CommonResource where
+  parseJSON = A.withObject "CommonResource" $ \o ->
+    CommonResource
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+
+-- | ToJSON CommonResource
+instance A.ToJSON CommonResource where
+  toJSON CommonResource{..} =
+    _omitNulls
+      [ "id" .= commonResourceId
+      , "name" .= commonResourceName
+      , "type" .= commonResourceType
+      , "systemData" .= commonResourceSystemData
+      ]
+
+-- | Construct a value of type 'CommonResource' (by applying it's required fields, if any)
+mkCommonResource
+  :: CommonResource
+mkCommonResource =
+  CommonResource
+    { commonResourceId = Nothing
+    , commonResourceName = Nothing
+    , commonResourceType = Nothing
+    , commonResourceSystemData = Nothing
+    }
+
+-- ** CommonTrackedResource
+
+-- | CommonTrackedResource
+data CommonTrackedResource = CommonTrackedResource
+  { commonTrackedResourceId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , commonTrackedResourceName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , commonTrackedResourceType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , commonTrackedResourceSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , commonTrackedResourceTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , commonTrackedResourceLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CommonTrackedResource
+instance A.FromJSON CommonTrackedResource where
+  parseJSON = A.withObject "CommonTrackedResource" $ \o ->
+    CommonTrackedResource
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "tags")
+      <*> (o .: "location")
+
+-- | ToJSON CommonTrackedResource
+instance A.ToJSON CommonTrackedResource where
+  toJSON CommonTrackedResource{..} =
+    _omitNulls
+      [ "id" .= commonTrackedResourceId
+      , "name" .= commonTrackedResourceName
+      , "type" .= commonTrackedResourceType
+      , "systemData" .= commonTrackedResourceSystemData
+      , "tags" .= commonTrackedResourceTags
+      , "location" .= commonTrackedResourceLocation
+      ]
+
+-- | Construct a value of type 'CommonTrackedResource' (by applying it's required fields, if any)
+mkCommonTrackedResource
+  :: Text
+  -- ^ 'commonTrackedResourceLocation': The geo-location where the resource lives
+  -> CommonTrackedResource
+mkCommonTrackedResource commonTrackedResourceLocation =
+  CommonTrackedResource
+    { commonTrackedResourceId = Nothing
+    , commonTrackedResourceName = Nothing
+    , commonTrackedResourceType = Nothing
+    , commonTrackedResourceSystemData = Nothing
+    , commonTrackedResourceTags = Nothing
+    , commonTrackedResourceLocation
+    }
+
+-- ** Container
+
+-- | Container
+-- Reference to container resource in remote resource provider.
+data Container = Container
+  { containerId :: !(Maybe Text)
+  -- ^ "id" - Resource ID.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON Container
+instance A.FromJSON Container where
+  parseJSON = A.withObject "Container" $ \o ->
+    Container
+      <$> (o .:? "id")
+
+-- | ToJSON Container
+instance A.ToJSON Container where
+  toJSON Container{..} =
+    _omitNulls
+      [ "id" .= containerId
+      ]
+
+-- | Construct a value of type 'Container' (by applying it's required fields, if any)
+mkContainer
+  :: Container
+mkContainer =
+  Container
+    { containerId = Nothing
+    }
+
+-- ** ContainerNetworkInterface
+
+-- | ContainerNetworkInterface
+data ContainerNetworkInterface = ContainerNetworkInterface
+  { containerNetworkInterfaceId :: !(Maybe Text)
+  -- ^ "id" - Resource ID.
+  , containerNetworkInterfaceProperties :: !(Maybe ContainerNetworkInterfacePropertiesFormat)
+  -- ^ "properties"
+  , containerNetworkInterfaceName :: !(Maybe Text)
+  -- ^ "name" - The name of the resource. This name can be used to access the resource.
+  , containerNetworkInterfaceType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Sub Resource type.
+  , containerNetworkInterfaceEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ContainerNetworkInterface
+instance A.FromJSON ContainerNetworkInterface where
+  parseJSON = A.withObject "ContainerNetworkInterface" $ \o ->
+    ContainerNetworkInterface
+      <$> (o .:? "id")
+      <*> (o .:? "properties")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "etag")
+
+-- | ToJSON ContainerNetworkInterface
+instance A.ToJSON ContainerNetworkInterface where
+  toJSON ContainerNetworkInterface{..} =
+    _omitNulls
+      [ "id" .= containerNetworkInterfaceId
+      , "properties" .= containerNetworkInterfaceProperties
+      , "name" .= containerNetworkInterfaceName
+      , "type" .= containerNetworkInterfaceType
+      , "etag" .= containerNetworkInterfaceEtag
+      ]
+
+-- | Construct a value of type 'ContainerNetworkInterface' (by applying it's required fields, if any)
+mkContainerNetworkInterface
+  :: ContainerNetworkInterface
+mkContainerNetworkInterface =
+  ContainerNetworkInterface
+    { containerNetworkInterfaceId = Nothing
+    , containerNetworkInterfaceProperties = Nothing
+    , containerNetworkInterfaceName = Nothing
+    , containerNetworkInterfaceType = Nothing
+    , containerNetworkInterfaceEtag = Nothing
+    }
+
+-- ** ContainerNetworkInterfaceConfiguration
+
+-- | ContainerNetworkInterfaceConfiguration
+data ContainerNetworkInterfaceConfiguration = ContainerNetworkInterfaceConfiguration
+  { containerNetworkInterfaceConfigurationId :: !(Maybe Text)
+  -- ^ "id" - Resource ID.
+  , containerNetworkInterfaceConfigurationProperties
+      :: !(Maybe ContainerNetworkInterfaceConfigurationPropertiesFormat)
+  -- ^ "properties"
+  , containerNetworkInterfaceConfigurationName :: !(Maybe Text)
+  -- ^ "name" - The name of the resource. This name can be used to access the resource.
+  , containerNetworkInterfaceConfigurationType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Sub Resource type.
+  , containerNetworkInterfaceConfigurationEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ContainerNetworkInterfaceConfiguration
+instance A.FromJSON ContainerNetworkInterfaceConfiguration where
+  parseJSON = A.withObject "ContainerNetworkInterfaceConfiguration" $ \o ->
+    ContainerNetworkInterfaceConfiguration
+      <$> (o .:? "id")
+      <*> (o .:? "properties")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "etag")
+
+-- | ToJSON ContainerNetworkInterfaceConfiguration
+instance A.ToJSON ContainerNetworkInterfaceConfiguration where
+  toJSON ContainerNetworkInterfaceConfiguration{..} =
+    _omitNulls
+      [ "id" .= containerNetworkInterfaceConfigurationId
+      , "properties" .= containerNetworkInterfaceConfigurationProperties
+      , "name" .= containerNetworkInterfaceConfigurationName
+      , "type" .= containerNetworkInterfaceConfigurationType
+      , "etag" .= containerNetworkInterfaceConfigurationEtag
+      ]
+
+-- | Construct a value of type 'ContainerNetworkInterfaceConfiguration' (by applying it's required fields, if any)
+mkContainerNetworkInterfaceConfiguration
+  :: ContainerNetworkInterfaceConfiguration
+mkContainerNetworkInterfaceConfiguration =
+  ContainerNetworkInterfaceConfiguration
+    { containerNetworkInterfaceConfigurationId = Nothing
+    , containerNetworkInterfaceConfigurationProperties = Nothing
+    , containerNetworkInterfaceConfigurationName = Nothing
+    , containerNetworkInterfaceConfigurationType = Nothing
+    , containerNetworkInterfaceConfigurationEtag = Nothing
+    }
+
+-- ** ContainerNetworkInterfaceConfigurationPropertiesFormat
+
+-- | ContainerNetworkInterfaceConfigurationPropertiesFormat
+-- Container network interface configuration properties.
+data ContainerNetworkInterfaceConfigurationPropertiesFormat = ContainerNetworkInterfaceConfigurationPropertiesFormat
+  { containerNetworkInterfaceConfigurationPropertiesFormatIpConfigurations
+      :: !(Maybe [IPConfigurationProfile])
+  -- ^ "ipConfigurations" - A list of ip configurations of the container network interface configuration.
+  , containerNetworkInterfaceConfigurationPropertiesFormatContainerNetworkInterfaces
+      :: !(Maybe [SubResource])
+  -- ^ "containerNetworkInterfaces" - A list of container network interfaces created from this container network interface configuration.
+  , containerNetworkInterfaceConfigurationPropertiesFormatProvisioningState
+      :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ContainerNetworkInterfaceConfigurationPropertiesFormat
+instance A.FromJSON ContainerNetworkInterfaceConfigurationPropertiesFormat where
+  parseJSON = A.withObject "ContainerNetworkInterfaceConfigurationPropertiesFormat" $ \o ->
+    ContainerNetworkInterfaceConfigurationPropertiesFormat
+      <$> (o .:? "ipConfigurations")
+      <*> (o .:? "containerNetworkInterfaces")
+      <*> (o .:? "provisioningState")
+
+-- | ToJSON ContainerNetworkInterfaceConfigurationPropertiesFormat
+instance A.ToJSON ContainerNetworkInterfaceConfigurationPropertiesFormat where
+  toJSON ContainerNetworkInterfaceConfigurationPropertiesFormat{..} =
+    _omitNulls
+      [ "ipConfigurations"
+          .= containerNetworkInterfaceConfigurationPropertiesFormatIpConfigurations
+      , "containerNetworkInterfaces"
+          .= containerNetworkInterfaceConfigurationPropertiesFormatContainerNetworkInterfaces
+      , "provisioningState"
+          .= containerNetworkInterfaceConfigurationPropertiesFormatProvisioningState
+      ]
+
+-- | Construct a value of type 'ContainerNetworkInterfaceConfigurationPropertiesFormat' (by applying it's required fields, if any)
+mkContainerNetworkInterfaceConfigurationPropertiesFormat
+  :: ContainerNetworkInterfaceConfigurationPropertiesFormat
+mkContainerNetworkInterfaceConfigurationPropertiesFormat =
+  ContainerNetworkInterfaceConfigurationPropertiesFormat
+    { containerNetworkInterfaceConfigurationPropertiesFormatIpConfigurations = Nothing
+    , containerNetworkInterfaceConfigurationPropertiesFormatContainerNetworkInterfaces = Nothing
+    , containerNetworkInterfaceConfigurationPropertiesFormatProvisioningState = Nothing
+    }
+
+-- ** ContainerNetworkInterfaceIpConfiguration
+
+-- | ContainerNetworkInterfaceIpConfiguration
+-- The ip configuration for a container network interface.
+data ContainerNetworkInterfaceIpConfiguration = ContainerNetworkInterfaceIpConfiguration
+  { containerNetworkInterfaceIpConfigurationProperties
+      :: !(Maybe ContainerNetworkInterfaceIpConfigurationPropertiesFormat)
+  -- ^ "properties"
+  , containerNetworkInterfaceIpConfigurationName :: !(Maybe Text)
+  -- ^ "name" - The name of the resource. This name can be used to access the resource.
+  , containerNetworkInterfaceIpConfigurationType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Sub Resource type.
+  , containerNetworkInterfaceIpConfigurationEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ContainerNetworkInterfaceIpConfiguration
+instance A.FromJSON ContainerNetworkInterfaceIpConfiguration where
+  parseJSON = A.withObject "ContainerNetworkInterfaceIpConfiguration" $ \o ->
+    ContainerNetworkInterfaceIpConfiguration
+      <$> (o .:? "properties")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "etag")
+
+-- | ToJSON ContainerNetworkInterfaceIpConfiguration
+instance A.ToJSON ContainerNetworkInterfaceIpConfiguration where
+  toJSON ContainerNetworkInterfaceIpConfiguration{..} =
+    _omitNulls
+      [ "properties" .= containerNetworkInterfaceIpConfigurationProperties
+      , "name" .= containerNetworkInterfaceIpConfigurationName
+      , "type" .= containerNetworkInterfaceIpConfigurationType
+      , "etag" .= containerNetworkInterfaceIpConfigurationEtag
+      ]
+
+-- | Construct a value of type 'ContainerNetworkInterfaceIpConfiguration' (by applying it's required fields, if any)
+mkContainerNetworkInterfaceIpConfiguration
+  :: ContainerNetworkInterfaceIpConfiguration
+mkContainerNetworkInterfaceIpConfiguration =
+  ContainerNetworkInterfaceIpConfiguration
+    { containerNetworkInterfaceIpConfigurationProperties = Nothing
+    , containerNetworkInterfaceIpConfigurationName = Nothing
+    , containerNetworkInterfaceIpConfigurationType = Nothing
+    , containerNetworkInterfaceIpConfigurationEtag = Nothing
+    }
+
+-- ** ContainerNetworkInterfaceIpConfigurationPropertiesFormat
+
+-- | ContainerNetworkInterfaceIpConfigurationPropertiesFormat
+-- Properties of the container network interface IP configuration.
+data ContainerNetworkInterfaceIpConfigurationPropertiesFormat = ContainerNetworkInterfaceIpConfigurationPropertiesFormat
+  { containerNetworkInterfaceIpConfigurationPropertiesFormatProvisioningState
+      :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ContainerNetworkInterfaceIpConfigurationPropertiesFormat
+instance A.FromJSON ContainerNetworkInterfaceIpConfigurationPropertiesFormat where
+  parseJSON = A.withObject "ContainerNetworkInterfaceIpConfigurationPropertiesFormat" $ \o ->
+    ContainerNetworkInterfaceIpConfigurationPropertiesFormat
+      <$> (o .:? "provisioningState")
+
+-- | ToJSON ContainerNetworkInterfaceIpConfigurationPropertiesFormat
+instance A.ToJSON ContainerNetworkInterfaceIpConfigurationPropertiesFormat where
+  toJSON ContainerNetworkInterfaceIpConfigurationPropertiesFormat{..} =
+    _omitNulls
+      [ "provisioningState"
+          .= containerNetworkInterfaceIpConfigurationPropertiesFormatProvisioningState
+      ]
+
+-- | Construct a value of type 'ContainerNetworkInterfaceIpConfigurationPropertiesFormat' (by applying it's required fields, if any)
+mkContainerNetworkInterfaceIpConfigurationPropertiesFormat
+  :: ContainerNetworkInterfaceIpConfigurationPropertiesFormat
+mkContainerNetworkInterfaceIpConfigurationPropertiesFormat =
+  ContainerNetworkInterfaceIpConfigurationPropertiesFormat
+    { containerNetworkInterfaceIpConfigurationPropertiesFormatProvisioningState = Nothing
+    }
+
+-- ** ContainerNetworkInterfacePropertiesFormat
+
+-- | ContainerNetworkInterfacePropertiesFormat
+-- Properties of container network interface.
+data ContainerNetworkInterfacePropertiesFormat = ContainerNetworkInterfacePropertiesFormat
+  { containerNetworkInterfacePropertiesFormatContainerNetworkInterfaceConfiguration
+      :: !(Maybe ContainerNetworkInterfaceConfiguration)
+  -- ^ "containerNetworkInterfaceConfiguration"
+  , containerNetworkInterfacePropertiesFormatContainer :: !(Maybe Container)
+  -- ^ "container"
+  , containerNetworkInterfacePropertiesFormatIpConfigurations
+      :: !(Maybe [ContainerNetworkInterfaceIpConfiguration])
+  -- ^ /ReadOnly/ "ipConfigurations" - Reference to the ip configuration on this container nic.
+  , containerNetworkInterfacePropertiesFormatProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ContainerNetworkInterfacePropertiesFormat
+instance A.FromJSON ContainerNetworkInterfacePropertiesFormat where
+  parseJSON = A.withObject "ContainerNetworkInterfacePropertiesFormat" $ \o ->
+    ContainerNetworkInterfacePropertiesFormat
+      <$> (o .:? "containerNetworkInterfaceConfiguration")
+      <*> (o .:? "container")
+      <*> (o .:? "ipConfigurations")
+      <*> (o .:? "provisioningState")
+
+-- | ToJSON ContainerNetworkInterfacePropertiesFormat
+instance A.ToJSON ContainerNetworkInterfacePropertiesFormat where
+  toJSON ContainerNetworkInterfacePropertiesFormat{..} =
+    _omitNulls
+      [ "containerNetworkInterfaceConfiguration"
+          .= containerNetworkInterfacePropertiesFormatContainerNetworkInterfaceConfiguration
+      , "container" .= containerNetworkInterfacePropertiesFormatContainer
+      , "ipConfigurations" .= containerNetworkInterfacePropertiesFormatIpConfigurations
+      , "provisioningState" .= containerNetworkInterfacePropertiesFormatProvisioningState
+      ]
+
+-- | Construct a value of type 'ContainerNetworkInterfacePropertiesFormat' (by applying it's required fields, if any)
+mkContainerNetworkInterfacePropertiesFormat
+  :: ContainerNetworkInterfacePropertiesFormat
+mkContainerNetworkInterfacePropertiesFormat =
+  ContainerNetworkInterfacePropertiesFormat
+    { containerNetworkInterfacePropertiesFormatContainerNetworkInterfaceConfiguration = Nothing
+    , containerNetworkInterfacePropertiesFormatContainer = Nothing
+    , containerNetworkInterfacePropertiesFormatIpConfigurations = Nothing
+    , containerNetworkInterfacePropertiesFormatProvisioningState = Nothing
+    }
+
 -- ** CustomDnsConfigPropertiesFormat
 
 -- | CustomDnsConfigPropertiesFormat
@@ -854,6 +3007,460 @@ mkCustomDnsConfigPropertiesFormat =
     , customDnsConfigPropertiesFormatIpAddresses = Nothing
     }
 
+-- ** CustomIpPrefix
+
+-- | CustomIpPrefix
+data CustomIpPrefix = CustomIpPrefix
+  { customIpPrefixId :: !(Maybe Text)
+  -- ^ "id" - Resource ID.
+  , customIpPrefixName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name.
+  , customIpPrefixType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type.
+  , customIpPrefixLocation :: !(Maybe Text)
+  -- ^ "location" - Resource location.
+  , customIpPrefixTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , customIpPrefixProperties :: !(Maybe CustomIpPrefixPropertiesFormat)
+  -- ^ "properties"
+  , customIpPrefixExtendedLocation :: !(Maybe ExtendedLocation)
+  -- ^ "extendedLocation"
+  , customIpPrefixEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  , customIpPrefixZones :: !(Maybe [Text])
+  -- ^ "zones" - A list of availability zones denoting where the resource needs to come from.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CustomIpPrefix
+instance A.FromJSON CustomIpPrefix where
+  parseJSON = A.withObject "CustomIpPrefix" $ \o ->
+    CustomIpPrefix
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "extendedLocation")
+      <*> (o .:? "etag")
+      <*> (o .:? "zones")
+
+-- | ToJSON CustomIpPrefix
+instance A.ToJSON CustomIpPrefix where
+  toJSON CustomIpPrefix{..} =
+    _omitNulls
+      [ "id" .= customIpPrefixId
+      , "name" .= customIpPrefixName
+      , "type" .= customIpPrefixType
+      , "location" .= customIpPrefixLocation
+      , "tags" .= customIpPrefixTags
+      , "properties" .= customIpPrefixProperties
+      , "extendedLocation" .= customIpPrefixExtendedLocation
+      , "etag" .= customIpPrefixEtag
+      , "zones" .= customIpPrefixZones
+      ]
+
+-- | Construct a value of type 'CustomIpPrefix' (by applying it's required fields, if any)
+mkCustomIpPrefix
+  :: CustomIpPrefix
+mkCustomIpPrefix =
+  CustomIpPrefix
+    { customIpPrefixId = Nothing
+    , customIpPrefixName = Nothing
+    , customIpPrefixType = Nothing
+    , customIpPrefixLocation = Nothing
+    , customIpPrefixTags = Nothing
+    , customIpPrefixProperties = Nothing
+    , customIpPrefixExtendedLocation = Nothing
+    , customIpPrefixEtag = Nothing
+    , customIpPrefixZones = Nothing
+    }
+
+-- ** CustomIpPrefixListResult
+
+-- | CustomIpPrefixListResult
+-- The response of a CustomIpPrefix list operation.
+data CustomIpPrefixListResult = CustomIpPrefixListResult
+  { customIpPrefixListResultValue :: !([CustomIpPrefix])
+  -- ^ /Required/ "value" - The CustomIpPrefix items on this page
+  , customIpPrefixListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CustomIpPrefixListResult
+instance A.FromJSON CustomIpPrefixListResult where
+  parseJSON = A.withObject "CustomIpPrefixListResult" $ \o ->
+    CustomIpPrefixListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON CustomIpPrefixListResult
+instance A.ToJSON CustomIpPrefixListResult where
+  toJSON CustomIpPrefixListResult{..} =
+    _omitNulls
+      [ "value" .= customIpPrefixListResultValue
+      , "nextLink" .= customIpPrefixListResultNextLink
+      ]
+
+-- | Construct a value of type 'CustomIpPrefixListResult' (by applying it's required fields, if any)
+mkCustomIpPrefixListResult
+  :: [CustomIpPrefix]
+  -- ^ 'customIpPrefixListResultValue': The CustomIpPrefix items on this page
+  -> CustomIpPrefixListResult
+mkCustomIpPrefixListResult customIpPrefixListResultValue =
+  CustomIpPrefixListResult
+    { customIpPrefixListResultValue
+    , customIpPrefixListResultNextLink = Nothing
+    }
+
+-- ** CustomIpPrefixPropertiesFormat
+
+-- | CustomIpPrefixPropertiesFormat
+-- Custom IP prefix properties.
+data CustomIpPrefixPropertiesFormat = CustomIpPrefixPropertiesFormat
+  { customIpPrefixPropertiesFormatAsn :: !(Maybe Text)
+  -- ^ "asn" - The ASN for CIDR advertising. Should be an integer as string.
+  , customIpPrefixPropertiesFormatCidr :: !(Maybe Text)
+  -- ^ "cidr" - The prefix range in CIDR notation. Should include the start address and the prefix length.
+  , customIpPrefixPropertiesFormatSignedMessage :: !(Maybe Text)
+  -- ^ "signedMessage" - Signed message for WAN validation.
+  , customIpPrefixPropertiesFormatAuthorizationMessage :: !(Maybe Text)
+  -- ^ "authorizationMessage" - Authorization message for WAN validation.
+  , customIpPrefixPropertiesFormatCustomIpPrefixParent :: !(Maybe SubResource)
+  -- ^ "customIpPrefixParent"
+  , customIpPrefixPropertiesFormatChildCustomIpPrefixes :: !(Maybe [SubResource])
+  -- ^ /ReadOnly/ "childCustomIpPrefixes" - The list of all Children for IPv6 /48 CustomIpPrefix.
+  , customIpPrefixPropertiesFormatCommissionedState :: !(Maybe CommissionedState)
+  -- ^ "commissionedState"
+  , customIpPrefixPropertiesFormatExpressRouteAdvertise :: !(Maybe Bool)
+  -- ^ "expressRouteAdvertise" - Whether to do express route advertise.
+  , customIpPrefixPropertiesFormatGeo :: !(Maybe Geo)
+  -- ^ "geo"
+  , customIpPrefixPropertiesFormatNoInternetAdvertise :: !(Maybe Bool)
+  -- ^ "noInternetAdvertise" - Whether to Advertise the range to Internet.
+  , customIpPrefixPropertiesFormatPrefixType :: !(Maybe CustomIpPrefixType)
+  -- ^ "prefixType"
+  , customIpPrefixPropertiesFormatPublicIpPrefixes :: !(Maybe [SubResource])
+  -- ^ /ReadOnly/ "publicIpPrefixes" - The list of all referenced PublicIpPrefixes.
+  , customIpPrefixPropertiesFormatResourceGuid :: !(Maybe Text)
+  -- ^ /ReadOnly/ "resourceGuid" - The resource GUID property of the custom IP prefix resource.
+  , customIpPrefixPropertiesFormatFailedReason :: !(Maybe Text)
+  -- ^ /ReadOnly/ "failedReason" - The reason why resource is in failed state.
+  , customIpPrefixPropertiesFormatProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CustomIpPrefixPropertiesFormat
+instance A.FromJSON CustomIpPrefixPropertiesFormat where
+  parseJSON = A.withObject "CustomIpPrefixPropertiesFormat" $ \o ->
+    CustomIpPrefixPropertiesFormat
+      <$> (o .:? "asn")
+      <*> (o .:? "cidr")
+      <*> (o .:? "signedMessage")
+      <*> (o .:? "authorizationMessage")
+      <*> (o .:? "customIpPrefixParent")
+      <*> (o .:? "childCustomIpPrefixes")
+      <*> (o .:? "commissionedState")
+      <*> (o .:? "expressRouteAdvertise")
+      <*> (o .:? "geo")
+      <*> (o .:? "noInternetAdvertise")
+      <*> (o .:? "prefixType")
+      <*> (o .:? "publicIpPrefixes")
+      <*> (o .:? "resourceGuid")
+      <*> (o .:? "failedReason")
+      <*> (o .:? "provisioningState")
+
+-- | ToJSON CustomIpPrefixPropertiesFormat
+instance A.ToJSON CustomIpPrefixPropertiesFormat where
+  toJSON CustomIpPrefixPropertiesFormat{..} =
+    _omitNulls
+      [ "asn" .= customIpPrefixPropertiesFormatAsn
+      , "cidr" .= customIpPrefixPropertiesFormatCidr
+      , "signedMessage" .= customIpPrefixPropertiesFormatSignedMessage
+      , "authorizationMessage" .= customIpPrefixPropertiesFormatAuthorizationMessage
+      , "customIpPrefixParent" .= customIpPrefixPropertiesFormatCustomIpPrefixParent
+      , "childCustomIpPrefixes" .= customIpPrefixPropertiesFormatChildCustomIpPrefixes
+      , "commissionedState" .= customIpPrefixPropertiesFormatCommissionedState
+      , "expressRouteAdvertise" .= customIpPrefixPropertiesFormatExpressRouteAdvertise
+      , "geo" .= customIpPrefixPropertiesFormatGeo
+      , "noInternetAdvertise" .= customIpPrefixPropertiesFormatNoInternetAdvertise
+      , "prefixType" .= customIpPrefixPropertiesFormatPrefixType
+      , "publicIpPrefixes" .= customIpPrefixPropertiesFormatPublicIpPrefixes
+      , "resourceGuid" .= customIpPrefixPropertiesFormatResourceGuid
+      , "failedReason" .= customIpPrefixPropertiesFormatFailedReason
+      , "provisioningState" .= customIpPrefixPropertiesFormatProvisioningState
+      ]
+
+-- | Construct a value of type 'CustomIpPrefixPropertiesFormat' (by applying it's required fields, if any)
+mkCustomIpPrefixPropertiesFormat
+  :: CustomIpPrefixPropertiesFormat
+mkCustomIpPrefixPropertiesFormat =
+  CustomIpPrefixPropertiesFormat
+    { customIpPrefixPropertiesFormatAsn = Nothing
+    , customIpPrefixPropertiesFormatCidr = Nothing
+    , customIpPrefixPropertiesFormatSignedMessage = Nothing
+    , customIpPrefixPropertiesFormatAuthorizationMessage = Nothing
+    , customIpPrefixPropertiesFormatCustomIpPrefixParent = Nothing
+    , customIpPrefixPropertiesFormatChildCustomIpPrefixes = Nothing
+    , customIpPrefixPropertiesFormatCommissionedState = Nothing
+    , customIpPrefixPropertiesFormatExpressRouteAdvertise = Nothing
+    , customIpPrefixPropertiesFormatGeo = Nothing
+    , customIpPrefixPropertiesFormatNoInternetAdvertise = Nothing
+    , customIpPrefixPropertiesFormatPrefixType = Nothing
+    , customIpPrefixPropertiesFormatPublicIpPrefixes = Nothing
+    , customIpPrefixPropertiesFormatResourceGuid = Nothing
+    , customIpPrefixPropertiesFormatFailedReason = Nothing
+    , customIpPrefixPropertiesFormatProvisioningState = Nothing
+    }
+
+-- ** DdosCustomPolicy
+
+-- | DdosCustomPolicy
+data DdosCustomPolicy = DdosCustomPolicy
+  { ddosCustomPolicyId :: !(Maybe Text)
+  -- ^ "id" - Resource ID.
+  , ddosCustomPolicyName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name.
+  , ddosCustomPolicyType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type.
+  , ddosCustomPolicyLocation :: !(Maybe Text)
+  -- ^ "location" - Resource location.
+  , ddosCustomPolicyTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , ddosCustomPolicyProperties :: !(Maybe DdosCustomPolicyPropertiesFormat)
+  -- ^ "properties"
+  , ddosCustomPolicyEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DdosCustomPolicy
+instance A.FromJSON DdosCustomPolicy where
+  parseJSON = A.withObject "DdosCustomPolicy" $ \o ->
+    DdosCustomPolicy
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "etag")
+
+-- | ToJSON DdosCustomPolicy
+instance A.ToJSON DdosCustomPolicy where
+  toJSON DdosCustomPolicy{..} =
+    _omitNulls
+      [ "id" .= ddosCustomPolicyId
+      , "name" .= ddosCustomPolicyName
+      , "type" .= ddosCustomPolicyType
+      , "location" .= ddosCustomPolicyLocation
+      , "tags" .= ddosCustomPolicyTags
+      , "properties" .= ddosCustomPolicyProperties
+      , "etag" .= ddosCustomPolicyEtag
+      ]
+
+-- | Construct a value of type 'DdosCustomPolicy' (by applying it's required fields, if any)
+mkDdosCustomPolicy
+  :: DdosCustomPolicy
+mkDdosCustomPolicy =
+  DdosCustomPolicy
+    { ddosCustomPolicyId = Nothing
+    , ddosCustomPolicyName = Nothing
+    , ddosCustomPolicyType = Nothing
+    , ddosCustomPolicyLocation = Nothing
+    , ddosCustomPolicyTags = Nothing
+    , ddosCustomPolicyProperties = Nothing
+    , ddosCustomPolicyEtag = Nothing
+    }
+
+-- ** DdosCustomPolicyListResult
+
+-- | DdosCustomPolicyListResult
+-- The response of a DdosCustomPolicy list operation.
+data DdosCustomPolicyListResult = DdosCustomPolicyListResult
+  { ddosCustomPolicyListResultValue :: !([DdosCustomPolicy])
+  -- ^ /Required/ "value" - The DdosCustomPolicy items on this page
+  , ddosCustomPolicyListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DdosCustomPolicyListResult
+instance A.FromJSON DdosCustomPolicyListResult where
+  parseJSON = A.withObject "DdosCustomPolicyListResult" $ \o ->
+    DdosCustomPolicyListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON DdosCustomPolicyListResult
+instance A.ToJSON DdosCustomPolicyListResult where
+  toJSON DdosCustomPolicyListResult{..} =
+    _omitNulls
+      [ "value" .= ddosCustomPolicyListResultValue
+      , "nextLink" .= ddosCustomPolicyListResultNextLink
+      ]
+
+-- | Construct a value of type 'DdosCustomPolicyListResult' (by applying it's required fields, if any)
+mkDdosCustomPolicyListResult
+  :: [DdosCustomPolicy]
+  -- ^ 'ddosCustomPolicyListResultValue': The DdosCustomPolicy items on this page
+  -> DdosCustomPolicyListResult
+mkDdosCustomPolicyListResult ddosCustomPolicyListResultValue =
+  DdosCustomPolicyListResult
+    { ddosCustomPolicyListResultValue
+    , ddosCustomPolicyListResultNextLink = Nothing
+    }
+
+-- ** DdosCustomPolicyPropertiesFormat
+
+-- | DdosCustomPolicyPropertiesFormat
+-- DDoS custom policy properties.
+data DdosCustomPolicyPropertiesFormat = DdosCustomPolicyPropertiesFormat
+  { ddosCustomPolicyPropertiesFormatResourceGuid :: !(Maybe Text)
+  -- ^ /ReadOnly/ "resourceGuid" - The resource GUID property of the DDoS custom policy resource. It uniquely identifies the resource, even if the user changes its name or migrate the resource across subscriptions or resource groups.
+  , ddosCustomPolicyPropertiesFormatProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  , ddosCustomPolicyPropertiesFormatDetectionRules :: !(Maybe [DdosDetectionRule])
+  -- ^ "detectionRules" - The list of DDoS detection rules associated with the custom policy.
+  , ddosCustomPolicyPropertiesFormatMitigationRules :: !(Maybe [DdosMitigationRule])
+  -- ^ "mitigationRules" - The list of DDoS mitigation rules associated with the custom policy.
+  , ddosCustomPolicyPropertiesFormatFrontEndIpConfiguration :: !(Maybe [SubResource])
+  -- ^ "frontEndIpConfiguration" - The list of frontend IP configurations associated with the custom policy.
+  , ddosCustomPolicyPropertiesFormatPublicIpAddresses :: !(Maybe [SubResource])
+  -- ^ /ReadOnly/ "publicIPAddresses" - The list of public IP addresses associated with the custom policy. This list is read-only.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DdosCustomPolicyPropertiesFormat
+instance A.FromJSON DdosCustomPolicyPropertiesFormat where
+  parseJSON = A.withObject "DdosCustomPolicyPropertiesFormat" $ \o ->
+    DdosCustomPolicyPropertiesFormat
+      <$> (o .:? "resourceGuid")
+      <*> (o .:? "provisioningState")
+      <*> (o .:? "detectionRules")
+      <*> (o .:? "mitigationRules")
+      <*> (o .:? "frontEndIpConfiguration")
+      <*> (o .:? "publicIPAddresses")
+
+-- | ToJSON DdosCustomPolicyPropertiesFormat
+instance A.ToJSON DdosCustomPolicyPropertiesFormat where
+  toJSON DdosCustomPolicyPropertiesFormat{..} =
+    _omitNulls
+      [ "resourceGuid" .= ddosCustomPolicyPropertiesFormatResourceGuid
+      , "provisioningState" .= ddosCustomPolicyPropertiesFormatProvisioningState
+      , "detectionRules" .= ddosCustomPolicyPropertiesFormatDetectionRules
+      , "mitigationRules" .= ddosCustomPolicyPropertiesFormatMitigationRules
+      , "frontEndIpConfiguration" .= ddosCustomPolicyPropertiesFormatFrontEndIpConfiguration
+      , "publicIPAddresses" .= ddosCustomPolicyPropertiesFormatPublicIpAddresses
+      ]
+
+-- | Construct a value of type 'DdosCustomPolicyPropertiesFormat' (by applying it's required fields, if any)
+mkDdosCustomPolicyPropertiesFormat
+  :: DdosCustomPolicyPropertiesFormat
+mkDdosCustomPolicyPropertiesFormat =
+  DdosCustomPolicyPropertiesFormat
+    { ddosCustomPolicyPropertiesFormatResourceGuid = Nothing
+    , ddosCustomPolicyPropertiesFormatProvisioningState = Nothing
+    , ddosCustomPolicyPropertiesFormatDetectionRules = Nothing
+    , ddosCustomPolicyPropertiesFormatMitigationRules = Nothing
+    , ddosCustomPolicyPropertiesFormatFrontEndIpConfiguration = Nothing
+    , ddosCustomPolicyPropertiesFormatPublicIpAddresses = Nothing
+    }
+
+-- ** DdosDetectionRule
+
+-- | DdosDetectionRule
+data DdosDetectionRule = DdosDetectionRule
+  { ddosDetectionRuleId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - The resource ID of the DDoS detection rule.
+  , ddosDetectionRuleName :: !(Maybe Text)
+  -- ^ "name" - The name of the DDoS detection rule.
+  , ddosDetectionRuleEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  , ddosDetectionRuleType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The resource type.
+  , ddosDetectionRuleProperties :: !(Maybe DdosDetectionRulePropertiesFormat)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DdosDetectionRule
+instance A.FromJSON DdosDetectionRule where
+  parseJSON = A.withObject "DdosDetectionRule" $ \o ->
+    DdosDetectionRule
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "etag")
+      <*> (o .:? "type")
+      <*> (o .:? "properties")
+
+-- | ToJSON DdosDetectionRule
+instance A.ToJSON DdosDetectionRule where
+  toJSON DdosDetectionRule{..} =
+    _omitNulls
+      [ "id" .= ddosDetectionRuleId
+      , "name" .= ddosDetectionRuleName
+      , "etag" .= ddosDetectionRuleEtag
+      , "type" .= ddosDetectionRuleType
+      , "properties" .= ddosDetectionRuleProperties
+      ]
+
+-- | Construct a value of type 'DdosDetectionRule' (by applying it's required fields, if any)
+mkDdosDetectionRule
+  :: DdosDetectionRule
+mkDdosDetectionRule =
+  DdosDetectionRule
+    { ddosDetectionRuleId = Nothing
+    , ddosDetectionRuleName = Nothing
+    , ddosDetectionRuleEtag = Nothing
+    , ddosDetectionRuleType = Nothing
+    , ddosDetectionRuleProperties = Nothing
+    }
+
+-- ** DdosDetectionRulePropertiesFormat
+
+-- | DdosDetectionRulePropertiesFormat
+-- DDoS detection rule properties.
+data DdosDetectionRulePropertiesFormat = DdosDetectionRulePropertiesFormat
+  { ddosDetectionRulePropertiesFormatProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  , ddosDetectionRulePropertiesFormatDetectionMode :: !(Maybe DdosDetectionMode)
+  -- ^ "detectionMode"
+  , ddosDetectionRulePropertiesFormatTrafficDetectionRule :: !(Maybe TrafficDetectionRule)
+  -- ^ "trafficDetectionRule"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DdosDetectionRulePropertiesFormat
+instance A.FromJSON DdosDetectionRulePropertiesFormat where
+  parseJSON = A.withObject "DdosDetectionRulePropertiesFormat" $ \o ->
+    DdosDetectionRulePropertiesFormat
+      <$> (o .:? "provisioningState")
+      <*> (o .:? "detectionMode")
+      <*> (o .:? "trafficDetectionRule")
+
+-- | ToJSON DdosDetectionRulePropertiesFormat
+instance A.ToJSON DdosDetectionRulePropertiesFormat where
+  toJSON DdosDetectionRulePropertiesFormat{..} =
+    _omitNulls
+      [ "provisioningState" .= ddosDetectionRulePropertiesFormatProvisioningState
+      , "detectionMode" .= ddosDetectionRulePropertiesFormatDetectionMode
+      , "trafficDetectionRule" .= ddosDetectionRulePropertiesFormatTrafficDetectionRule
+      ]
+
+-- | Construct a value of type 'DdosDetectionRulePropertiesFormat' (by applying it's required fields, if any)
+mkDdosDetectionRulePropertiesFormat
+  :: DdosDetectionRulePropertiesFormat
+mkDdosDetectionRulePropertiesFormat =
+  DdosDetectionRulePropertiesFormat
+    { ddosDetectionRulePropertiesFormatProvisioningState = Nothing
+    , ddosDetectionRulePropertiesFormatDetectionMode = Nothing
+    , ddosDetectionRulePropertiesFormatTrafficDetectionRule = Nothing
+    }
+
 -- ** DdosFrontendIpConfigurationSettings
 
 -- | DdosFrontendIpConfigurationSettings
@@ -883,6 +3490,296 @@ mkDdosFrontendIpConfigurationSettings
 mkDdosFrontendIpConfigurationSettings =
   DdosFrontendIpConfigurationSettings
     { ddosFrontendIpConfigurationSettingsDdosCustomPolicy = Nothing
+    }
+
+-- ** DdosGeoMatch
+
+-- | DdosGeoMatch
+-- A geographic source match. The service validates that at least one of continent or countryCode is specified. If both are specified, the service validates that the country belongs to the continent according to the service-defined mapping. For example, RU, TR, and KZ map to Asia, EG maps to Africa, and CY maps to Europe.
+data DdosGeoMatch = DdosGeoMatch
+  { ddosGeoMatchContinent :: !(Maybe DdosContinent)
+  -- ^ "continent"
+  , ddosGeoMatchCountryCode :: !(Maybe Text)
+  -- ^ "countryCode" - The uppercase two-letter ISO 3166-1 alpha-2 code for the country or territory to match.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DdosGeoMatch
+instance A.FromJSON DdosGeoMatch where
+  parseJSON = A.withObject "DdosGeoMatch" $ \o ->
+    DdosGeoMatch
+      <$> (o .:? "continent")
+      <*> (o .:? "countryCode")
+
+-- | ToJSON DdosGeoMatch
+instance A.ToJSON DdosGeoMatch where
+  toJSON DdosGeoMatch{..} =
+    _omitNulls
+      [ "continent" .= ddosGeoMatchContinent
+      , "countryCode" .= ddosGeoMatchCountryCode
+      ]
+
+-- | Construct a value of type 'DdosGeoMatch' (by applying it's required fields, if any)
+mkDdosGeoMatch
+  :: DdosGeoMatch
+mkDdosGeoMatch =
+  DdosGeoMatch
+    { ddosGeoMatchContinent = Nothing
+    , ddosGeoMatchCountryCode = Nothing
+    }
+
+-- ** DdosMitigationRule
+
+-- | DdosMitigationRule
+data DdosMitigationRule = DdosMitigationRule
+  { ddosMitigationRuleId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - The resource ID of the DDoS mitigation rule.
+  , ddosMitigationRuleName :: !(Text)
+  -- ^ /Required/ "name" - The name of the DDoS mitigation rule.
+  , ddosMitigationRuleEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  , ddosMitigationRuleType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The resource type.
+  , ddosMitigationRuleProperties :: !(DdosMitigationRulePropertiesFormat)
+  -- ^ /Required/ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DdosMitigationRule
+instance A.FromJSON DdosMitigationRule where
+  parseJSON = A.withObject "DdosMitigationRule" $ \o ->
+    DdosMitigationRule
+      <$> (o .:? "id")
+      <*> (o .: "name")
+      <*> (o .:? "etag")
+      <*> (o .:? "type")
+      <*> (o .: "properties")
+
+-- | ToJSON DdosMitigationRule
+instance A.ToJSON DdosMitigationRule where
+  toJSON DdosMitigationRule{..} =
+    _omitNulls
+      [ "id" .= ddosMitigationRuleId
+      , "name" .= ddosMitigationRuleName
+      , "etag" .= ddosMitigationRuleEtag
+      , "type" .= ddosMitigationRuleType
+      , "properties" .= ddosMitigationRuleProperties
+      ]
+
+-- | Construct a value of type 'DdosMitigationRule' (by applying it's required fields, if any)
+mkDdosMitigationRule
+  :: Text
+  -- ^ 'ddosMitigationRuleName': The name of the DDoS mitigation rule.
+  -> DdosMitigationRulePropertiesFormat
+  -- ^ 'ddosMitigationRuleProperties'
+  -> DdosMitigationRule
+mkDdosMitigationRule ddosMitigationRuleName ddosMitigationRuleProperties =
+  DdosMitigationRule
+    { ddosMitigationRuleId = Nothing
+    , ddosMitigationRuleName
+    , ddosMitigationRuleEtag = Nothing
+    , ddosMitigationRuleType = Nothing
+    , ddosMitigationRuleProperties
+    }
+
+-- ** DdosMitigationRulePropertiesFormat
+
+-- | DdosMitigationRulePropertiesFormat
+-- DDoS mitigation rule properties. The service validates that each rule specifies at least one applicable default mitigation or source policy override and that the default mitigations match the selected trafficScope.
+data DdosMitigationRulePropertiesFormat = DdosMitigationRulePropertiesFormat
+  { ddosMitigationRulePropertiesFormatProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  , ddosMitigationRulePropertiesFormatTrafficScope :: !(DdosMitigationTrafficScope)
+  -- ^ /Required/ "trafficScope"
+  , ddosMitigationRulePropertiesFormatTcpDefaultMitigations
+      :: !(Maybe DdosTcpDefaultMitigations)
+  -- ^ "tcpDefaultMitigations"
+  , ddosMitigationRulePropertiesFormatUdpDefaultMitigations
+      :: !(Maybe DdosUdpDefaultMitigations)
+  -- ^ "udpDefaultMitigations"
+  , ddosMitigationRulePropertiesFormatSourcePolicyOverrides
+      :: !(Maybe [DdosSourcePolicyOverride])
+  -- ^ "sourcePolicyOverrides" - Source-specific actions that override the default mitigations. A rule supports at most one Deny override and one Permit override.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DdosMitigationRulePropertiesFormat
+instance A.FromJSON DdosMitigationRulePropertiesFormat where
+  parseJSON = A.withObject "DdosMitigationRulePropertiesFormat" $ \o ->
+    DdosMitigationRulePropertiesFormat
+      <$> (o .:? "provisioningState")
+      <*> (o .: "trafficScope")
+      <*> (o .:? "tcpDefaultMitigations")
+      <*> (o .:? "udpDefaultMitigations")
+      <*> (o .:? "sourcePolicyOverrides")
+
+-- | ToJSON DdosMitigationRulePropertiesFormat
+instance A.ToJSON DdosMitigationRulePropertiesFormat where
+  toJSON DdosMitigationRulePropertiesFormat{..} =
+    _omitNulls
+      [ "provisioningState" .= ddosMitigationRulePropertiesFormatProvisioningState
+      , "trafficScope" .= ddosMitigationRulePropertiesFormatTrafficScope
+      , "tcpDefaultMitigations" .= ddosMitigationRulePropertiesFormatTcpDefaultMitigations
+      , "udpDefaultMitigations" .= ddosMitigationRulePropertiesFormatUdpDefaultMitigations
+      , "sourcePolicyOverrides" .= ddosMitigationRulePropertiesFormatSourcePolicyOverrides
+      ]
+
+-- | Construct a value of type 'DdosMitigationRulePropertiesFormat' (by applying it's required fields, if any)
+mkDdosMitigationRulePropertiesFormat
+  :: DdosMitigationTrafficScope
+  -- ^ 'ddosMitigationRulePropertiesFormatTrafficScope'
+  -> DdosMitigationRulePropertiesFormat
+mkDdosMitigationRulePropertiesFormat ddosMitigationRulePropertiesFormatTrafficScope =
+  DdosMitigationRulePropertiesFormat
+    { ddosMitigationRulePropertiesFormatProvisioningState = Nothing
+    , ddosMitigationRulePropertiesFormatTrafficScope
+    , ddosMitigationRulePropertiesFormatTcpDefaultMitigations = Nothing
+    , ddosMitigationRulePropertiesFormatUdpDefaultMitigations = Nothing
+    , ddosMitigationRulePropertiesFormatSourcePolicyOverrides = Nothing
+    }
+
+-- ** DdosProtectionPlan
+
+-- | DdosProtectionPlan
+data DdosProtectionPlan = DdosProtectionPlan
+  { ddosProtectionPlanId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource ID.
+  , ddosProtectionPlanName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name.
+  , ddosProtectionPlanType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type.
+  , ddosProtectionPlanLocation :: !(Maybe Text)
+  -- ^ "location" - Resource location.
+  , ddosProtectionPlanTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , ddosProtectionPlanProperties :: !(Maybe DdosProtectionPlanPropertiesFormat)
+  -- ^ "properties"
+  , ddosProtectionPlanEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DdosProtectionPlan
+instance A.FromJSON DdosProtectionPlan where
+  parseJSON = A.withObject "DdosProtectionPlan" $ \o ->
+    DdosProtectionPlan
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "etag")
+
+-- | ToJSON DdosProtectionPlan
+instance A.ToJSON DdosProtectionPlan where
+  toJSON DdosProtectionPlan{..} =
+    _omitNulls
+      [ "id" .= ddosProtectionPlanId
+      , "name" .= ddosProtectionPlanName
+      , "type" .= ddosProtectionPlanType
+      , "location" .= ddosProtectionPlanLocation
+      , "tags" .= ddosProtectionPlanTags
+      , "properties" .= ddosProtectionPlanProperties
+      , "etag" .= ddosProtectionPlanEtag
+      ]
+
+-- | Construct a value of type 'DdosProtectionPlan' (by applying it's required fields, if any)
+mkDdosProtectionPlan
+  :: DdosProtectionPlan
+mkDdosProtectionPlan =
+  DdosProtectionPlan
+    { ddosProtectionPlanId = Nothing
+    , ddosProtectionPlanName = Nothing
+    , ddosProtectionPlanType = Nothing
+    , ddosProtectionPlanLocation = Nothing
+    , ddosProtectionPlanTags = Nothing
+    , ddosProtectionPlanProperties = Nothing
+    , ddosProtectionPlanEtag = Nothing
+    }
+
+-- ** DdosProtectionPlanListResult
+
+-- | DdosProtectionPlanListResult
+-- The response of a DdosProtectionPlan list operation.
+data DdosProtectionPlanListResult = DdosProtectionPlanListResult
+  { ddosProtectionPlanListResultValue :: !([DdosProtectionPlan])
+  -- ^ /Required/ "value" - The DdosProtectionPlan items on this page
+  , ddosProtectionPlanListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DdosProtectionPlanListResult
+instance A.FromJSON DdosProtectionPlanListResult where
+  parseJSON = A.withObject "DdosProtectionPlanListResult" $ \o ->
+    DdosProtectionPlanListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON DdosProtectionPlanListResult
+instance A.ToJSON DdosProtectionPlanListResult where
+  toJSON DdosProtectionPlanListResult{..} =
+    _omitNulls
+      [ "value" .= ddosProtectionPlanListResultValue
+      , "nextLink" .= ddosProtectionPlanListResultNextLink
+      ]
+
+-- | Construct a value of type 'DdosProtectionPlanListResult' (by applying it's required fields, if any)
+mkDdosProtectionPlanListResult
+  :: [DdosProtectionPlan]
+  -- ^ 'ddosProtectionPlanListResultValue': The DdosProtectionPlan items on this page
+  -> DdosProtectionPlanListResult
+mkDdosProtectionPlanListResult ddosProtectionPlanListResultValue =
+  DdosProtectionPlanListResult
+    { ddosProtectionPlanListResultValue
+    , ddosProtectionPlanListResultNextLink = Nothing
+    }
+
+-- ** DdosProtectionPlanPropertiesFormat
+
+-- | DdosProtectionPlanPropertiesFormat
+-- DDoS protection plan properties.
+data DdosProtectionPlanPropertiesFormat = DdosProtectionPlanPropertiesFormat
+  { ddosProtectionPlanPropertiesFormatResourceGuid :: !(Maybe Text)
+  -- ^ /ReadOnly/ "resourceGuid" - The resource GUID property of the DDoS protection plan resource. It uniquely identifies the resource, even if the user changes its name or migrate the resource across subscriptions or resource groups.
+  , ddosProtectionPlanPropertiesFormatProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  , ddosProtectionPlanPropertiesFormatPublicIpAddresses :: !(Maybe [SubResource])
+  -- ^ /ReadOnly/ "publicIPAddresses" - The list of public IPs associated with the DDoS protection plan resource. This list is read-only.
+  , ddosProtectionPlanPropertiesFormatVirtualNetworks :: !(Maybe [SubResource])
+  -- ^ /ReadOnly/ "virtualNetworks" - The list of virtual networks associated with the DDoS protection plan resource. This list is read-only.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DdosProtectionPlanPropertiesFormat
+instance A.FromJSON DdosProtectionPlanPropertiesFormat where
+  parseJSON = A.withObject "DdosProtectionPlanPropertiesFormat" $ \o ->
+    DdosProtectionPlanPropertiesFormat
+      <$> (o .:? "resourceGuid")
+      <*> (o .:? "provisioningState")
+      <*> (o .:? "publicIPAddresses")
+      <*> (o .:? "virtualNetworks")
+
+-- | ToJSON DdosProtectionPlanPropertiesFormat
+instance A.ToJSON DdosProtectionPlanPropertiesFormat where
+  toJSON DdosProtectionPlanPropertiesFormat{..} =
+    _omitNulls
+      [ "resourceGuid" .= ddosProtectionPlanPropertiesFormatResourceGuid
+      , "provisioningState" .= ddosProtectionPlanPropertiesFormatProvisioningState
+      , "publicIPAddresses" .= ddosProtectionPlanPropertiesFormatPublicIpAddresses
+      , "virtualNetworks" .= ddosProtectionPlanPropertiesFormatVirtualNetworks
+      ]
+
+-- | Construct a value of type 'DdosProtectionPlanPropertiesFormat' (by applying it's required fields, if any)
+mkDdosProtectionPlanPropertiesFormat
+  :: DdosProtectionPlanPropertiesFormat
+mkDdosProtectionPlanPropertiesFormat =
+  DdosProtectionPlanPropertiesFormat
+    { ddosProtectionPlanPropertiesFormatResourceGuid = Nothing
+    , ddosProtectionPlanPropertiesFormatProvisioningState = Nothing
+    , ddosProtectionPlanPropertiesFormatPublicIpAddresses = Nothing
+    , ddosProtectionPlanPropertiesFormatVirtualNetworks = Nothing
     }
 
 -- ** DdosSettings
@@ -924,6 +3821,283 @@ mkDdosSettings =
     { ddosSettingsProtectionMode = Nothing
     , ddosSettingsDdosCustomPolicy = Nothing
     , ddosSettingsDdosProtectionPlan = Nothing
+    }
+
+-- ** DdosSourceMatchConditions
+
+-- | DdosSourceMatchConditions
+-- Source conditions for a DDoS source policy override. A source matches when it matches any IP prefix or any geographic match.
+data DdosSourceMatchConditions = DdosSourceMatchConditions
+  { ddosSourceMatchConditionsIpPrefixes :: !(Maybe [Text])
+  -- ^ "ipPrefixes" - The IPv4 or IPv6 CIDR prefixes in &#x60;&lt;address&gt;/&lt;prefix-length&gt;&#x60; format. Entries are evaluated with OR semantics.
+  , ddosSourceMatchConditionsGeoMatches :: !(Maybe [DdosGeoMatch])
+  -- ^ "geoMatches" - The geographic matches. Entries are evaluated with OR semantics.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DdosSourceMatchConditions
+instance A.FromJSON DdosSourceMatchConditions where
+  parseJSON = A.withObject "DdosSourceMatchConditions" $ \o ->
+    DdosSourceMatchConditions
+      <$> (o .:? "ipPrefixes")
+      <*> (o .:? "geoMatches")
+
+-- | ToJSON DdosSourceMatchConditions
+instance A.ToJSON DdosSourceMatchConditions where
+  toJSON DdosSourceMatchConditions{..} =
+    _omitNulls
+      [ "ipPrefixes" .= ddosSourceMatchConditionsIpPrefixes
+      , "geoMatches" .= ddosSourceMatchConditionsGeoMatches
+      ]
+
+-- | Construct a value of type 'DdosSourceMatchConditions' (by applying it's required fields, if any)
+mkDdosSourceMatchConditions
+  :: DdosSourceMatchConditions
+mkDdosSourceMatchConditions =
+  DdosSourceMatchConditions
+    { ddosSourceMatchConditionsIpPrefixes = Nothing
+    , ddosSourceMatchConditionsGeoMatches = Nothing
+    }
+
+-- ** DdosSourcePolicyAction
+
+-- | DdosSourcePolicyAction
+-- The action to apply to traffic matching a source policy override.
+data DdosSourcePolicyAction = DdosSourcePolicyAction
+  { ddosSourcePolicyActionActionType :: !(DdosSourcePolicyActionType)
+  -- ^ /Required/ "actionType"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DdosSourcePolicyAction
+instance A.FromJSON DdosSourcePolicyAction where
+  parseJSON = A.withObject "DdosSourcePolicyAction" $ \o ->
+    DdosSourcePolicyAction
+      <$> (o .: "actionType")
+
+-- | ToJSON DdosSourcePolicyAction
+instance A.ToJSON DdosSourcePolicyAction where
+  toJSON DdosSourcePolicyAction{..} =
+    _omitNulls
+      [ "actionType" .= ddosSourcePolicyActionActionType
+      ]
+
+-- | Construct a value of type 'DdosSourcePolicyAction' (by applying it's required fields, if any)
+mkDdosSourcePolicyAction
+  :: DdosSourcePolicyActionType
+  -- ^ 'ddosSourcePolicyActionActionType'
+  -> DdosSourcePolicyAction
+mkDdosSourcePolicyAction ddosSourcePolicyActionActionType =
+  DdosSourcePolicyAction
+    { ddosSourcePolicyActionActionType
+    }
+
+-- ** DdosSourcePolicyOverride
+
+-- | DdosSourcePolicyOverride
+-- A source-specific action that overrides the default mitigations.
+data DdosSourcePolicyOverride = DdosSourcePolicyOverride
+  { ddosSourcePolicyOverridePolicyAction :: !(DdosSourcePolicyAction)
+  -- ^ /Required/ "policyAction"
+  , ddosSourcePolicyOverrideConditions :: !(DdosSourceMatchConditions)
+  -- ^ /Required/ "conditions"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DdosSourcePolicyOverride
+instance A.FromJSON DdosSourcePolicyOverride where
+  parseJSON = A.withObject "DdosSourcePolicyOverride" $ \o ->
+    DdosSourcePolicyOverride
+      <$> (o .: "policyAction")
+      <*> (o .: "conditions")
+
+-- | ToJSON DdosSourcePolicyOverride
+instance A.ToJSON DdosSourcePolicyOverride where
+  toJSON DdosSourcePolicyOverride{..} =
+    _omitNulls
+      [ "policyAction" .= ddosSourcePolicyOverridePolicyAction
+      , "conditions" .= ddosSourcePolicyOverrideConditions
+      ]
+
+-- | Construct a value of type 'DdosSourcePolicyOverride' (by applying it's required fields, if any)
+mkDdosSourcePolicyOverride
+  :: DdosSourcePolicyAction
+  -- ^ 'ddosSourcePolicyOverridePolicyAction'
+  -> DdosSourceMatchConditions
+  -- ^ 'ddosSourcePolicyOverrideConditions'
+  -> DdosSourcePolicyOverride
+mkDdosSourcePolicyOverride ddosSourcePolicyOverridePolicyAction ddosSourcePolicyOverrideConditions =
+  DdosSourcePolicyOverride
+    { ddosSourcePolicyOverridePolicyAction
+    , ddosSourcePolicyOverrideConditions
+    }
+
+-- ** DdosTcpDefaultMitigations
+
+-- | DdosTcpDefaultMitigations
+-- Default mitigations for TCP traffic.
+data DdosTcpDefaultMitigations = DdosTcpDefaultMitigations
+  { ddosTcpDefaultMitigationsPerSourceRateLimiting :: !(Maybe DdosTcpPerSourceRateLimitPolicy)
+  -- ^ "perSourceRateLimiting"
+  , ddosTcpDefaultMitigationsPerSourceConnectionRateLimiting
+      :: !(Maybe DdosTcpPerSourceConnectionRateLimitPolicy)
+  -- ^ "perSourceConnectionRateLimiting"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DdosTcpDefaultMitigations
+instance A.FromJSON DdosTcpDefaultMitigations where
+  parseJSON = A.withObject "DdosTcpDefaultMitigations" $ \o ->
+    DdosTcpDefaultMitigations
+      <$> (o .:? "perSourceRateLimiting")
+      <*> (o .:? "perSourceConnectionRateLimiting")
+
+-- | ToJSON DdosTcpDefaultMitigations
+instance A.ToJSON DdosTcpDefaultMitigations where
+  toJSON DdosTcpDefaultMitigations{..} =
+    _omitNulls
+      [ "perSourceRateLimiting" .= ddosTcpDefaultMitigationsPerSourceRateLimiting
+      , "perSourceConnectionRateLimiting"
+          .= ddosTcpDefaultMitigationsPerSourceConnectionRateLimiting
+      ]
+
+-- | Construct a value of type 'DdosTcpDefaultMitigations' (by applying it's required fields, if any)
+mkDdosTcpDefaultMitigations
+  :: DdosTcpDefaultMitigations
+mkDdosTcpDefaultMitigations =
+  DdosTcpDefaultMitigations
+    { ddosTcpDefaultMitigationsPerSourceRateLimiting = Nothing
+    , ddosTcpDefaultMitigationsPerSourceConnectionRateLimiting = Nothing
+    }
+
+-- ** DdosTcpPerSourceConnectionRateLimitPolicy
+
+-- | DdosTcpPerSourceConnectionRateLimitPolicy
+-- A per-source TCP connection establishment rate limit.
+data DdosTcpPerSourceConnectionRateLimitPolicy = DdosTcpPerSourceConnectionRateLimitPolicy
+  { ddosTcpPerSourceConnectionRateLimitPolicyConnectionsPerSecond :: !(Int)
+  -- ^ /Required/ "connectionsPerSecond" - The maximum number of new TCP connections established per second from a source IP.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DdosTcpPerSourceConnectionRateLimitPolicy
+instance A.FromJSON DdosTcpPerSourceConnectionRateLimitPolicy where
+  parseJSON = A.withObject "DdosTcpPerSourceConnectionRateLimitPolicy" $ \o ->
+    DdosTcpPerSourceConnectionRateLimitPolicy
+      <$> (o .: "connectionsPerSecond")
+
+-- | ToJSON DdosTcpPerSourceConnectionRateLimitPolicy
+instance A.ToJSON DdosTcpPerSourceConnectionRateLimitPolicy where
+  toJSON DdosTcpPerSourceConnectionRateLimitPolicy{..} =
+    _omitNulls
+      [ "connectionsPerSecond" .= ddosTcpPerSourceConnectionRateLimitPolicyConnectionsPerSecond
+      ]
+
+-- | Construct a value of type 'DdosTcpPerSourceConnectionRateLimitPolicy' (by applying it's required fields, if any)
+mkDdosTcpPerSourceConnectionRateLimitPolicy
+  :: Int
+  -- ^ 'ddosTcpPerSourceConnectionRateLimitPolicyConnectionsPerSecond': The maximum number of new TCP connections established per second from a source IP.
+  -> DdosTcpPerSourceConnectionRateLimitPolicy
+mkDdosTcpPerSourceConnectionRateLimitPolicy ddosTcpPerSourceConnectionRateLimitPolicyConnectionsPerSecond =
+  DdosTcpPerSourceConnectionRateLimitPolicy
+    { ddosTcpPerSourceConnectionRateLimitPolicyConnectionsPerSecond
+    }
+
+-- ** DdosTcpPerSourceRateLimitPolicy
+
+-- | DdosTcpPerSourceRateLimitPolicy
+-- A per-source TCP packet rate limit.
+data DdosTcpPerSourceRateLimitPolicy = DdosTcpPerSourceRateLimitPolicy
+  { ddosTcpPerSourceRateLimitPolicyPacketsPerSecond :: !(Int)
+  -- ^ /Required/ "packetsPerSecond" - The maximum number of TCP packets allowed per second from a source IP.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DdosTcpPerSourceRateLimitPolicy
+instance A.FromJSON DdosTcpPerSourceRateLimitPolicy where
+  parseJSON = A.withObject "DdosTcpPerSourceRateLimitPolicy" $ \o ->
+    DdosTcpPerSourceRateLimitPolicy
+      <$> (o .: "packetsPerSecond")
+
+-- | ToJSON DdosTcpPerSourceRateLimitPolicy
+instance A.ToJSON DdosTcpPerSourceRateLimitPolicy where
+  toJSON DdosTcpPerSourceRateLimitPolicy{..} =
+    _omitNulls
+      [ "packetsPerSecond" .= ddosTcpPerSourceRateLimitPolicyPacketsPerSecond
+      ]
+
+-- | Construct a value of type 'DdosTcpPerSourceRateLimitPolicy' (by applying it's required fields, if any)
+mkDdosTcpPerSourceRateLimitPolicy
+  :: Int
+  -- ^ 'ddosTcpPerSourceRateLimitPolicyPacketsPerSecond': The maximum number of TCP packets allowed per second from a source IP.
+  -> DdosTcpPerSourceRateLimitPolicy
+mkDdosTcpPerSourceRateLimitPolicy ddosTcpPerSourceRateLimitPolicyPacketsPerSecond =
+  DdosTcpPerSourceRateLimitPolicy
+    { ddosTcpPerSourceRateLimitPolicyPacketsPerSecond
+    }
+
+-- ** DdosUdpDefaultMitigations
+
+-- | DdosUdpDefaultMitigations
+-- Default mitigations for UDP traffic.
+data DdosUdpDefaultMitigations = DdosUdpDefaultMitigations
+  { ddosUdpDefaultMitigationsPerSourceRateLimiting :: !(Maybe DdosUdpPerSourceRateLimitPolicy)
+  -- ^ "perSourceRateLimiting"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DdosUdpDefaultMitigations
+instance A.FromJSON DdosUdpDefaultMitigations where
+  parseJSON = A.withObject "DdosUdpDefaultMitigations" $ \o ->
+    DdosUdpDefaultMitigations
+      <$> (o .:? "perSourceRateLimiting")
+
+-- | ToJSON DdosUdpDefaultMitigations
+instance A.ToJSON DdosUdpDefaultMitigations where
+  toJSON DdosUdpDefaultMitigations{..} =
+    _omitNulls
+      [ "perSourceRateLimiting" .= ddosUdpDefaultMitigationsPerSourceRateLimiting
+      ]
+
+-- | Construct a value of type 'DdosUdpDefaultMitigations' (by applying it's required fields, if any)
+mkDdosUdpDefaultMitigations
+  :: DdosUdpDefaultMitigations
+mkDdosUdpDefaultMitigations =
+  DdosUdpDefaultMitigations
+    { ddosUdpDefaultMitigationsPerSourceRateLimiting = Nothing
+    }
+
+-- ** DdosUdpPerSourceRateLimitPolicy
+
+-- | DdosUdpPerSourceRateLimitPolicy
+-- A per-source UDP packet rate limit.
+data DdosUdpPerSourceRateLimitPolicy = DdosUdpPerSourceRateLimitPolicy
+  { ddosUdpPerSourceRateLimitPolicyPacketsPerSecond :: !(Int)
+  -- ^ /Required/ "packetsPerSecond" - The maximum number of UDP packets allowed per second from a source IP.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DdosUdpPerSourceRateLimitPolicy
+instance A.FromJSON DdosUdpPerSourceRateLimitPolicy where
+  parseJSON = A.withObject "DdosUdpPerSourceRateLimitPolicy" $ \o ->
+    DdosUdpPerSourceRateLimitPolicy
+      <$> (o .: "packetsPerSecond")
+
+-- | ToJSON DdosUdpPerSourceRateLimitPolicy
+instance A.ToJSON DdosUdpPerSourceRateLimitPolicy where
+  toJSON DdosUdpPerSourceRateLimitPolicy{..} =
+    _omitNulls
+      [ "packetsPerSecond" .= ddosUdpPerSourceRateLimitPolicyPacketsPerSecond
+      ]
+
+-- | Construct a value of type 'DdosUdpPerSourceRateLimitPolicy' (by applying it's required fields, if any)
+mkDdosUdpPerSourceRateLimitPolicy
+  :: Int
+  -- ^ 'ddosUdpPerSourceRateLimitPolicyPacketsPerSecond': The maximum number of UDP packets allowed per second from a source IP.
+  -> DdosUdpPerSourceRateLimitPolicy
+mkDdosUdpPerSourceRateLimitPolicy ddosUdpPerSourceRateLimitPolicyPacketsPerSecond =
+  DdosUdpPerSourceRateLimitPolicy
+    { ddosUdpPerSourceRateLimitPolicyPacketsPerSecond
     }
 
 -- ** Delegation
@@ -974,6 +4148,42 @@ mkDelegation =
     , delegationName = Nothing
     , delegationEtag = Nothing
     , delegationType = Nothing
+    }
+
+-- ** DelegationProperties
+
+-- | DelegationProperties
+-- Properties of the delegation.
+data DelegationProperties = DelegationProperties
+  { delegationPropertiesServiceName :: !(Maybe Text)
+  -- ^ "serviceName" - The service name to which the NVA is delegated.
+  , delegationPropertiesProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DelegationProperties
+instance A.FromJSON DelegationProperties where
+  parseJSON = A.withObject "DelegationProperties" $ \o ->
+    DelegationProperties
+      <$> (o .:? "serviceName")
+      <*> (o .:? "provisioningState")
+
+-- | ToJSON DelegationProperties
+instance A.ToJSON DelegationProperties where
+  toJSON DelegationProperties{..} =
+    _omitNulls
+      [ "serviceName" .= delegationPropertiesServiceName
+      , "provisioningState" .= delegationPropertiesProvisioningState
+      ]
+
+-- | Construct a value of type 'DelegationProperties' (by applying it's required fields, if any)
+mkDelegationProperties
+  :: DelegationProperties
+mkDelegationProperties =
+  DelegationProperties
+    { delegationPropertiesServiceName = Nothing
+    , delegationPropertiesProvisioningState = Nothing
     }
 
 -- ** DhcpOptions
@@ -1038,6 +4248,218 @@ mkDisassociateCloudServicePublicIpRequest
 mkDisassociateCloudServicePublicIpRequest disassociateCloudServicePublicIpRequestPublicIpArmId =
   DisassociateCloudServicePublicIpRequest
     { disassociateCloudServicePublicIpRequestPublicIpArmId
+    }
+
+-- ** DnsNameAvailabilityResult
+
+-- | DnsNameAvailabilityResult
+-- Response for the CheckDnsNameAvailability API service call.
+data DnsNameAvailabilityResult = DnsNameAvailabilityResult
+  { dnsNameAvailabilityResultAvailable :: !(Maybe Bool)
+  -- ^ "available" - Domain availability (True/False).
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DnsNameAvailabilityResult
+instance A.FromJSON DnsNameAvailabilityResult where
+  parseJSON = A.withObject "DnsNameAvailabilityResult" $ \o ->
+    DnsNameAvailabilityResult
+      <$> (o .:? "available")
+
+-- | ToJSON DnsNameAvailabilityResult
+instance A.ToJSON DnsNameAvailabilityResult where
+  toJSON DnsNameAvailabilityResult{..} =
+    _omitNulls
+      [ "available" .= dnsNameAvailabilityResultAvailable
+      ]
+
+-- | Construct a value of type 'DnsNameAvailabilityResult' (by applying it's required fields, if any)
+mkDnsNameAvailabilityResult
+  :: DnsNameAvailabilityResult
+mkDnsNameAvailabilityResult =
+  DnsNameAvailabilityResult
+    { dnsNameAvailabilityResultAvailable = Nothing
+    }
+
+-- ** DscpConfiguration
+
+-- | DscpConfiguration
+data DscpConfiguration = DscpConfiguration
+  { dscpConfigurationId :: !(Maybe Text)
+  -- ^ "id" - Resource ID.
+  , dscpConfigurationName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name.
+  , dscpConfigurationType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type.
+  , dscpConfigurationLocation :: !(Maybe Text)
+  -- ^ "location" - Resource location.
+  , dscpConfigurationTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , dscpConfigurationProperties :: !(Maybe DscpConfigurationPropertiesFormat)
+  -- ^ "properties"
+  , dscpConfigurationEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DscpConfiguration
+instance A.FromJSON DscpConfiguration where
+  parseJSON = A.withObject "DscpConfiguration" $ \o ->
+    DscpConfiguration
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "etag")
+
+-- | ToJSON DscpConfiguration
+instance A.ToJSON DscpConfiguration where
+  toJSON DscpConfiguration{..} =
+    _omitNulls
+      [ "id" .= dscpConfigurationId
+      , "name" .= dscpConfigurationName
+      , "type" .= dscpConfigurationType
+      , "location" .= dscpConfigurationLocation
+      , "tags" .= dscpConfigurationTags
+      , "properties" .= dscpConfigurationProperties
+      , "etag" .= dscpConfigurationEtag
+      ]
+
+-- | Construct a value of type 'DscpConfiguration' (by applying it's required fields, if any)
+mkDscpConfiguration
+  :: DscpConfiguration
+mkDscpConfiguration =
+  DscpConfiguration
+    { dscpConfigurationId = Nothing
+    , dscpConfigurationName = Nothing
+    , dscpConfigurationType = Nothing
+    , dscpConfigurationLocation = Nothing
+    , dscpConfigurationTags = Nothing
+    , dscpConfigurationProperties = Nothing
+    , dscpConfigurationEtag = Nothing
+    }
+
+-- ** DscpConfigurationListResult
+
+-- | DscpConfigurationListResult
+-- The response of a DscpConfiguration list operation.
+data DscpConfigurationListResult = DscpConfigurationListResult
+  { dscpConfigurationListResultValue :: !([DscpConfiguration])
+  -- ^ /Required/ "value" - The DscpConfiguration items on this page
+  , dscpConfigurationListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DscpConfigurationListResult
+instance A.FromJSON DscpConfigurationListResult where
+  parseJSON = A.withObject "DscpConfigurationListResult" $ \o ->
+    DscpConfigurationListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON DscpConfigurationListResult
+instance A.ToJSON DscpConfigurationListResult where
+  toJSON DscpConfigurationListResult{..} =
+    _omitNulls
+      [ "value" .= dscpConfigurationListResultValue
+      , "nextLink" .= dscpConfigurationListResultNextLink
+      ]
+
+-- | Construct a value of type 'DscpConfigurationListResult' (by applying it's required fields, if any)
+mkDscpConfigurationListResult
+  :: [DscpConfiguration]
+  -- ^ 'dscpConfigurationListResultValue': The DscpConfiguration items on this page
+  -> DscpConfigurationListResult
+mkDscpConfigurationListResult dscpConfigurationListResultValue =
+  DscpConfigurationListResult
+    { dscpConfigurationListResultValue
+    , dscpConfigurationListResultNextLink = Nothing
+    }
+
+-- ** DscpConfigurationPropertiesFormat
+
+-- | DscpConfigurationPropertiesFormat
+-- Differentiated Services Code Point configuration properties.
+data DscpConfigurationPropertiesFormat = DscpConfigurationPropertiesFormat
+  { dscpConfigurationPropertiesFormatMarkings :: !(Maybe [Int])
+  -- ^ "markings" - List of markings to be used in the configuration.
+  , dscpConfigurationPropertiesFormatSourceIpRanges :: !(Maybe [QosIpRange])
+  -- ^ "sourceIpRanges" - Source IP ranges.
+  , dscpConfigurationPropertiesFormatDestinationIpRanges :: !(Maybe [QosIpRange])
+  -- ^ "destinationIpRanges" - Destination IP ranges.
+  , dscpConfigurationPropertiesFormatSourcePortRanges :: !(Maybe [QosPortRange])
+  -- ^ "sourcePortRanges" - Sources port ranges.
+  , dscpConfigurationPropertiesFormatDestinationPortRanges :: !(Maybe [QosPortRange])
+  -- ^ "destinationPortRanges" - Destination port ranges.
+  , dscpConfigurationPropertiesFormatProtocol :: !(Maybe ProtocolType)
+  -- ^ "protocol"
+  , dscpConfigurationPropertiesFormatQosDefinitionCollection :: !(Maybe [QosDefinition])
+  -- ^ "qosDefinitionCollection" - QoS object definitions
+  , dscpConfigurationPropertiesFormatQosCollectionId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "qosCollectionId" - Qos Collection ID generated by RNM.
+  , dscpConfigurationPropertiesFormatAssociatedNetworkInterfaces
+      :: !(Maybe [NetworkInterface])
+  -- ^ /ReadOnly/ "associatedNetworkInterfaces" - Associated Network Interfaces to the DSCP Configuration.
+  , dscpConfigurationPropertiesFormatResourceGuid :: !(Maybe Text)
+  -- ^ /ReadOnly/ "resourceGuid" - The resource GUID property of the DSCP Configuration resource.
+  , dscpConfigurationPropertiesFormatProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DscpConfigurationPropertiesFormat
+instance A.FromJSON DscpConfigurationPropertiesFormat where
+  parseJSON = A.withObject "DscpConfigurationPropertiesFormat" $ \o ->
+    DscpConfigurationPropertiesFormat
+      <$> (o .:? "markings")
+      <*> (o .:? "sourceIpRanges")
+      <*> (o .:? "destinationIpRanges")
+      <*> (o .:? "sourcePortRanges")
+      <*> (o .:? "destinationPortRanges")
+      <*> (o .:? "protocol")
+      <*> (o .:? "qosDefinitionCollection")
+      <*> (o .:? "qosCollectionId")
+      <*> (o .:? "associatedNetworkInterfaces")
+      <*> (o .:? "resourceGuid")
+      <*> (o .:? "provisioningState")
+
+-- | ToJSON DscpConfigurationPropertiesFormat
+instance A.ToJSON DscpConfigurationPropertiesFormat where
+  toJSON DscpConfigurationPropertiesFormat{..} =
+    _omitNulls
+      [ "markings" .= dscpConfigurationPropertiesFormatMarkings
+      , "sourceIpRanges" .= dscpConfigurationPropertiesFormatSourceIpRanges
+      , "destinationIpRanges" .= dscpConfigurationPropertiesFormatDestinationIpRanges
+      , "sourcePortRanges" .= dscpConfigurationPropertiesFormatSourcePortRanges
+      , "destinationPortRanges" .= dscpConfigurationPropertiesFormatDestinationPortRanges
+      , "protocol" .= dscpConfigurationPropertiesFormatProtocol
+      , "qosDefinitionCollection" .= dscpConfigurationPropertiesFormatQosDefinitionCollection
+      , "qosCollectionId" .= dscpConfigurationPropertiesFormatQosCollectionId
+      , "associatedNetworkInterfaces"
+          .= dscpConfigurationPropertiesFormatAssociatedNetworkInterfaces
+      , "resourceGuid" .= dscpConfigurationPropertiesFormatResourceGuid
+      , "provisioningState" .= dscpConfigurationPropertiesFormatProvisioningState
+      ]
+
+-- | Construct a value of type 'DscpConfigurationPropertiesFormat' (by applying it's required fields, if any)
+mkDscpConfigurationPropertiesFormat
+  :: DscpConfigurationPropertiesFormat
+mkDscpConfigurationPropertiesFormat =
+  DscpConfigurationPropertiesFormat
+    { dscpConfigurationPropertiesFormatMarkings = Nothing
+    , dscpConfigurationPropertiesFormatSourceIpRanges = Nothing
+    , dscpConfigurationPropertiesFormatDestinationIpRanges = Nothing
+    , dscpConfigurationPropertiesFormatSourcePortRanges = Nothing
+    , dscpConfigurationPropertiesFormatDestinationPortRanges = Nothing
+    , dscpConfigurationPropertiesFormatProtocol = Nothing
+    , dscpConfigurationPropertiesFormatQosDefinitionCollection = Nothing
+    , dscpConfigurationPropertiesFormatQosCollectionId = Nothing
+    , dscpConfigurationPropertiesFormatAssociatedNetworkInterfaces = Nothing
+    , dscpConfigurationPropertiesFormatResourceGuid = Nothing
+    , dscpConfigurationPropertiesFormatProvisioningState = Nothing
     }
 
 -- ** EffectiveNetworkSecurityGroup
@@ -1366,6 +4788,176 @@ mkEffectiveRouteListResult effectiveRouteListResultValue =
   EffectiveRouteListResult
     { effectiveRouteListResultValue
     , effectiveRouteListResultNextLink = Nothing
+    }
+
+-- ** EndpointServiceResult
+
+-- | EndpointServiceResult
+data EndpointServiceResult = EndpointServiceResult
+  { endpointServiceResultId :: !(Maybe Text)
+  -- ^ "id" - Resource ID.
+  , endpointServiceResultName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Name of the endpoint service.
+  , endpointServiceResultType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Type of the endpoint service.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON EndpointServiceResult
+instance A.FromJSON EndpointServiceResult where
+  parseJSON = A.withObject "EndpointServiceResult" $ \o ->
+    EndpointServiceResult
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+
+-- | ToJSON EndpointServiceResult
+instance A.ToJSON EndpointServiceResult where
+  toJSON EndpointServiceResult{..} =
+    _omitNulls
+      [ "id" .= endpointServiceResultId
+      , "name" .= endpointServiceResultName
+      , "type" .= endpointServiceResultType
+      ]
+
+-- | Construct a value of type 'EndpointServiceResult' (by applying it's required fields, if any)
+mkEndpointServiceResult
+  :: EndpointServiceResult
+mkEndpointServiceResult =
+  EndpointServiceResult
+    { endpointServiceResultId = Nothing
+    , endpointServiceResultName = Nothing
+    , endpointServiceResultType = Nothing
+    }
+
+-- ** EndpointServicesListResult
+
+-- | EndpointServicesListResult
+-- Paged collection of EndpointServiceResult items
+data EndpointServicesListResult = EndpointServicesListResult
+  { endpointServicesListResultValue :: !([EndpointServiceResult])
+  -- ^ /Required/ "value" - The EndpointServiceResult items on this page
+  , endpointServicesListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON EndpointServicesListResult
+instance A.FromJSON EndpointServicesListResult where
+  parseJSON = A.withObject "EndpointServicesListResult" $ \o ->
+    EndpointServicesListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON EndpointServicesListResult
+instance A.ToJSON EndpointServicesListResult where
+  toJSON EndpointServicesListResult{..} =
+    _omitNulls
+      [ "value" .= endpointServicesListResultValue
+      , "nextLink" .= endpointServicesListResultNextLink
+      ]
+
+-- | Construct a value of type 'EndpointServicesListResult' (by applying it's required fields, if any)
+mkEndpointServicesListResult
+  :: [EndpointServiceResult]
+  -- ^ 'endpointServicesListResultValue': The EndpointServiceResult items on this page
+  -> EndpointServicesListResult
+mkEndpointServicesListResult endpointServicesListResultValue =
+  EndpointServicesListResult
+    { endpointServicesListResultValue
+    , endpointServicesListResultNextLink = Nothing
+    }
+
+-- ** Error
+
+-- | Error
+-- Common error representation.
+data Error = Error
+  { errorCode :: !(Maybe Text)
+  -- ^ "code" - Error code.
+  , errorMessage :: !(Maybe Text)
+  -- ^ "message" - Error message.
+  , errorTarget :: !(Maybe Text)
+  -- ^ "target" - Error target.
+  , errorDetails :: !(Maybe [ErrorDetails])
+  -- ^ "details" - Error details.
+  , errorInnerError :: !(Maybe Text)
+  -- ^ "innerError" - Inner error message.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON Error
+instance A.FromJSON Error where
+  parseJSON = A.withObject "Error" $ \o ->
+    Error
+      <$> (o .:? "code")
+      <*> (o .:? "message")
+      <*> (o .:? "target")
+      <*> (o .:? "details")
+      <*> (o .:? "innerError")
+
+-- | ToJSON Error
+instance A.ToJSON Error where
+  toJSON Error{..} =
+    _omitNulls
+      [ "code" .= errorCode
+      , "message" .= errorMessage
+      , "target" .= errorTarget
+      , "details" .= errorDetails
+      , "innerError" .= errorInnerError
+      ]
+
+-- | Construct a value of type 'Error' (by applying it's required fields, if any)
+mkError
+  :: Error
+mkError =
+  Error
+    { errorCode = Nothing
+    , errorMessage = Nothing
+    , errorTarget = Nothing
+    , errorDetails = Nothing
+    , errorInnerError = Nothing
+    }
+
+-- ** ErrorDetails
+
+-- | ErrorDetails
+-- Common error details representation.
+data ErrorDetails = ErrorDetails
+  { errorDetailsCode :: !(Maybe Text)
+  -- ^ "code" - Error code.
+  , errorDetailsTarget :: !(Maybe Text)
+  -- ^ "target" - Error target.
+  , errorDetailsMessage :: !(Maybe Text)
+  -- ^ "message" - Error message.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ErrorDetails
+instance A.FromJSON ErrorDetails where
+  parseJSON = A.withObject "ErrorDetails" $ \o ->
+    ErrorDetails
+      <$> (o .:? "code")
+      <*> (o .:? "target")
+      <*> (o .:? "message")
+
+-- | ToJSON ErrorDetails
+instance A.ToJSON ErrorDetails where
+  toJSON ErrorDetails{..} =
+    _omitNulls
+      [ "code" .= errorDetailsCode
+      , "target" .= errorDetailsTarget
+      , "message" .= errorDetailsMessage
+      ]
+
+-- | Construct a value of type 'ErrorDetails' (by applying it's required fields, if any)
+mkErrorDetails
+  :: ErrorDetails
+mkErrorDetails =
+  ErrorDetails
+    { errorDetailsCode = Nothing
+    , errorDetailsTarget = Nothing
+    , errorDetailsMessage = Nothing
     }
 
 -- ** ExtendedLocation
@@ -2010,6 +5602,97 @@ mkIPConfigurationPropertiesFormat =
     , iPConfigurationPropertiesFormatProvisioningState = Nothing
     }
 
+-- ** IPRule
+
+-- | IPRule
+data IPRule = IPRule
+  { iPRuleAddressPrefix :: !(Maybe Text)
+  -- ^ "addressPrefix" - Specifies the IP or IP range in CIDR format. Only IPV4 address is allowed.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON IPRule
+instance A.FromJSON IPRule where
+  parseJSON = A.withObject "IPRule" $ \o ->
+    IPRule
+      <$> (o .:? "addressPrefix")
+
+-- | ToJSON IPRule
+instance A.ToJSON IPRule where
+  toJSON IPRule{..} =
+    _omitNulls
+      [ "addressPrefix" .= iPRuleAddressPrefix
+      ]
+
+-- | Construct a value of type 'IPRule' (by applying it's required fields, if any)
+mkIPRule
+  :: IPRule
+mkIPRule =
+  IPRule
+    { iPRuleAddressPrefix = Nothing
+    }
+
+-- ** IPTraffic
+
+-- | IPTraffic
+-- IP traffic information.
+data IPTraffic = IPTraffic
+  { iPTrafficSourceIps :: !([Text])
+  -- ^ /Required/ "sourceIps" - List of source IP addresses of the traffic..
+  , iPTrafficDestinationIps :: !([Text])
+  -- ^ /Required/ "destinationIps" - List of destination IP addresses of the traffic..
+  , iPTrafficSourcePorts :: !([Text])
+  -- ^ /Required/ "sourcePorts" - The source ports of the traffic.
+  , iPTrafficDestinationPorts :: !([Text])
+  -- ^ /Required/ "destinationPorts" - The destination ports of the traffic.
+  , iPTrafficProtocols :: !([NetworkProtocol])
+  -- ^ /Required/ "protocols"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON IPTraffic
+instance A.FromJSON IPTraffic where
+  parseJSON = A.withObject "IPTraffic" $ \o ->
+    IPTraffic
+      <$> (o .: "sourceIps")
+      <*> (o .: "destinationIps")
+      <*> (o .: "sourcePorts")
+      <*> (o .: "destinationPorts")
+      <*> (o .: "protocols")
+
+-- | ToJSON IPTraffic
+instance A.ToJSON IPTraffic where
+  toJSON IPTraffic{..} =
+    _omitNulls
+      [ "sourceIps" .= iPTrafficSourceIps
+      , "destinationIps" .= iPTrafficDestinationIps
+      , "sourcePorts" .= iPTrafficSourcePorts
+      , "destinationPorts" .= iPTrafficDestinationPorts
+      , "protocols" .= iPTrafficProtocols
+      ]
+
+-- | Construct a value of type 'IPTraffic' (by applying it's required fields, if any)
+mkIPTraffic
+  :: [Text]
+  -- ^ 'iPTrafficSourceIps': List of source IP addresses of the traffic..
+  -> [Text]
+  -- ^ 'iPTrafficDestinationIps': List of destination IP addresses of the traffic..
+  -> [Text]
+  -- ^ 'iPTrafficSourcePorts': The source ports of the traffic.
+  -> [Text]
+  -- ^ 'iPTrafficDestinationPorts': The destination ports of the traffic.
+  -> [NetworkProtocol]
+  -- ^ 'iPTrafficProtocols'
+  -> IPTraffic
+mkIPTraffic iPTrafficSourceIps iPTrafficDestinationIps iPTrafficSourcePorts iPTrafficDestinationPorts iPTrafficProtocols =
+  IPTraffic
+    { iPTrafficSourceIps
+    , iPTrafficDestinationIps
+    , iPTrafficSourcePorts
+    , iPTrafficDestinationPorts
+    , iPTrafficProtocols
+    }
+
 -- ** InboundNatPool
 
 -- | InboundNatPool
@@ -2189,6 +5872,44 @@ mkInboundNatRule =
     , inboundNatRuleEtag = Nothing
     }
 
+-- ** InboundNatRuleListResult
+
+-- | InboundNatRuleListResult
+-- The response of a InboundNatRule list operation.
+data InboundNatRuleListResult = InboundNatRuleListResult
+  { inboundNatRuleListResultValue :: !([InboundNatRule])
+  -- ^ /Required/ "value" - The InboundNatRule items on this page
+  , inboundNatRuleListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON InboundNatRuleListResult
+instance A.FromJSON InboundNatRuleListResult where
+  parseJSON = A.withObject "InboundNatRuleListResult" $ \o ->
+    InboundNatRuleListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON InboundNatRuleListResult
+instance A.ToJSON InboundNatRuleListResult where
+  toJSON InboundNatRuleListResult{..} =
+    _omitNulls
+      [ "value" .= inboundNatRuleListResultValue
+      , "nextLink" .= inboundNatRuleListResultNextLink
+      ]
+
+-- | Construct a value of type 'InboundNatRuleListResult' (by applying it's required fields, if any)
+mkInboundNatRuleListResult
+  :: [InboundNatRule]
+  -- ^ 'inboundNatRuleListResultValue': The InboundNatRule items on this page
+  -> InboundNatRuleListResult
+mkInboundNatRuleListResult inboundNatRuleListResultValue =
+  InboundNatRuleListResult
+    { inboundNatRuleListResultValue
+    , inboundNatRuleListResultNextLink = Nothing
+    }
+
 -- ** InboundNatRulePortMapping
 
 -- | InboundNatRulePortMapping
@@ -2322,6 +6043,552 @@ mkInboundNatRulePropertiesFormat =
     , inboundNatRulePropertiesFormatProvisioningState = Nothing
     }
 
+-- ** InboundSecurityRule
+
+-- | InboundSecurityRule
+data InboundSecurityRule = InboundSecurityRule
+  { inboundSecurityRuleId :: !(Maybe Text)
+  -- ^ "id" - Resource ID.
+  , inboundSecurityRuleName :: !(Maybe Text)
+  -- ^ "name" - Name of the resource.
+  , inboundSecurityRuleType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type.
+  , inboundSecurityRuleProperties :: !(Maybe InboundSecurityRuleProperties)
+  -- ^ "properties"
+  , inboundSecurityRuleEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON InboundSecurityRule
+instance A.FromJSON InboundSecurityRule where
+  parseJSON = A.withObject "InboundSecurityRule" $ \o ->
+    InboundSecurityRule
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "properties")
+      <*> (o .:? "etag")
+
+-- | ToJSON InboundSecurityRule
+instance A.ToJSON InboundSecurityRule where
+  toJSON InboundSecurityRule{..} =
+    _omitNulls
+      [ "id" .= inboundSecurityRuleId
+      , "name" .= inboundSecurityRuleName
+      , "type" .= inboundSecurityRuleType
+      , "properties" .= inboundSecurityRuleProperties
+      , "etag" .= inboundSecurityRuleEtag
+      ]
+
+-- | Construct a value of type 'InboundSecurityRule' (by applying it's required fields, if any)
+mkInboundSecurityRule
+  :: InboundSecurityRule
+mkInboundSecurityRule =
+  InboundSecurityRule
+    { inboundSecurityRuleId = Nothing
+    , inboundSecurityRuleName = Nothing
+    , inboundSecurityRuleType = Nothing
+    , inboundSecurityRuleProperties = Nothing
+    , inboundSecurityRuleEtag = Nothing
+    }
+
+-- ** InboundSecurityRuleProperties
+
+-- | InboundSecurityRuleProperties
+-- Properties of the Inbound Security Rules resource.
+data InboundSecurityRuleProperties = InboundSecurityRuleProperties
+  { inboundSecurityRulePropertiesRuleType :: !(Maybe InboundSecurityRuleType)
+  -- ^ "ruleType"
+  , inboundSecurityRulePropertiesRules :: !(Maybe [InboundSecurityRules])
+  -- ^ "rules" - List of allowed rules.
+  , inboundSecurityRulePropertiesProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON InboundSecurityRuleProperties
+instance A.FromJSON InboundSecurityRuleProperties where
+  parseJSON = A.withObject "InboundSecurityRuleProperties" $ \o ->
+    InboundSecurityRuleProperties
+      <$> (o .:? "ruleType")
+      <*> (o .:? "rules")
+      <*> (o .:? "provisioningState")
+
+-- | ToJSON InboundSecurityRuleProperties
+instance A.ToJSON InboundSecurityRuleProperties where
+  toJSON InboundSecurityRuleProperties{..} =
+    _omitNulls
+      [ "ruleType" .= inboundSecurityRulePropertiesRuleType
+      , "rules" .= inboundSecurityRulePropertiesRules
+      , "provisioningState" .= inboundSecurityRulePropertiesProvisioningState
+      ]
+
+-- | Construct a value of type 'InboundSecurityRuleProperties' (by applying it's required fields, if any)
+mkInboundSecurityRuleProperties
+  :: InboundSecurityRuleProperties
+mkInboundSecurityRuleProperties =
+  InboundSecurityRuleProperties
+    { inboundSecurityRulePropertiesRuleType = Nothing
+    , inboundSecurityRulePropertiesRules = Nothing
+    , inboundSecurityRulePropertiesProvisioningState = Nothing
+    }
+
+-- ** InboundSecurityRules
+
+-- | InboundSecurityRules
+-- Properties of the Inbound Security Rules resource.
+data InboundSecurityRules = InboundSecurityRules
+  { inboundSecurityRulesName :: !(Maybe Text)
+  -- ^ "name" - Name of the rule.
+  , inboundSecurityRulesProtocol :: !(Maybe InboundSecurityRulesProtocol)
+  -- ^ "protocol"
+  , inboundSecurityRulesSourceAddressPrefix :: !(Maybe Text)
+  -- ^ "sourceAddressPrefix" - The CIDR or source IP range.
+  , inboundSecurityRulesDestinationPortRange :: !(Maybe Int)
+  -- ^ "destinationPortRange" - NVA port ranges to be opened up. One needs to provide specific ports.
+  , inboundSecurityRulesDestinationPortRanges :: !(Maybe [Text])
+  -- ^ "destinationPortRanges" - NVA port ranges to be opened up. One can provide a range of ports. Allowed port value between 0 and 65535.
+  , inboundSecurityRulesAppliesOn :: !(Maybe [Text])
+  -- ^ "appliesOn" - Public IP name in case of Permanent Rule type &amp; Interface Name in case of Auto Expire Rule type
+  , inboundSecurityRulesLoadBalancerConfiguration
+      :: !(Maybe NetworkVirtualApplianceLoadBalancerConfiguration)
+  -- ^ "loadBalancerConfiguration"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON InboundSecurityRules
+instance A.FromJSON InboundSecurityRules where
+  parseJSON = A.withObject "InboundSecurityRules" $ \o ->
+    InboundSecurityRules
+      <$> (o .:? "name")
+      <*> (o .:? "protocol")
+      <*> (o .:? "sourceAddressPrefix")
+      <*> (o .:? "destinationPortRange")
+      <*> (o .:? "destinationPortRanges")
+      <*> (o .:? "appliesOn")
+      <*> (o .:? "loadBalancerConfiguration")
+
+-- | ToJSON InboundSecurityRules
+instance A.ToJSON InboundSecurityRules where
+  toJSON InboundSecurityRules{..} =
+    _omitNulls
+      [ "name" .= inboundSecurityRulesName
+      , "protocol" .= inboundSecurityRulesProtocol
+      , "sourceAddressPrefix" .= inboundSecurityRulesSourceAddressPrefix
+      , "destinationPortRange" .= inboundSecurityRulesDestinationPortRange
+      , "destinationPortRanges" .= inboundSecurityRulesDestinationPortRanges
+      , "appliesOn" .= inboundSecurityRulesAppliesOn
+      , "loadBalancerConfiguration" .= inboundSecurityRulesLoadBalancerConfiguration
+      ]
+
+-- | Construct a value of type 'InboundSecurityRules' (by applying it's required fields, if any)
+mkInboundSecurityRules
+  :: InboundSecurityRules
+mkInboundSecurityRules =
+  InboundSecurityRules
+    { inboundSecurityRulesName = Nothing
+    , inboundSecurityRulesProtocol = Nothing
+    , inboundSecurityRulesSourceAddressPrefix = Nothing
+    , inboundSecurityRulesDestinationPortRange = Nothing
+    , inboundSecurityRulesDestinationPortRanges = Nothing
+    , inboundSecurityRulesAppliesOn = Nothing
+    , inboundSecurityRulesLoadBalancerConfiguration = Nothing
+    }
+
+-- ** IntentContent
+
+-- | IntentContent
+-- Intent information.
+data IntentContent = IntentContent
+  { intentContentDescription :: !(Maybe Text)
+  -- ^ "description"
+  , intentContentSourceResourceId :: !(Text)
+  -- ^ /Required/ "sourceResourceId" - Source resource id of the intent.
+  , intentContentDestinationResourceId :: !(Text)
+  -- ^ /Required/ "destinationResourceId" - Destination resource id of the intent.
+  , intentContentIpTraffic :: !(IPTraffic)
+  -- ^ /Required/ "ipTraffic"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON IntentContent
+instance A.FromJSON IntentContent where
+  parseJSON = A.withObject "IntentContent" $ \o ->
+    IntentContent
+      <$> (o .:? "description")
+      <*> (o .: "sourceResourceId")
+      <*> (o .: "destinationResourceId")
+      <*> (o .: "ipTraffic")
+
+-- | ToJSON IntentContent
+instance A.ToJSON IntentContent where
+  toJSON IntentContent{..} =
+    _omitNulls
+      [ "description" .= intentContentDescription
+      , "sourceResourceId" .= intentContentSourceResourceId
+      , "destinationResourceId" .= intentContentDestinationResourceId
+      , "ipTraffic" .= intentContentIpTraffic
+      ]
+
+-- | Construct a value of type 'IntentContent' (by applying it's required fields, if any)
+mkIntentContent
+  :: Text
+  -- ^ 'intentContentSourceResourceId': Source resource id of the intent.
+  -> Text
+  -- ^ 'intentContentDestinationResourceId': Destination resource id of the intent.
+  -> IPTraffic
+  -- ^ 'intentContentIpTraffic'
+  -> IntentContent
+mkIntentContent intentContentSourceResourceId intentContentDestinationResourceId intentContentIpTraffic =
+  IntentContent
+    { intentContentDescription = Nothing
+    , intentContentSourceResourceId
+    , intentContentDestinationResourceId
+    , intentContentIpTraffic
+    }
+
+-- ** InternetIngressPublicIpsProperties
+
+-- | InternetIngressPublicIpsProperties
+-- Internet Ingress Public Ip Properties
+--
+-- Resource Uri of Public Ip for Standard Load Balancer Frontend End.
+data InternetIngressPublicIpsProperties = InternetIngressPublicIpsProperties
+  { internetIngressPublicIpsPropertiesId :: !(Maybe Text)
+  -- ^ "id" - Resource Uri of Public Ip
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON InternetIngressPublicIpsProperties
+instance A.FromJSON InternetIngressPublicIpsProperties where
+  parseJSON = A.withObject "InternetIngressPublicIpsProperties" $ \o ->
+    InternetIngressPublicIpsProperties
+      <$> (o .:? "id")
+
+-- | ToJSON InternetIngressPublicIpsProperties
+instance A.ToJSON InternetIngressPublicIpsProperties where
+  toJSON InternetIngressPublicIpsProperties{..} =
+    _omitNulls
+      [ "id" .= internetIngressPublicIpsPropertiesId
+      ]
+
+-- | Construct a value of type 'InternetIngressPublicIpsProperties' (by applying it's required fields, if any)
+mkInternetIngressPublicIpsProperties
+  :: InternetIngressPublicIpsProperties
+mkInternetIngressPublicIpsProperties =
+  InternetIngressPublicIpsProperties
+    { internetIngressPublicIpsPropertiesId = Nothing
+    }
+
+-- ** IpAllocation
+
+-- | IpAllocation
+data IpAllocation = IpAllocation
+  { ipAllocationId :: !(Maybe Text)
+  -- ^ "id" - Resource ID.
+  , ipAllocationName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name.
+  , ipAllocationType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type.
+  , ipAllocationLocation :: !(Maybe Text)
+  -- ^ "location" - Resource location.
+  , ipAllocationTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , ipAllocationProperties :: !(Maybe IpAllocationPropertiesFormat)
+  -- ^ "properties"
+  , ipAllocationEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON IpAllocation
+instance A.FromJSON IpAllocation where
+  parseJSON = A.withObject "IpAllocation" $ \o ->
+    IpAllocation
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "etag")
+
+-- | ToJSON IpAllocation
+instance A.ToJSON IpAllocation where
+  toJSON IpAllocation{..} =
+    _omitNulls
+      [ "id" .= ipAllocationId
+      , "name" .= ipAllocationName
+      , "type" .= ipAllocationType
+      , "location" .= ipAllocationLocation
+      , "tags" .= ipAllocationTags
+      , "properties" .= ipAllocationProperties
+      , "etag" .= ipAllocationEtag
+      ]
+
+-- | Construct a value of type 'IpAllocation' (by applying it's required fields, if any)
+mkIpAllocation
+  :: IpAllocation
+mkIpAllocation =
+  IpAllocation
+    { ipAllocationId = Nothing
+    , ipAllocationName = Nothing
+    , ipAllocationType = Nothing
+    , ipAllocationLocation = Nothing
+    , ipAllocationTags = Nothing
+    , ipAllocationProperties = Nothing
+    , ipAllocationEtag = Nothing
+    }
+
+-- ** IpAllocationListResult
+
+-- | IpAllocationListResult
+-- The response of a IpAllocation list operation.
+data IpAllocationListResult = IpAllocationListResult
+  { ipAllocationListResultValue :: !([IpAllocation])
+  -- ^ /Required/ "value" - The IpAllocation items on this page
+  , ipAllocationListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON IpAllocationListResult
+instance A.FromJSON IpAllocationListResult where
+  parseJSON = A.withObject "IpAllocationListResult" $ \o ->
+    IpAllocationListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON IpAllocationListResult
+instance A.ToJSON IpAllocationListResult where
+  toJSON IpAllocationListResult{..} =
+    _omitNulls
+      [ "value" .= ipAllocationListResultValue
+      , "nextLink" .= ipAllocationListResultNextLink
+      ]
+
+-- | Construct a value of type 'IpAllocationListResult' (by applying it's required fields, if any)
+mkIpAllocationListResult
+  :: [IpAllocation]
+  -- ^ 'ipAllocationListResultValue': The IpAllocation items on this page
+  -> IpAllocationListResult
+mkIpAllocationListResult ipAllocationListResultValue =
+  IpAllocationListResult
+    { ipAllocationListResultValue
+    , ipAllocationListResultNextLink = Nothing
+    }
+
+-- ** IpAllocationPropertiesFormat
+
+-- | IpAllocationPropertiesFormat
+-- Properties of the IpAllocation.
+data IpAllocationPropertiesFormat = IpAllocationPropertiesFormat
+  { ipAllocationPropertiesFormatSubnet :: !(Maybe SubResource)
+  -- ^ "subnet"
+  , ipAllocationPropertiesFormatVirtualNetwork :: !(Maybe SubResource)
+  -- ^ "virtualNetwork"
+  , ipAllocationPropertiesFormatType :: !(Maybe IpAllocationType)
+  -- ^ "type"
+  , ipAllocationPropertiesFormatPrefix :: !(Maybe Text)
+  -- ^ "prefix" - The address prefix for the IpAllocation.
+  , ipAllocationPropertiesFormatPrefixLength :: !(Maybe Int)
+  -- ^ "prefixLength" - The address prefix length for the IpAllocation.
+  , ipAllocationPropertiesFormatPrefixType :: !(Maybe IPVersion)
+  -- ^ "prefixType"
+  , ipAllocationPropertiesFormatIpamAllocationId :: !(Maybe Text)
+  -- ^ "ipamAllocationId" - The IPAM allocation ID.
+  , ipAllocationPropertiesFormatAllocationTags :: !(Maybe (Map.Map String Text))
+  -- ^ "allocationTags" - IpAllocation tags.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON IpAllocationPropertiesFormat
+instance A.FromJSON IpAllocationPropertiesFormat where
+  parseJSON = A.withObject "IpAllocationPropertiesFormat" $ \o ->
+    IpAllocationPropertiesFormat
+      <$> (o .:? "subnet")
+      <*> (o .:? "virtualNetwork")
+      <*> (o .:? "type")
+      <*> (o .:? "prefix")
+      <*> (o .:? "prefixLength")
+      <*> (o .:? "prefixType")
+      <*> (o .:? "ipamAllocationId")
+      <*> (o .:? "allocationTags")
+
+-- | ToJSON IpAllocationPropertiesFormat
+instance A.ToJSON IpAllocationPropertiesFormat where
+  toJSON IpAllocationPropertiesFormat{..} =
+    _omitNulls
+      [ "subnet" .= ipAllocationPropertiesFormatSubnet
+      , "virtualNetwork" .= ipAllocationPropertiesFormatVirtualNetwork
+      , "type" .= ipAllocationPropertiesFormatType
+      , "prefix" .= ipAllocationPropertiesFormatPrefix
+      , "prefixLength" .= ipAllocationPropertiesFormatPrefixLength
+      , "prefixType" .= ipAllocationPropertiesFormatPrefixType
+      , "ipamAllocationId" .= ipAllocationPropertiesFormatIpamAllocationId
+      , "allocationTags" .= ipAllocationPropertiesFormatAllocationTags
+      ]
+
+-- | Construct a value of type 'IpAllocationPropertiesFormat' (by applying it's required fields, if any)
+mkIpAllocationPropertiesFormat
+  :: IpAllocationPropertiesFormat
+mkIpAllocationPropertiesFormat =
+  IpAllocationPropertiesFormat
+    { ipAllocationPropertiesFormatSubnet = Nothing
+    , ipAllocationPropertiesFormatVirtualNetwork = Nothing
+    , ipAllocationPropertiesFormatType = Nothing
+    , ipAllocationPropertiesFormatPrefix = Nothing
+    , ipAllocationPropertiesFormatPrefixLength = Nothing
+    , ipAllocationPropertiesFormatPrefixType = Nothing
+    , ipAllocationPropertiesFormatIpamAllocationId = Nothing
+    , ipAllocationPropertiesFormatAllocationTags = Nothing
+    }
+
+-- ** IpGroup
+
+-- | IpGroup
+data IpGroup = IpGroup
+  { ipGroupId :: !(Maybe Text)
+  -- ^ "id" - Resource ID.
+  , ipGroupName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name.
+  , ipGroupType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type.
+  , ipGroupLocation :: !(Maybe Text)
+  -- ^ "location" - Resource location.
+  , ipGroupTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , ipGroupProperties :: !(Maybe IpGroupPropertiesFormat)
+  -- ^ "properties"
+  , ipGroupEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON IpGroup
+instance A.FromJSON IpGroup where
+  parseJSON = A.withObject "IpGroup" $ \o ->
+    IpGroup
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "etag")
+
+-- | ToJSON IpGroup
+instance A.ToJSON IpGroup where
+  toJSON IpGroup{..} =
+    _omitNulls
+      [ "id" .= ipGroupId
+      , "name" .= ipGroupName
+      , "type" .= ipGroupType
+      , "location" .= ipGroupLocation
+      , "tags" .= ipGroupTags
+      , "properties" .= ipGroupProperties
+      , "etag" .= ipGroupEtag
+      ]
+
+-- | Construct a value of type 'IpGroup' (by applying it's required fields, if any)
+mkIpGroup
+  :: IpGroup
+mkIpGroup =
+  IpGroup
+    { ipGroupId = Nothing
+    , ipGroupName = Nothing
+    , ipGroupType = Nothing
+    , ipGroupLocation = Nothing
+    , ipGroupTags = Nothing
+    , ipGroupProperties = Nothing
+    , ipGroupEtag = Nothing
+    }
+
+-- ** IpGroupListResult
+
+-- | IpGroupListResult
+-- The response of a IpGroup list operation.
+data IpGroupListResult = IpGroupListResult
+  { ipGroupListResultValue :: !([IpGroup])
+  -- ^ /Required/ "value" - The IpGroup items on this page
+  , ipGroupListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON IpGroupListResult
+instance A.FromJSON IpGroupListResult where
+  parseJSON = A.withObject "IpGroupListResult" $ \o ->
+    IpGroupListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON IpGroupListResult
+instance A.ToJSON IpGroupListResult where
+  toJSON IpGroupListResult{..} =
+    _omitNulls
+      [ "value" .= ipGroupListResultValue
+      , "nextLink" .= ipGroupListResultNextLink
+      ]
+
+-- | Construct a value of type 'IpGroupListResult' (by applying it's required fields, if any)
+mkIpGroupListResult
+  :: [IpGroup]
+  -- ^ 'ipGroupListResultValue': The IpGroup items on this page
+  -> IpGroupListResult
+mkIpGroupListResult ipGroupListResultValue =
+  IpGroupListResult
+    { ipGroupListResultValue
+    , ipGroupListResultNextLink = Nothing
+    }
+
+-- ** IpGroupPropertiesFormat
+
+-- | IpGroupPropertiesFormat
+-- The IpGroups property information.
+data IpGroupPropertiesFormat = IpGroupPropertiesFormat
+  { ipGroupPropertiesFormatProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  , ipGroupPropertiesFormatIpAddresses :: !(Maybe [Text])
+  -- ^ "ipAddresses" - IpAddresses/IpAddressPrefixes in the IpGroups resource.
+  , ipGroupPropertiesFormatFirewalls :: !(Maybe [SubResource])
+  -- ^ /ReadOnly/ "firewalls" - List of references to Firewall resources that this IpGroups is associated with.
+  , ipGroupPropertiesFormatFirewallPolicies :: !(Maybe [SubResource])
+  -- ^ /ReadOnly/ "firewallPolicies" - List of references to Firewall Policies resources that this IpGroups is associated with.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON IpGroupPropertiesFormat
+instance A.FromJSON IpGroupPropertiesFormat where
+  parseJSON = A.withObject "IpGroupPropertiesFormat" $ \o ->
+    IpGroupPropertiesFormat
+      <$> (o .:? "provisioningState")
+      <*> (o .:? "ipAddresses")
+      <*> (o .:? "firewalls")
+      <*> (o .:? "firewallPolicies")
+
+-- | ToJSON IpGroupPropertiesFormat
+instance A.ToJSON IpGroupPropertiesFormat where
+  toJSON IpGroupPropertiesFormat{..} =
+    _omitNulls
+      [ "provisioningState" .= ipGroupPropertiesFormatProvisioningState
+      , "ipAddresses" .= ipGroupPropertiesFormatIpAddresses
+      , "firewalls" .= ipGroupPropertiesFormatFirewalls
+      , "firewallPolicies" .= ipGroupPropertiesFormatFirewallPolicies
+      ]
+
+-- | Construct a value of type 'IpGroupPropertiesFormat' (by applying it's required fields, if any)
+mkIpGroupPropertiesFormat
+  :: IpGroupPropertiesFormat
+mkIpGroupPropertiesFormat =
+  IpGroupPropertiesFormat
+    { ipGroupPropertiesFormatProvisioningState = Nothing
+    , ipGroupPropertiesFormatIpAddresses = Nothing
+    , ipGroupPropertiesFormatFirewalls = Nothing
+    , ipGroupPropertiesFormatFirewallPolicies = Nothing
+    }
+
 -- ** IpTag
 
 -- | IpTag
@@ -2361,6 +6628,113 @@ mkIpTag =
     { ipTagIpTagType = Nothing
     , ipTagTag = Nothing
     , ipTagFirstPartyServiceTagId = Nothing
+    }
+
+-- ** IpamPool
+
+-- | IpamPool
+data IpamPool = IpamPool
+  { ipamPoolId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , ipamPoolName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , ipamPoolType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , ipamPoolSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , ipamPoolTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , ipamPoolLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , ipamPoolProperties :: !(IpamPoolProperties)
+  -- ^ /Required/ "properties"
+  , ipamPoolEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON IpamPool
+instance A.FromJSON IpamPool where
+  parseJSON = A.withObject "IpamPool" $ \o ->
+    IpamPool
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "tags")
+      <*> (o .: "location")
+      <*> (o .: "properties")
+      <*> (o .:? "etag")
+
+-- | ToJSON IpamPool
+instance A.ToJSON IpamPool where
+  toJSON IpamPool{..} =
+    _omitNulls
+      [ "id" .= ipamPoolId
+      , "name" .= ipamPoolName
+      , "type" .= ipamPoolType
+      , "systemData" .= ipamPoolSystemData
+      , "tags" .= ipamPoolTags
+      , "location" .= ipamPoolLocation
+      , "properties" .= ipamPoolProperties
+      , "etag" .= ipamPoolEtag
+      ]
+
+-- | Construct a value of type 'IpamPool' (by applying it's required fields, if any)
+mkIpamPool
+  :: Text
+  -- ^ 'ipamPoolLocation': The geo-location where the resource lives
+  -> IpamPoolProperties
+  -- ^ 'ipamPoolProperties'
+  -> IpamPool
+mkIpamPool ipamPoolLocation ipamPoolProperties =
+  IpamPool
+    { ipamPoolId = Nothing
+    , ipamPoolName = Nothing
+    , ipamPoolType = Nothing
+    , ipamPoolSystemData = Nothing
+    , ipamPoolTags = Nothing
+    , ipamPoolLocation
+    , ipamPoolProperties
+    , ipamPoolEtag = Nothing
+    }
+
+-- ** IpamPoolList
+
+-- | IpamPoolList
+-- List of IpamPool
+data IpamPoolList = IpamPoolList
+  { ipamPoolListValue :: !([IpamPool])
+  -- ^ /Required/ "value" - The IpamPool items on this page
+  , ipamPoolListNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON IpamPoolList
+instance A.FromJSON IpamPoolList where
+  parseJSON = A.withObject "IpamPoolList" $ \o ->
+    IpamPoolList
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON IpamPoolList
+instance A.ToJSON IpamPoolList where
+  toJSON IpamPoolList{..} =
+    _omitNulls
+      [ "value" .= ipamPoolListValue
+      , "nextLink" .= ipamPoolListNextLink
+      ]
+
+-- | Construct a value of type 'IpamPoolList' (by applying it's required fields, if any)
+mkIpamPoolList
+  :: [IpamPool]
+  -- ^ 'ipamPoolListValue': The IpamPool items on this page
+  -> IpamPoolList
+mkIpamPoolList ipamPoolListValue =
+  IpamPoolList
+    { ipamPoolListValue
+    , ipamPoolListNextLink = Nothing
     }
 
 -- ** IpamPoolPrefixAllocation
@@ -2432,6 +6806,156 @@ mkIpamPoolPrefixAllocationPool
 mkIpamPoolPrefixAllocationPool =
   IpamPoolPrefixAllocationPool
     { ipamPoolPrefixAllocationPoolId = Nothing
+    }
+
+-- ** IpamPoolProperties
+
+-- | IpamPoolProperties
+-- Properties of IpamPool resource properties which are specific to the Pool resource.
+data IpamPoolProperties = IpamPoolProperties
+  { ipamPoolPropertiesDescription :: !(Maybe Text)
+  -- ^ "description"
+  , ipamPoolPropertiesDisplayName :: !(Maybe Text)
+  -- ^ "displayName" - String representing a friendly name for the resource.
+  , ipamPoolPropertiesIpAddressType :: !(Maybe [IpType])
+  -- ^ /ReadOnly/ "ipAddressType" - List of IP address type for the IpamPool.
+  , ipamPoolPropertiesParentPoolName :: !(Maybe Text)
+  -- ^ "parentPoolName" - String representing parent IpamPool resource name. If empty the IpamPool will be a root pool.
+  , ipamPoolPropertiesAddressPrefixes :: !([Text])
+  -- ^ /Required/ "addressPrefixes" - List of IP address prefixes of the resource.
+  , ipamPoolPropertiesProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  , ipamPoolPropertiesMinAllocationSize :: !(Maybe Text)
+  -- ^ "minAllocationSize" - Minimum number of IP addresses required for allocations from this IpamPool to be compliant. Must be less than or equal to the maximum allocation size. If not specified or empty, no minimum is enforced.
+  , ipamPoolPropertiesMaxAllocationSize :: !(Maybe Text)
+  -- ^ "maxAllocationSize" - Maximum number of IP addresses allowed for allocations from this IpamPool to be compliant. Must be greater than or equal to the minimum allocation size. If not specified or empty, no maximum is enforced.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON IpamPoolProperties
+instance A.FromJSON IpamPoolProperties where
+  parseJSON = A.withObject "IpamPoolProperties" $ \o ->
+    IpamPoolProperties
+      <$> (o .:? "description")
+      <*> (o .:? "displayName")
+      <*> (o .:? "ipAddressType")
+      <*> (o .:? "parentPoolName")
+      <*> (o .: "addressPrefixes")
+      <*> (o .:? "provisioningState")
+      <*> (o .:? "minAllocationSize")
+      <*> (o .:? "maxAllocationSize")
+
+-- | ToJSON IpamPoolProperties
+instance A.ToJSON IpamPoolProperties where
+  toJSON IpamPoolProperties{..} =
+    _omitNulls
+      [ "description" .= ipamPoolPropertiesDescription
+      , "displayName" .= ipamPoolPropertiesDisplayName
+      , "ipAddressType" .= ipamPoolPropertiesIpAddressType
+      , "parentPoolName" .= ipamPoolPropertiesParentPoolName
+      , "addressPrefixes" .= ipamPoolPropertiesAddressPrefixes
+      , "provisioningState" .= ipamPoolPropertiesProvisioningState
+      , "minAllocationSize" .= ipamPoolPropertiesMinAllocationSize
+      , "maxAllocationSize" .= ipamPoolPropertiesMaxAllocationSize
+      ]
+
+-- | Construct a value of type 'IpamPoolProperties' (by applying it's required fields, if any)
+mkIpamPoolProperties
+  :: [Text]
+  -- ^ 'ipamPoolPropertiesAddressPrefixes': List of IP address prefixes of the resource.
+  -> IpamPoolProperties
+mkIpamPoolProperties ipamPoolPropertiesAddressPrefixes =
+  IpamPoolProperties
+    { ipamPoolPropertiesDescription = Nothing
+    , ipamPoolPropertiesDisplayName = Nothing
+    , ipamPoolPropertiesIpAddressType = Nothing
+    , ipamPoolPropertiesParentPoolName = Nothing
+    , ipamPoolPropertiesAddressPrefixes
+    , ipamPoolPropertiesProvisioningState = Nothing
+    , ipamPoolPropertiesMinAllocationSize = Nothing
+    , ipamPoolPropertiesMaxAllocationSize = Nothing
+    }
+
+-- ** IpamPoolUpdate
+
+-- | IpamPoolUpdate
+-- Represents the IpamPool update API request interface.
+data IpamPoolUpdate = IpamPoolUpdate
+  { ipamPoolUpdateTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Dictionary of &lt;string&gt;
+  , ipamPoolUpdateProperties :: !(Maybe IpamPoolUpdateProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON IpamPoolUpdate
+instance A.FromJSON IpamPoolUpdate where
+  parseJSON = A.withObject "IpamPoolUpdate" $ \o ->
+    IpamPoolUpdate
+      <$> (o .:? "tags")
+      <*> (o .:? "properties")
+
+-- | ToJSON IpamPoolUpdate
+instance A.ToJSON IpamPoolUpdate where
+  toJSON IpamPoolUpdate{..} =
+    _omitNulls
+      [ "tags" .= ipamPoolUpdateTags
+      , "properties" .= ipamPoolUpdateProperties
+      ]
+
+-- | Construct a value of type 'IpamPoolUpdate' (by applying it's required fields, if any)
+mkIpamPoolUpdate
+  :: IpamPoolUpdate
+mkIpamPoolUpdate =
+  IpamPoolUpdate
+    { ipamPoolUpdateTags = Nothing
+    , ipamPoolUpdateProperties = Nothing
+    }
+
+-- ** IpamPoolUpdateProperties
+
+-- | IpamPoolUpdateProperties
+-- Represents the IpamPool update properties.
+data IpamPoolUpdateProperties = IpamPoolUpdateProperties
+  { ipamPoolUpdatePropertiesDescription :: !(Maybe Text)
+  -- ^ "description"
+  , ipamPoolUpdatePropertiesDisplayName :: !(Maybe Text)
+  -- ^ "displayName" - String representing a friendly name for the resource.
+  , ipamPoolUpdatePropertiesMinAllocationSize :: !(Maybe Text)
+  -- ^ "minAllocationSize" - Minimum number of IP addresses required for allocations from this IpamPool to be compliant. Must be less than or equal to the maximum allocation size. Omit to leave the current value unchanged; set to an empty string to clear it.
+  , ipamPoolUpdatePropertiesMaxAllocationSize :: !(Maybe Text)
+  -- ^ "maxAllocationSize" - Maximum number of IP addresses allowed for allocations from this IpamPool to be compliant. Must be greater than or equal to the minimum allocation size. Omit to leave the current value unchanged; set to an empty string to clear it.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON IpamPoolUpdateProperties
+instance A.FromJSON IpamPoolUpdateProperties where
+  parseJSON = A.withObject "IpamPoolUpdateProperties" $ \o ->
+    IpamPoolUpdateProperties
+      <$> (o .:? "description")
+      <*> (o .:? "displayName")
+      <*> (o .:? "minAllocationSize")
+      <*> (o .:? "maxAllocationSize")
+
+-- | ToJSON IpamPoolUpdateProperties
+instance A.ToJSON IpamPoolUpdateProperties where
+  toJSON IpamPoolUpdateProperties{..} =
+    _omitNulls
+      [ "description" .= ipamPoolUpdatePropertiesDescription
+      , "displayName" .= ipamPoolUpdatePropertiesDisplayName
+      , "minAllocationSize" .= ipamPoolUpdatePropertiesMinAllocationSize
+      , "maxAllocationSize" .= ipamPoolUpdatePropertiesMaxAllocationSize
+      ]
+
+-- | Construct a value of type 'IpamPoolUpdateProperties' (by applying it's required fields, if any)
+mkIpamPoolUpdateProperties
+  :: IpamPoolUpdateProperties
+mkIpamPoolUpdateProperties =
+  IpamPoolUpdateProperties
+    { ipamPoolUpdatePropertiesDescription = Nothing
+    , ipamPoolUpdatePropertiesDisplayName = Nothing
+    , ipamPoolUpdatePropertiesMinAllocationSize = Nothing
+    , ipamPoolUpdatePropertiesMaxAllocationSize = Nothing
     }
 
 -- ** LoadBalancer
@@ -2541,6 +7065,44 @@ mkLoadBalancerBackendAddress =
     , loadBalancerBackendAddressName = Nothing
     }
 
+-- ** LoadBalancerBackendAddressPoolListResult
+
+-- | LoadBalancerBackendAddressPoolListResult
+-- Paged collection of BackendAddressPool items
+data LoadBalancerBackendAddressPoolListResult = LoadBalancerBackendAddressPoolListResult
+  { loadBalancerBackendAddressPoolListResultValue :: !([BackendAddressPool])
+  -- ^ /Required/ "value" - The BackendAddressPool items on this page
+  , loadBalancerBackendAddressPoolListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON LoadBalancerBackendAddressPoolListResult
+instance A.FromJSON LoadBalancerBackendAddressPoolListResult where
+  parseJSON = A.withObject "LoadBalancerBackendAddressPoolListResult" $ \o ->
+    LoadBalancerBackendAddressPoolListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON LoadBalancerBackendAddressPoolListResult
+instance A.ToJSON LoadBalancerBackendAddressPoolListResult where
+  toJSON LoadBalancerBackendAddressPoolListResult{..} =
+    _omitNulls
+      [ "value" .= loadBalancerBackendAddressPoolListResultValue
+      , "nextLink" .= loadBalancerBackendAddressPoolListResultNextLink
+      ]
+
+-- | Construct a value of type 'LoadBalancerBackendAddressPoolListResult' (by applying it's required fields, if any)
+mkLoadBalancerBackendAddressPoolListResult
+  :: [BackendAddressPool]
+  -- ^ 'loadBalancerBackendAddressPoolListResultValue': The BackendAddressPool items on this page
+  -> LoadBalancerBackendAddressPoolListResult
+mkLoadBalancerBackendAddressPoolListResult loadBalancerBackendAddressPoolListResultValue =
+  LoadBalancerBackendAddressPoolListResult
+    { loadBalancerBackendAddressPoolListResultValue
+    , loadBalancerBackendAddressPoolListResultNextLink = Nothing
+    }
+
 -- ** LoadBalancerBackendAddressPropertiesFormat
 
 -- | LoadBalancerBackendAddressPropertiesFormat
@@ -2609,6 +7171,134 @@ mkLoadBalancerBackendAddressPropertiesFormat =
     , loadBalancerBackendAddressPropertiesFormatAdminState = Nothing
     }
 
+-- ** LoadBalancerFrontendIPConfigurationListResult
+
+-- | LoadBalancerFrontendIPConfigurationListResult
+-- Paged collection of FrontendIPConfiguration items
+data LoadBalancerFrontendIPConfigurationListResult = LoadBalancerFrontendIPConfigurationListResult
+  { loadBalancerFrontendIPConfigurationListResultValue :: !([FrontendIPConfiguration])
+  -- ^ /Required/ "value" - The FrontendIPConfiguration items on this page
+  , loadBalancerFrontendIPConfigurationListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON LoadBalancerFrontendIPConfigurationListResult
+instance A.FromJSON LoadBalancerFrontendIPConfigurationListResult where
+  parseJSON = A.withObject "LoadBalancerFrontendIPConfigurationListResult" $ \o ->
+    LoadBalancerFrontendIPConfigurationListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON LoadBalancerFrontendIPConfigurationListResult
+instance A.ToJSON LoadBalancerFrontendIPConfigurationListResult where
+  toJSON LoadBalancerFrontendIPConfigurationListResult{..} =
+    _omitNulls
+      [ "value" .= loadBalancerFrontendIPConfigurationListResultValue
+      , "nextLink" .= loadBalancerFrontendIPConfigurationListResultNextLink
+      ]
+
+-- | Construct a value of type 'LoadBalancerFrontendIPConfigurationListResult' (by applying it's required fields, if any)
+mkLoadBalancerFrontendIPConfigurationListResult
+  :: [FrontendIPConfiguration]
+  -- ^ 'loadBalancerFrontendIPConfigurationListResultValue': The FrontendIPConfiguration items on this page
+  -> LoadBalancerFrontendIPConfigurationListResult
+mkLoadBalancerFrontendIPConfigurationListResult loadBalancerFrontendIPConfigurationListResultValue =
+  LoadBalancerFrontendIPConfigurationListResult
+    { loadBalancerFrontendIPConfigurationListResultValue
+    , loadBalancerFrontendIPConfigurationListResultNextLink = Nothing
+    }
+
+-- ** LoadBalancerHealthPerRule
+
+-- | LoadBalancerHealthPerRule
+-- The response for a Health API.
+data LoadBalancerHealthPerRule = LoadBalancerHealthPerRule
+  { loadBalancerHealthPerRuleUp :: !(Maybe Int)
+  -- ^ "up" - Number of backend instances associated to the LB rule that are considered healthy.
+  , loadBalancerHealthPerRuleDown :: !(Maybe Int)
+  -- ^ "down" - Number of backend instances associated to the LB rule that are considered unhealthy.
+  , loadBalancerHealthPerRuleLoadBalancerBackendAddresses
+      :: !(Maybe [LoadBalancerHealthPerRulePerBackendAddress])
+  -- ^ "loadBalancerBackendAddresses" - Information about the health per rule of the backend addresses.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON LoadBalancerHealthPerRule
+instance A.FromJSON LoadBalancerHealthPerRule where
+  parseJSON = A.withObject "LoadBalancerHealthPerRule" $ \o ->
+    LoadBalancerHealthPerRule
+      <$> (o .:? "up")
+      <*> (o .:? "down")
+      <*> (o .:? "loadBalancerBackendAddresses")
+
+-- | ToJSON LoadBalancerHealthPerRule
+instance A.ToJSON LoadBalancerHealthPerRule where
+  toJSON LoadBalancerHealthPerRule{..} =
+    _omitNulls
+      [ "up" .= loadBalancerHealthPerRuleUp
+      , "down" .= loadBalancerHealthPerRuleDown
+      , "loadBalancerBackendAddresses" .= loadBalancerHealthPerRuleLoadBalancerBackendAddresses
+      ]
+
+-- | Construct a value of type 'LoadBalancerHealthPerRule' (by applying it's required fields, if any)
+mkLoadBalancerHealthPerRule
+  :: LoadBalancerHealthPerRule
+mkLoadBalancerHealthPerRule =
+  LoadBalancerHealthPerRule
+    { loadBalancerHealthPerRuleUp = Nothing
+    , loadBalancerHealthPerRuleDown = Nothing
+    , loadBalancerHealthPerRuleLoadBalancerBackendAddresses = Nothing
+    }
+
+-- ** LoadBalancerHealthPerRulePerBackendAddress
+
+-- | LoadBalancerHealthPerRulePerBackendAddress
+-- The information about health per rule per backend address.
+data LoadBalancerHealthPerRulePerBackendAddress = LoadBalancerHealthPerRulePerBackendAddress
+  { loadBalancerHealthPerRulePerBackendAddressIpAddress :: !(Maybe Text)
+  -- ^ "ipAddress" - The IP address belonging to the backend address.
+  , loadBalancerHealthPerRulePerBackendAddressNetworkInterfaceIpConfigurationId
+      :: !(Maybe Text)
+  -- ^ "networkInterfaceIPConfigurationId" - Resource ID of the Network Interface IP Configuration.
+  , loadBalancerHealthPerRulePerBackendAddressState :: !(Maybe Text)
+  -- ^ "state" - The current health of the backend instances that is associated to the LB rule.
+  , loadBalancerHealthPerRulePerBackendAddressReason :: !(Maybe Text)
+  -- ^ "reason" - The explanation of the State
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON LoadBalancerHealthPerRulePerBackendAddress
+instance A.FromJSON LoadBalancerHealthPerRulePerBackendAddress where
+  parseJSON = A.withObject "LoadBalancerHealthPerRulePerBackendAddress" $ \o ->
+    LoadBalancerHealthPerRulePerBackendAddress
+      <$> (o .:? "ipAddress")
+      <*> (o .:? "networkInterfaceIPConfigurationId")
+      <*> (o .:? "state")
+      <*> (o .:? "reason")
+
+-- | ToJSON LoadBalancerHealthPerRulePerBackendAddress
+instance A.ToJSON LoadBalancerHealthPerRulePerBackendAddress where
+  toJSON LoadBalancerHealthPerRulePerBackendAddress{..} =
+    _omitNulls
+      [ "ipAddress" .= loadBalancerHealthPerRulePerBackendAddressIpAddress
+      , "networkInterfaceIPConfigurationId"
+          .= loadBalancerHealthPerRulePerBackendAddressNetworkInterfaceIpConfigurationId
+      , "state" .= loadBalancerHealthPerRulePerBackendAddressState
+      , "reason" .= loadBalancerHealthPerRulePerBackendAddressReason
+      ]
+
+-- | Construct a value of type 'LoadBalancerHealthPerRulePerBackendAddress' (by applying it's required fields, if any)
+mkLoadBalancerHealthPerRulePerBackendAddress
+  :: LoadBalancerHealthPerRulePerBackendAddress
+mkLoadBalancerHealthPerRulePerBackendAddress =
+  LoadBalancerHealthPerRulePerBackendAddress
+    { loadBalancerHealthPerRulePerBackendAddressIpAddress = Nothing
+    , loadBalancerHealthPerRulePerBackendAddressNetworkInterfaceIpConfigurationId = Nothing
+    , loadBalancerHealthPerRulePerBackendAddressState = Nothing
+    , loadBalancerHealthPerRulePerBackendAddressReason = Nothing
+    }
+
 -- ** LoadBalancerListResult
 
 -- | LoadBalancerListResult
@@ -2645,6 +7335,120 @@ mkLoadBalancerListResult loadBalancerListResultValue =
   LoadBalancerListResult
     { loadBalancerListResultValue
     , loadBalancerListResultNextLink = Nothing
+    }
+
+-- ** LoadBalancerLoadBalancingRuleListResult
+
+-- | LoadBalancerLoadBalancingRuleListResult
+-- Paged collection of LoadBalancingRule items
+data LoadBalancerLoadBalancingRuleListResult = LoadBalancerLoadBalancingRuleListResult
+  { loadBalancerLoadBalancingRuleListResultValue :: !([LoadBalancingRule])
+  -- ^ /Required/ "value" - The LoadBalancingRule items on this page
+  , loadBalancerLoadBalancingRuleListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON LoadBalancerLoadBalancingRuleListResult
+instance A.FromJSON LoadBalancerLoadBalancingRuleListResult where
+  parseJSON = A.withObject "LoadBalancerLoadBalancingRuleListResult" $ \o ->
+    LoadBalancerLoadBalancingRuleListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON LoadBalancerLoadBalancingRuleListResult
+instance A.ToJSON LoadBalancerLoadBalancingRuleListResult where
+  toJSON LoadBalancerLoadBalancingRuleListResult{..} =
+    _omitNulls
+      [ "value" .= loadBalancerLoadBalancingRuleListResultValue
+      , "nextLink" .= loadBalancerLoadBalancingRuleListResultNextLink
+      ]
+
+-- | Construct a value of type 'LoadBalancerLoadBalancingRuleListResult' (by applying it's required fields, if any)
+mkLoadBalancerLoadBalancingRuleListResult
+  :: [LoadBalancingRule]
+  -- ^ 'loadBalancerLoadBalancingRuleListResultValue': The LoadBalancingRule items on this page
+  -> LoadBalancerLoadBalancingRuleListResult
+mkLoadBalancerLoadBalancingRuleListResult loadBalancerLoadBalancingRuleListResultValue =
+  LoadBalancerLoadBalancingRuleListResult
+    { loadBalancerLoadBalancingRuleListResultValue
+    , loadBalancerLoadBalancingRuleListResultNextLink = Nothing
+    }
+
+-- ** LoadBalancerOutboundRuleListResult
+
+-- | LoadBalancerOutboundRuleListResult
+-- Paged collection of OutboundRule items
+data LoadBalancerOutboundRuleListResult = LoadBalancerOutboundRuleListResult
+  { loadBalancerOutboundRuleListResultValue :: !([OutboundRule])
+  -- ^ /Required/ "value" - The OutboundRule items on this page
+  , loadBalancerOutboundRuleListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON LoadBalancerOutboundRuleListResult
+instance A.FromJSON LoadBalancerOutboundRuleListResult where
+  parseJSON = A.withObject "LoadBalancerOutboundRuleListResult" $ \o ->
+    LoadBalancerOutboundRuleListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON LoadBalancerOutboundRuleListResult
+instance A.ToJSON LoadBalancerOutboundRuleListResult where
+  toJSON LoadBalancerOutboundRuleListResult{..} =
+    _omitNulls
+      [ "value" .= loadBalancerOutboundRuleListResultValue
+      , "nextLink" .= loadBalancerOutboundRuleListResultNextLink
+      ]
+
+-- | Construct a value of type 'LoadBalancerOutboundRuleListResult' (by applying it's required fields, if any)
+mkLoadBalancerOutboundRuleListResult
+  :: [OutboundRule]
+  -- ^ 'loadBalancerOutboundRuleListResultValue': The OutboundRule items on this page
+  -> LoadBalancerOutboundRuleListResult
+mkLoadBalancerOutboundRuleListResult loadBalancerOutboundRuleListResultValue =
+  LoadBalancerOutboundRuleListResult
+    { loadBalancerOutboundRuleListResultValue
+    , loadBalancerOutboundRuleListResultNextLink = Nothing
+    }
+
+-- ** LoadBalancerProbeListResult
+
+-- | LoadBalancerProbeListResult
+-- Paged collection of Probe items
+data LoadBalancerProbeListResult = LoadBalancerProbeListResult
+  { loadBalancerProbeListResultValue :: !([Probe])
+  -- ^ /Required/ "value" - The Probe items on this page
+  , loadBalancerProbeListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON LoadBalancerProbeListResult
+instance A.FromJSON LoadBalancerProbeListResult where
+  parseJSON = A.withObject "LoadBalancerProbeListResult" $ \o ->
+    LoadBalancerProbeListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON LoadBalancerProbeListResult
+instance A.ToJSON LoadBalancerProbeListResult where
+  toJSON LoadBalancerProbeListResult{..} =
+    _omitNulls
+      [ "value" .= loadBalancerProbeListResultValue
+      , "nextLink" .= loadBalancerProbeListResultNextLink
+      ]
+
+-- | Construct a value of type 'LoadBalancerProbeListResult' (by applying it's required fields, if any)
+mkLoadBalancerProbeListResult
+  :: [Probe]
+  -- ^ 'loadBalancerProbeListResultValue': The Probe items on this page
+  -> LoadBalancerProbeListResult
+mkLoadBalancerProbeListResult loadBalancerProbeListResultValue =
+  LoadBalancerProbeListResult
+    { loadBalancerProbeListResultValue
+    , loadBalancerProbeListResultNextLink = Nothing
     }
 
 -- ** LoadBalancerPropertiesFormat
@@ -3336,6 +8140,44 @@ mkNatGateway =
     , natGatewayEtag = Nothing
     }
 
+-- ** NatGatewayListResult
+
+-- | NatGatewayListResult
+-- The response of a NatGateway list operation.
+data NatGatewayListResult = NatGatewayListResult
+  { natGatewayListResultValue :: !([NatGateway])
+  -- ^ /Required/ "value" - The NatGateway items on this page
+  , natGatewayListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NatGatewayListResult
+instance A.FromJSON NatGatewayListResult where
+  parseJSON = A.withObject "NatGatewayListResult" $ \o ->
+    NatGatewayListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON NatGatewayListResult
+instance A.ToJSON NatGatewayListResult where
+  toJSON NatGatewayListResult{..} =
+    _omitNulls
+      [ "value" .= natGatewayListResultValue
+      , "nextLink" .= natGatewayListResultNextLink
+      ]
+
+-- | Construct a value of type 'NatGatewayListResult' (by applying it's required fields, if any)
+mkNatGatewayListResult
+  :: [NatGateway]
+  -- ^ 'natGatewayListResultValue': The NatGateway items on this page
+  -> NatGatewayListResult
+mkNatGatewayListResult natGatewayListResultValue =
+  NatGatewayListResult
+    { natGatewayListResultValue
+    , natGatewayListResultNextLink = Nothing
+    }
+
 -- ** NatGatewayPropertiesFormat
 
 -- | NatGatewayPropertiesFormat
@@ -3747,6 +8589,44 @@ mkNetworkInterfaceIPConfiguration =
     , networkInterfaceIPConfigurationEtag = Nothing
     }
 
+-- ** NetworkInterfaceIPConfigurationListResult
+
+-- | NetworkInterfaceIPConfigurationListResult
+-- The response of a NetworkInterfaceIPConfiguration list operation.
+data NetworkInterfaceIPConfigurationListResult = NetworkInterfaceIPConfigurationListResult
+  { networkInterfaceIPConfigurationListResultValue :: !([NetworkInterfaceIPConfiguration])
+  -- ^ /Required/ "value" - The NetworkInterfaceIPConfiguration items on this page
+  , networkInterfaceIPConfigurationListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkInterfaceIPConfigurationListResult
+instance A.FromJSON NetworkInterfaceIPConfigurationListResult where
+  parseJSON = A.withObject "NetworkInterfaceIPConfigurationListResult" $ \o ->
+    NetworkInterfaceIPConfigurationListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON NetworkInterfaceIPConfigurationListResult
+instance A.ToJSON NetworkInterfaceIPConfigurationListResult where
+  toJSON NetworkInterfaceIPConfigurationListResult{..} =
+    _omitNulls
+      [ "value" .= networkInterfaceIPConfigurationListResultValue
+      , "nextLink" .= networkInterfaceIPConfigurationListResultNextLink
+      ]
+
+-- | Construct a value of type 'NetworkInterfaceIPConfigurationListResult' (by applying it's required fields, if any)
+mkNetworkInterfaceIPConfigurationListResult
+  :: [NetworkInterfaceIPConfiguration]
+  -- ^ 'networkInterfaceIPConfigurationListResultValue': The NetworkInterfaceIPConfiguration items on this page
+  -> NetworkInterfaceIPConfigurationListResult
+mkNetworkInterfaceIPConfigurationListResult networkInterfaceIPConfigurationListResultValue =
+  NetworkInterfaceIPConfigurationListResult
+    { networkInterfaceIPConfigurationListResultValue
+    , networkInterfaceIPConfigurationListResultNextLink = Nothing
+    }
+
 -- ** NetworkInterfaceIPConfigurationPrivateLinkConnectionProperties
 
 -- | NetworkInterfaceIPConfigurationPrivateLinkConnectionProperties
@@ -3947,6 +8827,44 @@ mkNetworkInterfaceListResult networkInterfaceListResultValue =
   NetworkInterfaceListResult
     { networkInterfaceListResultValue
     , networkInterfaceListResultNextLink = Nothing
+    }
+
+-- ** NetworkInterfaceLoadBalancerListResult
+
+-- | NetworkInterfaceLoadBalancerListResult
+-- Paged collection of LoadBalancer items
+data NetworkInterfaceLoadBalancerListResult = NetworkInterfaceLoadBalancerListResult
+  { networkInterfaceLoadBalancerListResultValue :: !([LoadBalancer])
+  -- ^ /Required/ "value" - The LoadBalancer items on this page
+  , networkInterfaceLoadBalancerListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkInterfaceLoadBalancerListResult
+instance A.FromJSON NetworkInterfaceLoadBalancerListResult where
+  parseJSON = A.withObject "NetworkInterfaceLoadBalancerListResult" $ \o ->
+    NetworkInterfaceLoadBalancerListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON NetworkInterfaceLoadBalancerListResult
+instance A.ToJSON NetworkInterfaceLoadBalancerListResult where
+  toJSON NetworkInterfaceLoadBalancerListResult{..} =
+    _omitNulls
+      [ "value" .= networkInterfaceLoadBalancerListResultValue
+      , "nextLink" .= networkInterfaceLoadBalancerListResultNextLink
+      ]
+
+-- | Construct a value of type 'NetworkInterfaceLoadBalancerListResult' (by applying it's required fields, if any)
+mkNetworkInterfaceLoadBalancerListResult
+  :: [LoadBalancer]
+  -- ^ 'networkInterfaceLoadBalancerListResultValue': The LoadBalancer items on this page
+  -> NetworkInterfaceLoadBalancerListResult
+mkNetworkInterfaceLoadBalancerListResult networkInterfaceLoadBalancerListResultValue =
+  NetworkInterfaceLoadBalancerListResult
+    { networkInterfaceLoadBalancerListResultValue
+    , networkInterfaceLoadBalancerListResultNextLink = Nothing
     }
 
 -- ** NetworkInterfacePropertiesFormat
@@ -4150,6 +9068,44 @@ mkNetworkInterfaceTapConfiguration =
     , networkInterfaceTapConfigurationEtag = Nothing
     }
 
+-- ** NetworkInterfaceTapConfigurationListResult
+
+-- | NetworkInterfaceTapConfigurationListResult
+-- The response of a NetworkInterfaceTapConfiguration list operation.
+data NetworkInterfaceTapConfigurationListResult = NetworkInterfaceTapConfigurationListResult
+  { networkInterfaceTapConfigurationListResultValue :: !([NetworkInterfaceTapConfiguration])
+  -- ^ /Required/ "value" - The NetworkInterfaceTapConfiguration items on this page
+  , networkInterfaceTapConfigurationListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkInterfaceTapConfigurationListResult
+instance A.FromJSON NetworkInterfaceTapConfigurationListResult where
+  parseJSON = A.withObject "NetworkInterfaceTapConfigurationListResult" $ \o ->
+    NetworkInterfaceTapConfigurationListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON NetworkInterfaceTapConfigurationListResult
+instance A.ToJSON NetworkInterfaceTapConfigurationListResult where
+  toJSON NetworkInterfaceTapConfigurationListResult{..} =
+    _omitNulls
+      [ "value" .= networkInterfaceTapConfigurationListResultValue
+      , "nextLink" .= networkInterfaceTapConfigurationListResultNextLink
+      ]
+
+-- | Construct a value of type 'NetworkInterfaceTapConfigurationListResult' (by applying it's required fields, if any)
+mkNetworkInterfaceTapConfigurationListResult
+  :: [NetworkInterfaceTapConfiguration]
+  -- ^ 'networkInterfaceTapConfigurationListResultValue': The NetworkInterfaceTapConfiguration items on this page
+  -> NetworkInterfaceTapConfigurationListResult
+mkNetworkInterfaceTapConfigurationListResult networkInterfaceTapConfigurationListResultValue =
+  NetworkInterfaceTapConfigurationListResult
+    { networkInterfaceTapConfigurationListResultValue
+    , networkInterfaceTapConfigurationListResultNextLink = Nothing
+    }
+
 -- ** NetworkInterfaceTapConfigurationPropertiesFormat
 
 -- | NetworkInterfaceTapConfigurationPropertiesFormat
@@ -4186,6 +9142,153 @@ mkNetworkInterfaceTapConfigurationPropertiesFormat =
   NetworkInterfaceTapConfigurationPropertiesFormat
     { networkInterfaceTapConfigurationPropertiesFormatVirtualNetworkTap = Nothing
     , networkInterfaceTapConfigurationPropertiesFormatProvisioningState = Nothing
+    }
+
+-- ** NetworkProfile
+
+-- | NetworkProfile
+data NetworkProfile = NetworkProfile
+  { networkProfileId :: !(Maybe Text)
+  -- ^ "id" - Resource ID.
+  , networkProfileName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name.
+  , networkProfileType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type.
+  , networkProfileLocation :: !(Maybe Text)
+  -- ^ "location" - Resource location.
+  , networkProfileTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , networkProfileProperties :: !(Maybe NetworkProfilePropertiesFormat)
+  -- ^ "properties"
+  , networkProfileEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkProfile
+instance A.FromJSON NetworkProfile where
+  parseJSON = A.withObject "NetworkProfile" $ \o ->
+    NetworkProfile
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "etag")
+
+-- | ToJSON NetworkProfile
+instance A.ToJSON NetworkProfile where
+  toJSON NetworkProfile{..} =
+    _omitNulls
+      [ "id" .= networkProfileId
+      , "name" .= networkProfileName
+      , "type" .= networkProfileType
+      , "location" .= networkProfileLocation
+      , "tags" .= networkProfileTags
+      , "properties" .= networkProfileProperties
+      , "etag" .= networkProfileEtag
+      ]
+
+-- | Construct a value of type 'NetworkProfile' (by applying it's required fields, if any)
+mkNetworkProfile
+  :: NetworkProfile
+mkNetworkProfile =
+  NetworkProfile
+    { networkProfileId = Nothing
+    , networkProfileName = Nothing
+    , networkProfileType = Nothing
+    , networkProfileLocation = Nothing
+    , networkProfileTags = Nothing
+    , networkProfileProperties = Nothing
+    , networkProfileEtag = Nothing
+    }
+
+-- ** NetworkProfileListResult
+
+-- | NetworkProfileListResult
+-- The response of a NetworkProfile list operation.
+data NetworkProfileListResult = NetworkProfileListResult
+  { networkProfileListResultValue :: !([NetworkProfile])
+  -- ^ /Required/ "value" - The NetworkProfile items on this page
+  , networkProfileListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkProfileListResult
+instance A.FromJSON NetworkProfileListResult where
+  parseJSON = A.withObject "NetworkProfileListResult" $ \o ->
+    NetworkProfileListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON NetworkProfileListResult
+instance A.ToJSON NetworkProfileListResult where
+  toJSON NetworkProfileListResult{..} =
+    _omitNulls
+      [ "value" .= networkProfileListResultValue
+      , "nextLink" .= networkProfileListResultNextLink
+      ]
+
+-- | Construct a value of type 'NetworkProfileListResult' (by applying it's required fields, if any)
+mkNetworkProfileListResult
+  :: [NetworkProfile]
+  -- ^ 'networkProfileListResultValue': The NetworkProfile items on this page
+  -> NetworkProfileListResult
+mkNetworkProfileListResult networkProfileListResultValue =
+  NetworkProfileListResult
+    { networkProfileListResultValue
+    , networkProfileListResultNextLink = Nothing
+    }
+
+-- ** NetworkProfilePropertiesFormat
+
+-- | NetworkProfilePropertiesFormat
+-- Network profile properties.
+data NetworkProfilePropertiesFormat = NetworkProfilePropertiesFormat
+  { networkProfilePropertiesFormatContainerNetworkInterfaces
+      :: !(Maybe [ContainerNetworkInterface])
+  -- ^ /ReadOnly/ "containerNetworkInterfaces" - List of child container network interfaces.
+  , networkProfilePropertiesFormatContainerNetworkInterfaceConfigurations
+      :: !(Maybe [ContainerNetworkInterfaceConfiguration])
+  -- ^ "containerNetworkInterfaceConfigurations" - List of chid container network interface configurations.
+  , networkProfilePropertiesFormatResourceGuid :: !(Maybe Text)
+  -- ^ /ReadOnly/ "resourceGuid" - The resource GUID property of the network profile resource.
+  , networkProfilePropertiesFormatProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkProfilePropertiesFormat
+instance A.FromJSON NetworkProfilePropertiesFormat where
+  parseJSON = A.withObject "NetworkProfilePropertiesFormat" $ \o ->
+    NetworkProfilePropertiesFormat
+      <$> (o .:? "containerNetworkInterfaces")
+      <*> (o .:? "containerNetworkInterfaceConfigurations")
+      <*> (o .:? "resourceGuid")
+      <*> (o .:? "provisioningState")
+
+-- | ToJSON NetworkProfilePropertiesFormat
+instance A.ToJSON NetworkProfilePropertiesFormat where
+  toJSON NetworkProfilePropertiesFormat{..} =
+    _omitNulls
+      [ "containerNetworkInterfaces" .= networkProfilePropertiesFormatContainerNetworkInterfaces
+      , "containerNetworkInterfaceConfigurations"
+          .= networkProfilePropertiesFormatContainerNetworkInterfaceConfigurations
+      , "resourceGuid" .= networkProfilePropertiesFormatResourceGuid
+      , "provisioningState" .= networkProfilePropertiesFormatProvisioningState
+      ]
+
+-- | Construct a value of type 'NetworkProfilePropertiesFormat' (by applying it's required fields, if any)
+mkNetworkProfilePropertiesFormat
+  :: NetworkProfilePropertiesFormat
+mkNetworkProfilePropertiesFormat =
+  NetworkProfilePropertiesFormat
+    { networkProfilePropertiesFormatContainerNetworkInterfaces = Nothing
+    , networkProfilePropertiesFormatContainerNetworkInterfaceConfigurations = Nothing
+    , networkProfilePropertiesFormatResourceGuid = Nothing
+    , networkProfilePropertiesFormatProvisioningState = Nothing
     }
 
 -- ** NetworkSecurityGroup
@@ -4352,6 +9455,1023 @@ mkNetworkSecurityGroupPropertiesFormat =
     , networkSecurityGroupPropertiesFormatProvisioningState = Nothing
     }
 
+-- ** NetworkVirtualAppliance
+
+-- | NetworkVirtualAppliance
+data NetworkVirtualAppliance = NetworkVirtualAppliance
+  { networkVirtualApplianceId :: !(Maybe Text)
+  -- ^ "id" - Resource ID.
+  , networkVirtualApplianceName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name.
+  , networkVirtualApplianceType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type.
+  , networkVirtualApplianceLocation :: !(Maybe Text)
+  -- ^ "location" - Resource location.
+  , networkVirtualApplianceTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , networkVirtualApplianceProperties :: !(Maybe NetworkVirtualAppliancePropertiesFormat)
+  -- ^ "properties"
+  , networkVirtualApplianceIdentity :: !(Maybe ManagedServiceIdentity)
+  -- ^ "identity"
+  , networkVirtualApplianceEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkVirtualAppliance
+instance A.FromJSON NetworkVirtualAppliance where
+  parseJSON = A.withObject "NetworkVirtualAppliance" $ \o ->
+    NetworkVirtualAppliance
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "identity")
+      <*> (o .:? "etag")
+
+-- | ToJSON NetworkVirtualAppliance
+instance A.ToJSON NetworkVirtualAppliance where
+  toJSON NetworkVirtualAppliance{..} =
+    _omitNulls
+      [ "id" .= networkVirtualApplianceId
+      , "name" .= networkVirtualApplianceName
+      , "type" .= networkVirtualApplianceType
+      , "location" .= networkVirtualApplianceLocation
+      , "tags" .= networkVirtualApplianceTags
+      , "properties" .= networkVirtualApplianceProperties
+      , "identity" .= networkVirtualApplianceIdentity
+      , "etag" .= networkVirtualApplianceEtag
+      ]
+
+-- | Construct a value of type 'NetworkVirtualAppliance' (by applying it's required fields, if any)
+mkNetworkVirtualAppliance
+  :: NetworkVirtualAppliance
+mkNetworkVirtualAppliance =
+  NetworkVirtualAppliance
+    { networkVirtualApplianceId = Nothing
+    , networkVirtualApplianceName = Nothing
+    , networkVirtualApplianceType = Nothing
+    , networkVirtualApplianceLocation = Nothing
+    , networkVirtualApplianceTags = Nothing
+    , networkVirtualApplianceProperties = Nothing
+    , networkVirtualApplianceIdentity = Nothing
+    , networkVirtualApplianceEtag = Nothing
+    }
+
+-- ** NetworkVirtualApplianceBootDiagnosticParameters
+
+-- | NetworkVirtualApplianceBootDiagnosticParameters
+-- Specifies input parameters required to retrieve the boot diagnostic logs for an NVA instance
+data NetworkVirtualApplianceBootDiagnosticParameters = NetworkVirtualApplianceBootDiagnosticParameters
+  { networkVirtualApplianceBootDiagnosticParametersInstanceId :: !(Maybe Int)
+  -- ^ "instanceId" - The network virtual appliance instance id for which boot diagnostic logs is being requested
+  , networkVirtualApplianceBootDiagnosticParametersSerialConsoleStorageSasUrl :: !(Maybe Text)
+  -- ^ "serialConsoleStorageSasUrl" - Specifies the sas-url to the storage blob into which serial console logs for the requested instance will be written
+  , networkVirtualApplianceBootDiagnosticParametersConsoleScreenshotStorageSasUrl
+      :: !(Maybe Text)
+  -- ^ "consoleScreenshotStorageSasUrl" - Specifies the sas-url to the storage blob into which console screen shot for the requested instance will be written
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkVirtualApplianceBootDiagnosticParameters
+instance A.FromJSON NetworkVirtualApplianceBootDiagnosticParameters where
+  parseJSON = A.withObject "NetworkVirtualApplianceBootDiagnosticParameters" $ \o ->
+    NetworkVirtualApplianceBootDiagnosticParameters
+      <$> (o .:? "instanceId")
+      <*> (o .:? "serialConsoleStorageSasUrl")
+      <*> (o .:? "consoleScreenshotStorageSasUrl")
+
+-- | ToJSON NetworkVirtualApplianceBootDiagnosticParameters
+instance A.ToJSON NetworkVirtualApplianceBootDiagnosticParameters where
+  toJSON NetworkVirtualApplianceBootDiagnosticParameters{..} =
+    _omitNulls
+      [ "instanceId" .= networkVirtualApplianceBootDiagnosticParametersInstanceId
+      , "serialConsoleStorageSasUrl"
+          .= networkVirtualApplianceBootDiagnosticParametersSerialConsoleStorageSasUrl
+      , "consoleScreenshotStorageSasUrl"
+          .= networkVirtualApplianceBootDiagnosticParametersConsoleScreenshotStorageSasUrl
+      ]
+
+-- | Construct a value of type 'NetworkVirtualApplianceBootDiagnosticParameters' (by applying it's required fields, if any)
+mkNetworkVirtualApplianceBootDiagnosticParameters
+  :: NetworkVirtualApplianceBootDiagnosticParameters
+mkNetworkVirtualApplianceBootDiagnosticParameters =
+  NetworkVirtualApplianceBootDiagnosticParameters
+    { networkVirtualApplianceBootDiagnosticParametersInstanceId = Nothing
+    , networkVirtualApplianceBootDiagnosticParametersSerialConsoleStorageSasUrl = Nothing
+    , networkVirtualApplianceBootDiagnosticParametersConsoleScreenshotStorageSasUrl = Nothing
+    }
+
+-- ** NetworkVirtualApplianceCommitMigrationProperties
+
+-- | NetworkVirtualApplianceCommitMigrationProperties
+-- Properties supplied to commit the migration of a Network Virtual Appliance.
+data NetworkVirtualApplianceCommitMigrationProperties = NetworkVirtualApplianceCommitMigrationProperties
+  { networkVirtualApplianceCommitMigrationPropertiesMigrationType :: !(MigrationType)
+  -- ^ /Required/ "migrationType"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkVirtualApplianceCommitMigrationProperties
+instance A.FromJSON NetworkVirtualApplianceCommitMigrationProperties where
+  parseJSON = A.withObject "NetworkVirtualApplianceCommitMigrationProperties" $ \o ->
+    NetworkVirtualApplianceCommitMigrationProperties
+      <$> (o .: "migrationType")
+
+-- | ToJSON NetworkVirtualApplianceCommitMigrationProperties
+instance A.ToJSON NetworkVirtualApplianceCommitMigrationProperties where
+  toJSON NetworkVirtualApplianceCommitMigrationProperties{..} =
+    _omitNulls
+      [ "migrationType" .= networkVirtualApplianceCommitMigrationPropertiesMigrationType
+      ]
+
+-- | Construct a value of type 'NetworkVirtualApplianceCommitMigrationProperties' (by applying it's required fields, if any)
+mkNetworkVirtualApplianceCommitMigrationProperties
+  :: MigrationType
+  -- ^ 'networkVirtualApplianceCommitMigrationPropertiesMigrationType'
+  -> NetworkVirtualApplianceCommitMigrationProperties
+mkNetworkVirtualApplianceCommitMigrationProperties networkVirtualApplianceCommitMigrationPropertiesMigrationType =
+  NetworkVirtualApplianceCommitMigrationProperties
+    { networkVirtualApplianceCommitMigrationPropertiesMigrationType
+    }
+
+-- ** NetworkVirtualApplianceCommitMigrationRequest
+
+-- | NetworkVirtualApplianceCommitMigrationRequest
+-- Parameters supplied to commit the migration of a Network Virtual Appliance.
+data NetworkVirtualApplianceCommitMigrationRequest = NetworkVirtualApplianceCommitMigrationRequest
+  { networkVirtualApplianceCommitMigrationRequestProperties
+      :: !(Maybe NetworkVirtualApplianceCommitMigrationProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkVirtualApplianceCommitMigrationRequest
+instance A.FromJSON NetworkVirtualApplianceCommitMigrationRequest where
+  parseJSON = A.withObject "NetworkVirtualApplianceCommitMigrationRequest" $ \o ->
+    NetworkVirtualApplianceCommitMigrationRequest
+      <$> (o .:? "properties")
+
+-- | ToJSON NetworkVirtualApplianceCommitMigrationRequest
+instance A.ToJSON NetworkVirtualApplianceCommitMigrationRequest where
+  toJSON NetworkVirtualApplianceCommitMigrationRequest{..} =
+    _omitNulls
+      [ "properties" .= networkVirtualApplianceCommitMigrationRequestProperties
+      ]
+
+-- | Construct a value of type 'NetworkVirtualApplianceCommitMigrationRequest' (by applying it's required fields, if any)
+mkNetworkVirtualApplianceCommitMigrationRequest
+  :: NetworkVirtualApplianceCommitMigrationRequest
+mkNetworkVirtualApplianceCommitMigrationRequest =
+  NetworkVirtualApplianceCommitMigrationRequest
+    { networkVirtualApplianceCommitMigrationRequestProperties = Nothing
+    }
+
+-- ** NetworkVirtualApplianceExecuteMigrationProperties
+
+-- | NetworkVirtualApplianceExecuteMigrationProperties
+-- Properties supplied to execute the migration of a Network Virtual Appliance.
+data NetworkVirtualApplianceExecuteMigrationProperties = NetworkVirtualApplianceExecuteMigrationProperties
+  { networkVirtualApplianceExecuteMigrationPropertiesMigrationType :: !(MigrationType)
+  -- ^ /Required/ "migrationType"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkVirtualApplianceExecuteMigrationProperties
+instance A.FromJSON NetworkVirtualApplianceExecuteMigrationProperties where
+  parseJSON = A.withObject "NetworkVirtualApplianceExecuteMigrationProperties" $ \o ->
+    NetworkVirtualApplianceExecuteMigrationProperties
+      <$> (o .: "migrationType")
+
+-- | ToJSON NetworkVirtualApplianceExecuteMigrationProperties
+instance A.ToJSON NetworkVirtualApplianceExecuteMigrationProperties where
+  toJSON NetworkVirtualApplianceExecuteMigrationProperties{..} =
+    _omitNulls
+      [ "migrationType" .= networkVirtualApplianceExecuteMigrationPropertiesMigrationType
+      ]
+
+-- | Construct a value of type 'NetworkVirtualApplianceExecuteMigrationProperties' (by applying it's required fields, if any)
+mkNetworkVirtualApplianceExecuteMigrationProperties
+  :: MigrationType
+  -- ^ 'networkVirtualApplianceExecuteMigrationPropertiesMigrationType'
+  -> NetworkVirtualApplianceExecuteMigrationProperties
+mkNetworkVirtualApplianceExecuteMigrationProperties networkVirtualApplianceExecuteMigrationPropertiesMigrationType =
+  NetworkVirtualApplianceExecuteMigrationProperties
+    { networkVirtualApplianceExecuteMigrationPropertiesMigrationType
+    }
+
+-- ** NetworkVirtualApplianceExecuteMigrationRequest
+
+-- | NetworkVirtualApplianceExecuteMigrationRequest
+-- Parameters supplied to execute the migration of a Network Virtual Appliance.
+data NetworkVirtualApplianceExecuteMigrationRequest = NetworkVirtualApplianceExecuteMigrationRequest
+  { networkVirtualApplianceExecuteMigrationRequestProperties
+      :: !(Maybe NetworkVirtualApplianceExecuteMigrationProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkVirtualApplianceExecuteMigrationRequest
+instance A.FromJSON NetworkVirtualApplianceExecuteMigrationRequest where
+  parseJSON = A.withObject "NetworkVirtualApplianceExecuteMigrationRequest" $ \o ->
+    NetworkVirtualApplianceExecuteMigrationRequest
+      <$> (o .:? "properties")
+
+-- | ToJSON NetworkVirtualApplianceExecuteMigrationRequest
+instance A.ToJSON NetworkVirtualApplianceExecuteMigrationRequest where
+  toJSON NetworkVirtualApplianceExecuteMigrationRequest{..} =
+    _omitNulls
+      [ "properties" .= networkVirtualApplianceExecuteMigrationRequestProperties
+      ]
+
+-- | Construct a value of type 'NetworkVirtualApplianceExecuteMigrationRequest' (by applying it's required fields, if any)
+mkNetworkVirtualApplianceExecuteMigrationRequest
+  :: NetworkVirtualApplianceExecuteMigrationRequest
+mkNetworkVirtualApplianceExecuteMigrationRequest =
+  NetworkVirtualApplianceExecuteMigrationRequest
+    { networkVirtualApplianceExecuteMigrationRequestProperties = Nothing
+    }
+
+-- ** NetworkVirtualApplianceInstanceId
+
+-- | NetworkVirtualApplianceInstanceId
+data NetworkVirtualApplianceInstanceId = NetworkVirtualApplianceInstanceId
+  { networkVirtualApplianceInstanceIdInstanceId :: !(Maybe Int)
+  -- ^ "instanceId" - The network virtual appliance instance id for which boot diagnostic logs is being requested
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkVirtualApplianceInstanceId
+instance A.FromJSON NetworkVirtualApplianceInstanceId where
+  parseJSON = A.withObject "NetworkVirtualApplianceInstanceId" $ \o ->
+    NetworkVirtualApplianceInstanceId
+      <$> (o .:? "instanceId")
+
+-- | ToJSON NetworkVirtualApplianceInstanceId
+instance A.ToJSON NetworkVirtualApplianceInstanceId where
+  toJSON NetworkVirtualApplianceInstanceId{..} =
+    _omitNulls
+      [ "instanceId" .= networkVirtualApplianceInstanceIdInstanceId
+      ]
+
+-- | Construct a value of type 'NetworkVirtualApplianceInstanceId' (by applying it's required fields, if any)
+mkNetworkVirtualApplianceInstanceId
+  :: NetworkVirtualApplianceInstanceId
+mkNetworkVirtualApplianceInstanceId =
+  NetworkVirtualApplianceInstanceId
+    { networkVirtualApplianceInstanceIdInstanceId = Nothing
+    }
+
+-- ** NetworkVirtualApplianceInstanceIds
+
+-- | NetworkVirtualApplianceInstanceIds
+-- Specifies a list of virtual machine instance IDs from the Network Virtual Appliance VM instances.
+data NetworkVirtualApplianceInstanceIds = NetworkVirtualApplianceInstanceIds
+  { networkVirtualApplianceInstanceIdsInstanceIds :: !(Maybe [Text])
+  -- ^ "instanceIds" - The network virtual appliance instance ids. Omitting the network virtual appliance instance ids will result in the operation being performed on all virtual machines belonging to the network virtual appliance.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkVirtualApplianceInstanceIds
+instance A.FromJSON NetworkVirtualApplianceInstanceIds where
+  parseJSON = A.withObject "NetworkVirtualApplianceInstanceIds" $ \o ->
+    NetworkVirtualApplianceInstanceIds
+      <$> (o .:? "instanceIds")
+
+-- | ToJSON NetworkVirtualApplianceInstanceIds
+instance A.ToJSON NetworkVirtualApplianceInstanceIds where
+  toJSON NetworkVirtualApplianceInstanceIds{..} =
+    _omitNulls
+      [ "instanceIds" .= networkVirtualApplianceInstanceIdsInstanceIds
+      ]
+
+-- | Construct a value of type 'NetworkVirtualApplianceInstanceIds' (by applying it's required fields, if any)
+mkNetworkVirtualApplianceInstanceIds
+  :: NetworkVirtualApplianceInstanceIds
+mkNetworkVirtualApplianceInstanceIds =
+  NetworkVirtualApplianceInstanceIds
+    { networkVirtualApplianceInstanceIdsInstanceIds = Nothing
+    }
+
+-- ** NetworkVirtualApplianceListResult
+
+-- | NetworkVirtualApplianceListResult
+-- The response of a NetworkVirtualAppliance list operation.
+data NetworkVirtualApplianceListResult = NetworkVirtualApplianceListResult
+  { networkVirtualApplianceListResultValue :: !([NetworkVirtualAppliance])
+  -- ^ /Required/ "value" - The NetworkVirtualAppliance items on this page
+  , networkVirtualApplianceListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkVirtualApplianceListResult
+instance A.FromJSON NetworkVirtualApplianceListResult where
+  parseJSON = A.withObject "NetworkVirtualApplianceListResult" $ \o ->
+    NetworkVirtualApplianceListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON NetworkVirtualApplianceListResult
+instance A.ToJSON NetworkVirtualApplianceListResult where
+  toJSON NetworkVirtualApplianceListResult{..} =
+    _omitNulls
+      [ "value" .= networkVirtualApplianceListResultValue
+      , "nextLink" .= networkVirtualApplianceListResultNextLink
+      ]
+
+-- | Construct a value of type 'NetworkVirtualApplianceListResult' (by applying it's required fields, if any)
+mkNetworkVirtualApplianceListResult
+  :: [NetworkVirtualAppliance]
+  -- ^ 'networkVirtualApplianceListResultValue': The NetworkVirtualAppliance items on this page
+  -> NetworkVirtualApplianceListResult
+mkNetworkVirtualApplianceListResult networkVirtualApplianceListResultValue =
+  NetworkVirtualApplianceListResult
+    { networkVirtualApplianceListResultValue
+    , networkVirtualApplianceListResultNextLink = Nothing
+    }
+
+-- ** NetworkVirtualApplianceLoadBalancerConfiguration
+
+-- | NetworkVirtualApplianceLoadBalancerConfiguration
+-- Load balancer settings shared by managed Network Virtual Appliances and their Permanent inbound security rules.
+data NetworkVirtualApplianceLoadBalancerConfiguration = NetworkVirtualApplianceLoadBalancerConfiguration
+  { networkVirtualApplianceLoadBalancerConfigurationLoadDistribution
+      :: !(Maybe E'LoadDistribution)
+  -- ^ "loadDistribution" - The load distribution policy. Default uses a five-tuple hash of source IP, destination IP, source port, destination port, and protocol. SourceIP uses a two-tuple hash of source IP and destination IP. SourceIPProtocol uses a three-tuple hash of source IP, destination IP, and protocol. When omitted, Default is used.
+  , networkVirtualApplianceLoadBalancerConfigurationIdleTimeoutInMinutes :: !(Maybe Int)
+  -- ^ "idleTimeoutInMinutes" - The idle timeout of the load-balancing rule, in minutes. When omitted, the managed NVA platform default of 5 minutes is used. Values outside 4 through 100 are rejected with HTTP 400 InvalidParameter.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkVirtualApplianceLoadBalancerConfiguration
+instance A.FromJSON NetworkVirtualApplianceLoadBalancerConfiguration where
+  parseJSON = A.withObject "NetworkVirtualApplianceLoadBalancerConfiguration" $ \o ->
+    NetworkVirtualApplianceLoadBalancerConfiguration
+      <$> (o .:? "loadDistribution")
+      <*> (o .:? "idleTimeoutInMinutes")
+
+-- | ToJSON NetworkVirtualApplianceLoadBalancerConfiguration
+instance A.ToJSON NetworkVirtualApplianceLoadBalancerConfiguration where
+  toJSON NetworkVirtualApplianceLoadBalancerConfiguration{..} =
+    _omitNulls
+      [ "loadDistribution" .= networkVirtualApplianceLoadBalancerConfigurationLoadDistribution
+      , "idleTimeoutInMinutes"
+          .= networkVirtualApplianceLoadBalancerConfigurationIdleTimeoutInMinutes
+      ]
+
+-- | Construct a value of type 'NetworkVirtualApplianceLoadBalancerConfiguration' (by applying it's required fields, if any)
+mkNetworkVirtualApplianceLoadBalancerConfiguration
+  :: NetworkVirtualApplianceLoadBalancerConfiguration
+mkNetworkVirtualApplianceLoadBalancerConfiguration =
+  NetworkVirtualApplianceLoadBalancerConfiguration
+    { networkVirtualApplianceLoadBalancerConfigurationLoadDistribution = Nothing
+    , networkVirtualApplianceLoadBalancerConfigurationIdleTimeoutInMinutes = Nothing
+    }
+
+-- ** NetworkVirtualApplianceMigrationStatus
+
+-- | NetworkVirtualApplianceMigrationStatus
+-- The migration status of a Network Virtual Appliance.
+data NetworkVirtualApplianceMigrationStatus = NetworkVirtualApplianceMigrationStatus
+  { networkVirtualApplianceMigrationStatusMigrationType :: !(Maybe MigrationType)
+  -- ^ "migrationType"
+  , networkVirtualApplianceMigrationStatusMigrationPhase :: !(Maybe Text)
+  -- ^ "migrationPhase" - The current phase of the migration workflow (for example, Prepare, Execute, Commit, or Abort).
+  , networkVirtualApplianceMigrationStatusMigrationPhaseStatus :: !(Maybe Text)
+  -- ^ "migrationPhaseStatus" - The detailed status of the current migration phase.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkVirtualApplianceMigrationStatus
+instance A.FromJSON NetworkVirtualApplianceMigrationStatus where
+  parseJSON = A.withObject "NetworkVirtualApplianceMigrationStatus" $ \o ->
+    NetworkVirtualApplianceMigrationStatus
+      <$> (o .:? "migrationType")
+      <*> (o .:? "migrationPhase")
+      <*> (o .:? "migrationPhaseStatus")
+
+-- | ToJSON NetworkVirtualApplianceMigrationStatus
+instance A.ToJSON NetworkVirtualApplianceMigrationStatus where
+  toJSON NetworkVirtualApplianceMigrationStatus{..} =
+    _omitNulls
+      [ "migrationType" .= networkVirtualApplianceMigrationStatusMigrationType
+      , "migrationPhase" .= networkVirtualApplianceMigrationStatusMigrationPhase
+      , "migrationPhaseStatus" .= networkVirtualApplianceMigrationStatusMigrationPhaseStatus
+      ]
+
+-- | Construct a value of type 'NetworkVirtualApplianceMigrationStatus' (by applying it's required fields, if any)
+mkNetworkVirtualApplianceMigrationStatus
+  :: NetworkVirtualApplianceMigrationStatus
+mkNetworkVirtualApplianceMigrationStatus =
+  NetworkVirtualApplianceMigrationStatus
+    { networkVirtualApplianceMigrationStatusMigrationType = Nothing
+    , networkVirtualApplianceMigrationStatusMigrationPhase = Nothing
+    , networkVirtualApplianceMigrationStatusMigrationPhaseStatus = Nothing
+    }
+
+-- ** NetworkVirtualAppliancePrepareMigrationProperties
+
+-- | NetworkVirtualAppliancePrepareMigrationProperties
+-- Properties supplied to prepare the migration of a Network Virtual Appliance.
+data NetworkVirtualAppliancePrepareMigrationProperties = NetworkVirtualAppliancePrepareMigrationProperties
+  { networkVirtualAppliancePrepareMigrationPropertiesMigrationType :: !(MigrationType)
+  -- ^ /Required/ "migrationType"
+  , networkVirtualAppliancePrepareMigrationPropertiesMarketPlaceVersion :: !(Maybe Text)
+  -- ^ "marketPlaceVersion" - The marketplace version to migrate to. Applicable when migrationType is MigrateToNewOSVersion.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkVirtualAppliancePrepareMigrationProperties
+instance A.FromJSON NetworkVirtualAppliancePrepareMigrationProperties where
+  parseJSON = A.withObject "NetworkVirtualAppliancePrepareMigrationProperties" $ \o ->
+    NetworkVirtualAppliancePrepareMigrationProperties
+      <$> (o .: "migrationType")
+      <*> (o .:? "marketPlaceVersion")
+
+-- | ToJSON NetworkVirtualAppliancePrepareMigrationProperties
+instance A.ToJSON NetworkVirtualAppliancePrepareMigrationProperties where
+  toJSON NetworkVirtualAppliancePrepareMigrationProperties{..} =
+    _omitNulls
+      [ "migrationType" .= networkVirtualAppliancePrepareMigrationPropertiesMigrationType
+      , "marketPlaceVersion"
+          .= networkVirtualAppliancePrepareMigrationPropertiesMarketPlaceVersion
+      ]
+
+-- | Construct a value of type 'NetworkVirtualAppliancePrepareMigrationProperties' (by applying it's required fields, if any)
+mkNetworkVirtualAppliancePrepareMigrationProperties
+  :: MigrationType
+  -- ^ 'networkVirtualAppliancePrepareMigrationPropertiesMigrationType'
+  -> NetworkVirtualAppliancePrepareMigrationProperties
+mkNetworkVirtualAppliancePrepareMigrationProperties networkVirtualAppliancePrepareMigrationPropertiesMigrationType =
+  NetworkVirtualAppliancePrepareMigrationProperties
+    { networkVirtualAppliancePrepareMigrationPropertiesMigrationType
+    , networkVirtualAppliancePrepareMigrationPropertiesMarketPlaceVersion = Nothing
+    }
+
+-- ** NetworkVirtualAppliancePrepareMigrationRequest
+
+-- | NetworkVirtualAppliancePrepareMigrationRequest
+-- Parameters supplied to prepare the migration of a Network Virtual Appliance.
+data NetworkVirtualAppliancePrepareMigrationRequest = NetworkVirtualAppliancePrepareMigrationRequest
+  { networkVirtualAppliancePrepareMigrationRequestProperties
+      :: !(Maybe NetworkVirtualAppliancePrepareMigrationProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkVirtualAppliancePrepareMigrationRequest
+instance A.FromJSON NetworkVirtualAppliancePrepareMigrationRequest where
+  parseJSON = A.withObject "NetworkVirtualAppliancePrepareMigrationRequest" $ \o ->
+    NetworkVirtualAppliancePrepareMigrationRequest
+      <$> (o .:? "properties")
+
+-- | ToJSON NetworkVirtualAppliancePrepareMigrationRequest
+instance A.ToJSON NetworkVirtualAppliancePrepareMigrationRequest where
+  toJSON NetworkVirtualAppliancePrepareMigrationRequest{..} =
+    _omitNulls
+      [ "properties" .= networkVirtualAppliancePrepareMigrationRequestProperties
+      ]
+
+-- | Construct a value of type 'NetworkVirtualAppliancePrepareMigrationRequest' (by applying it's required fields, if any)
+mkNetworkVirtualAppliancePrepareMigrationRequest
+  :: NetworkVirtualAppliancePrepareMigrationRequest
+mkNetworkVirtualAppliancePrepareMigrationRequest =
+  NetworkVirtualAppliancePrepareMigrationRequest
+    { networkVirtualAppliancePrepareMigrationRequestProperties = Nothing
+    }
+
+-- ** NetworkVirtualAppliancePropertiesFormat
+
+-- | NetworkVirtualAppliancePropertiesFormat
+-- Network Virtual Appliance definition.
+data NetworkVirtualAppliancePropertiesFormat = NetworkVirtualAppliancePropertiesFormat
+  { networkVirtualAppliancePropertiesFormatNvaSku :: !(Maybe VirtualApplianceSkuProperties)
+  -- ^ "nvaSku"
+  , networkVirtualAppliancePropertiesFormatLoadBalancerConfiguration
+      :: !(Maybe NetworkVirtualApplianceLoadBalancerConfiguration)
+  -- ^ "loadBalancerConfiguration"
+  , networkVirtualAppliancePropertiesFormatAddressPrefix :: !(Maybe Text)
+  -- ^ /ReadOnly/ "addressPrefix" - Address Prefix.
+  , networkVirtualAppliancePropertiesFormatAddressPrefixV6 :: !(Maybe Text)
+  -- ^ /ReadOnly/ "addressPrefixV6" - Address Prefix for Dual-Stack NVAs.
+  , networkVirtualAppliancePropertiesFormatBootStrapConfigurationBlobs :: !(Maybe [Text])
+  -- ^ "bootStrapConfigurationBlobs" - BootStrapConfigurationBlobs storage URLs.
+  , networkVirtualAppliancePropertiesFormatVirtualHub :: !(Maybe SubResource)
+  -- ^ "virtualHub"
+  , networkVirtualAppliancePropertiesFormatCloudInitConfigurationBlobs :: !(Maybe [Text])
+  -- ^ "cloudInitConfigurationBlobs" - CloudInitConfigurationBlob storage URLs.
+  , networkVirtualAppliancePropertiesFormatCloudInitConfiguration :: !(Maybe Text)
+  -- ^ "cloudInitConfiguration" - CloudInitConfiguration string in plain text.
+  , networkVirtualAppliancePropertiesFormatVirtualApplianceAsn :: !(Maybe Integer)
+  -- ^ "virtualApplianceAsn" - VirtualAppliance ASN. Microsoft private, public and IANA reserved ASN are not supported.
+  , networkVirtualAppliancePropertiesFormatSshPublicKey :: !(Maybe Text)
+  -- ^ "sshPublicKey" - Public key for SSH login.
+  , networkVirtualAppliancePropertiesFormatVirtualApplianceNics
+      :: !(Maybe [VirtualApplianceNicProperties])
+  -- ^ /ReadOnly/ "virtualApplianceNics" - List of Virtual Appliance Network Interfaces.
+  , networkVirtualAppliancePropertiesFormatNetworkProfile
+      :: !(Maybe NetworkVirtualAppliancePropertiesFormatNetworkProfile)
+  -- ^ "networkProfile"
+  , networkVirtualAppliancePropertiesFormatAdditionalNics
+      :: !(Maybe [VirtualApplianceAdditionalNicProperties])
+  -- ^ "additionalNics" - Details required for Additional Network Interface. This property is not compatible with the NVA deployed in VNets.
+  , networkVirtualAppliancePropertiesFormatInternetIngressPublicIps
+      :: !(Maybe [InternetIngressPublicIpsProperties])
+  -- ^ "internetIngressPublicIps" - List of Resource Uri of Public IPs for Internet Ingress Scenario.
+  , networkVirtualAppliancePropertiesFormatVirtualApplianceSites :: !(Maybe [SubResource])
+  -- ^ /ReadOnly/ "virtualApplianceSites" - List of references to VirtualApplianceSite.
+  , networkVirtualAppliancePropertiesFormatVirtualApplianceConnections
+      :: !(Maybe [SubResource])
+  -- ^ /ReadOnly/ "virtualApplianceConnections" - List of references to VirtualApplianceConnections.
+  , networkVirtualAppliancePropertiesFormatInboundSecurityRules :: !(Maybe [SubResource])
+  -- ^ /ReadOnly/ "inboundSecurityRules" - List of references to InboundSecurityRules.
+  , networkVirtualAppliancePropertiesFormatProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  , networkVirtualAppliancePropertiesFormatDeploymentType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "deploymentType" - The deployment type. PartnerManaged for the SaaS NVA
+  , networkVirtualAppliancePropertiesFormatDelegation :: !(Maybe DelegationProperties)
+  -- ^ "delegation"
+  , networkVirtualAppliancePropertiesFormatPartnerManagedResource
+      :: !(Maybe PartnerManagedResourceProperties)
+  -- ^ "partnerManagedResource"
+  , networkVirtualAppliancePropertiesFormatNvaInterfaceConfigurations
+      :: !(Maybe [NvaInterfaceConfigurationsProperties])
+  -- ^ "nvaInterfaceConfigurations" - The NVA in VNet interface configurations
+  , networkVirtualAppliancePropertiesFormatAddressFamily :: !(Maybe [IPVersion])
+  -- ^ "addressFamily" - The address families to deploy the NVA in. [\&quot;IPv4\&quot;, \&quot;IPv6\&quot;] deploys a dual-stack NVA (the vHub/VNet must also be dual-stack). [\&quot;IPv4\&quot;], an empty array, or omitting the field deploys an IPv4-only NVA. The value \&quot;IPv6\&quot; may only appear in combination with \&quot;IPv4\&quot;; standalone [\&quot;IPv6\&quot;] is reserved for future use and is rejected by the service today.
+  , networkVirtualAppliancePropertiesFormatPrivateIpAddress :: !(Maybe Text)
+  -- ^ /ReadOnly/ "privateIpAddress" - A Internal Load Balancer&#39;s HA port frontend IP address. Can be used to set routes &amp; UDR to load balance traffic between NVA instances
+  , networkVirtualAppliancePropertiesFormatPrivateIpAddressV6 :: !(Maybe Text)
+  -- ^ /ReadOnly/ "privateIpAddressV6" - An Internal Load Balancer&#39;s HA port frontend IPv6 address. Can be used to set routes &amp; UDR to load balance traffic between NVA instances. This field appears in dual-stack NVAs.
+  , networkVirtualAppliancePropertiesFormatMigrationStatus
+      :: !(Maybe NetworkVirtualApplianceMigrationStatus)
+  -- ^ "migrationStatus"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkVirtualAppliancePropertiesFormat
+instance A.FromJSON NetworkVirtualAppliancePropertiesFormat where
+  parseJSON = A.withObject "NetworkVirtualAppliancePropertiesFormat" $ \o ->
+    NetworkVirtualAppliancePropertiesFormat
+      <$> (o .:? "nvaSku")
+      <*> (o .:? "loadBalancerConfiguration")
+      <*> (o .:? "addressPrefix")
+      <*> (o .:? "addressPrefixV6")
+      <*> (o .:? "bootStrapConfigurationBlobs")
+      <*> (o .:? "virtualHub")
+      <*> (o .:? "cloudInitConfigurationBlobs")
+      <*> (o .:? "cloudInitConfiguration")
+      <*> (o .:? "virtualApplianceAsn")
+      <*> (o .:? "sshPublicKey")
+      <*> (o .:? "virtualApplianceNics")
+      <*> (o .:? "networkProfile")
+      <*> (o .:? "additionalNics")
+      <*> (o .:? "internetIngressPublicIps")
+      <*> (o .:? "virtualApplianceSites")
+      <*> (o .:? "virtualApplianceConnections")
+      <*> (o .:? "inboundSecurityRules")
+      <*> (o .:? "provisioningState")
+      <*> (o .:? "deploymentType")
+      <*> (o .:? "delegation")
+      <*> (o .:? "partnerManagedResource")
+      <*> (o .:? "nvaInterfaceConfigurations")
+      <*> (o .:? "addressFamily")
+      <*> (o .:? "privateIpAddress")
+      <*> (o .:? "privateIpAddressV6")
+      <*> (o .:? "migrationStatus")
+
+-- | ToJSON NetworkVirtualAppliancePropertiesFormat
+instance A.ToJSON NetworkVirtualAppliancePropertiesFormat where
+  toJSON NetworkVirtualAppliancePropertiesFormat{..} =
+    _omitNulls
+      [ "nvaSku" .= networkVirtualAppliancePropertiesFormatNvaSku
+      , "loadBalancerConfiguration"
+          .= networkVirtualAppliancePropertiesFormatLoadBalancerConfiguration
+      , "addressPrefix" .= networkVirtualAppliancePropertiesFormatAddressPrefix
+      , "addressPrefixV6" .= networkVirtualAppliancePropertiesFormatAddressPrefixV6
+      , "bootStrapConfigurationBlobs"
+          .= networkVirtualAppliancePropertiesFormatBootStrapConfigurationBlobs
+      , "virtualHub" .= networkVirtualAppliancePropertiesFormatVirtualHub
+      , "cloudInitConfigurationBlobs"
+          .= networkVirtualAppliancePropertiesFormatCloudInitConfigurationBlobs
+      , "cloudInitConfiguration" .= networkVirtualAppliancePropertiesFormatCloudInitConfiguration
+      , "virtualApplianceAsn" .= networkVirtualAppliancePropertiesFormatVirtualApplianceAsn
+      , "sshPublicKey" .= networkVirtualAppliancePropertiesFormatSshPublicKey
+      , "virtualApplianceNics" .= networkVirtualAppliancePropertiesFormatVirtualApplianceNics
+      , "networkProfile" .= networkVirtualAppliancePropertiesFormatNetworkProfile
+      , "additionalNics" .= networkVirtualAppliancePropertiesFormatAdditionalNics
+      , "internetIngressPublicIps"
+          .= networkVirtualAppliancePropertiesFormatInternetIngressPublicIps
+      , "virtualApplianceSites" .= networkVirtualAppliancePropertiesFormatVirtualApplianceSites
+      , "virtualApplianceConnections"
+          .= networkVirtualAppliancePropertiesFormatVirtualApplianceConnections
+      , "inboundSecurityRules" .= networkVirtualAppliancePropertiesFormatInboundSecurityRules
+      , "provisioningState" .= networkVirtualAppliancePropertiesFormatProvisioningState
+      , "deploymentType" .= networkVirtualAppliancePropertiesFormatDeploymentType
+      , "delegation" .= networkVirtualAppliancePropertiesFormatDelegation
+      , "partnerManagedResource" .= networkVirtualAppliancePropertiesFormatPartnerManagedResource
+      , "nvaInterfaceConfigurations"
+          .= networkVirtualAppliancePropertiesFormatNvaInterfaceConfigurations
+      , "addressFamily" .= networkVirtualAppliancePropertiesFormatAddressFamily
+      , "privateIpAddress" .= networkVirtualAppliancePropertiesFormatPrivateIpAddress
+      , "privateIpAddressV6" .= networkVirtualAppliancePropertiesFormatPrivateIpAddressV6
+      , "migrationStatus" .= networkVirtualAppliancePropertiesFormatMigrationStatus
+      ]
+
+-- | Construct a value of type 'NetworkVirtualAppliancePropertiesFormat' (by applying it's required fields, if any)
+mkNetworkVirtualAppliancePropertiesFormat
+  :: NetworkVirtualAppliancePropertiesFormat
+mkNetworkVirtualAppliancePropertiesFormat =
+  NetworkVirtualAppliancePropertiesFormat
+    { networkVirtualAppliancePropertiesFormatNvaSku = Nothing
+    , networkVirtualAppliancePropertiesFormatLoadBalancerConfiguration = Nothing
+    , networkVirtualAppliancePropertiesFormatAddressPrefix = Nothing
+    , networkVirtualAppliancePropertiesFormatAddressPrefixV6 = Nothing
+    , networkVirtualAppliancePropertiesFormatBootStrapConfigurationBlobs = Nothing
+    , networkVirtualAppliancePropertiesFormatVirtualHub = Nothing
+    , networkVirtualAppliancePropertiesFormatCloudInitConfigurationBlobs = Nothing
+    , networkVirtualAppliancePropertiesFormatCloudInitConfiguration = Nothing
+    , networkVirtualAppliancePropertiesFormatVirtualApplianceAsn = Nothing
+    , networkVirtualAppliancePropertiesFormatSshPublicKey = Nothing
+    , networkVirtualAppliancePropertiesFormatVirtualApplianceNics = Nothing
+    , networkVirtualAppliancePropertiesFormatNetworkProfile = Nothing
+    , networkVirtualAppliancePropertiesFormatAdditionalNics = Nothing
+    , networkVirtualAppliancePropertiesFormatInternetIngressPublicIps = Nothing
+    , networkVirtualAppliancePropertiesFormatVirtualApplianceSites = Nothing
+    , networkVirtualAppliancePropertiesFormatVirtualApplianceConnections = Nothing
+    , networkVirtualAppliancePropertiesFormatInboundSecurityRules = Nothing
+    , networkVirtualAppliancePropertiesFormatProvisioningState = Nothing
+    , networkVirtualAppliancePropertiesFormatDeploymentType = Nothing
+    , networkVirtualAppliancePropertiesFormatDelegation = Nothing
+    , networkVirtualAppliancePropertiesFormatPartnerManagedResource = Nothing
+    , networkVirtualAppliancePropertiesFormatNvaInterfaceConfigurations = Nothing
+    , networkVirtualAppliancePropertiesFormatAddressFamily = Nothing
+    , networkVirtualAppliancePropertiesFormatPrivateIpAddress = Nothing
+    , networkVirtualAppliancePropertiesFormatPrivateIpAddressV6 = Nothing
+    , networkVirtualAppliancePropertiesFormatMigrationStatus = Nothing
+    }
+
+-- ** NetworkVirtualAppliancePropertiesFormatNetworkProfile
+
+-- | NetworkVirtualAppliancePropertiesFormatNetworkProfile
+-- Network Profile containing configurations for Public and Private NIC.
+data NetworkVirtualAppliancePropertiesFormatNetworkProfile = NetworkVirtualAppliancePropertiesFormatNetworkProfile
+  { networkVirtualAppliancePropertiesFormatNetworkProfileNetworkInterfaceConfigurations
+      :: !(Maybe [VirtualApplianceNetworkInterfaceConfiguration])
+  -- ^ "networkInterfaceConfigurations"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkVirtualAppliancePropertiesFormatNetworkProfile
+instance A.FromJSON NetworkVirtualAppliancePropertiesFormatNetworkProfile where
+  parseJSON = A.withObject "NetworkVirtualAppliancePropertiesFormatNetworkProfile" $ \o ->
+    NetworkVirtualAppliancePropertiesFormatNetworkProfile
+      <$> (o .:? "networkInterfaceConfigurations")
+
+-- | ToJSON NetworkVirtualAppliancePropertiesFormatNetworkProfile
+instance A.ToJSON NetworkVirtualAppliancePropertiesFormatNetworkProfile where
+  toJSON NetworkVirtualAppliancePropertiesFormatNetworkProfile{..} =
+    _omitNulls
+      [ "networkInterfaceConfigurations"
+          .= networkVirtualAppliancePropertiesFormatNetworkProfileNetworkInterfaceConfigurations
+      ]
+
+-- | Construct a value of type 'NetworkVirtualAppliancePropertiesFormatNetworkProfile' (by applying it's required fields, if any)
+mkNetworkVirtualAppliancePropertiesFormatNetworkProfile
+  :: NetworkVirtualAppliancePropertiesFormatNetworkProfile
+mkNetworkVirtualAppliancePropertiesFormatNetworkProfile =
+  NetworkVirtualAppliancePropertiesFormatNetworkProfile
+    { networkVirtualAppliancePropertiesFormatNetworkProfileNetworkInterfaceConfigurations =
+        Nothing
+    }
+
+-- ** NetworkVirtualApplianceSiteListResult
+
+-- | NetworkVirtualApplianceSiteListResult
+-- Paged collection of VirtualApplianceSite items
+data NetworkVirtualApplianceSiteListResult = NetworkVirtualApplianceSiteListResult
+  { networkVirtualApplianceSiteListResultValue :: !([VirtualApplianceSite])
+  -- ^ /Required/ "value" - The VirtualApplianceSite items on this page
+  , networkVirtualApplianceSiteListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkVirtualApplianceSiteListResult
+instance A.FromJSON NetworkVirtualApplianceSiteListResult where
+  parseJSON = A.withObject "NetworkVirtualApplianceSiteListResult" $ \o ->
+    NetworkVirtualApplianceSiteListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON NetworkVirtualApplianceSiteListResult
+instance A.ToJSON NetworkVirtualApplianceSiteListResult where
+  toJSON NetworkVirtualApplianceSiteListResult{..} =
+    _omitNulls
+      [ "value" .= networkVirtualApplianceSiteListResultValue
+      , "nextLink" .= networkVirtualApplianceSiteListResultNextLink
+      ]
+
+-- | Construct a value of type 'NetworkVirtualApplianceSiteListResult' (by applying it's required fields, if any)
+mkNetworkVirtualApplianceSiteListResult
+  :: [VirtualApplianceSite]
+  -- ^ 'networkVirtualApplianceSiteListResultValue': The VirtualApplianceSite items on this page
+  -> NetworkVirtualApplianceSiteListResult
+mkNetworkVirtualApplianceSiteListResult networkVirtualApplianceSiteListResultValue =
+  NetworkVirtualApplianceSiteListResult
+    { networkVirtualApplianceSiteListResultValue
+    , networkVirtualApplianceSiteListResultNextLink = Nothing
+    }
+
+-- ** NetworkVirtualApplianceSku
+
+-- | NetworkVirtualApplianceSku
+data NetworkVirtualApplianceSku = NetworkVirtualApplianceSku
+  { networkVirtualApplianceSkuId :: !(Maybe Text)
+  -- ^ "id" - Resource ID.
+  , networkVirtualApplianceSkuName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name.
+  , networkVirtualApplianceSkuType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type.
+  , networkVirtualApplianceSkuLocation :: !(Maybe Text)
+  -- ^ "location" - Resource location.
+  , networkVirtualApplianceSkuTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , networkVirtualApplianceSkuProperties
+      :: !(Maybe NetworkVirtualApplianceSkuPropertiesFormat)
+  -- ^ "properties"
+  , networkVirtualApplianceSkuEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkVirtualApplianceSku
+instance A.FromJSON NetworkVirtualApplianceSku where
+  parseJSON = A.withObject "NetworkVirtualApplianceSku" $ \o ->
+    NetworkVirtualApplianceSku
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "etag")
+
+-- | ToJSON NetworkVirtualApplianceSku
+instance A.ToJSON NetworkVirtualApplianceSku where
+  toJSON NetworkVirtualApplianceSku{..} =
+    _omitNulls
+      [ "id" .= networkVirtualApplianceSkuId
+      , "name" .= networkVirtualApplianceSkuName
+      , "type" .= networkVirtualApplianceSkuType
+      , "location" .= networkVirtualApplianceSkuLocation
+      , "tags" .= networkVirtualApplianceSkuTags
+      , "properties" .= networkVirtualApplianceSkuProperties
+      , "etag" .= networkVirtualApplianceSkuEtag
+      ]
+
+-- | Construct a value of type 'NetworkVirtualApplianceSku' (by applying it's required fields, if any)
+mkNetworkVirtualApplianceSku
+  :: NetworkVirtualApplianceSku
+mkNetworkVirtualApplianceSku =
+  NetworkVirtualApplianceSku
+    { networkVirtualApplianceSkuId = Nothing
+    , networkVirtualApplianceSkuName = Nothing
+    , networkVirtualApplianceSkuType = Nothing
+    , networkVirtualApplianceSkuLocation = Nothing
+    , networkVirtualApplianceSkuTags = Nothing
+    , networkVirtualApplianceSkuProperties = Nothing
+    , networkVirtualApplianceSkuEtag = Nothing
+    }
+
+-- ** NetworkVirtualApplianceSkuInstances
+
+-- | NetworkVirtualApplianceSkuInstances
+-- Network Virtual Appliance Sku Instances
+--
+-- List of available Sku and instances.
+data NetworkVirtualApplianceSkuInstances = NetworkVirtualApplianceSkuInstances
+  { networkVirtualApplianceSkuInstancesScaleUnit :: !(Maybe Text)
+  -- ^ /ReadOnly/ "scaleUnit" - Scale Unit.
+  , networkVirtualApplianceSkuInstancesInstanceCount :: !(Maybe Int)
+  -- ^ /ReadOnly/ "instanceCount" - Instance Count.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkVirtualApplianceSkuInstances
+instance A.FromJSON NetworkVirtualApplianceSkuInstances where
+  parseJSON = A.withObject "NetworkVirtualApplianceSkuInstances" $ \o ->
+    NetworkVirtualApplianceSkuInstances
+      <$> (o .:? "scaleUnit")
+      <*> (o .:? "instanceCount")
+
+-- | ToJSON NetworkVirtualApplianceSkuInstances
+instance A.ToJSON NetworkVirtualApplianceSkuInstances where
+  toJSON NetworkVirtualApplianceSkuInstances{..} =
+    _omitNulls
+      [ "scaleUnit" .= networkVirtualApplianceSkuInstancesScaleUnit
+      , "instanceCount" .= networkVirtualApplianceSkuInstancesInstanceCount
+      ]
+
+-- | Construct a value of type 'NetworkVirtualApplianceSkuInstances' (by applying it's required fields, if any)
+mkNetworkVirtualApplianceSkuInstances
+  :: NetworkVirtualApplianceSkuInstances
+mkNetworkVirtualApplianceSkuInstances =
+  NetworkVirtualApplianceSkuInstances
+    { networkVirtualApplianceSkuInstancesScaleUnit = Nothing
+    , networkVirtualApplianceSkuInstancesInstanceCount = Nothing
+    }
+
+-- ** NetworkVirtualApplianceSkuListResult
+
+-- | NetworkVirtualApplianceSkuListResult
+-- The response of a NetworkVirtualApplianceSku list operation.
+data NetworkVirtualApplianceSkuListResult = NetworkVirtualApplianceSkuListResult
+  { networkVirtualApplianceSkuListResultValue :: !([NetworkVirtualApplianceSku])
+  -- ^ /Required/ "value" - The NetworkVirtualApplianceSku items on this page
+  , networkVirtualApplianceSkuListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkVirtualApplianceSkuListResult
+instance A.FromJSON NetworkVirtualApplianceSkuListResult where
+  parseJSON = A.withObject "NetworkVirtualApplianceSkuListResult" $ \o ->
+    NetworkVirtualApplianceSkuListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON NetworkVirtualApplianceSkuListResult
+instance A.ToJSON NetworkVirtualApplianceSkuListResult where
+  toJSON NetworkVirtualApplianceSkuListResult{..} =
+    _omitNulls
+      [ "value" .= networkVirtualApplianceSkuListResultValue
+      , "nextLink" .= networkVirtualApplianceSkuListResultNextLink
+      ]
+
+-- | Construct a value of type 'NetworkVirtualApplianceSkuListResult' (by applying it's required fields, if any)
+mkNetworkVirtualApplianceSkuListResult
+  :: [NetworkVirtualApplianceSku]
+  -- ^ 'networkVirtualApplianceSkuListResultValue': The NetworkVirtualApplianceSku items on this page
+  -> NetworkVirtualApplianceSkuListResult
+mkNetworkVirtualApplianceSkuListResult networkVirtualApplianceSkuListResultValue =
+  NetworkVirtualApplianceSkuListResult
+    { networkVirtualApplianceSkuListResultValue
+    , networkVirtualApplianceSkuListResultNextLink = Nothing
+    }
+
+-- ** NetworkVirtualApplianceSkuPropertiesFormat
+
+-- | NetworkVirtualApplianceSkuPropertiesFormat
+-- Network Virtual Appliance Sku Properties
+--
+-- Properties specific to NetworkVirtualApplianceSkus.
+data NetworkVirtualApplianceSkuPropertiesFormat = NetworkVirtualApplianceSkuPropertiesFormat
+  { networkVirtualApplianceSkuPropertiesFormatVendor :: !(Maybe Text)
+  -- ^ /ReadOnly/ "vendor" - Network Virtual Appliance Sku vendor.
+  , networkVirtualApplianceSkuPropertiesFormatAvailableVersions :: !(Maybe [Text])
+  -- ^ /ReadOnly/ "availableVersions" - Available Network Virtual Appliance versions.
+  , networkVirtualApplianceSkuPropertiesFormatAvailableScaleUnits
+      :: !(Maybe [NetworkVirtualApplianceSkuInstances])
+  -- ^ "availableScaleUnits" - The list of scale units available.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkVirtualApplianceSkuPropertiesFormat
+instance A.FromJSON NetworkVirtualApplianceSkuPropertiesFormat where
+  parseJSON = A.withObject "NetworkVirtualApplianceSkuPropertiesFormat" $ \o ->
+    NetworkVirtualApplianceSkuPropertiesFormat
+      <$> (o .:? "vendor")
+      <*> (o .:? "availableVersions")
+      <*> (o .:? "availableScaleUnits")
+
+-- | ToJSON NetworkVirtualApplianceSkuPropertiesFormat
+instance A.ToJSON NetworkVirtualApplianceSkuPropertiesFormat where
+  toJSON NetworkVirtualApplianceSkuPropertiesFormat{..} =
+    _omitNulls
+      [ "vendor" .= networkVirtualApplianceSkuPropertiesFormatVendor
+      , "availableVersions" .= networkVirtualApplianceSkuPropertiesFormatAvailableVersions
+      , "availableScaleUnits" .= networkVirtualApplianceSkuPropertiesFormatAvailableScaleUnits
+      ]
+
+-- | Construct a value of type 'NetworkVirtualApplianceSkuPropertiesFormat' (by applying it's required fields, if any)
+mkNetworkVirtualApplianceSkuPropertiesFormat
+  :: NetworkVirtualApplianceSkuPropertiesFormat
+mkNetworkVirtualApplianceSkuPropertiesFormat =
+  NetworkVirtualApplianceSkuPropertiesFormat
+    { networkVirtualApplianceSkuPropertiesFormatVendor = Nothing
+    , networkVirtualApplianceSkuPropertiesFormatAvailableVersions = Nothing
+    , networkVirtualApplianceSkuPropertiesFormatAvailableScaleUnits = Nothing
+    }
+
+-- ** NvaInVnetSubnetReferenceProperties
+
+-- | NvaInVnetSubnetReferenceProperties
+-- Subnet references where the NVA NICS will be deployed
+--
+-- The resource URI of the subnets where the NVA NICS will be deployed
+data NvaInVnetSubnetReferenceProperties = NvaInVnetSubnetReferenceProperties
+  { nvaInVnetSubnetReferencePropertiesId :: !(Maybe Text)
+  -- ^ "id" - Resource Uri of Subnet
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NvaInVnetSubnetReferenceProperties
+instance A.FromJSON NvaInVnetSubnetReferenceProperties where
+  parseJSON = A.withObject "NvaInVnetSubnetReferenceProperties" $ \o ->
+    NvaInVnetSubnetReferenceProperties
+      <$> (o .:? "id")
+
+-- | ToJSON NvaInVnetSubnetReferenceProperties
+instance A.ToJSON NvaInVnetSubnetReferenceProperties where
+  toJSON NvaInVnetSubnetReferenceProperties{..} =
+    _omitNulls
+      [ "id" .= nvaInVnetSubnetReferencePropertiesId
+      ]
+
+-- | Construct a value of type 'NvaInVnetSubnetReferenceProperties' (by applying it's required fields, if any)
+mkNvaInVnetSubnetReferenceProperties
+  :: NvaInVnetSubnetReferenceProperties
+mkNvaInVnetSubnetReferenceProperties =
+  NvaInVnetSubnetReferenceProperties
+    { nvaInVnetSubnetReferencePropertiesId = Nothing
+    }
+
+-- ** NvaInterfaceConfigurationsProperties
+
+-- | NvaInterfaceConfigurationsProperties
+-- Specifies input parameters required NVA in VNet interface configuration.
+data NvaInterfaceConfigurationsProperties = NvaInterfaceConfigurationsProperties
+  { nvaInterfaceConfigurationsPropertiesSubnet :: !(Maybe NvaInVnetSubnetReferenceProperties)
+  -- ^ "subnet"
+  , nvaInterfaceConfigurationsPropertiesType :: !(Maybe [NvaNicType])
+  -- ^ "type" - Specifies the NIC types for the NVA interface configuration. Allowed values: PrivateNic, PublicNic, AdditionalPrivateNic, AdditionalPublicNic. Only the combination of PrivateNic and PublicNic is currently supported.
+  , nvaInterfaceConfigurationsPropertiesName :: !(Maybe Text)
+  -- ^ "name" - Specifies the name of the interface. Maximum length is 70 characters.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NvaInterfaceConfigurationsProperties
+instance A.FromJSON NvaInterfaceConfigurationsProperties where
+  parseJSON = A.withObject "NvaInterfaceConfigurationsProperties" $ \o ->
+    NvaInterfaceConfigurationsProperties
+      <$> (o .:? "subnet")
+      <*> (o .:? "type")
+      <*> (o .:? "name")
+
+-- | ToJSON NvaInterfaceConfigurationsProperties
+instance A.ToJSON NvaInterfaceConfigurationsProperties where
+  toJSON NvaInterfaceConfigurationsProperties{..} =
+    _omitNulls
+      [ "subnet" .= nvaInterfaceConfigurationsPropertiesSubnet
+      , "type" .= nvaInterfaceConfigurationsPropertiesType
+      , "name" .= nvaInterfaceConfigurationsPropertiesName
+      ]
+
+-- | Construct a value of type 'NvaInterfaceConfigurationsProperties' (by applying it's required fields, if any)
+mkNvaInterfaceConfigurationsProperties
+  :: NvaInterfaceConfigurationsProperties
+mkNvaInterfaceConfigurationsProperties =
+  NvaInterfaceConfigurationsProperties
+    { nvaInterfaceConfigurationsPropertiesSubnet = Nothing
+    , nvaInterfaceConfigurationsPropertiesType = Nothing
+    , nvaInterfaceConfigurationsPropertiesName = Nothing
+    }
+
+-- ** Office365PolicyProperties
+
+-- | Office365PolicyProperties
+-- Network Virtual Appliance Sku Properties.
+data Office365PolicyProperties = Office365PolicyProperties
+  { office365PolicyPropertiesBreakOutCategories :: !(Maybe BreakOutCategoryPolicies)
+  -- ^ "breakOutCategories"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON Office365PolicyProperties
+instance A.FromJSON Office365PolicyProperties where
+  parseJSON = A.withObject "Office365PolicyProperties" $ \o ->
+    Office365PolicyProperties
+      <$> (o .:? "breakOutCategories")
+
+-- | ToJSON Office365PolicyProperties
+instance A.ToJSON Office365PolicyProperties where
+  toJSON Office365PolicyProperties{..} =
+    _omitNulls
+      [ "breakOutCategories" .= office365PolicyPropertiesBreakOutCategories
+      ]
+
+-- | Construct a value of type 'Office365PolicyProperties' (by applying it's required fields, if any)
+mkOffice365PolicyProperties
+  :: Office365PolicyProperties
+mkOffice365PolicyProperties =
+  Office365PolicyProperties
+    { office365PolicyPropertiesBreakOutCategories = Nothing
+    }
+
 -- ** OutboundRule
 
 -- | OutboundRule
@@ -4469,6 +10589,229 @@ mkOutboundRulePropertiesFormat outboundRulePropertiesFormatFrontendIpConfigurati
     , outboundRulePropertiesFormatIdleTimeoutInMinutes = Nothing
     }
 
+-- ** PartnerManagedResourceProperties
+
+-- | PartnerManagedResourceProperties
+-- Properties of the partner managed resource. Only appliable for SaaS NVA.
+data PartnerManagedResourceProperties = PartnerManagedResourceProperties
+  { partnerManagedResourcePropertiesId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - The partner managed resource id.
+  , partnerManagedResourcePropertiesInternalLoadBalancerId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "internalLoadBalancerId" - The partner managed ILB resource id
+  , partnerManagedResourcePropertiesStandardLoadBalancerId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "standardLoadBalancerId" - The partner managed SLB resource id
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PartnerManagedResourceProperties
+instance A.FromJSON PartnerManagedResourceProperties where
+  parseJSON = A.withObject "PartnerManagedResourceProperties" $ \o ->
+    PartnerManagedResourceProperties
+      <$> (o .:? "id")
+      <*> (o .:? "internalLoadBalancerId")
+      <*> (o .:? "standardLoadBalancerId")
+
+-- | ToJSON PartnerManagedResourceProperties
+instance A.ToJSON PartnerManagedResourceProperties where
+  toJSON PartnerManagedResourceProperties{..} =
+    _omitNulls
+      [ "id" .= partnerManagedResourcePropertiesId
+      , "internalLoadBalancerId" .= partnerManagedResourcePropertiesInternalLoadBalancerId
+      , "standardLoadBalancerId" .= partnerManagedResourcePropertiesStandardLoadBalancerId
+      ]
+
+-- | Construct a value of type 'PartnerManagedResourceProperties' (by applying it's required fields, if any)
+mkPartnerManagedResourceProperties
+  :: PartnerManagedResourceProperties
+mkPartnerManagedResourceProperties =
+  PartnerManagedResourceProperties
+    { partnerManagedResourcePropertiesId = Nothing
+    , partnerManagedResourcePropertiesInternalLoadBalancerId = Nothing
+    , partnerManagedResourcePropertiesStandardLoadBalancerId = Nothing
+    }
+
+-- ** PoolAssociation
+
+-- | PoolAssociation
+-- IpamPool association information.
+data PoolAssociation = PoolAssociation
+  { poolAssociationResourceId :: !(Text)
+  -- ^ /Required/ "resourceId" - Resource id of the associated Azure resource.
+  , poolAssociationPoolId :: !(Maybe Text)
+  -- ^ "poolId" - IpamPool id for which the resource is associated to.
+  , poolAssociationDescription :: !(Maybe Text)
+  -- ^ "description"
+  , poolAssociationAddressPrefixes :: !(Maybe [Text])
+  -- ^ /ReadOnly/ "addressPrefixes" - List of assigned IP address prefixes in the IpamPool of the associated resource.
+  , poolAssociationReservedPrefixes :: !(Maybe [Text])
+  -- ^ /ReadOnly/ "reservedPrefixes" - List of reserved IP address prefixes in the IpamPool of the associated resource.
+  , poolAssociationTotalNumberOfIpAddresses :: !(Maybe Text)
+  -- ^ /ReadOnly/ "totalNumberOfIPAddresses" - Total number of assigned IP addresses of the association.
+  , poolAssociationNumberOfReservedIpAddresses :: !(Maybe Text)
+  -- ^ /ReadOnly/ "numberOfReservedIPAddresses" - Total number of reserved IP addresses of the association.
+  , poolAssociationCreatedAt :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "createdAt" - Creation time of the association.
+  , poolAssociationReservationExpiresAt :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "reservationExpiresAt" - Expire time for IP addresses reserved.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PoolAssociation
+instance A.FromJSON PoolAssociation where
+  parseJSON = A.withObject "PoolAssociation" $ \o ->
+    PoolAssociation
+      <$> (o .: "resourceId")
+      <*> (o .:? "poolId")
+      <*> (o .:? "description")
+      <*> (o .:? "addressPrefixes")
+      <*> (o .:? "reservedPrefixes")
+      <*> (o .:? "totalNumberOfIPAddresses")
+      <*> (o .:? "numberOfReservedIPAddresses")
+      <*> (o .:? "createdAt")
+      <*> (o .:? "reservationExpiresAt")
+
+-- | ToJSON PoolAssociation
+instance A.ToJSON PoolAssociation where
+  toJSON PoolAssociation{..} =
+    _omitNulls
+      [ "resourceId" .= poolAssociationResourceId
+      , "poolId" .= poolAssociationPoolId
+      , "description" .= poolAssociationDescription
+      , "addressPrefixes" .= poolAssociationAddressPrefixes
+      , "reservedPrefixes" .= poolAssociationReservedPrefixes
+      , "totalNumberOfIPAddresses" .= poolAssociationTotalNumberOfIpAddresses
+      , "numberOfReservedIPAddresses" .= poolAssociationNumberOfReservedIpAddresses
+      , "createdAt" .= poolAssociationCreatedAt
+      , "reservationExpiresAt" .= poolAssociationReservationExpiresAt
+      ]
+
+-- | Construct a value of type 'PoolAssociation' (by applying it's required fields, if any)
+mkPoolAssociation
+  :: Text
+  -- ^ 'poolAssociationResourceId': Resource id of the associated Azure resource.
+  -> PoolAssociation
+mkPoolAssociation poolAssociationResourceId =
+  PoolAssociation
+    { poolAssociationResourceId
+    , poolAssociationPoolId = Nothing
+    , poolAssociationDescription = Nothing
+    , poolAssociationAddressPrefixes = Nothing
+    , poolAssociationReservedPrefixes = Nothing
+    , poolAssociationTotalNumberOfIpAddresses = Nothing
+    , poolAssociationNumberOfReservedIpAddresses = Nothing
+    , poolAssociationCreatedAt = Nothing
+    , poolAssociationReservationExpiresAt = Nothing
+    }
+
+-- ** PoolAssociationList
+
+-- | PoolAssociationList
+-- List of PoolAssociation
+data PoolAssociationList = PoolAssociationList
+  { poolAssociationListValue :: !([PoolAssociation])
+  -- ^ /Required/ "value" - The PoolAssociation items on this page
+  , poolAssociationListNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PoolAssociationList
+instance A.FromJSON PoolAssociationList where
+  parseJSON = A.withObject "PoolAssociationList" $ \o ->
+    PoolAssociationList
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON PoolAssociationList
+instance A.ToJSON PoolAssociationList where
+  toJSON PoolAssociationList{..} =
+    _omitNulls
+      [ "value" .= poolAssociationListValue
+      , "nextLink" .= poolAssociationListNextLink
+      ]
+
+-- | Construct a value of type 'PoolAssociationList' (by applying it's required fields, if any)
+mkPoolAssociationList
+  :: [PoolAssociation]
+  -- ^ 'poolAssociationListValue': The PoolAssociation items on this page
+  -> PoolAssociationList
+mkPoolAssociationList poolAssociationListValue =
+  PoolAssociationList
+    { poolAssociationListValue
+    , poolAssociationListNextLink = Nothing
+    }
+
+-- ** PoolUsage
+
+-- | PoolUsage
+-- IpamPool usage information.
+data PoolUsage = PoolUsage
+  { poolUsageAddressPrefixes :: !(Maybe [Text])
+  -- ^ /ReadOnly/ "addressPrefixes" - List of IP address prefixes of the resource.
+  , poolUsageChildPools :: !(Maybe [ResourceBasics])
+  -- ^ /ReadOnly/ "childPools" - List of IpamPool that are children of this IpamPool.
+  , poolUsageAllocatedAddressPrefixes :: !(Maybe [Text])
+  -- ^ /ReadOnly/ "allocatedAddressPrefixes" - List of assigned IP address prefixes.
+  , poolUsageReservedAddressPrefixes :: !(Maybe [Text])
+  -- ^ /ReadOnly/ "reservedAddressPrefixes" - List of reserved IP address prefixes. These IP addresses could be reclaimed if not assigned in the given time.
+  , poolUsageAvailableAddressPrefixes :: !(Maybe [Text])
+  -- ^ /ReadOnly/ "availableAddressPrefixes" - List of available IP address prefixes.
+  , poolUsageTotalNumberOfIpAddresses :: !(Maybe Text)
+  -- ^ /ReadOnly/ "totalNumberOfIPAddresses" - Total number of IP addresses managed in the IpamPool.
+  , poolUsageNumberOfAllocatedIpAddresses :: !(Maybe Text)
+  -- ^ /ReadOnly/ "numberOfAllocatedIPAddresses" - Total number of assigned IP addresses in the IpamPool.
+  , poolUsageNumberOfReservedIpAddresses :: !(Maybe Text)
+  -- ^ /ReadOnly/ "numberOfReservedIPAddresses" - Total number of reserved IP addresses in the IpamPool.
+  , poolUsageNumberOfAvailableIpAddresses :: !(Maybe Text)
+  -- ^ /ReadOnly/ "numberOfAvailableIPAddresses" - Total number of available IP addresses in the IpamPool.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PoolUsage
+instance A.FromJSON PoolUsage where
+  parseJSON = A.withObject "PoolUsage" $ \o ->
+    PoolUsage
+      <$> (o .:? "addressPrefixes")
+      <*> (o .:? "childPools")
+      <*> (o .:? "allocatedAddressPrefixes")
+      <*> (o .:? "reservedAddressPrefixes")
+      <*> (o .:? "availableAddressPrefixes")
+      <*> (o .:? "totalNumberOfIPAddresses")
+      <*> (o .:? "numberOfAllocatedIPAddresses")
+      <*> (o .:? "numberOfReservedIPAddresses")
+      <*> (o .:? "numberOfAvailableIPAddresses")
+
+-- | ToJSON PoolUsage
+instance A.ToJSON PoolUsage where
+  toJSON PoolUsage{..} =
+    _omitNulls
+      [ "addressPrefixes" .= poolUsageAddressPrefixes
+      , "childPools" .= poolUsageChildPools
+      , "allocatedAddressPrefixes" .= poolUsageAllocatedAddressPrefixes
+      , "reservedAddressPrefixes" .= poolUsageReservedAddressPrefixes
+      , "availableAddressPrefixes" .= poolUsageAvailableAddressPrefixes
+      , "totalNumberOfIPAddresses" .= poolUsageTotalNumberOfIpAddresses
+      , "numberOfAllocatedIPAddresses" .= poolUsageNumberOfAllocatedIpAddresses
+      , "numberOfReservedIPAddresses" .= poolUsageNumberOfReservedIpAddresses
+      , "numberOfAvailableIPAddresses" .= poolUsageNumberOfAvailableIpAddresses
+      ]
+
+-- | Construct a value of type 'PoolUsage' (by applying it's required fields, if any)
+mkPoolUsage
+  :: PoolUsage
+mkPoolUsage =
+  PoolUsage
+    { poolUsageAddressPrefixes = Nothing
+    , poolUsageChildPools = Nothing
+    , poolUsageAllocatedAddressPrefixes = Nothing
+    , poolUsageReservedAddressPrefixes = Nothing
+    , poolUsageAvailableAddressPrefixes = Nothing
+    , poolUsageTotalNumberOfIpAddresses = Nothing
+    , poolUsageNumberOfAllocatedIpAddresses = Nothing
+    , poolUsageNumberOfReservedIpAddresses = Nothing
+    , poolUsageNumberOfAvailableIpAddresses = Nothing
+    }
+
 -- ** PrepareNetworkPoliciesRequest
 
 -- | PrepareNetworkPoliciesRequest
@@ -4505,6 +10848,198 @@ mkPrepareNetworkPoliciesRequest =
   PrepareNetworkPoliciesRequest
     { prepareNetworkPoliciesRequestServiceName = Nothing
     , prepareNetworkPoliciesRequestNetworkIntentPolicyConfigurations = Nothing
+    }
+
+-- ** PrivateDnsZoneConfig
+
+-- | PrivateDnsZoneConfig
+-- PrivateDnsZoneConfig resource.
+data PrivateDnsZoneConfig = PrivateDnsZoneConfig
+  { privateDnsZoneConfigName :: !(Maybe Text)
+  -- ^ "name" - Name of the resource that is unique within a resource group. This name can be used to access the resource.
+  , privateDnsZoneConfigProperties :: !(Maybe PrivateDnsZonePropertiesFormat)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateDnsZoneConfig
+instance A.FromJSON PrivateDnsZoneConfig where
+  parseJSON = A.withObject "PrivateDnsZoneConfig" $ \o ->
+    PrivateDnsZoneConfig
+      <$> (o .:? "name")
+      <*> (o .:? "properties")
+
+-- | ToJSON PrivateDnsZoneConfig
+instance A.ToJSON PrivateDnsZoneConfig where
+  toJSON PrivateDnsZoneConfig{..} =
+    _omitNulls
+      [ "name" .= privateDnsZoneConfigName
+      , "properties" .= privateDnsZoneConfigProperties
+      ]
+
+-- | Construct a value of type 'PrivateDnsZoneConfig' (by applying it's required fields, if any)
+mkPrivateDnsZoneConfig
+  :: PrivateDnsZoneConfig
+mkPrivateDnsZoneConfig =
+  PrivateDnsZoneConfig
+    { privateDnsZoneConfigName = Nothing
+    , privateDnsZoneConfigProperties = Nothing
+    }
+
+-- ** PrivateDnsZoneGroup
+
+-- | PrivateDnsZoneGroup
+data PrivateDnsZoneGroup = PrivateDnsZoneGroup
+  { privateDnsZoneGroupId :: !(Maybe Text)
+  -- ^ "id" - Resource ID.
+  , privateDnsZoneGroupName :: !(Maybe Text)
+  -- ^ "name" - Name of the resource that is unique within a resource group. This name can be used to access the resource.
+  , privateDnsZoneGroupEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  , privateDnsZoneGroupProperties :: !(Maybe PrivateDnsZoneGroupPropertiesFormat)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateDnsZoneGroup
+instance A.FromJSON PrivateDnsZoneGroup where
+  parseJSON = A.withObject "PrivateDnsZoneGroup" $ \o ->
+    PrivateDnsZoneGroup
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "etag")
+      <*> (o .:? "properties")
+
+-- | ToJSON PrivateDnsZoneGroup
+instance A.ToJSON PrivateDnsZoneGroup where
+  toJSON PrivateDnsZoneGroup{..} =
+    _omitNulls
+      [ "id" .= privateDnsZoneGroupId
+      , "name" .= privateDnsZoneGroupName
+      , "etag" .= privateDnsZoneGroupEtag
+      , "properties" .= privateDnsZoneGroupProperties
+      ]
+
+-- | Construct a value of type 'PrivateDnsZoneGroup' (by applying it's required fields, if any)
+mkPrivateDnsZoneGroup
+  :: PrivateDnsZoneGroup
+mkPrivateDnsZoneGroup =
+  PrivateDnsZoneGroup
+    { privateDnsZoneGroupId = Nothing
+    , privateDnsZoneGroupName = Nothing
+    , privateDnsZoneGroupEtag = Nothing
+    , privateDnsZoneGroupProperties = Nothing
+    }
+
+-- ** PrivateDnsZoneGroupListResult
+
+-- | PrivateDnsZoneGroupListResult
+-- Response for the ListPrivateDnsZoneGroups API service call.
+data PrivateDnsZoneGroupListResult = PrivateDnsZoneGroupListResult
+  { privateDnsZoneGroupListResultValue :: !([PrivateDnsZoneGroup])
+  -- ^ /Required/ "value" - The PrivateDnsZoneGroup items on this page
+  , privateDnsZoneGroupListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateDnsZoneGroupListResult
+instance A.FromJSON PrivateDnsZoneGroupListResult where
+  parseJSON = A.withObject "PrivateDnsZoneGroupListResult" $ \o ->
+    PrivateDnsZoneGroupListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON PrivateDnsZoneGroupListResult
+instance A.ToJSON PrivateDnsZoneGroupListResult where
+  toJSON PrivateDnsZoneGroupListResult{..} =
+    _omitNulls
+      [ "value" .= privateDnsZoneGroupListResultValue
+      , "nextLink" .= privateDnsZoneGroupListResultNextLink
+      ]
+
+-- | Construct a value of type 'PrivateDnsZoneGroupListResult' (by applying it's required fields, if any)
+mkPrivateDnsZoneGroupListResult
+  :: [PrivateDnsZoneGroup]
+  -- ^ 'privateDnsZoneGroupListResultValue': The PrivateDnsZoneGroup items on this page
+  -> PrivateDnsZoneGroupListResult
+mkPrivateDnsZoneGroupListResult privateDnsZoneGroupListResultValue =
+  PrivateDnsZoneGroupListResult
+    { privateDnsZoneGroupListResultValue
+    , privateDnsZoneGroupListResultNextLink = Nothing
+    }
+
+-- ** PrivateDnsZoneGroupPropertiesFormat
+
+-- | PrivateDnsZoneGroupPropertiesFormat
+-- Properties of the private dns zone group.
+data PrivateDnsZoneGroupPropertiesFormat = PrivateDnsZoneGroupPropertiesFormat
+  { privateDnsZoneGroupPropertiesFormatProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  , privateDnsZoneGroupPropertiesFormatPrivateDnsZoneConfigs
+      :: !(Maybe [PrivateDnsZoneConfig])
+  -- ^ "privateDnsZoneConfigs" - A collection of private dns zone configurations of the private dns zone group.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateDnsZoneGroupPropertiesFormat
+instance A.FromJSON PrivateDnsZoneGroupPropertiesFormat where
+  parseJSON = A.withObject "PrivateDnsZoneGroupPropertiesFormat" $ \o ->
+    PrivateDnsZoneGroupPropertiesFormat
+      <$> (o .:? "provisioningState")
+      <*> (o .:? "privateDnsZoneConfigs")
+
+-- | ToJSON PrivateDnsZoneGroupPropertiesFormat
+instance A.ToJSON PrivateDnsZoneGroupPropertiesFormat where
+  toJSON PrivateDnsZoneGroupPropertiesFormat{..} =
+    _omitNulls
+      [ "provisioningState" .= privateDnsZoneGroupPropertiesFormatProvisioningState
+      , "privateDnsZoneConfigs" .= privateDnsZoneGroupPropertiesFormatPrivateDnsZoneConfigs
+      ]
+
+-- | Construct a value of type 'PrivateDnsZoneGroupPropertiesFormat' (by applying it's required fields, if any)
+mkPrivateDnsZoneGroupPropertiesFormat
+  :: PrivateDnsZoneGroupPropertiesFormat
+mkPrivateDnsZoneGroupPropertiesFormat =
+  PrivateDnsZoneGroupPropertiesFormat
+    { privateDnsZoneGroupPropertiesFormatProvisioningState = Nothing
+    , privateDnsZoneGroupPropertiesFormatPrivateDnsZoneConfigs = Nothing
+    }
+
+-- ** PrivateDnsZonePropertiesFormat
+
+-- | PrivateDnsZonePropertiesFormat
+-- Properties of the private dns zone configuration resource.
+data PrivateDnsZonePropertiesFormat = PrivateDnsZonePropertiesFormat
+  { privateDnsZonePropertiesFormatPrivateDnsZoneId :: !(Maybe Text)
+  -- ^ "privateDnsZoneId" - The resource id of the private dns zone.
+  , privateDnsZonePropertiesFormatRecordSets :: !(Maybe [RecordSet])
+  -- ^ /ReadOnly/ "recordSets" - A collection of information regarding a recordSet, holding information to identify private resources.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateDnsZonePropertiesFormat
+instance A.FromJSON PrivateDnsZonePropertiesFormat where
+  parseJSON = A.withObject "PrivateDnsZonePropertiesFormat" $ \o ->
+    PrivateDnsZonePropertiesFormat
+      <$> (o .:? "privateDnsZoneId")
+      <*> (o .:? "recordSets")
+
+-- | ToJSON PrivateDnsZonePropertiesFormat
+instance A.ToJSON PrivateDnsZonePropertiesFormat where
+  toJSON PrivateDnsZonePropertiesFormat{..} =
+    _omitNulls
+      [ "privateDnsZoneId" .= privateDnsZonePropertiesFormatPrivateDnsZoneId
+      , "recordSets" .= privateDnsZonePropertiesFormatRecordSets
+      ]
+
+-- | Construct a value of type 'PrivateDnsZonePropertiesFormat' (by applying it's required fields, if any)
+mkPrivateDnsZonePropertiesFormat
+  :: PrivateDnsZonePropertiesFormat
+mkPrivateDnsZonePropertiesFormat =
+  PrivateDnsZonePropertiesFormat
+    { privateDnsZonePropertiesFormatPrivateDnsZoneId = Nothing
+    , privateDnsZonePropertiesFormatRecordSets = Nothing
     }
 
 -- ** PrivateEndpoint
@@ -4620,6 +11155,44 @@ mkPrivateEndpointConnection =
     , privateEndpointConnectionType = Nothing
     , privateEndpointConnectionProperties = Nothing
     , privateEndpointConnectionEtag = Nothing
+    }
+
+-- ** PrivateEndpointConnectionListResult
+
+-- | PrivateEndpointConnectionListResult
+-- The response of a PrivateEndpointConnection list operation.
+data PrivateEndpointConnectionListResult = PrivateEndpointConnectionListResult
+  { privateEndpointConnectionListResultValue :: !([PrivateEndpointConnection])
+  -- ^ /Required/ "value" - The PrivateEndpointConnection items on this page
+  , privateEndpointConnectionListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateEndpointConnectionListResult
+instance A.FromJSON PrivateEndpointConnectionListResult where
+  parseJSON = A.withObject "PrivateEndpointConnectionListResult" $ \o ->
+    PrivateEndpointConnectionListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON PrivateEndpointConnectionListResult
+instance A.ToJSON PrivateEndpointConnectionListResult where
+  toJSON PrivateEndpointConnectionListResult{..} =
+    _omitNulls
+      [ "value" .= privateEndpointConnectionListResultValue
+      , "nextLink" .= privateEndpointConnectionListResultNextLink
+      ]
+
+-- | Construct a value of type 'PrivateEndpointConnectionListResult' (by applying it's required fields, if any)
+mkPrivateEndpointConnectionListResult
+  :: [PrivateEndpointConnection]
+  -- ^ 'privateEndpointConnectionListResultValue': The PrivateEndpointConnection items on this page
+  -> PrivateEndpointConnectionListResult
+mkPrivateEndpointConnectionListResult privateEndpointConnectionListResultValue =
+  PrivateEndpointConnectionListResult
+    { privateEndpointConnectionListResultValue
+    , privateEndpointConnectionListResultNextLink = Nothing
     }
 
 -- ** PrivateEndpointConnectionProperties
@@ -4761,6 +11334,44 @@ mkPrivateEndpointIPConfigurationProperties =
     { privateEndpointIPConfigurationPropertiesGroupId = Nothing
     , privateEndpointIPConfigurationPropertiesMemberName = Nothing
     , privateEndpointIPConfigurationPropertiesPrivateIpAddress = Nothing
+    }
+
+-- ** PrivateEndpointListResult
+
+-- | PrivateEndpointListResult
+-- The response of a PrivateEndpoint list operation.
+data PrivateEndpointListResult = PrivateEndpointListResult
+  { privateEndpointListResultValue :: !([PrivateEndpoint])
+  -- ^ /Required/ "value" - The PrivateEndpoint items on this page
+  , privateEndpointListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateEndpointListResult
+instance A.FromJSON PrivateEndpointListResult where
+  parseJSON = A.withObject "PrivateEndpointListResult" $ \o ->
+    PrivateEndpointListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON PrivateEndpointListResult
+instance A.ToJSON PrivateEndpointListResult where
+  toJSON PrivateEndpointListResult{..} =
+    _omitNulls
+      [ "value" .= privateEndpointListResultValue
+      , "nextLink" .= privateEndpointListResultNextLink
+      ]
+
+-- | Construct a value of type 'PrivateEndpointListResult' (by applying it's required fields, if any)
+mkPrivateEndpointListResult
+  :: [PrivateEndpoint]
+  -- ^ 'privateEndpointListResultValue': The PrivateEndpoint items on this page
+  -> PrivateEndpointListResult
+mkPrivateEndpointListResult privateEndpointListResultValue =
+  PrivateEndpointListResult
+    { privateEndpointListResultValue
+    , privateEndpointListResultNextLink = Nothing
     }
 
 -- ** PrivateEndpointProperties
@@ -5171,6 +11782,44 @@ mkPrivateLinkServiceIpConfigurationProperties =
     , privateLinkServiceIpConfigurationPropertiesPrivateIpAddressVersion = Nothing
     }
 
+-- ** PrivateLinkServiceListResult
+
+-- | PrivateLinkServiceListResult
+-- The response of a PrivateLinkService list operation.
+data PrivateLinkServiceListResult = PrivateLinkServiceListResult
+  { privateLinkServiceListResultValue :: !([PrivateLinkService])
+  -- ^ /Required/ "value" - The PrivateLinkService items on this page
+  , privateLinkServiceListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateLinkServiceListResult
+instance A.FromJSON PrivateLinkServiceListResult where
+  parseJSON = A.withObject "PrivateLinkServiceListResult" $ \o ->
+    PrivateLinkServiceListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON PrivateLinkServiceListResult
+instance A.ToJSON PrivateLinkServiceListResult where
+  toJSON PrivateLinkServiceListResult{..} =
+    _omitNulls
+      [ "value" .= privateLinkServiceListResultValue
+      , "nextLink" .= privateLinkServiceListResultNextLink
+      ]
+
+-- | Construct a value of type 'PrivateLinkServiceListResult' (by applying it's required fields, if any)
+mkPrivateLinkServiceListResult
+  :: [PrivateLinkService]
+  -- ^ 'privateLinkServiceListResultValue': The PrivateLinkService items on this page
+  -> PrivateLinkServiceListResult
+mkPrivateLinkServiceListResult privateLinkServiceListResultValue =
+  PrivateLinkServiceListResult
+    { privateLinkServiceListResultValue
+    , privateLinkServiceListResultNextLink = Nothing
+    }
+
 -- ** PrivateLinkServiceProperties
 
 -- | PrivateLinkServiceProperties
@@ -5324,6 +11973,37 @@ mkPrivateLinkServicePropertiesVisibility =
     { privateLinkServicePropertiesVisibilitySubscriptions = Nothing
     }
 
+-- ** PrivateLinkServiceVisibility
+
+-- | PrivateLinkServiceVisibility
+-- Response for the CheckPrivateLinkServiceVisibility API service call.
+data PrivateLinkServiceVisibility = PrivateLinkServiceVisibility
+  { privateLinkServiceVisibilityVisible :: !(Maybe Bool)
+  -- ^ "visible" - Private Link Service Visibility (True/False).
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateLinkServiceVisibility
+instance A.FromJSON PrivateLinkServiceVisibility where
+  parseJSON = A.withObject "PrivateLinkServiceVisibility" $ \o ->
+    PrivateLinkServiceVisibility
+      <$> (o .:? "visible")
+
+-- | ToJSON PrivateLinkServiceVisibility
+instance A.ToJSON PrivateLinkServiceVisibility where
+  toJSON PrivateLinkServiceVisibility{..} =
+    _omitNulls
+      [ "visible" .= privateLinkServiceVisibilityVisible
+      ]
+
+-- | Construct a value of type 'PrivateLinkServiceVisibility' (by applying it's required fields, if any)
+mkPrivateLinkServiceVisibility
+  :: PrivateLinkServiceVisibility
+mkPrivateLinkServiceVisibility =
+  PrivateLinkServiceVisibility
+    { privateLinkServiceVisibilityVisible = Nothing
+    }
+
 -- ** Probe
 
 -- | Probe
@@ -5447,6 +12127,93 @@ mkProbePropertiesFormat probePropertiesFormatProtocol probePropertiesFormatPort 
     , probePropertiesFormatProbeThreshold = Nothing
     , probePropertiesFormatRequestPath = Nothing
     , probePropertiesFormatProvisioningState = Nothing
+    }
+
+-- ** ProxyResource
+
+-- | ProxyResource
+-- Proxy resource representation.
+data ProxyResource = ProxyResource
+  { proxyResourceId :: !(Maybe Text)
+  -- ^ "id" - Resource ID.
+  , proxyResourceName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name.
+  , proxyResourceType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type.
+  , proxyResourceEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ProxyResource
+instance A.FromJSON ProxyResource where
+  parseJSON = A.withObject "ProxyResource" $ \o ->
+    ProxyResource
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "etag")
+
+-- | ToJSON ProxyResource
+instance A.ToJSON ProxyResource where
+  toJSON ProxyResource{..} =
+    _omitNulls
+      [ "id" .= proxyResourceId
+      , "name" .= proxyResourceName
+      , "type" .= proxyResourceType
+      , "etag" .= proxyResourceEtag
+      ]
+
+-- | Construct a value of type 'ProxyResource' (by applying it's required fields, if any)
+mkProxyResource
+  :: ProxyResource
+mkProxyResource =
+  ProxyResource
+    { proxyResourceId = Nothing
+    , proxyResourceName = Nothing
+    , proxyResourceType = Nothing
+    , proxyResourceEtag = Nothing
+    }
+
+-- ** ProxyResourceWithReadOnlyID
+
+-- | ProxyResourceWithReadOnlyID
+-- Proxy resource representation.
+data ProxyResourceWithReadOnlyID = ProxyResourceWithReadOnlyID
+  { proxyResourceWithReadOnlyIDId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource ID.
+  , proxyResourceWithReadOnlyIDName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name.
+  , proxyResourceWithReadOnlyIDType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ProxyResourceWithReadOnlyID
+instance A.FromJSON ProxyResourceWithReadOnlyID where
+  parseJSON = A.withObject "ProxyResourceWithReadOnlyID" $ \o ->
+    ProxyResourceWithReadOnlyID
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+
+-- | ToJSON ProxyResourceWithReadOnlyID
+instance A.ToJSON ProxyResourceWithReadOnlyID where
+  toJSON ProxyResourceWithReadOnlyID{..} =
+    _omitNulls
+      [ "id" .= proxyResourceWithReadOnlyIDId
+      , "name" .= proxyResourceWithReadOnlyIDName
+      , "type" .= proxyResourceWithReadOnlyIDType
+      ]
+
+-- | Construct a value of type 'ProxyResourceWithReadOnlyID' (by applying it's required fields, if any)
+mkProxyResourceWithReadOnlyID
+  :: ProxyResourceWithReadOnlyID
+mkProxyResourceWithReadOnlyID =
+  ProxyResourceWithReadOnlyID
+    { proxyResourceWithReadOnlyIDId = Nothing
+    , proxyResourceWithReadOnlyIDName = Nothing
+    , proxyResourceWithReadOnlyIDType = Nothing
     }
 
 -- ** PublicIPAddress
@@ -5756,6 +12523,237 @@ mkPublicIPAddressSku =
     , publicIPAddressSkuTier = Nothing
     }
 
+-- ** PublicIPPrefix
+
+-- | PublicIPPrefix
+data PublicIPPrefix = PublicIPPrefix
+  { publicIPPrefixId :: !(Maybe Text)
+  -- ^ "id" - Resource ID.
+  , publicIPPrefixName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name.
+  , publicIPPrefixType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type.
+  , publicIPPrefixLocation :: !(Maybe Text)
+  -- ^ "location" - Resource location.
+  , publicIPPrefixTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , publicIPPrefixProperties :: !(Maybe PublicIPPrefixPropertiesFormat)
+  -- ^ "properties"
+  , publicIPPrefixExtendedLocation :: !(Maybe ExtendedLocation)
+  -- ^ "extendedLocation"
+  , publicIPPrefixSku :: !(Maybe PublicIPPrefixSku)
+  -- ^ "sku"
+  , publicIPPrefixEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  , publicIPPrefixZones :: !(Maybe [Text])
+  -- ^ "zones" - A list of availability zones denoting the IP allocated for the resource needs to come from.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PublicIPPrefix
+instance A.FromJSON PublicIPPrefix where
+  parseJSON = A.withObject "PublicIPPrefix" $ \o ->
+    PublicIPPrefix
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "extendedLocation")
+      <*> (o .:? "sku")
+      <*> (o .:? "etag")
+      <*> (o .:? "zones")
+
+-- | ToJSON PublicIPPrefix
+instance A.ToJSON PublicIPPrefix where
+  toJSON PublicIPPrefix{..} =
+    _omitNulls
+      [ "id" .= publicIPPrefixId
+      , "name" .= publicIPPrefixName
+      , "type" .= publicIPPrefixType
+      , "location" .= publicIPPrefixLocation
+      , "tags" .= publicIPPrefixTags
+      , "properties" .= publicIPPrefixProperties
+      , "extendedLocation" .= publicIPPrefixExtendedLocation
+      , "sku" .= publicIPPrefixSku
+      , "etag" .= publicIPPrefixEtag
+      , "zones" .= publicIPPrefixZones
+      ]
+
+-- | Construct a value of type 'PublicIPPrefix' (by applying it's required fields, if any)
+mkPublicIPPrefix
+  :: PublicIPPrefix
+mkPublicIPPrefix =
+  PublicIPPrefix
+    { publicIPPrefixId = Nothing
+    , publicIPPrefixName = Nothing
+    , publicIPPrefixType = Nothing
+    , publicIPPrefixLocation = Nothing
+    , publicIPPrefixTags = Nothing
+    , publicIPPrefixProperties = Nothing
+    , publicIPPrefixExtendedLocation = Nothing
+    , publicIPPrefixSku = Nothing
+    , publicIPPrefixEtag = Nothing
+    , publicIPPrefixZones = Nothing
+    }
+
+-- ** PublicIPPrefixListResult
+
+-- | PublicIPPrefixListResult
+-- The response of a PublicIPPrefix list operation.
+data PublicIPPrefixListResult = PublicIPPrefixListResult
+  { publicIPPrefixListResultValue :: !([PublicIPPrefix])
+  -- ^ /Required/ "value" - The PublicIPPrefix items on this page
+  , publicIPPrefixListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PublicIPPrefixListResult
+instance A.FromJSON PublicIPPrefixListResult where
+  parseJSON = A.withObject "PublicIPPrefixListResult" $ \o ->
+    PublicIPPrefixListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON PublicIPPrefixListResult
+instance A.ToJSON PublicIPPrefixListResult where
+  toJSON PublicIPPrefixListResult{..} =
+    _omitNulls
+      [ "value" .= publicIPPrefixListResultValue
+      , "nextLink" .= publicIPPrefixListResultNextLink
+      ]
+
+-- | Construct a value of type 'PublicIPPrefixListResult' (by applying it's required fields, if any)
+mkPublicIPPrefixListResult
+  :: [PublicIPPrefix]
+  -- ^ 'publicIPPrefixListResultValue': The PublicIPPrefix items on this page
+  -> PublicIPPrefixListResult
+mkPublicIPPrefixListResult publicIPPrefixListResultValue =
+  PublicIPPrefixListResult
+    { publicIPPrefixListResultValue
+    , publicIPPrefixListResultNextLink = Nothing
+    }
+
+-- ** PublicIPPrefixPropertiesFormat
+
+-- | PublicIPPrefixPropertiesFormat
+-- Public IP prefix properties.
+data PublicIPPrefixPropertiesFormat = PublicIPPrefixPropertiesFormat
+  { publicIPPrefixPropertiesFormatPublicIpAddressVersion :: !(Maybe IPVersion)
+  -- ^ "publicIPAddressVersion"
+  , publicIPPrefixPropertiesFormatIpTags :: !(Maybe [IpTag])
+  -- ^ "ipTags" - The list of tags associated with the public IP prefix.
+  , publicIPPrefixPropertiesFormatPrefixLength :: !(Maybe Int)
+  -- ^ "prefixLength" - The Length of the Public IP Prefix.
+  , publicIPPrefixPropertiesFormatIpPrefix :: !(Maybe Text)
+  -- ^ /ReadOnly/ "ipPrefix" - The allocated Prefix.
+  , publicIPPrefixPropertiesFormatPublicIpAddresses :: !(Maybe [ReferencedPublicIpAddress])
+  -- ^ /ReadOnly/ "publicIPAddresses" - The list of all referenced PublicIPAddresses.
+  , publicIPPrefixPropertiesFormatLoadBalancerFrontendIpConfiguration :: !(Maybe SubResource)
+  -- ^ "loadBalancerFrontendIpConfiguration"
+  , publicIPPrefixPropertiesFormatCustomIpPrefix :: !(Maybe SubResource)
+  -- ^ "customIPPrefix"
+  , publicIPPrefixPropertiesFormatResourceGuid :: !(Maybe Text)
+  -- ^ /ReadOnly/ "resourceGuid" - The resource GUID property of the public IP prefix resource.
+  , publicIPPrefixPropertiesFormatProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  , publicIPPrefixPropertiesFormatNatGateway :: !(Maybe NatGateway)
+  -- ^ "natGateway"
+  , publicIPPrefixPropertiesFormatUpgradedToV2 :: !(Maybe Bool)
+  -- ^ /ReadOnly/ "upgradedToV2" - Whether the public IP prefix SKU has been upgraded from Standard to StandardV2.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PublicIPPrefixPropertiesFormat
+instance A.FromJSON PublicIPPrefixPropertiesFormat where
+  parseJSON = A.withObject "PublicIPPrefixPropertiesFormat" $ \o ->
+    PublicIPPrefixPropertiesFormat
+      <$> (o .:? "publicIPAddressVersion")
+      <*> (o .:? "ipTags")
+      <*> (o .:? "prefixLength")
+      <*> (o .:? "ipPrefix")
+      <*> (o .:? "publicIPAddresses")
+      <*> (o .:? "loadBalancerFrontendIpConfiguration")
+      <*> (o .:? "customIPPrefix")
+      <*> (o .:? "resourceGuid")
+      <*> (o .:? "provisioningState")
+      <*> (o .:? "natGateway")
+      <*> (o .:? "upgradedToV2")
+
+-- | ToJSON PublicIPPrefixPropertiesFormat
+instance A.ToJSON PublicIPPrefixPropertiesFormat where
+  toJSON PublicIPPrefixPropertiesFormat{..} =
+    _omitNulls
+      [ "publicIPAddressVersion" .= publicIPPrefixPropertiesFormatPublicIpAddressVersion
+      , "ipTags" .= publicIPPrefixPropertiesFormatIpTags
+      , "prefixLength" .= publicIPPrefixPropertiesFormatPrefixLength
+      , "ipPrefix" .= publicIPPrefixPropertiesFormatIpPrefix
+      , "publicIPAddresses" .= publicIPPrefixPropertiesFormatPublicIpAddresses
+      , "loadBalancerFrontendIpConfiguration"
+          .= publicIPPrefixPropertiesFormatLoadBalancerFrontendIpConfiguration
+      , "customIPPrefix" .= publicIPPrefixPropertiesFormatCustomIpPrefix
+      , "resourceGuid" .= publicIPPrefixPropertiesFormatResourceGuid
+      , "provisioningState" .= publicIPPrefixPropertiesFormatProvisioningState
+      , "natGateway" .= publicIPPrefixPropertiesFormatNatGateway
+      , "upgradedToV2" .= publicIPPrefixPropertiesFormatUpgradedToV2
+      ]
+
+-- | Construct a value of type 'PublicIPPrefixPropertiesFormat' (by applying it's required fields, if any)
+mkPublicIPPrefixPropertiesFormat
+  :: PublicIPPrefixPropertiesFormat
+mkPublicIPPrefixPropertiesFormat =
+  PublicIPPrefixPropertiesFormat
+    { publicIPPrefixPropertiesFormatPublicIpAddressVersion = Nothing
+    , publicIPPrefixPropertiesFormatIpTags = Nothing
+    , publicIPPrefixPropertiesFormatPrefixLength = Nothing
+    , publicIPPrefixPropertiesFormatIpPrefix = Nothing
+    , publicIPPrefixPropertiesFormatPublicIpAddresses = Nothing
+    , publicIPPrefixPropertiesFormatLoadBalancerFrontendIpConfiguration = Nothing
+    , publicIPPrefixPropertiesFormatCustomIpPrefix = Nothing
+    , publicIPPrefixPropertiesFormatResourceGuid = Nothing
+    , publicIPPrefixPropertiesFormatProvisioningState = Nothing
+    , publicIPPrefixPropertiesFormatNatGateway = Nothing
+    , publicIPPrefixPropertiesFormatUpgradedToV2 = Nothing
+    }
+
+-- ** PublicIPPrefixSku
+
+-- | PublicIPPrefixSku
+-- SKU of a public IP prefix.
+data PublicIPPrefixSku = PublicIPPrefixSku
+  { publicIPPrefixSkuName :: !(Maybe PublicIPPrefixSkuName)
+  -- ^ "name"
+  , publicIPPrefixSkuTier :: !(Maybe PublicIPPrefixSkuTier)
+  -- ^ "tier"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PublicIPPrefixSku
+instance A.FromJSON PublicIPPrefixSku where
+  parseJSON = A.withObject "PublicIPPrefixSku" $ \o ->
+    PublicIPPrefixSku
+      <$> (o .:? "name")
+      <*> (o .:? "tier")
+
+-- | ToJSON PublicIPPrefixSku
+instance A.ToJSON PublicIPPrefixSku where
+  toJSON PublicIPPrefixSku{..} =
+    _omitNulls
+      [ "name" .= publicIPPrefixSkuName
+      , "tier" .= publicIPPrefixSkuTier
+      ]
+
+-- | Construct a value of type 'PublicIPPrefixSku' (by applying it's required fields, if any)
+mkPublicIPPrefixSku
+  :: PublicIPPrefixSku
+mkPublicIPPrefixSku =
+  PublicIPPrefixSku
+    { publicIPPrefixSkuName = Nothing
+    , publicIPPrefixSkuTier = Nothing
+    }
+
 -- ** PublicIpDdosProtectionStatusResult
 
 -- | PublicIpDdosProtectionStatusResult
@@ -5802,6 +12800,134 @@ mkPublicIpDdosProtectionStatusResult =
     , publicIpDdosProtectionStatusResultDdosProtectionPlanId = Nothing
     }
 
+-- ** QosDefinition
+
+-- | QosDefinition
+-- Quality of Service defines the traffic configuration between endpoints. Mandatory to have one marking.
+data QosDefinition = QosDefinition
+  { qosDefinitionMarkings :: !(Maybe [Int])
+  -- ^ "markings" - List of markings to be used in the configuration.
+  , qosDefinitionSourceIpRanges :: !(Maybe [QosIpRange])
+  -- ^ "sourceIpRanges" - Source IP ranges.
+  , qosDefinitionDestinationIpRanges :: !(Maybe [QosIpRange])
+  -- ^ "destinationIpRanges" - Destination IP ranges.
+  , qosDefinitionSourcePortRanges :: !(Maybe [QosPortRange])
+  -- ^ "sourcePortRanges" - Sources port ranges.
+  , qosDefinitionDestinationPortRanges :: !(Maybe [QosPortRange])
+  -- ^ "destinationPortRanges" - Destination port ranges.
+  , qosDefinitionProtocol :: !(Maybe ProtocolType)
+  -- ^ "protocol"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON QosDefinition
+instance A.FromJSON QosDefinition where
+  parseJSON = A.withObject "QosDefinition" $ \o ->
+    QosDefinition
+      <$> (o .:? "markings")
+      <*> (o .:? "sourceIpRanges")
+      <*> (o .:? "destinationIpRanges")
+      <*> (o .:? "sourcePortRanges")
+      <*> (o .:? "destinationPortRanges")
+      <*> (o .:? "protocol")
+
+-- | ToJSON QosDefinition
+instance A.ToJSON QosDefinition where
+  toJSON QosDefinition{..} =
+    _omitNulls
+      [ "markings" .= qosDefinitionMarkings
+      , "sourceIpRanges" .= qosDefinitionSourceIpRanges
+      , "destinationIpRanges" .= qosDefinitionDestinationIpRanges
+      , "sourcePortRanges" .= qosDefinitionSourcePortRanges
+      , "destinationPortRanges" .= qosDefinitionDestinationPortRanges
+      , "protocol" .= qosDefinitionProtocol
+      ]
+
+-- | Construct a value of type 'QosDefinition' (by applying it's required fields, if any)
+mkQosDefinition
+  :: QosDefinition
+mkQosDefinition =
+  QosDefinition
+    { qosDefinitionMarkings = Nothing
+    , qosDefinitionSourceIpRanges = Nothing
+    , qosDefinitionDestinationIpRanges = Nothing
+    , qosDefinitionSourcePortRanges = Nothing
+    , qosDefinitionDestinationPortRanges = Nothing
+    , qosDefinitionProtocol = Nothing
+    }
+
+-- ** QosIpRange
+
+-- | QosIpRange
+-- Qos Traffic Profiler IP Range properties.
+data QosIpRange = QosIpRange
+  { qosIpRangeStartIp :: !(Maybe Text)
+  -- ^ "startIP" - Start IP Address.
+  , qosIpRangeEndIp :: !(Maybe Text)
+  -- ^ "endIP" - End IP Address.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON QosIpRange
+instance A.FromJSON QosIpRange where
+  parseJSON = A.withObject "QosIpRange" $ \o ->
+    QosIpRange
+      <$> (o .:? "startIP")
+      <*> (o .:? "endIP")
+
+-- | ToJSON QosIpRange
+instance A.ToJSON QosIpRange where
+  toJSON QosIpRange{..} =
+    _omitNulls
+      [ "startIP" .= qosIpRangeStartIp
+      , "endIP" .= qosIpRangeEndIp
+      ]
+
+-- | Construct a value of type 'QosIpRange' (by applying it's required fields, if any)
+mkQosIpRange
+  :: QosIpRange
+mkQosIpRange =
+  QosIpRange
+    { qosIpRangeStartIp = Nothing
+    , qosIpRangeEndIp = Nothing
+    }
+
+-- ** QosPortRange
+
+-- | QosPortRange
+-- Qos Traffic Profiler Port range properties.
+data QosPortRange = QosPortRange
+  { qosPortRangeStart :: !(Maybe Int)
+  -- ^ "start" - Qos Port Range start.
+  , qosPortRangeEnd :: !(Maybe Int)
+  -- ^ "end" - Qos Port Range end.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON QosPortRange
+instance A.FromJSON QosPortRange where
+  parseJSON = A.withObject "QosPortRange" $ \o ->
+    QosPortRange
+      <$> (o .:? "start")
+      <*> (o .:? "end")
+
+-- | ToJSON QosPortRange
+instance A.ToJSON QosPortRange where
+  toJSON QosPortRange{..} =
+    _omitNulls
+      [ "start" .= qosPortRangeStart
+      , "end" .= qosPortRangeEnd
+      ]
+
+-- | Construct a value of type 'QosPortRange' (by applying it's required fields, if any)
+mkQosPortRange
+  :: QosPortRange
+mkQosPortRange =
+  QosPortRange
+    { qosPortRangeStart = Nothing
+    , qosPortRangeEnd = Nothing
+    }
+
 -- ** QueryInboundNatRulePortMappingRequest
 
 -- | QueryInboundNatRulePortMappingRequest
@@ -5836,6 +12962,388 @@ mkQueryInboundNatRulePortMappingRequest =
   QueryInboundNatRulePortMappingRequest
     { queryInboundNatRulePortMappingRequestIpConfiguration = Nothing
     , queryInboundNatRulePortMappingRequestIpAddress = Nothing
+    }
+
+-- ** ReachabilityAnalysisIntent
+
+-- | ReachabilityAnalysisIntent
+data ReachabilityAnalysisIntent = ReachabilityAnalysisIntent
+  { reachabilityAnalysisIntentId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , reachabilityAnalysisIntentName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , reachabilityAnalysisIntentType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , reachabilityAnalysisIntentSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , reachabilityAnalysisIntentProperties :: !(ReachabilityAnalysisIntentProperties)
+  -- ^ /Required/ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ReachabilityAnalysisIntent
+instance A.FromJSON ReachabilityAnalysisIntent where
+  parseJSON = A.withObject "ReachabilityAnalysisIntent" $ \o ->
+    ReachabilityAnalysisIntent
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .: "properties")
+
+-- | ToJSON ReachabilityAnalysisIntent
+instance A.ToJSON ReachabilityAnalysisIntent where
+  toJSON ReachabilityAnalysisIntent{..} =
+    _omitNulls
+      [ "id" .= reachabilityAnalysisIntentId
+      , "name" .= reachabilityAnalysisIntentName
+      , "type" .= reachabilityAnalysisIntentType
+      , "systemData" .= reachabilityAnalysisIntentSystemData
+      , "properties" .= reachabilityAnalysisIntentProperties
+      ]
+
+-- | Construct a value of type 'ReachabilityAnalysisIntent' (by applying it's required fields, if any)
+mkReachabilityAnalysisIntent
+  :: ReachabilityAnalysisIntentProperties
+  -- ^ 'reachabilityAnalysisIntentProperties'
+  -> ReachabilityAnalysisIntent
+mkReachabilityAnalysisIntent reachabilityAnalysisIntentProperties =
+  ReachabilityAnalysisIntent
+    { reachabilityAnalysisIntentId = Nothing
+    , reachabilityAnalysisIntentName = Nothing
+    , reachabilityAnalysisIntentType = Nothing
+    , reachabilityAnalysisIntentSystemData = Nothing
+    , reachabilityAnalysisIntentProperties
+    }
+
+-- ** ReachabilityAnalysisIntentListResult
+
+-- | ReachabilityAnalysisIntentListResult
+-- The response of a ReachabilityAnalysisIntent list operation.
+data ReachabilityAnalysisIntentListResult = ReachabilityAnalysisIntentListResult
+  { reachabilityAnalysisIntentListResultValue :: !([ReachabilityAnalysisIntent])
+  -- ^ /Required/ "value" - The ReachabilityAnalysisIntent items on this page
+  , reachabilityAnalysisIntentListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ReachabilityAnalysisIntentListResult
+instance A.FromJSON ReachabilityAnalysisIntentListResult where
+  parseJSON = A.withObject "ReachabilityAnalysisIntentListResult" $ \o ->
+    ReachabilityAnalysisIntentListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON ReachabilityAnalysisIntentListResult
+instance A.ToJSON ReachabilityAnalysisIntentListResult where
+  toJSON ReachabilityAnalysisIntentListResult{..} =
+    _omitNulls
+      [ "value" .= reachabilityAnalysisIntentListResultValue
+      , "nextLink" .= reachabilityAnalysisIntentListResultNextLink
+      ]
+
+-- | Construct a value of type 'ReachabilityAnalysisIntentListResult' (by applying it's required fields, if any)
+mkReachabilityAnalysisIntentListResult
+  :: [ReachabilityAnalysisIntent]
+  -- ^ 'reachabilityAnalysisIntentListResultValue': The ReachabilityAnalysisIntent items on this page
+  -> ReachabilityAnalysisIntentListResult
+mkReachabilityAnalysisIntentListResult reachabilityAnalysisIntentListResultValue =
+  ReachabilityAnalysisIntentListResult
+    { reachabilityAnalysisIntentListResultValue
+    , reachabilityAnalysisIntentListResultNextLink = Nothing
+    }
+
+-- ** ReachabilityAnalysisIntentProperties
+
+-- | ReachabilityAnalysisIntentProperties
+-- Represents the Reachability Analysis Intent properties.
+data ReachabilityAnalysisIntentProperties = ReachabilityAnalysisIntentProperties
+  { reachabilityAnalysisIntentPropertiesProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  , reachabilityAnalysisIntentPropertiesDescription :: !(Maybe Text)
+  -- ^ "description"
+  , reachabilityAnalysisIntentPropertiesSourceResourceId :: !(Text)
+  -- ^ /Required/ "sourceResourceId" - Source resource id to verify the reachability path of.
+  , reachabilityAnalysisIntentPropertiesDestinationResourceId :: !(Text)
+  -- ^ /Required/ "destinationResourceId" - Destination resource id to verify the reachability path of.
+  , reachabilityAnalysisIntentPropertiesIpTraffic :: !(IPTraffic)
+  -- ^ /Required/ "ipTraffic"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ReachabilityAnalysisIntentProperties
+instance A.FromJSON ReachabilityAnalysisIntentProperties where
+  parseJSON = A.withObject "ReachabilityAnalysisIntentProperties" $ \o ->
+    ReachabilityAnalysisIntentProperties
+      <$> (o .:? "provisioningState")
+      <*> (o .:? "description")
+      <*> (o .: "sourceResourceId")
+      <*> (o .: "destinationResourceId")
+      <*> (o .: "ipTraffic")
+
+-- | ToJSON ReachabilityAnalysisIntentProperties
+instance A.ToJSON ReachabilityAnalysisIntentProperties where
+  toJSON ReachabilityAnalysisIntentProperties{..} =
+    _omitNulls
+      [ "provisioningState" .= reachabilityAnalysisIntentPropertiesProvisioningState
+      , "description" .= reachabilityAnalysisIntentPropertiesDescription
+      , "sourceResourceId" .= reachabilityAnalysisIntentPropertiesSourceResourceId
+      , "destinationResourceId" .= reachabilityAnalysisIntentPropertiesDestinationResourceId
+      , "ipTraffic" .= reachabilityAnalysisIntentPropertiesIpTraffic
+      ]
+
+-- | Construct a value of type 'ReachabilityAnalysisIntentProperties' (by applying it's required fields, if any)
+mkReachabilityAnalysisIntentProperties
+  :: Text
+  -- ^ 'reachabilityAnalysisIntentPropertiesSourceResourceId': Source resource id to verify the reachability path of.
+  -> Text
+  -- ^ 'reachabilityAnalysisIntentPropertiesDestinationResourceId': Destination resource id to verify the reachability path of.
+  -> IPTraffic
+  -- ^ 'reachabilityAnalysisIntentPropertiesIpTraffic'
+  -> ReachabilityAnalysisIntentProperties
+mkReachabilityAnalysisIntentProperties reachabilityAnalysisIntentPropertiesSourceResourceId reachabilityAnalysisIntentPropertiesDestinationResourceId reachabilityAnalysisIntentPropertiesIpTraffic =
+  ReachabilityAnalysisIntentProperties
+    { reachabilityAnalysisIntentPropertiesProvisioningState = Nothing
+    , reachabilityAnalysisIntentPropertiesDescription = Nothing
+    , reachabilityAnalysisIntentPropertiesSourceResourceId
+    , reachabilityAnalysisIntentPropertiesDestinationResourceId
+    , reachabilityAnalysisIntentPropertiesIpTraffic
+    }
+
+-- ** ReachabilityAnalysisRun
+
+-- | ReachabilityAnalysisRun
+data ReachabilityAnalysisRun = ReachabilityAnalysisRun
+  { reachabilityAnalysisRunId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , reachabilityAnalysisRunName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , reachabilityAnalysisRunType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , reachabilityAnalysisRunSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , reachabilityAnalysisRunProperties :: !(ReachabilityAnalysisRunProperties)
+  -- ^ /Required/ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ReachabilityAnalysisRun
+instance A.FromJSON ReachabilityAnalysisRun where
+  parseJSON = A.withObject "ReachabilityAnalysisRun" $ \o ->
+    ReachabilityAnalysisRun
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .: "properties")
+
+-- | ToJSON ReachabilityAnalysisRun
+instance A.ToJSON ReachabilityAnalysisRun where
+  toJSON ReachabilityAnalysisRun{..} =
+    _omitNulls
+      [ "id" .= reachabilityAnalysisRunId
+      , "name" .= reachabilityAnalysisRunName
+      , "type" .= reachabilityAnalysisRunType
+      , "systemData" .= reachabilityAnalysisRunSystemData
+      , "properties" .= reachabilityAnalysisRunProperties
+      ]
+
+-- | Construct a value of type 'ReachabilityAnalysisRun' (by applying it's required fields, if any)
+mkReachabilityAnalysisRun
+  :: ReachabilityAnalysisRunProperties
+  -- ^ 'reachabilityAnalysisRunProperties'
+  -> ReachabilityAnalysisRun
+mkReachabilityAnalysisRun reachabilityAnalysisRunProperties =
+  ReachabilityAnalysisRun
+    { reachabilityAnalysisRunId = Nothing
+    , reachabilityAnalysisRunName = Nothing
+    , reachabilityAnalysisRunType = Nothing
+    , reachabilityAnalysisRunSystemData = Nothing
+    , reachabilityAnalysisRunProperties
+    }
+
+-- ** ReachabilityAnalysisRunListResult
+
+-- | ReachabilityAnalysisRunListResult
+-- The response of a ReachabilityAnalysisRun list operation.
+data ReachabilityAnalysisRunListResult = ReachabilityAnalysisRunListResult
+  { reachabilityAnalysisRunListResultValue :: !([ReachabilityAnalysisRun])
+  -- ^ /Required/ "value" - The ReachabilityAnalysisRun items on this page
+  , reachabilityAnalysisRunListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ReachabilityAnalysisRunListResult
+instance A.FromJSON ReachabilityAnalysisRunListResult where
+  parseJSON = A.withObject "ReachabilityAnalysisRunListResult" $ \o ->
+    ReachabilityAnalysisRunListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON ReachabilityAnalysisRunListResult
+instance A.ToJSON ReachabilityAnalysisRunListResult where
+  toJSON ReachabilityAnalysisRunListResult{..} =
+    _omitNulls
+      [ "value" .= reachabilityAnalysisRunListResultValue
+      , "nextLink" .= reachabilityAnalysisRunListResultNextLink
+      ]
+
+-- | Construct a value of type 'ReachabilityAnalysisRunListResult' (by applying it's required fields, if any)
+mkReachabilityAnalysisRunListResult
+  :: [ReachabilityAnalysisRun]
+  -- ^ 'reachabilityAnalysisRunListResultValue': The ReachabilityAnalysisRun items on this page
+  -> ReachabilityAnalysisRunListResult
+mkReachabilityAnalysisRunListResult reachabilityAnalysisRunListResultValue =
+  ReachabilityAnalysisRunListResult
+    { reachabilityAnalysisRunListResultValue
+    , reachabilityAnalysisRunListResultNextLink = Nothing
+    }
+
+-- ** ReachabilityAnalysisRunProperties
+
+-- | ReachabilityAnalysisRunProperties
+-- Represents the Reachability Analysis Run properties.
+data ReachabilityAnalysisRunProperties = ReachabilityAnalysisRunProperties
+  { reachabilityAnalysisRunPropertiesDescription :: !(Maybe Text)
+  -- ^ "description"
+  , reachabilityAnalysisRunPropertiesIntentId :: !(Text)
+  -- ^ /Required/ "intentId" - Id of the intent resource to run analysis on.
+  , reachabilityAnalysisRunPropertiesIntentContent :: !(Maybe IntentContent)
+  -- ^ "intentContent"
+  , reachabilityAnalysisRunPropertiesAnalysisResult :: !(Maybe Text)
+  -- ^ /ReadOnly/ "analysisResult"
+  , reachabilityAnalysisRunPropertiesErrorMessage :: !(Maybe Text)
+  -- ^ /ReadOnly/ "errorMessage"
+  , reachabilityAnalysisRunPropertiesProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ReachabilityAnalysisRunProperties
+instance A.FromJSON ReachabilityAnalysisRunProperties where
+  parseJSON = A.withObject "ReachabilityAnalysisRunProperties" $ \o ->
+    ReachabilityAnalysisRunProperties
+      <$> (o .:? "description")
+      <*> (o .: "intentId")
+      <*> (o .:? "intentContent")
+      <*> (o .:? "analysisResult")
+      <*> (o .:? "errorMessage")
+      <*> (o .:? "provisioningState")
+
+-- | ToJSON ReachabilityAnalysisRunProperties
+instance A.ToJSON ReachabilityAnalysisRunProperties where
+  toJSON ReachabilityAnalysisRunProperties{..} =
+    _omitNulls
+      [ "description" .= reachabilityAnalysisRunPropertiesDescription
+      , "intentId" .= reachabilityAnalysisRunPropertiesIntentId
+      , "intentContent" .= reachabilityAnalysisRunPropertiesIntentContent
+      , "analysisResult" .= reachabilityAnalysisRunPropertiesAnalysisResult
+      , "errorMessage" .= reachabilityAnalysisRunPropertiesErrorMessage
+      , "provisioningState" .= reachabilityAnalysisRunPropertiesProvisioningState
+      ]
+
+-- | Construct a value of type 'ReachabilityAnalysisRunProperties' (by applying it's required fields, if any)
+mkReachabilityAnalysisRunProperties
+  :: Text
+  -- ^ 'reachabilityAnalysisRunPropertiesIntentId': Id of the intent resource to run analysis on.
+  -> ReachabilityAnalysisRunProperties
+mkReachabilityAnalysisRunProperties reachabilityAnalysisRunPropertiesIntentId =
+  ReachabilityAnalysisRunProperties
+    { reachabilityAnalysisRunPropertiesDescription = Nothing
+    , reachabilityAnalysisRunPropertiesIntentId
+    , reachabilityAnalysisRunPropertiesIntentContent = Nothing
+    , reachabilityAnalysisRunPropertiesAnalysisResult = Nothing
+    , reachabilityAnalysisRunPropertiesErrorMessage = Nothing
+    , reachabilityAnalysisRunPropertiesProvisioningState = Nothing
+    }
+
+-- ** RecordSet
+
+-- | RecordSet
+-- A collective group of information about the record set information.
+data RecordSet = RecordSet
+  { recordSetRecordType :: !(Maybe Text)
+  -- ^ "recordType" - Resource record type.
+  , recordSetRecordSetName :: !(Maybe Text)
+  -- ^ "recordSetName" - Recordset name.
+  , recordSetFqdn :: !(Maybe Text)
+  -- ^ "fqdn" - Fqdn that resolves to private endpoint ip address.
+  , recordSetProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  , recordSetTtl :: !(Maybe Int)
+  -- ^ "ttl" - Recordset time to live.
+  , recordSetIpAddresses :: !(Maybe [Text])
+  -- ^ "ipAddresses" - The private ip address of the private endpoint.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RecordSet
+instance A.FromJSON RecordSet where
+  parseJSON = A.withObject "RecordSet" $ \o ->
+    RecordSet
+      <$> (o .:? "recordType")
+      <*> (o .:? "recordSetName")
+      <*> (o .:? "fqdn")
+      <*> (o .:? "provisioningState")
+      <*> (o .:? "ttl")
+      <*> (o .:? "ipAddresses")
+
+-- | ToJSON RecordSet
+instance A.ToJSON RecordSet where
+  toJSON RecordSet{..} =
+    _omitNulls
+      [ "recordType" .= recordSetRecordType
+      , "recordSetName" .= recordSetRecordSetName
+      , "fqdn" .= recordSetFqdn
+      , "provisioningState" .= recordSetProvisioningState
+      , "ttl" .= recordSetTtl
+      , "ipAddresses" .= recordSetIpAddresses
+      ]
+
+-- | Construct a value of type 'RecordSet' (by applying it's required fields, if any)
+mkRecordSet
+  :: RecordSet
+mkRecordSet =
+  RecordSet
+    { recordSetRecordType = Nothing
+    , recordSetRecordSetName = Nothing
+    , recordSetFqdn = Nothing
+    , recordSetProvisioningState = Nothing
+    , recordSetTtl = Nothing
+    , recordSetIpAddresses = Nothing
+    }
+
+-- ** ReferencedPublicIpAddress
+
+-- | ReferencedPublicIpAddress
+-- Reference to a public IP address.
+data ReferencedPublicIpAddress = ReferencedPublicIpAddress
+  { referencedPublicIpAddressId :: !(Maybe Text)
+  -- ^ "id" - The PublicIPAddress Reference.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ReferencedPublicIpAddress
+instance A.FromJSON ReferencedPublicIpAddress where
+  parseJSON = A.withObject "ReferencedPublicIpAddress" $ \o ->
+    ReferencedPublicIpAddress
+      <$> (o .:? "id")
+
+-- | ToJSON ReferencedPublicIpAddress
+instance A.ToJSON ReferencedPublicIpAddress where
+  toJSON ReferencedPublicIpAddress{..} =
+    _omitNulls
+      [ "id" .= referencedPublicIpAddressId
+      ]
+
+-- | Construct a value of type 'ReferencedPublicIpAddress' (by applying it's required fields, if any)
+mkReferencedPublicIpAddress
+  :: ReferencedPublicIpAddress
+mkReferencedPublicIpAddress =
+  ReferencedPublicIpAddress
+    { referencedPublicIpAddressId = Nothing
     }
 
 -- ** ReserveCloudServicePublicIpAddressRequest
@@ -5920,6 +13428,42 @@ mkResource =
     , resourceType = Nothing
     , resourceLocation = Nothing
     , resourceTags = Nothing
+    }
+
+-- ** ResourceBasics
+
+-- | ResourceBasics
+-- Representation of basic resource information.
+data ResourceBasics = ResourceBasics
+  { resourceBasicsResourceId :: !(Maybe Text)
+  -- ^ "resourceId" - ResourceId of the Azure resource.
+  , resourceBasicsAddressPrefixes :: !(Maybe [Text])
+  -- ^ "addressPrefixes" - List of IP address prefixes of the resource.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ResourceBasics
+instance A.FromJSON ResourceBasics where
+  parseJSON = A.withObject "ResourceBasics" $ \o ->
+    ResourceBasics
+      <$> (o .:? "resourceId")
+      <*> (o .:? "addressPrefixes")
+
+-- | ToJSON ResourceBasics
+instance A.ToJSON ResourceBasics where
+  toJSON ResourceBasics{..} =
+    _omitNulls
+      [ "resourceId" .= resourceBasicsResourceId
+      , "addressPrefixes" .= resourceBasicsAddressPrefixes
+      ]
+
+-- | Construct a value of type 'ResourceBasics' (by applying it's required fields, if any)
+mkResourceBasics
+  :: ResourceBasics
+mkResourceBasics =
+  ResourceBasics
+    { resourceBasicsResourceId = Nothing
+    , resourceBasicsAddressPrefixes = Nothing
     }
 
 -- ** ResourceNavigationLink
@@ -6011,6 +13555,44 @@ mkResourceNavigationLinkFormat =
     { resourceNavigationLinkFormatLinkedResourceType = Nothing
     , resourceNavigationLinkFormatLink = Nothing
     , resourceNavigationLinkFormatProvisioningState = Nothing
+    }
+
+-- ** ResourceNavigationLinksListResult
+
+-- | ResourceNavigationLinksListResult
+-- Paged collection of ResourceNavigationLink items
+data ResourceNavigationLinksListResult = ResourceNavigationLinksListResult
+  { resourceNavigationLinksListResultValue :: !([ResourceNavigationLink])
+  -- ^ /Required/ "value" - The ResourceNavigationLink items on this page
+  , resourceNavigationLinksListResultNextLink :: !(Maybe Text)
+  -- ^ /ReadOnly/ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ResourceNavigationLinksListResult
+instance A.FromJSON ResourceNavigationLinksListResult where
+  parseJSON = A.withObject "ResourceNavigationLinksListResult" $ \o ->
+    ResourceNavigationLinksListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON ResourceNavigationLinksListResult
+instance A.ToJSON ResourceNavigationLinksListResult where
+  toJSON ResourceNavigationLinksListResult{..} =
+    _omitNulls
+      [ "value" .= resourceNavigationLinksListResultValue
+      , "nextLink" .= resourceNavigationLinksListResultNextLink
+      ]
+
+-- | Construct a value of type 'ResourceNavigationLinksListResult' (by applying it's required fields, if any)
+mkResourceNavigationLinksListResult
+  :: [ResourceNavigationLink]
+  -- ^ 'resourceNavigationLinksListResultValue': The ResourceNavigationLink items on this page
+  -> ResourceNavigationLinksListResult
+mkResourceNavigationLinksListResult resourceNavigationLinksListResultValue =
+  ResourceNavigationLinksListResult
+    { resourceNavigationLinksListResultValue
+    , resourceNavigationLinksListResultNextLink = Nothing
     }
 
 -- ** ResourceSet
@@ -6128,6 +13710,44 @@ mkRoute =
     , routeType = Nothing
     , routeProperties = Nothing
     , routeEtag = Nothing
+    }
+
+-- ** RouteListResult
+
+-- | RouteListResult
+-- The response of a Route list operation.
+data RouteListResult = RouteListResult
+  { routeListResultValue :: !([Route])
+  -- ^ /Required/ "value" - The Route items on this page
+  , routeListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RouteListResult
+instance A.FromJSON RouteListResult where
+  parseJSON = A.withObject "RouteListResult" $ \o ->
+    RouteListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON RouteListResult
+instance A.ToJSON RouteListResult where
+  toJSON RouteListResult{..} =
+    _omitNulls
+      [ "value" .= routeListResultValue
+      , "nextLink" .= routeListResultNextLink
+      ]
+
+-- | Construct a value of type 'RouteListResult' (by applying it's required fields, if any)
+mkRouteListResult
+  :: [Route]
+  -- ^ 'routeListResultValue': The Route items on this page
+  -> RouteListResult
+mkRouteListResult routeListResultValue =
+  RouteListResult
+    { routeListResultValue
+    , routeListResultNextLink = Nothing
     }
 
 -- ** RouteNextHopEcmp
@@ -6281,6 +13901,44 @@ mkRouteTable =
     , routeTableEtag = Nothing
     }
 
+-- ** RouteTableListResult
+
+-- | RouteTableListResult
+-- The response of a RouteTable list operation.
+data RouteTableListResult = RouteTableListResult
+  { routeTableListResultValue :: !([RouteTable])
+  -- ^ /Required/ "value" - The RouteTable items on this page
+  , routeTableListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RouteTableListResult
+instance A.FromJSON RouteTableListResult where
+  parseJSON = A.withObject "RouteTableListResult" $ \o ->
+    RouteTableListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON RouteTableListResult
+instance A.ToJSON RouteTableListResult where
+  toJSON RouteTableListResult{..} =
+    _omitNulls
+      [ "value" .= routeTableListResultValue
+      , "nextLink" .= routeTableListResultNextLink
+      ]
+
+-- | Construct a value of type 'RouteTableListResult' (by applying it's required fields, if any)
+mkRouteTableListResult
+  :: [RouteTable]
+  -- ^ 'routeTableListResultValue': The RouteTable items on this page
+  -> RouteTableListResult
+mkRouteTableListResult routeTableListResultValue =
+  RouteTableListResult
+    { routeTableListResultValue
+    , routeTableListResultNextLink = Nothing
+    }
+
 -- ** RouteTablePropertiesFormat
 
 -- | RouteTablePropertiesFormat
@@ -6335,6 +13993,152 @@ mkRouteTablePropertiesFormat =
     , routeTablePropertiesFormatDisablePeeringRoute = Nothing
     , routeTablePropertiesFormatProvisioningState = Nothing
     , routeTablePropertiesFormatResourceGuid = Nothing
+    }
+
+-- ** SecurityPartnerProvider
+
+-- | SecurityPartnerProvider
+data SecurityPartnerProvider = SecurityPartnerProvider
+  { securityPartnerProviderId :: !(Maybe Text)
+  -- ^ "id" - Resource ID.
+  , securityPartnerProviderName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name.
+  , securityPartnerProviderType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type.
+  , securityPartnerProviderLocation :: !(Maybe Text)
+  -- ^ "location" - Resource location.
+  , securityPartnerProviderTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , securityPartnerProviderProperties :: !(Maybe SecurityPartnerProviderPropertiesFormat)
+  -- ^ "properties"
+  , securityPartnerProviderEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SecurityPartnerProvider
+instance A.FromJSON SecurityPartnerProvider where
+  parseJSON = A.withObject "SecurityPartnerProvider" $ \o ->
+    SecurityPartnerProvider
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "etag")
+
+-- | ToJSON SecurityPartnerProvider
+instance A.ToJSON SecurityPartnerProvider where
+  toJSON SecurityPartnerProvider{..} =
+    _omitNulls
+      [ "id" .= securityPartnerProviderId
+      , "name" .= securityPartnerProviderName
+      , "type" .= securityPartnerProviderType
+      , "location" .= securityPartnerProviderLocation
+      , "tags" .= securityPartnerProviderTags
+      , "properties" .= securityPartnerProviderProperties
+      , "etag" .= securityPartnerProviderEtag
+      ]
+
+-- | Construct a value of type 'SecurityPartnerProvider' (by applying it's required fields, if any)
+mkSecurityPartnerProvider
+  :: SecurityPartnerProvider
+mkSecurityPartnerProvider =
+  SecurityPartnerProvider
+    { securityPartnerProviderId = Nothing
+    , securityPartnerProviderName = Nothing
+    , securityPartnerProviderType = Nothing
+    , securityPartnerProviderLocation = Nothing
+    , securityPartnerProviderTags = Nothing
+    , securityPartnerProviderProperties = Nothing
+    , securityPartnerProviderEtag = Nothing
+    }
+
+-- ** SecurityPartnerProviderListResult
+
+-- | SecurityPartnerProviderListResult
+-- The response of a SecurityPartnerProvider list operation.
+data SecurityPartnerProviderListResult = SecurityPartnerProviderListResult
+  { securityPartnerProviderListResultValue :: !([SecurityPartnerProvider])
+  -- ^ /Required/ "value" - The SecurityPartnerProvider items on this page
+  , securityPartnerProviderListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SecurityPartnerProviderListResult
+instance A.FromJSON SecurityPartnerProviderListResult where
+  parseJSON = A.withObject "SecurityPartnerProviderListResult" $ \o ->
+    SecurityPartnerProviderListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON SecurityPartnerProviderListResult
+instance A.ToJSON SecurityPartnerProviderListResult where
+  toJSON SecurityPartnerProviderListResult{..} =
+    _omitNulls
+      [ "value" .= securityPartnerProviderListResultValue
+      , "nextLink" .= securityPartnerProviderListResultNextLink
+      ]
+
+-- | Construct a value of type 'SecurityPartnerProviderListResult' (by applying it's required fields, if any)
+mkSecurityPartnerProviderListResult
+  :: [SecurityPartnerProvider]
+  -- ^ 'securityPartnerProviderListResultValue': The SecurityPartnerProvider items on this page
+  -> SecurityPartnerProviderListResult
+mkSecurityPartnerProviderListResult securityPartnerProviderListResultValue =
+  SecurityPartnerProviderListResult
+    { securityPartnerProviderListResultValue
+    , securityPartnerProviderListResultNextLink = Nothing
+    }
+
+-- ** SecurityPartnerProviderPropertiesFormat
+
+-- | SecurityPartnerProviderPropertiesFormat
+-- Properties of the Security Partner Provider.
+data SecurityPartnerProviderPropertiesFormat = SecurityPartnerProviderPropertiesFormat
+  { securityPartnerProviderPropertiesFormatProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  , securityPartnerProviderPropertiesFormatSecurityProviderName
+      :: !(Maybe SecurityProviderName)
+  -- ^ "securityProviderName"
+  , securityPartnerProviderPropertiesFormatConnectionStatus
+      :: !(Maybe SecurityPartnerProviderConnectionStatus)
+  -- ^ "connectionStatus"
+  , securityPartnerProviderPropertiesFormatVirtualHub :: !(Maybe SubResource)
+  -- ^ "virtualHub"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SecurityPartnerProviderPropertiesFormat
+instance A.FromJSON SecurityPartnerProviderPropertiesFormat where
+  parseJSON = A.withObject "SecurityPartnerProviderPropertiesFormat" $ \o ->
+    SecurityPartnerProviderPropertiesFormat
+      <$> (o .:? "provisioningState")
+      <*> (o .:? "securityProviderName")
+      <*> (o .:? "connectionStatus")
+      <*> (o .:? "virtualHub")
+
+-- | ToJSON SecurityPartnerProviderPropertiesFormat
+instance A.ToJSON SecurityPartnerProviderPropertiesFormat where
+  toJSON SecurityPartnerProviderPropertiesFormat{..} =
+    _omitNulls
+      [ "provisioningState" .= securityPartnerProviderPropertiesFormatProvisioningState
+      , "securityProviderName" .= securityPartnerProviderPropertiesFormatSecurityProviderName
+      , "connectionStatus" .= securityPartnerProviderPropertiesFormatConnectionStatus
+      , "virtualHub" .= securityPartnerProviderPropertiesFormatVirtualHub
+      ]
+
+-- | Construct a value of type 'SecurityPartnerProviderPropertiesFormat' (by applying it's required fields, if any)
+mkSecurityPartnerProviderPropertiesFormat
+  :: SecurityPartnerProviderPropertiesFormat
+mkSecurityPartnerProviderPropertiesFormat =
+  SecurityPartnerProviderPropertiesFormat
+    { securityPartnerProviderPropertiesFormatProvisioningState = Nothing
+    , securityPartnerProviderPropertiesFormatSecurityProviderName = Nothing
+    , securityPartnerProviderPropertiesFormatConnectionStatus = Nothing
+    , securityPartnerProviderPropertiesFormatVirtualHub = Nothing
     }
 
 -- ** SecurityRule
@@ -6642,6 +14446,44 @@ mkServiceAssociationLinkPropertiesFormat =
     , serviceAssociationLinkPropertiesFormatProvisioningState = Nothing
     , serviceAssociationLinkPropertiesFormatAllowDelete = Nothing
     , serviceAssociationLinkPropertiesFormatLocations = Nothing
+    }
+
+-- ** ServiceAssociationLinksListResult
+
+-- | ServiceAssociationLinksListResult
+-- Paged collection of ServiceAssociationLink items
+data ServiceAssociationLinksListResult = ServiceAssociationLinksListResult
+  { serviceAssociationLinksListResultValue :: !([ServiceAssociationLink])
+  -- ^ /Required/ "value" - The ServiceAssociationLink items on this page
+  , serviceAssociationLinksListResultNextLink :: !(Maybe Text)
+  -- ^ /ReadOnly/ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ServiceAssociationLinksListResult
+instance A.FromJSON ServiceAssociationLinksListResult where
+  parseJSON = A.withObject "ServiceAssociationLinksListResult" $ \o ->
+    ServiceAssociationLinksListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON ServiceAssociationLinksListResult
+instance A.ToJSON ServiceAssociationLinksListResult where
+  toJSON ServiceAssociationLinksListResult{..} =
+    _omitNulls
+      [ "value" .= serviceAssociationLinksListResultValue
+      , "nextLink" .= serviceAssociationLinksListResultNextLink
+      ]
+
+-- | Construct a value of type 'ServiceAssociationLinksListResult' (by applying it's required fields, if any)
+mkServiceAssociationLinksListResult
+  :: [ServiceAssociationLink]
+  -- ^ 'serviceAssociationLinksListResultValue': The ServiceAssociationLink items on this page
+  -> ServiceAssociationLinksListResult
+mkServiceAssociationLinksListResult serviceAssociationLinksListResultValue =
+  ServiceAssociationLinksListResult
+    { serviceAssociationLinksListResultValue
+    , serviceAssociationLinksListResultNextLink = Nothing
     }
 
 -- ** ServiceDelegationPropertiesFormat
@@ -6953,6 +14795,441 @@ mkServiceEndpointPropertiesFormat =
     , serviceEndpointPropertiesFormatProvisioningState = Nothing
     }
 
+-- ** ServiceTagInformation
+
+-- | ServiceTagInformation
+-- The service tag information.
+data ServiceTagInformation = ServiceTagInformation
+  { serviceTagInformationProperties :: !(Maybe ServiceTagInformationPropertiesFormat)
+  -- ^ "properties"
+  , serviceTagInformationName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of service tag.
+  , serviceTagInformationId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - The ID of service tag.
+  , serviceTagInformationServiceTagChangeNumber :: !(Maybe Text)
+  -- ^ /ReadOnly/ "serviceTagChangeNumber" - The iteration number of service tag object for region.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ServiceTagInformation
+instance A.FromJSON ServiceTagInformation where
+  parseJSON = A.withObject "ServiceTagInformation" $ \o ->
+    ServiceTagInformation
+      <$> (o .:? "properties")
+      <*> (o .:? "name")
+      <*> (o .:? "id")
+      <*> (o .:? "serviceTagChangeNumber")
+
+-- | ToJSON ServiceTagInformation
+instance A.ToJSON ServiceTagInformation where
+  toJSON ServiceTagInformation{..} =
+    _omitNulls
+      [ "properties" .= serviceTagInformationProperties
+      , "name" .= serviceTagInformationName
+      , "id" .= serviceTagInformationId
+      , "serviceTagChangeNumber" .= serviceTagInformationServiceTagChangeNumber
+      ]
+
+-- | Construct a value of type 'ServiceTagInformation' (by applying it's required fields, if any)
+mkServiceTagInformation
+  :: ServiceTagInformation
+mkServiceTagInformation =
+  ServiceTagInformation
+    { serviceTagInformationProperties = Nothing
+    , serviceTagInformationName = Nothing
+    , serviceTagInformationId = Nothing
+    , serviceTagInformationServiceTagChangeNumber = Nothing
+    }
+
+-- ** ServiceTagInformationListResult
+
+-- | ServiceTagInformationListResult
+-- Response for Get ServiceTagInformation API service call. Retrieves the list of service tag information resources.
+data ServiceTagInformationListResult = ServiceTagInformationListResult
+  { serviceTagInformationListResultValue :: !([ServiceTagInformation])
+  -- ^ /Required/ "value" - The ServiceTagInformation items on this page
+  , serviceTagInformationListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ServiceTagInformationListResult
+instance A.FromJSON ServiceTagInformationListResult where
+  parseJSON = A.withObject "ServiceTagInformationListResult" $ \o ->
+    ServiceTagInformationListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON ServiceTagInformationListResult
+instance A.ToJSON ServiceTagInformationListResult where
+  toJSON ServiceTagInformationListResult{..} =
+    _omitNulls
+      [ "value" .= serviceTagInformationListResultValue
+      , "nextLink" .= serviceTagInformationListResultNextLink
+      ]
+
+-- | Construct a value of type 'ServiceTagInformationListResult' (by applying it's required fields, if any)
+mkServiceTagInformationListResult
+  :: [ServiceTagInformation]
+  -- ^ 'serviceTagInformationListResultValue': The ServiceTagInformation items on this page
+  -> ServiceTagInformationListResult
+mkServiceTagInformationListResult serviceTagInformationListResultValue =
+  ServiceTagInformationListResult
+    { serviceTagInformationListResultValue
+    , serviceTagInformationListResultNextLink = Nothing
+    }
+
+-- ** ServiceTagInformationPropertiesFormat
+
+-- | ServiceTagInformationPropertiesFormat
+-- Properties of the service tag information.
+data ServiceTagInformationPropertiesFormat = ServiceTagInformationPropertiesFormat
+  { serviceTagInformationPropertiesFormatChangeNumber :: !(Maybe Text)
+  -- ^ /ReadOnly/ "changeNumber" - The iteration number of service tag.
+  , serviceTagInformationPropertiesFormatRegion :: !(Maybe Text)
+  -- ^ /ReadOnly/ "region" - The region of service tag.
+  , serviceTagInformationPropertiesFormatSystemService :: !(Maybe Text)
+  -- ^ /ReadOnly/ "systemService" - The name of system service.
+  , serviceTagInformationPropertiesFormatAddressPrefixes :: !(Maybe [Text])
+  -- ^ /ReadOnly/ "addressPrefixes" - The list of IP address prefixes.
+  , serviceTagInformationPropertiesFormatState :: !(Maybe Text)
+  -- ^ /ReadOnly/ "state" - The state of the service tag.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ServiceTagInformationPropertiesFormat
+instance A.FromJSON ServiceTagInformationPropertiesFormat where
+  parseJSON = A.withObject "ServiceTagInformationPropertiesFormat" $ \o ->
+    ServiceTagInformationPropertiesFormat
+      <$> (o .:? "changeNumber")
+      <*> (o .:? "region")
+      <*> (o .:? "systemService")
+      <*> (o .:? "addressPrefixes")
+      <*> (o .:? "state")
+
+-- | ToJSON ServiceTagInformationPropertiesFormat
+instance A.ToJSON ServiceTagInformationPropertiesFormat where
+  toJSON ServiceTagInformationPropertiesFormat{..} =
+    _omitNulls
+      [ "changeNumber" .= serviceTagInformationPropertiesFormatChangeNumber
+      , "region" .= serviceTagInformationPropertiesFormatRegion
+      , "systemService" .= serviceTagInformationPropertiesFormatSystemService
+      , "addressPrefixes" .= serviceTagInformationPropertiesFormatAddressPrefixes
+      , "state" .= serviceTagInformationPropertiesFormatState
+      ]
+
+-- | Construct a value of type 'ServiceTagInformationPropertiesFormat' (by applying it's required fields, if any)
+mkServiceTagInformationPropertiesFormat
+  :: ServiceTagInformationPropertiesFormat
+mkServiceTagInformationPropertiesFormat =
+  ServiceTagInformationPropertiesFormat
+    { serviceTagInformationPropertiesFormatChangeNumber = Nothing
+    , serviceTagInformationPropertiesFormatRegion = Nothing
+    , serviceTagInformationPropertiesFormatSystemService = Nothing
+    , serviceTagInformationPropertiesFormatAddressPrefixes = Nothing
+    , serviceTagInformationPropertiesFormatState = Nothing
+    }
+
+-- ** ServiceTagsListResult
+
+-- | ServiceTagsListResult
+-- Response for the ListServiceTags API service call.
+data ServiceTagsListResult = ServiceTagsListResult
+  { serviceTagsListResultName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the cloud.
+  , serviceTagsListResultId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - The ID of the cloud.
+  , serviceTagsListResultType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The azure resource type.
+  , serviceTagsListResultChangeNumber :: !(Maybe Text)
+  -- ^ /ReadOnly/ "changeNumber" - The iteration number.
+  , serviceTagsListResultCloud :: !(Maybe Text)
+  -- ^ /ReadOnly/ "cloud" - The name of the cloud.
+  , serviceTagsListResultValues :: !(Maybe [ServiceTagInformation])
+  -- ^ /ReadOnly/ "values" - The list of service tag information resources.
+  , serviceTagsListResultNextLink :: !(Maybe Text)
+  -- ^ /ReadOnly/ "nextLink" - The URL to get next page of service tag information resources.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ServiceTagsListResult
+instance A.FromJSON ServiceTagsListResult where
+  parseJSON = A.withObject "ServiceTagsListResult" $ \o ->
+    ServiceTagsListResult
+      <$> (o .:? "name")
+      <*> (o .:? "id")
+      <*> (o .:? "type")
+      <*> (o .:? "changeNumber")
+      <*> (o .:? "cloud")
+      <*> (o .:? "values")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON ServiceTagsListResult
+instance A.ToJSON ServiceTagsListResult where
+  toJSON ServiceTagsListResult{..} =
+    _omitNulls
+      [ "name" .= serviceTagsListResultName
+      , "id" .= serviceTagsListResultId
+      , "type" .= serviceTagsListResultType
+      , "changeNumber" .= serviceTagsListResultChangeNumber
+      , "cloud" .= serviceTagsListResultCloud
+      , "values" .= serviceTagsListResultValues
+      , "nextLink" .= serviceTagsListResultNextLink
+      ]
+
+-- | Construct a value of type 'ServiceTagsListResult' (by applying it's required fields, if any)
+mkServiceTagsListResult
+  :: ServiceTagsListResult
+mkServiceTagsListResult =
+  ServiceTagsListResult
+    { serviceTagsListResultName = Nothing
+    , serviceTagsListResultId = Nothing
+    , serviceTagsListResultType = Nothing
+    , serviceTagsListResultChangeNumber = Nothing
+    , serviceTagsListResultCloud = Nothing
+    , serviceTagsListResultValues = Nothing
+    , serviceTagsListResultNextLink = Nothing
+    }
+
+-- ** SessionIds
+
+-- | SessionIds
+-- List of session IDs.
+data SessionIds = SessionIds
+  { sessionIdsSessionIds :: !(Maybe [Text])
+  -- ^ "sessionIds" - List of session IDs.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SessionIds
+instance A.FromJSON SessionIds where
+  parseJSON = A.withObject "SessionIds" $ \o ->
+    SessionIds
+      <$> (o .:? "sessionIds")
+
+-- | ToJSON SessionIds
+instance A.ToJSON SessionIds where
+  toJSON SessionIds{..} =
+    _omitNulls
+      [ "sessionIds" .= sessionIdsSessionIds
+      ]
+
+-- | Construct a value of type 'SessionIds' (by applying it's required fields, if any)
+mkSessionIds
+  :: SessionIds
+mkSessionIds =
+  SessionIds
+    { sessionIdsSessionIds = Nothing
+    }
+
+-- ** SessionRecordingIdentity
+
+-- | SessionRecordingIdentity
+-- The identity to use for accessing the blob container where recordings will be stored
+data SessionRecordingIdentity = SessionRecordingIdentity
+  { sessionRecordingIdentityType :: !(SessionRecordingIdentityType)
+  -- ^ /Required/ "type"
+  , sessionRecordingIdentityUserAssignedIdentityId :: !(Maybe Text)
+  -- ^ "userAssignedIdentityId" - User assigned identity to use for accessing blob container Uri. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/&lt;resource group&gt;/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identity type systemAssigned.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SessionRecordingIdentity
+instance A.FromJSON SessionRecordingIdentity where
+  parseJSON = A.withObject "SessionRecordingIdentity" $ \o ->
+    SessionRecordingIdentity
+      <$> (o .: "type")
+      <*> (o .:? "userAssignedIdentityId")
+
+-- | ToJSON SessionRecordingIdentity
+instance A.ToJSON SessionRecordingIdentity where
+  toJSON SessionRecordingIdentity{..} =
+    _omitNulls
+      [ "type" .= sessionRecordingIdentityType
+      , "userAssignedIdentityId" .= sessionRecordingIdentityUserAssignedIdentityId
+      ]
+
+-- | Construct a value of type 'SessionRecordingIdentity' (by applying it's required fields, if any)
+mkSessionRecordingIdentity
+  :: SessionRecordingIdentityType
+  -- ^ 'sessionRecordingIdentityType'
+  -> SessionRecordingIdentity
+mkSessionRecordingIdentity sessionRecordingIdentityType =
+  SessionRecordingIdentity
+    { sessionRecordingIdentityType
+    , sessionRecordingIdentityUserAssignedIdentityId = Nothing
+    }
+
+-- ** Sku
+
+-- | Sku
+-- The sku of this Bastion Host.
+data Sku = Sku
+  { skuName :: !(Maybe E'Name)
+  -- ^ "name" - The name of the sku of this Bastion Host.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON Sku
+instance A.FromJSON Sku where
+  parseJSON = A.withObject "Sku" $ \o ->
+    Sku
+      <$> (o .:? "name")
+
+-- | ToJSON Sku
+instance A.ToJSON Sku where
+  toJSON Sku{..} =
+    _omitNulls
+      [ "name" .= skuName
+      ]
+
+-- | Construct a value of type 'Sku' (by applying it's required fields, if any)
+mkSku
+  :: Sku
+mkSku =
+  Sku
+    { skuName = Nothing
+    }
+
+-- ** StaticCidr
+
+-- | StaticCidr
+data StaticCidr = StaticCidr
+  { staticCidrId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , staticCidrName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , staticCidrType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , staticCidrSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , staticCidrProperties :: !(Maybe StaticCidrProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON StaticCidr
+instance A.FromJSON StaticCidr where
+  parseJSON = A.withObject "StaticCidr" $ \o ->
+    StaticCidr
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "properties")
+
+-- | ToJSON StaticCidr
+instance A.ToJSON StaticCidr where
+  toJSON StaticCidr{..} =
+    _omitNulls
+      [ "id" .= staticCidrId
+      , "name" .= staticCidrName
+      , "type" .= staticCidrType
+      , "systemData" .= staticCidrSystemData
+      , "properties" .= staticCidrProperties
+      ]
+
+-- | Construct a value of type 'StaticCidr' (by applying it's required fields, if any)
+mkStaticCidr
+  :: StaticCidr
+mkStaticCidr =
+  StaticCidr
+    { staticCidrId = Nothing
+    , staticCidrName = Nothing
+    , staticCidrType = Nothing
+    , staticCidrSystemData = Nothing
+    , staticCidrProperties = Nothing
+    }
+
+-- ** StaticCidrList
+
+-- | StaticCidrList
+-- List of StaticCidr
+data StaticCidrList = StaticCidrList
+  { staticCidrListValue :: !([StaticCidr])
+  -- ^ /Required/ "value" - The StaticCidr items on this page
+  , staticCidrListNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON StaticCidrList
+instance A.FromJSON StaticCidrList where
+  parseJSON = A.withObject "StaticCidrList" $ \o ->
+    StaticCidrList
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON StaticCidrList
+instance A.ToJSON StaticCidrList where
+  toJSON StaticCidrList{..} =
+    _omitNulls
+      [ "value" .= staticCidrListValue
+      , "nextLink" .= staticCidrListNextLink
+      ]
+
+-- | Construct a value of type 'StaticCidrList' (by applying it's required fields, if any)
+mkStaticCidrList
+  :: [StaticCidr]
+  -- ^ 'staticCidrListValue': The StaticCidr items on this page
+  -> StaticCidrList
+mkStaticCidrList staticCidrListValue =
+  StaticCidrList
+    { staticCidrListValue
+    , staticCidrListNextLink = Nothing
+    }
+
+-- ** StaticCidrProperties
+
+-- | StaticCidrProperties
+-- Properties of static CIDR resource.
+data StaticCidrProperties = StaticCidrProperties
+  { staticCidrPropertiesDescription :: !(Maybe Text)
+  -- ^ "description"
+  , staticCidrPropertiesNumberOfIpAddressesToAllocate :: !(Maybe Text)
+  -- ^ "numberOfIPAddressesToAllocate" - Number of IP addresses to allocate for a static CIDR resource. The IP addresses will be assigned based on IpamPools available space.
+  , staticCidrPropertiesAddressPrefixes :: !(Maybe [Text])
+  -- ^ "addressPrefixes" - List of IP address prefixes of the resource.
+  , staticCidrPropertiesTotalNumberOfIpAddresses :: !(Maybe Text)
+  -- ^ /ReadOnly/ "totalNumberOfIPAddresses" - Total number of IP addresses allocated for the static CIDR resource.
+  , staticCidrPropertiesProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON StaticCidrProperties
+instance A.FromJSON StaticCidrProperties where
+  parseJSON = A.withObject "StaticCidrProperties" $ \o ->
+    StaticCidrProperties
+      <$> (o .:? "description")
+      <*> (o .:? "numberOfIPAddressesToAllocate")
+      <*> (o .:? "addressPrefixes")
+      <*> (o .:? "totalNumberOfIPAddresses")
+      <*> (o .:? "provisioningState")
+
+-- | ToJSON StaticCidrProperties
+instance A.ToJSON StaticCidrProperties where
+  toJSON StaticCidrProperties{..} =
+    _omitNulls
+      [ "description" .= staticCidrPropertiesDescription
+      , "numberOfIPAddressesToAllocate" .= staticCidrPropertiesNumberOfIpAddressesToAllocate
+      , "addressPrefixes" .= staticCidrPropertiesAddressPrefixes
+      , "totalNumberOfIPAddresses" .= staticCidrPropertiesTotalNumberOfIpAddresses
+      , "provisioningState" .= staticCidrPropertiesProvisioningState
+      ]
+
+-- | Construct a value of type 'StaticCidrProperties' (by applying it's required fields, if any)
+mkStaticCidrProperties
+  :: StaticCidrProperties
+mkStaticCidrProperties =
+  StaticCidrProperties
+    { staticCidrPropertiesDescription = Nothing
+    , staticCidrPropertiesNumberOfIpAddressesToAllocate = Nothing
+    , staticCidrPropertiesAddressPrefixes = Nothing
+    , staticCidrPropertiesTotalNumberOfIpAddresses = Nothing
+    , staticCidrPropertiesProvisioningState = Nothing
+    }
+
 -- ** SubResource
 
 -- | SubResource
@@ -7258,6 +15535,169 @@ mkSubnetPropertiesFormat =
     , subnetPropertiesFormatServiceGateway = Nothing
     }
 
+-- ** SwapResource
+
+-- | SwapResource
+data SwapResource = SwapResource
+  { swapResourceId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource ID.
+  , swapResourceName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name.
+  , swapResourceType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type.
+  , swapResourceProperties :: !(Maybe SwapResourceProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SwapResource
+instance A.FromJSON SwapResource where
+  parseJSON = A.withObject "SwapResource" $ \o ->
+    SwapResource
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "properties")
+
+-- | ToJSON SwapResource
+instance A.ToJSON SwapResource where
+  toJSON SwapResource{..} =
+    _omitNulls
+      [ "id" .= swapResourceId
+      , "name" .= swapResourceName
+      , "type" .= swapResourceType
+      , "properties" .= swapResourceProperties
+      ]
+
+-- | Construct a value of type 'SwapResource' (by applying it's required fields, if any)
+mkSwapResource
+  :: SwapResource
+mkSwapResource =
+  SwapResource
+    { swapResourceId = Nothing
+    , swapResourceName = Nothing
+    , swapResourceType = Nothing
+    , swapResourceProperties = Nothing
+    }
+
+-- ** SwapResourceListResult
+
+-- | SwapResourceListResult
+-- SwapResource List with single entry to represent slot type on the specified cloud service.
+data SwapResourceListResult = SwapResourceListResult
+  { swapResourceListResultValue :: !(Maybe [SwapResource])
+  -- ^ "value"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SwapResourceListResult
+instance A.FromJSON SwapResourceListResult where
+  parseJSON = A.withObject "SwapResourceListResult" $ \o ->
+    SwapResourceListResult
+      <$> (o .:? "value")
+
+-- | ToJSON SwapResourceListResult
+instance A.ToJSON SwapResourceListResult where
+  toJSON SwapResourceListResult{..} =
+    _omitNulls
+      [ "value" .= swapResourceListResultValue
+      ]
+
+-- | Construct a value of type 'SwapResourceListResult' (by applying it's required fields, if any)
+mkSwapResourceListResult
+  :: SwapResourceListResult
+mkSwapResourceListResult =
+  SwapResourceListResult
+    { swapResourceListResultValue = Nothing
+    }
+
+-- ** SwapResourceProperties
+
+-- | SwapResourceProperties
+-- Swap resource properties
+data SwapResourceProperties = SwapResourceProperties
+  { swapResourcePropertiesSlotType :: !(Maybe SlotType)
+  -- ^ "slotType"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SwapResourceProperties
+instance A.FromJSON SwapResourceProperties where
+  parseJSON = A.withObject "SwapResourceProperties" $ \o ->
+    SwapResourceProperties
+      <$> (o .:? "slotType")
+
+-- | ToJSON SwapResourceProperties
+instance A.ToJSON SwapResourceProperties where
+  toJSON SwapResourceProperties{..} =
+    _omitNulls
+      [ "slotType" .= swapResourcePropertiesSlotType
+      ]
+
+-- | Construct a value of type 'SwapResourceProperties' (by applying it's required fields, if any)
+mkSwapResourceProperties
+  :: SwapResourceProperties
+mkSwapResourceProperties =
+  SwapResourceProperties
+    { swapResourcePropertiesSlotType = Nothing
+    }
+
+-- ** SystemData
+
+-- | SystemData
+-- Metadata pertaining to creation and last modification of the resource.
+data SystemData = SystemData
+  { systemDataCreatedBy :: !(Maybe Text)
+  -- ^ "createdBy" - The identity that created the resource.
+  , systemDataCreatedByType :: !(Maybe E'CreatedByType)
+  -- ^ "createdByType" - The type of identity that created the resource.
+  , systemDataCreatedAt :: !(Maybe DateTime)
+  -- ^ "createdAt" - The timestamp of resource creation (UTC).
+  , systemDataLastModifiedBy :: !(Maybe Text)
+  -- ^ "lastModifiedBy" - The identity that last modified the resource.
+  , systemDataLastModifiedByType :: !(Maybe E'CreatedByType)
+  -- ^ "lastModifiedByType" - The type of identity that last modified the resource.
+  , systemDataLastModifiedAt :: !(Maybe DateTime)
+  -- ^ "lastModifiedAt" - The timestamp of resource last modification (UTC)
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SystemData
+instance A.FromJSON SystemData where
+  parseJSON = A.withObject "SystemData" $ \o ->
+    SystemData
+      <$> (o .:? "createdBy")
+      <*> (o .:? "createdByType")
+      <*> (o .:? "createdAt")
+      <*> (o .:? "lastModifiedBy")
+      <*> (o .:? "lastModifiedByType")
+      <*> (o .:? "lastModifiedAt")
+
+-- | ToJSON SystemData
+instance A.ToJSON SystemData where
+  toJSON SystemData{..} =
+    _omitNulls
+      [ "createdBy" .= systemDataCreatedBy
+      , "createdByType" .= systemDataCreatedByType
+      , "createdAt" .= systemDataCreatedAt
+      , "lastModifiedBy" .= systemDataLastModifiedBy
+      , "lastModifiedByType" .= systemDataLastModifiedByType
+      , "lastModifiedAt" .= systemDataLastModifiedAt
+      ]
+
+-- | Construct a value of type 'SystemData' (by applying it's required fields, if any)
+mkSystemData
+  :: SystemData
+mkSystemData =
+  SystemData
+    { systemDataCreatedBy = Nothing
+    , systemDataCreatedByType = Nothing
+    , systemDataCreatedAt = Nothing
+    , systemDataLastModifiedBy = Nothing
+    , systemDataLastModifiedByType = Nothing
+    , systemDataLastModifiedAt = Nothing
+    }
+
 -- ** TagsObject
 
 -- | TagsObject
@@ -7287,6 +15727,57 @@ mkTagsObject
 mkTagsObject =
   TagsObject
     { tagsObjectTags = Nothing
+    }
+
+-- ** TrackedResourceWithOptionalLocation
+
+-- | TrackedResourceWithOptionalLocation
+-- Common resource representation.
+data TrackedResourceWithOptionalLocation = TrackedResourceWithOptionalLocation
+  { trackedResourceWithOptionalLocationId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource ID.
+  , trackedResourceWithOptionalLocationName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name.
+  , trackedResourceWithOptionalLocationType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type.
+  , trackedResourceWithOptionalLocationLocation :: !(Maybe Text)
+  -- ^ "location" - Resource location.
+  , trackedResourceWithOptionalLocationTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON TrackedResourceWithOptionalLocation
+instance A.FromJSON TrackedResourceWithOptionalLocation where
+  parseJSON = A.withObject "TrackedResourceWithOptionalLocation" $ \o ->
+    TrackedResourceWithOptionalLocation
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "location")
+      <*> (o .:? "tags")
+
+-- | ToJSON TrackedResourceWithOptionalLocation
+instance A.ToJSON TrackedResourceWithOptionalLocation where
+  toJSON TrackedResourceWithOptionalLocation{..} =
+    _omitNulls
+      [ "id" .= trackedResourceWithOptionalLocationId
+      , "name" .= trackedResourceWithOptionalLocationName
+      , "type" .= trackedResourceWithOptionalLocationType
+      , "location" .= trackedResourceWithOptionalLocationLocation
+      , "tags" .= trackedResourceWithOptionalLocationTags
+      ]
+
+-- | Construct a value of type 'TrackedResourceWithOptionalLocation' (by applying it's required fields, if any)
+mkTrackedResourceWithOptionalLocation
+  :: TrackedResourceWithOptionalLocation
+mkTrackedResourceWithOptionalLocation =
+  TrackedResourceWithOptionalLocation
+    { trackedResourceWithOptionalLocationId = Nothing
+    , trackedResourceWithOptionalLocationName = Nothing
+    , trackedResourceWithOptionalLocationType = Nothing
+    , trackedResourceWithOptionalLocationLocation = Nothing
+    , trackedResourceWithOptionalLocationTags = Nothing
     }
 
 -- ** TrafficAnalyticsConfigurationProperties
@@ -7374,6 +15865,42 @@ mkTrafficAnalyticsProperties =
     { trafficAnalyticsPropertiesNetworkWatcherFlowAnalyticsConfiguration = Nothing
     }
 
+-- ** TrafficDetectionRule
+
+-- | TrafficDetectionRule
+-- Ddos Custom Policy traffic detection rule.
+data TrafficDetectionRule = TrafficDetectionRule
+  { trafficDetectionRuleTrafficType :: !(Maybe DdosTrafficType)
+  -- ^ "trafficType"
+  , trafficDetectionRulePacketsPerSecond :: !(Maybe Int)
+  -- ^ "packetsPerSecond" - The customized packets per second threshold.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON TrafficDetectionRule
+instance A.FromJSON TrafficDetectionRule where
+  parseJSON = A.withObject "TrafficDetectionRule" $ \o ->
+    TrafficDetectionRule
+      <$> (o .:? "trafficType")
+      <*> (o .:? "packetsPerSecond")
+
+-- | ToJSON TrafficDetectionRule
+instance A.ToJSON TrafficDetectionRule where
+  toJSON TrafficDetectionRule{..} =
+    _omitNulls
+      [ "trafficType" .= trafficDetectionRuleTrafficType
+      , "packetsPerSecond" .= trafficDetectionRulePacketsPerSecond
+      ]
+
+-- | Construct a value of type 'TrafficDetectionRule' (by applying it's required fields, if any)
+mkTrafficDetectionRule
+  :: TrafficDetectionRule
+mkTrafficDetectionRule =
+  TrafficDetectionRule
+    { trafficDetectionRuleTrafficType = Nothing
+    , trafficDetectionRulePacketsPerSecond = Nothing
+    }
+
 -- ** UnprepareNetworkPoliciesRequest
 
 -- | UnprepareNetworkPoliciesRequest
@@ -7403,6 +15930,767 @@ mkUnprepareNetworkPoliciesRequest
 mkUnprepareNetworkPoliciesRequest =
   UnprepareNetworkPoliciesRequest
     { unprepareNetworkPoliciesRequestServiceName = Nothing
+    }
+
+-- ** Usage
+
+-- | Usage
+-- The network resource usage.
+data Usage = Usage
+  { usageId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource identifier.
+  , usageUnit :: !(UsageUnit)
+  -- ^ /Required/ "unit"
+  , usageCurrentValue :: !(Integer)
+  -- ^ /Required/ "currentValue" - The current value of the usage.
+  , usageLimit :: !(Integer)
+  -- ^ /Required/ "limit" - The limit of usage.
+  , usageName :: !(UsageName)
+  -- ^ /Required/ "name"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON Usage
+instance A.FromJSON Usage where
+  parseJSON = A.withObject "Usage" $ \o ->
+    Usage
+      <$> (o .:? "id")
+      <*> (o .: "unit")
+      <*> (o .: "currentValue")
+      <*> (o .: "limit")
+      <*> (o .: "name")
+
+-- | ToJSON Usage
+instance A.ToJSON Usage where
+  toJSON Usage{..} =
+    _omitNulls
+      [ "id" .= usageId
+      , "unit" .= usageUnit
+      , "currentValue" .= usageCurrentValue
+      , "limit" .= usageLimit
+      , "name" .= usageName
+      ]
+
+-- | Construct a value of type 'Usage' (by applying it's required fields, if any)
+mkUsage
+  :: UsageUnit
+  -- ^ 'usageUnit'
+  -> Integer
+  -- ^ 'usageCurrentValue': The current value of the usage.
+  -> Integer
+  -- ^ 'usageLimit': The limit of usage.
+  -> UsageName
+  -- ^ 'usageName'
+  -> Usage
+mkUsage usageUnit usageCurrentValue usageLimit usageName =
+  Usage
+    { usageId = Nothing
+    , usageUnit
+    , usageCurrentValue
+    , usageLimit
+    , usageName
+    }
+
+-- ** UsageName
+
+-- | UsageName
+-- The usage names.
+data UsageName = UsageName
+  { usageNameValue :: !(Maybe Text)
+  -- ^ "value" - A string describing the resource name.
+  , usageNameLocalizedValue :: !(Maybe Text)
+  -- ^ "localizedValue" - A localized string describing the resource name.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON UsageName
+instance A.FromJSON UsageName where
+  parseJSON = A.withObject "UsageName" $ \o ->
+    UsageName
+      <$> (o .:? "value")
+      <*> (o .:? "localizedValue")
+
+-- | ToJSON UsageName
+instance A.ToJSON UsageName where
+  toJSON UsageName{..} =
+    _omitNulls
+      [ "value" .= usageNameValue
+      , "localizedValue" .= usageNameLocalizedValue
+      ]
+
+-- | Construct a value of type 'UsageName' (by applying it's required fields, if any)
+mkUsageName
+  :: UsageName
+mkUsageName =
+  UsageName
+    { usageNameValue = Nothing
+    , usageNameLocalizedValue = Nothing
+    }
+
+-- ** UsagesListResult
+
+-- | UsagesListResult
+-- The list usages operation response.
+data UsagesListResult = UsagesListResult
+  { usagesListResultValue :: !([Usage])
+  -- ^ /Required/ "value" - The Usage items on this page
+  , usagesListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON UsagesListResult
+instance A.FromJSON UsagesListResult where
+  parseJSON = A.withObject "UsagesListResult" $ \o ->
+    UsagesListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON UsagesListResult
+instance A.ToJSON UsagesListResult where
+  toJSON UsagesListResult{..} =
+    _omitNulls
+      [ "value" .= usagesListResultValue
+      , "nextLink" .= usagesListResultNextLink
+      ]
+
+-- | Construct a value of type 'UsagesListResult' (by applying it's required fields, if any)
+mkUsagesListResult
+  :: [Usage]
+  -- ^ 'usagesListResultValue': The Usage items on this page
+  -> UsagesListResult
+mkUsagesListResult usagesListResultValue =
+  UsagesListResult
+    { usagesListResultValue
+    , usagesListResultNextLink = Nothing
+    }
+
+-- ** VM
+
+-- | VM
+-- Describes a Virtual Machine.
+data VM = VM
+  { vMId :: !(Maybe Text)
+  -- ^ "id" - Resource ID.
+  , vMName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name.
+  , vMType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type.
+  , vMLocation :: !(Maybe Text)
+  -- ^ "location" - Resource location.
+  , vMTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VM
+instance A.FromJSON VM where
+  parseJSON = A.withObject "VM" $ \o ->
+    VM
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "location")
+      <*> (o .:? "tags")
+
+-- | ToJSON VM
+instance A.ToJSON VM where
+  toJSON VM{..} =
+    _omitNulls
+      [ "id" .= vMId
+      , "name" .= vMName
+      , "type" .= vMType
+      , "location" .= vMLocation
+      , "tags" .= vMTags
+      ]
+
+-- | Construct a value of type 'VM' (by applying it's required fields, if any)
+mkVM
+  :: VM
+mkVM =
+  VM
+    { vMId = Nothing
+    , vMName = Nothing
+    , vMType = Nothing
+    , vMLocation = Nothing
+    , vMTags = Nothing
+    }
+
+-- ** VerifierWorkspace
+
+-- | VerifierWorkspace
+data VerifierWorkspace = VerifierWorkspace
+  { verifierWorkspaceId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , verifierWorkspaceName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , verifierWorkspaceType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , verifierWorkspaceSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , verifierWorkspaceTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , verifierWorkspaceLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , verifierWorkspaceProperties :: !(Maybe VerifierWorkspaceProperties)
+  -- ^ "properties"
+  , verifierWorkspaceEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - String representing unique etag for the resource document.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VerifierWorkspace
+instance A.FromJSON VerifierWorkspace where
+  parseJSON = A.withObject "VerifierWorkspace" $ \o ->
+    VerifierWorkspace
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "tags")
+      <*> (o .: "location")
+      <*> (o .:? "properties")
+      <*> (o .:? "etag")
+
+-- | ToJSON VerifierWorkspace
+instance A.ToJSON VerifierWorkspace where
+  toJSON VerifierWorkspace{..} =
+    _omitNulls
+      [ "id" .= verifierWorkspaceId
+      , "name" .= verifierWorkspaceName
+      , "type" .= verifierWorkspaceType
+      , "systemData" .= verifierWorkspaceSystemData
+      , "tags" .= verifierWorkspaceTags
+      , "location" .= verifierWorkspaceLocation
+      , "properties" .= verifierWorkspaceProperties
+      , "etag" .= verifierWorkspaceEtag
+      ]
+
+-- | Construct a value of type 'VerifierWorkspace' (by applying it's required fields, if any)
+mkVerifierWorkspace
+  :: Text
+  -- ^ 'verifierWorkspaceLocation': The geo-location where the resource lives
+  -> VerifierWorkspace
+mkVerifierWorkspace verifierWorkspaceLocation =
+  VerifierWorkspace
+    { verifierWorkspaceId = Nothing
+    , verifierWorkspaceName = Nothing
+    , verifierWorkspaceType = Nothing
+    , verifierWorkspaceSystemData = Nothing
+    , verifierWorkspaceTags = Nothing
+    , verifierWorkspaceLocation
+    , verifierWorkspaceProperties = Nothing
+    , verifierWorkspaceEtag = Nothing
+    }
+
+-- ** VerifierWorkspaceListResult
+
+-- | VerifierWorkspaceListResult
+-- The response of a VerifierWorkspace list operation.
+data VerifierWorkspaceListResult = VerifierWorkspaceListResult
+  { verifierWorkspaceListResultValue :: !([VerifierWorkspace])
+  -- ^ /Required/ "value" - The VerifierWorkspace items on this page
+  , verifierWorkspaceListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VerifierWorkspaceListResult
+instance A.FromJSON VerifierWorkspaceListResult where
+  parseJSON = A.withObject "VerifierWorkspaceListResult" $ \o ->
+    VerifierWorkspaceListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON VerifierWorkspaceListResult
+instance A.ToJSON VerifierWorkspaceListResult where
+  toJSON VerifierWorkspaceListResult{..} =
+    _omitNulls
+      [ "value" .= verifierWorkspaceListResultValue
+      , "nextLink" .= verifierWorkspaceListResultNextLink
+      ]
+
+-- | Construct a value of type 'VerifierWorkspaceListResult' (by applying it's required fields, if any)
+mkVerifierWorkspaceListResult
+  :: [VerifierWorkspace]
+  -- ^ 'verifierWorkspaceListResultValue': The VerifierWorkspace items on this page
+  -> VerifierWorkspaceListResult
+mkVerifierWorkspaceListResult verifierWorkspaceListResultValue =
+  VerifierWorkspaceListResult
+    { verifierWorkspaceListResultValue
+    , verifierWorkspaceListResultNextLink = Nothing
+    }
+
+-- ** VerifierWorkspaceProperties
+
+-- | VerifierWorkspaceProperties
+-- Properties of Verifier Workspace resource.
+data VerifierWorkspaceProperties = VerifierWorkspaceProperties
+  { verifierWorkspacePropertiesDescription :: !(Maybe Text)
+  -- ^ "description"
+  , verifierWorkspacePropertiesProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VerifierWorkspaceProperties
+instance A.FromJSON VerifierWorkspaceProperties where
+  parseJSON = A.withObject "VerifierWorkspaceProperties" $ \o ->
+    VerifierWorkspaceProperties
+      <$> (o .:? "description")
+      <*> (o .:? "provisioningState")
+
+-- | ToJSON VerifierWorkspaceProperties
+instance A.ToJSON VerifierWorkspaceProperties where
+  toJSON VerifierWorkspaceProperties{..} =
+    _omitNulls
+      [ "description" .= verifierWorkspacePropertiesDescription
+      , "provisioningState" .= verifierWorkspacePropertiesProvisioningState
+      ]
+
+-- | Construct a value of type 'VerifierWorkspaceProperties' (by applying it's required fields, if any)
+mkVerifierWorkspaceProperties
+  :: VerifierWorkspaceProperties
+mkVerifierWorkspaceProperties =
+  VerifierWorkspaceProperties
+    { verifierWorkspacePropertiesDescription = Nothing
+    , verifierWorkspacePropertiesProvisioningState = Nothing
+    }
+
+-- ** VerifierWorkspaceUpdate
+
+-- | VerifierWorkspaceUpdate
+-- Represents the VerifierWorkspace update API request interface.
+data VerifierWorkspaceUpdate = VerifierWorkspaceUpdate
+  { verifierWorkspaceUpdateTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Dictionary of &lt;string&gt;
+  , verifierWorkspaceUpdateProperties :: !(Maybe VerifierWorkspaceUpdateProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VerifierWorkspaceUpdate
+instance A.FromJSON VerifierWorkspaceUpdate where
+  parseJSON = A.withObject "VerifierWorkspaceUpdate" $ \o ->
+    VerifierWorkspaceUpdate
+      <$> (o .:? "tags")
+      <*> (o .:? "properties")
+
+-- | ToJSON VerifierWorkspaceUpdate
+instance A.ToJSON VerifierWorkspaceUpdate where
+  toJSON VerifierWorkspaceUpdate{..} =
+    _omitNulls
+      [ "tags" .= verifierWorkspaceUpdateTags
+      , "properties" .= verifierWorkspaceUpdateProperties
+      ]
+
+-- | Construct a value of type 'VerifierWorkspaceUpdate' (by applying it's required fields, if any)
+mkVerifierWorkspaceUpdate
+  :: VerifierWorkspaceUpdate
+mkVerifierWorkspaceUpdate =
+  VerifierWorkspaceUpdate
+    { verifierWorkspaceUpdateTags = Nothing
+    , verifierWorkspaceUpdateProperties = Nothing
+    }
+
+-- ** VerifierWorkspaceUpdateProperties
+
+-- | VerifierWorkspaceUpdateProperties
+-- Represents the VerifierWorkspace update properties.
+data VerifierWorkspaceUpdateProperties = VerifierWorkspaceUpdateProperties
+  { verifierWorkspaceUpdatePropertiesDescription :: !(Maybe Text)
+  -- ^ "description"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VerifierWorkspaceUpdateProperties
+instance A.FromJSON VerifierWorkspaceUpdateProperties where
+  parseJSON = A.withObject "VerifierWorkspaceUpdateProperties" $ \o ->
+    VerifierWorkspaceUpdateProperties
+      <$> (o .:? "description")
+
+-- | ToJSON VerifierWorkspaceUpdateProperties
+instance A.ToJSON VerifierWorkspaceUpdateProperties where
+  toJSON VerifierWorkspaceUpdateProperties{..} =
+    _omitNulls
+      [ "description" .= verifierWorkspaceUpdatePropertiesDescription
+      ]
+
+-- | Construct a value of type 'VerifierWorkspaceUpdateProperties' (by applying it's required fields, if any)
+mkVerifierWorkspaceUpdateProperties
+  :: VerifierWorkspaceUpdateProperties
+mkVerifierWorkspaceUpdateProperties =
+  VerifierWorkspaceUpdateProperties
+    { verifierWorkspaceUpdatePropertiesDescription = Nothing
+    }
+
+-- ** VirtualApplianceAdditionalNicProperties
+
+-- | VirtualApplianceAdditionalNicProperties
+-- Network Virtual Appliance Additional Nic Properties
+--
+-- Network Virtual Appliance Additional NIC properties.
+data VirtualApplianceAdditionalNicProperties = VirtualApplianceAdditionalNicProperties
+  { virtualApplianceAdditionalNicPropertiesName :: !(Maybe Text)
+  -- ^ "name" - Name of additional nic
+  , virtualApplianceAdditionalNicPropertiesHasPublicIp :: !(Maybe Bool)
+  -- ^ "hasPublicIp" - Flag (true or false) for Intent for Public Ip on additional nic
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualApplianceAdditionalNicProperties
+instance A.FromJSON VirtualApplianceAdditionalNicProperties where
+  parseJSON = A.withObject "VirtualApplianceAdditionalNicProperties" $ \o ->
+    VirtualApplianceAdditionalNicProperties
+      <$> (o .:? "name")
+      <*> (o .:? "hasPublicIp")
+
+-- | ToJSON VirtualApplianceAdditionalNicProperties
+instance A.ToJSON VirtualApplianceAdditionalNicProperties where
+  toJSON VirtualApplianceAdditionalNicProperties{..} =
+    _omitNulls
+      [ "name" .= virtualApplianceAdditionalNicPropertiesName
+      , "hasPublicIp" .= virtualApplianceAdditionalNicPropertiesHasPublicIp
+      ]
+
+-- | Construct a value of type 'VirtualApplianceAdditionalNicProperties' (by applying it's required fields, if any)
+mkVirtualApplianceAdditionalNicProperties
+  :: VirtualApplianceAdditionalNicProperties
+mkVirtualApplianceAdditionalNicProperties =
+  VirtualApplianceAdditionalNicProperties
+    { virtualApplianceAdditionalNicPropertiesName = Nothing
+    , virtualApplianceAdditionalNicPropertiesHasPublicIp = Nothing
+    }
+
+-- ** VirtualApplianceIPConfiguration
+
+-- | VirtualApplianceIPConfiguration
+-- Represents a single IP configuration.
+data VirtualApplianceIPConfiguration = VirtualApplianceIPConfiguration
+  { virtualApplianceIPConfigurationName :: !(Maybe Text)
+  -- ^ "name" - For hub NVAs, primary IP configs must be named &#39;privatenicipconfig&#39; and &#39;publicnicipconfig&#39;, with non-primary configs using these prefixes; no naming restrictions apply for NVAs in VNets. Maximum 80 character are allowed.
+  , virtualApplianceIPConfigurationProperties
+      :: !(Maybe VirtualApplianceIPConfigurationProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualApplianceIPConfiguration
+instance A.FromJSON VirtualApplianceIPConfiguration where
+  parseJSON = A.withObject "VirtualApplianceIPConfiguration" $ \o ->
+    VirtualApplianceIPConfiguration
+      <$> (o .:? "name")
+      <*> (o .:? "properties")
+
+-- | ToJSON VirtualApplianceIPConfiguration
+instance A.ToJSON VirtualApplianceIPConfiguration where
+  toJSON VirtualApplianceIPConfiguration{..} =
+    _omitNulls
+      [ "name" .= virtualApplianceIPConfigurationName
+      , "properties" .= virtualApplianceIPConfigurationProperties
+      ]
+
+-- | Construct a value of type 'VirtualApplianceIPConfiguration' (by applying it's required fields, if any)
+mkVirtualApplianceIPConfiguration
+  :: VirtualApplianceIPConfiguration
+mkVirtualApplianceIPConfiguration =
+  VirtualApplianceIPConfiguration
+    { virtualApplianceIPConfigurationName = Nothing
+    , virtualApplianceIPConfigurationProperties = Nothing
+    }
+
+-- ** VirtualApplianceIPConfigurationProperties
+
+-- | VirtualApplianceIPConfigurationProperties
+-- Represents a single IP configuration properties.
+data VirtualApplianceIPConfigurationProperties = VirtualApplianceIPConfigurationProperties
+  { virtualApplianceIPConfigurationPropertiesPrimary :: !(Maybe Bool)
+  -- ^ "primary" - Whether or not this is primary IP configuration of the NIC.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualApplianceIPConfigurationProperties
+instance A.FromJSON VirtualApplianceIPConfigurationProperties where
+  parseJSON = A.withObject "VirtualApplianceIPConfigurationProperties" $ \o ->
+    VirtualApplianceIPConfigurationProperties
+      <$> (o .:? "primary")
+
+-- | ToJSON VirtualApplianceIPConfigurationProperties
+instance A.ToJSON VirtualApplianceIPConfigurationProperties where
+  toJSON VirtualApplianceIPConfigurationProperties{..} =
+    _omitNulls
+      [ "primary" .= virtualApplianceIPConfigurationPropertiesPrimary
+      ]
+
+-- | Construct a value of type 'VirtualApplianceIPConfigurationProperties' (by applying it's required fields, if any)
+mkVirtualApplianceIPConfigurationProperties
+  :: VirtualApplianceIPConfigurationProperties
+mkVirtualApplianceIPConfigurationProperties =
+  VirtualApplianceIPConfigurationProperties
+    { virtualApplianceIPConfigurationPropertiesPrimary = Nothing
+    }
+
+-- ** VirtualApplianceNetworkInterfaceConfiguration
+
+-- | VirtualApplianceNetworkInterfaceConfiguration
+-- Represents a single NIC configuration.
+data VirtualApplianceNetworkInterfaceConfiguration = VirtualApplianceNetworkInterfaceConfiguration
+  { virtualApplianceNetworkInterfaceConfigurationType :: !(Maybe NicTypeInRequest)
+  -- ^ "type"
+  , virtualApplianceNetworkInterfaceConfigurationProperties
+      :: !(Maybe VirtualApplianceNetworkInterfaceConfigurationProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualApplianceNetworkInterfaceConfiguration
+instance A.FromJSON VirtualApplianceNetworkInterfaceConfiguration where
+  parseJSON = A.withObject "VirtualApplianceNetworkInterfaceConfiguration" $ \o ->
+    VirtualApplianceNetworkInterfaceConfiguration
+      <$> (o .:? "type")
+      <*> (o .:? "properties")
+
+-- | ToJSON VirtualApplianceNetworkInterfaceConfiguration
+instance A.ToJSON VirtualApplianceNetworkInterfaceConfiguration where
+  toJSON VirtualApplianceNetworkInterfaceConfiguration{..} =
+    _omitNulls
+      [ "type" .= virtualApplianceNetworkInterfaceConfigurationType
+      , "properties" .= virtualApplianceNetworkInterfaceConfigurationProperties
+      ]
+
+-- | Construct a value of type 'VirtualApplianceNetworkInterfaceConfiguration' (by applying it's required fields, if any)
+mkVirtualApplianceNetworkInterfaceConfiguration
+  :: VirtualApplianceNetworkInterfaceConfiguration
+mkVirtualApplianceNetworkInterfaceConfiguration =
+  VirtualApplianceNetworkInterfaceConfiguration
+    { virtualApplianceNetworkInterfaceConfigurationType = Nothing
+    , virtualApplianceNetworkInterfaceConfigurationProperties = Nothing
+    }
+
+-- ** VirtualApplianceNetworkInterfaceConfigurationProperties
+
+-- | VirtualApplianceNetworkInterfaceConfigurationProperties
+-- Represents a single NIC configuration properties.
+data VirtualApplianceNetworkInterfaceConfigurationProperties = VirtualApplianceNetworkInterfaceConfigurationProperties
+  { virtualApplianceNetworkInterfaceConfigurationPropertiesIpConfigurations
+      :: !(Maybe [VirtualApplianceIPConfiguration])
+  -- ^ "ipConfigurations"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualApplianceNetworkInterfaceConfigurationProperties
+instance A.FromJSON VirtualApplianceNetworkInterfaceConfigurationProperties where
+  parseJSON = A.withObject "VirtualApplianceNetworkInterfaceConfigurationProperties" $ \o ->
+    VirtualApplianceNetworkInterfaceConfigurationProperties
+      <$> (o .:? "ipConfigurations")
+
+-- | ToJSON VirtualApplianceNetworkInterfaceConfigurationProperties
+instance A.ToJSON VirtualApplianceNetworkInterfaceConfigurationProperties where
+  toJSON VirtualApplianceNetworkInterfaceConfigurationProperties{..} =
+    _omitNulls
+      [ "ipConfigurations"
+          .= virtualApplianceNetworkInterfaceConfigurationPropertiesIpConfigurations
+      ]
+
+-- | Construct a value of type 'VirtualApplianceNetworkInterfaceConfigurationProperties' (by applying it's required fields, if any)
+mkVirtualApplianceNetworkInterfaceConfigurationProperties
+  :: VirtualApplianceNetworkInterfaceConfigurationProperties
+mkVirtualApplianceNetworkInterfaceConfigurationProperties =
+  VirtualApplianceNetworkInterfaceConfigurationProperties
+    { virtualApplianceNetworkInterfaceConfigurationPropertiesIpConfigurations = Nothing
+    }
+
+-- ** VirtualApplianceNicProperties
+
+-- | VirtualApplianceNicProperties
+-- Network Virtual Appliance NIC properties.
+data VirtualApplianceNicProperties = VirtualApplianceNicProperties
+  { virtualApplianceNicPropertiesNicType :: !(Maybe NicTypeInResponse)
+  -- ^ "nicType"
+  , virtualApplianceNicPropertiesName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - NIC name.
+  , virtualApplianceNicPropertiesPublicIpAddress :: !(Maybe Text)
+  -- ^ /ReadOnly/ "publicIpAddress" - Public IP address.
+  , virtualApplianceNicPropertiesPrivateIpAddress :: !(Maybe Text)
+  -- ^ /ReadOnly/ "privateIpAddress" - Private IP address.
+  , virtualApplianceNicPropertiesPublicIpAddressV6 :: !(Maybe Text)
+  -- ^ /ReadOnly/ "publicIpAddressV6" - Public IPv6 address. Populated for dual-stack NVAs, including on additional-NIC configurations when the NVA is dual-stack.
+  , virtualApplianceNicPropertiesPrivateIpAddressV6 :: !(Maybe Text)
+  -- ^ /ReadOnly/ "privateIpAddressV6" - Private IPv6 address. Populated for dual-stack NVAs, including on additional-NIC configurations when the NVA is dual-stack.
+  , virtualApplianceNicPropertiesInstanceName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "instanceName" - Instance on which nic is attached.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualApplianceNicProperties
+instance A.FromJSON VirtualApplianceNicProperties where
+  parseJSON = A.withObject "VirtualApplianceNicProperties" $ \o ->
+    VirtualApplianceNicProperties
+      <$> (o .:? "nicType")
+      <*> (o .:? "name")
+      <*> (o .:? "publicIpAddress")
+      <*> (o .:? "privateIpAddress")
+      <*> (o .:? "publicIpAddressV6")
+      <*> (o .:? "privateIpAddressV6")
+      <*> (o .:? "instanceName")
+
+-- | ToJSON VirtualApplianceNicProperties
+instance A.ToJSON VirtualApplianceNicProperties where
+  toJSON VirtualApplianceNicProperties{..} =
+    _omitNulls
+      [ "nicType" .= virtualApplianceNicPropertiesNicType
+      , "name" .= virtualApplianceNicPropertiesName
+      , "publicIpAddress" .= virtualApplianceNicPropertiesPublicIpAddress
+      , "privateIpAddress" .= virtualApplianceNicPropertiesPrivateIpAddress
+      , "publicIpAddressV6" .= virtualApplianceNicPropertiesPublicIpAddressV6
+      , "privateIpAddressV6" .= virtualApplianceNicPropertiesPrivateIpAddressV6
+      , "instanceName" .= virtualApplianceNicPropertiesInstanceName
+      ]
+
+-- | Construct a value of type 'VirtualApplianceNicProperties' (by applying it's required fields, if any)
+mkVirtualApplianceNicProperties
+  :: VirtualApplianceNicProperties
+mkVirtualApplianceNicProperties =
+  VirtualApplianceNicProperties
+    { virtualApplianceNicPropertiesNicType = Nothing
+    , virtualApplianceNicPropertiesName = Nothing
+    , virtualApplianceNicPropertiesPublicIpAddress = Nothing
+    , virtualApplianceNicPropertiesPrivateIpAddress = Nothing
+    , virtualApplianceNicPropertiesPublicIpAddressV6 = Nothing
+    , virtualApplianceNicPropertiesPrivateIpAddressV6 = Nothing
+    , virtualApplianceNicPropertiesInstanceName = Nothing
+    }
+
+-- ** VirtualApplianceSite
+
+-- | VirtualApplianceSite
+data VirtualApplianceSite = VirtualApplianceSite
+  { virtualApplianceSiteId :: !(Maybe Text)
+  -- ^ "id" - Resource ID.
+  , virtualApplianceSiteName :: !(Maybe Text)
+  -- ^ "name" - Name of the resource.
+  , virtualApplianceSiteType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type.
+  , virtualApplianceSiteProperties :: !(Maybe VirtualApplianceSiteProperties)
+  -- ^ "properties"
+  , virtualApplianceSiteEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualApplianceSite
+instance A.FromJSON VirtualApplianceSite where
+  parseJSON = A.withObject "VirtualApplianceSite" $ \o ->
+    VirtualApplianceSite
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "properties")
+      <*> (o .:? "etag")
+
+-- | ToJSON VirtualApplianceSite
+instance A.ToJSON VirtualApplianceSite where
+  toJSON VirtualApplianceSite{..} =
+    _omitNulls
+      [ "id" .= virtualApplianceSiteId
+      , "name" .= virtualApplianceSiteName
+      , "type" .= virtualApplianceSiteType
+      , "properties" .= virtualApplianceSiteProperties
+      , "etag" .= virtualApplianceSiteEtag
+      ]
+
+-- | Construct a value of type 'VirtualApplianceSite' (by applying it's required fields, if any)
+mkVirtualApplianceSite
+  :: VirtualApplianceSite
+mkVirtualApplianceSite =
+  VirtualApplianceSite
+    { virtualApplianceSiteId = Nothing
+    , virtualApplianceSiteName = Nothing
+    , virtualApplianceSiteType = Nothing
+    , virtualApplianceSiteProperties = Nothing
+    , virtualApplianceSiteEtag = Nothing
+    }
+
+-- ** VirtualApplianceSiteProperties
+
+-- | VirtualApplianceSiteProperties
+-- Properties of the rule group.
+data VirtualApplianceSiteProperties = VirtualApplianceSiteProperties
+  { virtualApplianceSitePropertiesAddressPrefix :: !(Maybe Text)
+  -- ^ "addressPrefix" - Address Prefix.
+  , virtualApplianceSitePropertiesO365Policy :: !(Maybe Office365PolicyProperties)
+  -- ^ "o365Policy"
+  , virtualApplianceSitePropertiesProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualApplianceSiteProperties
+instance A.FromJSON VirtualApplianceSiteProperties where
+  parseJSON = A.withObject "VirtualApplianceSiteProperties" $ \o ->
+    VirtualApplianceSiteProperties
+      <$> (o .:? "addressPrefix")
+      <*> (o .:? "o365Policy")
+      <*> (o .:? "provisioningState")
+
+-- | ToJSON VirtualApplianceSiteProperties
+instance A.ToJSON VirtualApplianceSiteProperties where
+  toJSON VirtualApplianceSiteProperties{..} =
+    _omitNulls
+      [ "addressPrefix" .= virtualApplianceSitePropertiesAddressPrefix
+      , "o365Policy" .= virtualApplianceSitePropertiesO365Policy
+      , "provisioningState" .= virtualApplianceSitePropertiesProvisioningState
+      ]
+
+-- | Construct a value of type 'VirtualApplianceSiteProperties' (by applying it's required fields, if any)
+mkVirtualApplianceSiteProperties
+  :: VirtualApplianceSiteProperties
+mkVirtualApplianceSiteProperties =
+  VirtualApplianceSiteProperties
+    { virtualApplianceSitePropertiesAddressPrefix = Nothing
+    , virtualApplianceSitePropertiesO365Policy = Nothing
+    , virtualApplianceSitePropertiesProvisioningState = Nothing
+    }
+
+-- ** VirtualApplianceSkuProperties
+
+-- | VirtualApplianceSkuProperties
+-- Network Virtual Appliance Sku Properties.
+data VirtualApplianceSkuProperties = VirtualApplianceSkuProperties
+  { virtualApplianceSkuPropertiesVendor :: !(Maybe Text)
+  -- ^ "vendor" - Virtual Appliance Vendor.
+  , virtualApplianceSkuPropertiesBundledScaleUnit :: !(Maybe Text)
+  -- ^ "bundledScaleUnit" - Virtual Appliance Scale Unit.
+  , virtualApplianceSkuPropertiesMarketPlaceVersion :: !(Maybe Text)
+  -- ^ "marketPlaceVersion" - Virtual Appliance Version.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualApplianceSkuProperties
+instance A.FromJSON VirtualApplianceSkuProperties where
+  parseJSON = A.withObject "VirtualApplianceSkuProperties" $ \o ->
+    VirtualApplianceSkuProperties
+      <$> (o .:? "vendor")
+      <*> (o .:? "bundledScaleUnit")
+      <*> (o .:? "marketPlaceVersion")
+
+-- | ToJSON VirtualApplianceSkuProperties
+instance A.ToJSON VirtualApplianceSkuProperties where
+  toJSON VirtualApplianceSkuProperties{..} =
+    _omitNulls
+      [ "vendor" .= virtualApplianceSkuPropertiesVendor
+      , "bundledScaleUnit" .= virtualApplianceSkuPropertiesBundledScaleUnit
+      , "marketPlaceVersion" .= virtualApplianceSkuPropertiesMarketPlaceVersion
+      ]
+
+-- | Construct a value of type 'VirtualApplianceSkuProperties' (by applying it's required fields, if any)
+mkVirtualApplianceSkuProperties
+  :: VirtualApplianceSkuProperties
+mkVirtualApplianceSkuProperties =
+  VirtualApplianceSkuProperties
+    { virtualApplianceSkuPropertiesVendor = Nothing
+    , virtualApplianceSkuPropertiesBundledScaleUnit = Nothing
+    , virtualApplianceSkuPropertiesMarketPlaceVersion = Nothing
     }
 
 -- ** VirtualNetwork
@@ -7708,6 +16996,44 @@ mkVirtualNetworkPeering =
     , virtualNetworkPeeringType = Nothing
     , virtualNetworkPeeringProperties = Nothing
     , virtualNetworkPeeringEtag = Nothing
+    }
+
+-- ** VirtualNetworkPeeringListResult
+
+-- | VirtualNetworkPeeringListResult
+-- The response of a VirtualNetworkPeering list operation.
+data VirtualNetworkPeeringListResult = VirtualNetworkPeeringListResult
+  { virtualNetworkPeeringListResultValue :: !([VirtualNetworkPeering])
+  -- ^ /Required/ "value" - The VirtualNetworkPeering items on this page
+  , virtualNetworkPeeringListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualNetworkPeeringListResult
+instance A.FromJSON VirtualNetworkPeeringListResult where
+  parseJSON = A.withObject "VirtualNetworkPeeringListResult" $ \o ->
+    VirtualNetworkPeeringListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON VirtualNetworkPeeringListResult
+instance A.ToJSON VirtualNetworkPeeringListResult where
+  toJSON VirtualNetworkPeeringListResult{..} =
+    _omitNulls
+      [ "value" .= virtualNetworkPeeringListResultValue
+      , "nextLink" .= virtualNetworkPeeringListResultNextLink
+      ]
+
+-- | Construct a value of type 'VirtualNetworkPeeringListResult' (by applying it's required fields, if any)
+mkVirtualNetworkPeeringListResult
+  :: [VirtualNetworkPeering]
+  -- ^ 'virtualNetworkPeeringListResultValue': The VirtualNetworkPeering items on this page
+  -> VirtualNetworkPeeringListResult
+mkVirtualNetworkPeeringListResult virtualNetworkPeeringListResultValue =
+  VirtualNetworkPeeringListResult
+    { virtualNetworkPeeringListResultValue
+    , virtualNetworkPeeringListResultNextLink = Nothing
     }
 
 -- ** VirtualNetworkPeeringPropertiesFormat
@@ -8167,6 +17493,289 @@ mkVirtualNetworkUsageName =
     , virtualNetworkUsageNameValue = Nothing
     }
 
+-- ** VirtualRouter
+
+-- | VirtualRouter
+data VirtualRouter = VirtualRouter
+  { virtualRouterId :: !(Maybe Text)
+  -- ^ "id" - Resource ID.
+  , virtualRouterName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name.
+  , virtualRouterType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type.
+  , virtualRouterLocation :: !(Maybe Text)
+  -- ^ "location" - Resource location.
+  , virtualRouterTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , virtualRouterProperties :: !(Maybe VirtualRouterPropertiesFormat)
+  -- ^ "properties"
+  , virtualRouterEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualRouter
+instance A.FromJSON VirtualRouter where
+  parseJSON = A.withObject "VirtualRouter" $ \o ->
+    VirtualRouter
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "etag")
+
+-- | ToJSON VirtualRouter
+instance A.ToJSON VirtualRouter where
+  toJSON VirtualRouter{..} =
+    _omitNulls
+      [ "id" .= virtualRouterId
+      , "name" .= virtualRouterName
+      , "type" .= virtualRouterType
+      , "location" .= virtualRouterLocation
+      , "tags" .= virtualRouterTags
+      , "properties" .= virtualRouterProperties
+      , "etag" .= virtualRouterEtag
+      ]
+
+-- | Construct a value of type 'VirtualRouter' (by applying it's required fields, if any)
+mkVirtualRouter
+  :: VirtualRouter
+mkVirtualRouter =
+  VirtualRouter
+    { virtualRouterId = Nothing
+    , virtualRouterName = Nothing
+    , virtualRouterType = Nothing
+    , virtualRouterLocation = Nothing
+    , virtualRouterTags = Nothing
+    , virtualRouterProperties = Nothing
+    , virtualRouterEtag = Nothing
+    }
+
+-- ** VirtualRouterListResult
+
+-- | VirtualRouterListResult
+-- The response of a VirtualRouter list operation.
+data VirtualRouterListResult = VirtualRouterListResult
+  { virtualRouterListResultValue :: !([VirtualRouter])
+  -- ^ /Required/ "value" - The VirtualRouter items on this page
+  , virtualRouterListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualRouterListResult
+instance A.FromJSON VirtualRouterListResult where
+  parseJSON = A.withObject "VirtualRouterListResult" $ \o ->
+    VirtualRouterListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON VirtualRouterListResult
+instance A.ToJSON VirtualRouterListResult where
+  toJSON VirtualRouterListResult{..} =
+    _omitNulls
+      [ "value" .= virtualRouterListResultValue
+      , "nextLink" .= virtualRouterListResultNextLink
+      ]
+
+-- | Construct a value of type 'VirtualRouterListResult' (by applying it's required fields, if any)
+mkVirtualRouterListResult
+  :: [VirtualRouter]
+  -- ^ 'virtualRouterListResultValue': The VirtualRouter items on this page
+  -> VirtualRouterListResult
+mkVirtualRouterListResult virtualRouterListResultValue =
+  VirtualRouterListResult
+    { virtualRouterListResultValue
+    , virtualRouterListResultNextLink = Nothing
+    }
+
+-- ** VirtualRouterPeering
+
+-- | VirtualRouterPeering
+data VirtualRouterPeering = VirtualRouterPeering
+  { virtualRouterPeeringId :: !(Maybe Text)
+  -- ^ "id" - Resource ID.
+  , virtualRouterPeeringName :: !(Maybe Text)
+  -- ^ "name" - Name of the resource.
+  , virtualRouterPeeringType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type.
+  , virtualRouterPeeringProperties :: !(Maybe VirtualRouterPeeringProperties)
+  -- ^ "properties"
+  , virtualRouterPeeringEtag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "etag" - A unique read-only string that changes whenever the resource is updated.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualRouterPeering
+instance A.FromJSON VirtualRouterPeering where
+  parseJSON = A.withObject "VirtualRouterPeering" $ \o ->
+    VirtualRouterPeering
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "properties")
+      <*> (o .:? "etag")
+
+-- | ToJSON VirtualRouterPeering
+instance A.ToJSON VirtualRouterPeering where
+  toJSON VirtualRouterPeering{..} =
+    _omitNulls
+      [ "id" .= virtualRouterPeeringId
+      , "name" .= virtualRouterPeeringName
+      , "type" .= virtualRouterPeeringType
+      , "properties" .= virtualRouterPeeringProperties
+      , "etag" .= virtualRouterPeeringEtag
+      ]
+
+-- | Construct a value of type 'VirtualRouterPeering' (by applying it's required fields, if any)
+mkVirtualRouterPeering
+  :: VirtualRouterPeering
+mkVirtualRouterPeering =
+  VirtualRouterPeering
+    { virtualRouterPeeringId = Nothing
+    , virtualRouterPeeringName = Nothing
+    , virtualRouterPeeringType = Nothing
+    , virtualRouterPeeringProperties = Nothing
+    , virtualRouterPeeringEtag = Nothing
+    }
+
+-- ** VirtualRouterPeeringListResult
+
+-- | VirtualRouterPeeringListResult
+-- The response of a VirtualRouterPeering list operation.
+data VirtualRouterPeeringListResult = VirtualRouterPeeringListResult
+  { virtualRouterPeeringListResultValue :: !([VirtualRouterPeering])
+  -- ^ /Required/ "value" - The VirtualRouterPeering items on this page
+  , virtualRouterPeeringListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualRouterPeeringListResult
+instance A.FromJSON VirtualRouterPeeringListResult where
+  parseJSON = A.withObject "VirtualRouterPeeringListResult" $ \o ->
+    VirtualRouterPeeringListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON VirtualRouterPeeringListResult
+instance A.ToJSON VirtualRouterPeeringListResult where
+  toJSON VirtualRouterPeeringListResult{..} =
+    _omitNulls
+      [ "value" .= virtualRouterPeeringListResultValue
+      , "nextLink" .= virtualRouterPeeringListResultNextLink
+      ]
+
+-- | Construct a value of type 'VirtualRouterPeeringListResult' (by applying it's required fields, if any)
+mkVirtualRouterPeeringListResult
+  :: [VirtualRouterPeering]
+  -- ^ 'virtualRouterPeeringListResultValue': The VirtualRouterPeering items on this page
+  -> VirtualRouterPeeringListResult
+mkVirtualRouterPeeringListResult virtualRouterPeeringListResultValue =
+  VirtualRouterPeeringListResult
+    { virtualRouterPeeringListResultValue
+    , virtualRouterPeeringListResultNextLink = Nothing
+    }
+
+-- ** VirtualRouterPeeringProperties
+
+-- | VirtualRouterPeeringProperties
+-- Properties of the rule group.
+data VirtualRouterPeeringProperties = VirtualRouterPeeringProperties
+  { virtualRouterPeeringPropertiesPeerAsn :: !(Maybe Integer)
+  -- ^ "peerAsn" - Peer ASN.
+  , virtualRouterPeeringPropertiesPeerIp :: !(Maybe Text)
+  -- ^ "peerIp" - Peer IP.
+  , virtualRouterPeeringPropertiesProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualRouterPeeringProperties
+instance A.FromJSON VirtualRouterPeeringProperties where
+  parseJSON = A.withObject "VirtualRouterPeeringProperties" $ \o ->
+    VirtualRouterPeeringProperties
+      <$> (o .:? "peerAsn")
+      <*> (o .:? "peerIp")
+      <*> (o .:? "provisioningState")
+
+-- | ToJSON VirtualRouterPeeringProperties
+instance A.ToJSON VirtualRouterPeeringProperties where
+  toJSON VirtualRouterPeeringProperties{..} =
+    _omitNulls
+      [ "peerAsn" .= virtualRouterPeeringPropertiesPeerAsn
+      , "peerIp" .= virtualRouterPeeringPropertiesPeerIp
+      , "provisioningState" .= virtualRouterPeeringPropertiesProvisioningState
+      ]
+
+-- | Construct a value of type 'VirtualRouterPeeringProperties' (by applying it's required fields, if any)
+mkVirtualRouterPeeringProperties
+  :: VirtualRouterPeeringProperties
+mkVirtualRouterPeeringProperties =
+  VirtualRouterPeeringProperties
+    { virtualRouterPeeringPropertiesPeerAsn = Nothing
+    , virtualRouterPeeringPropertiesPeerIp = Nothing
+    , virtualRouterPeeringPropertiesProvisioningState = Nothing
+    }
+
+-- ** VirtualRouterPropertiesFormat
+
+-- | VirtualRouterPropertiesFormat
+-- Virtual Router definition.
+data VirtualRouterPropertiesFormat = VirtualRouterPropertiesFormat
+  { virtualRouterPropertiesFormatVirtualRouterAsn :: !(Maybe Integer)
+  -- ^ "virtualRouterAsn" - VirtualRouter ASN.
+  , virtualRouterPropertiesFormatVirtualRouterIps :: !(Maybe [Text])
+  -- ^ "virtualRouterIps" - VirtualRouter IPs.
+  , virtualRouterPropertiesFormatHostedSubnet :: !(Maybe SubResource)
+  -- ^ "hostedSubnet"
+  , virtualRouterPropertiesFormatHostedGateway :: !(Maybe SubResource)
+  -- ^ "hostedGateway"
+  , virtualRouterPropertiesFormatPeerings :: !(Maybe [SubResource])
+  -- ^ /ReadOnly/ "peerings" - List of references to VirtualRouterPeerings.
+  , virtualRouterPropertiesFormatProvisioningState :: !(Maybe ProvisioningState)
+  -- ^ "provisioningState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualRouterPropertiesFormat
+instance A.FromJSON VirtualRouterPropertiesFormat where
+  parseJSON = A.withObject "VirtualRouterPropertiesFormat" $ \o ->
+    VirtualRouterPropertiesFormat
+      <$> (o .:? "virtualRouterAsn")
+      <*> (o .:? "virtualRouterIps")
+      <*> (o .:? "hostedSubnet")
+      <*> (o .:? "hostedGateway")
+      <*> (o .:? "peerings")
+      <*> (o .:? "provisioningState")
+
+-- | ToJSON VirtualRouterPropertiesFormat
+instance A.ToJSON VirtualRouterPropertiesFormat where
+  toJSON VirtualRouterPropertiesFormat{..} =
+    _omitNulls
+      [ "virtualRouterAsn" .= virtualRouterPropertiesFormatVirtualRouterAsn
+      , "virtualRouterIps" .= virtualRouterPropertiesFormatVirtualRouterIps
+      , "hostedSubnet" .= virtualRouterPropertiesFormatHostedSubnet
+      , "hostedGateway" .= virtualRouterPropertiesFormatHostedGateway
+      , "peerings" .= virtualRouterPropertiesFormatPeerings
+      , "provisioningState" .= virtualRouterPropertiesFormatProvisioningState
+      ]
+
+-- | Construct a value of type 'VirtualRouterPropertiesFormat' (by applying it's required fields, if any)
+mkVirtualRouterPropertiesFormat
+  :: VirtualRouterPropertiesFormat
+mkVirtualRouterPropertiesFormat =
+  VirtualRouterPropertiesFormat
+    { virtualRouterPropertiesFormatVirtualRouterAsn = Nothing
+    , virtualRouterPropertiesFormatVirtualRouterIps = Nothing
+    , virtualRouterPropertiesFormatHostedSubnet = Nothing
+    , virtualRouterPropertiesFormatHostedGateway = Nothing
+    , virtualRouterPropertiesFormatPeerings = Nothing
+    , virtualRouterPropertiesFormatProvisioningState = Nothing
+    }
+
 -- * Enums
 
 -- ** AccessMode
@@ -8205,6 +17814,280 @@ toAccessMode = \case
   "Default" -> P.Right AccessMode'Default
   "Restricted" -> P.Right AccessMode'Restricted
   s -> P.Left $ "toAccessMode: enum parse failure: " P.++ P.show s
+
+-- ** BastionConnectProtocol
+
+-- | Enum of 'Text' .
+-- The protocol used to connect to the target.
+data BastionConnectProtocol
+  = -- | @"SSH"@
+    BastionConnectProtocol'SSH
+  | -- | @"RDP"@
+    BastionConnectProtocol'RDP
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON BastionConnectProtocol where
+  toJSON = A.toJSON . fromBastionConnectProtocol
+
+instance A.FromJSON BastionConnectProtocol where
+  parseJSON o = P.either P.fail (pure . P.id) . toBastionConnectProtocol =<< A.parseJSON o
+
+instance WH.ToHttpApiData BastionConnectProtocol where
+  toQueryParam = WH.toQueryParam . fromBastionConnectProtocol
+
+instance WH.FromHttpApiData BastionConnectProtocol where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toBastionConnectProtocol
+
+instance MimeRender MimeMultipartFormData BastionConnectProtocol where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'BastionConnectProtocol' enum
+fromBastionConnectProtocol :: BastionConnectProtocol -> Text
+fromBastionConnectProtocol = \case
+  BastionConnectProtocol'SSH -> "SSH"
+  BastionConnectProtocol'RDP -> "RDP"
+
+-- | parse 'BastionConnectProtocol' enum
+toBastionConnectProtocol :: Text -> P.Either String BastionConnectProtocol
+toBastionConnectProtocol = \case
+  "SSH" -> P.Right BastionConnectProtocol'SSH
+  "RDP" -> P.Right BastionConnectProtocol'RDP
+  s -> P.Left $ "toBastionConnectProtocol: enum parse failure: " P.++ P.show s
+
+-- ** CommissionedState
+
+-- | Enum of 'Text' .
+-- The commissioned state of the Custom IP Prefix.
+data CommissionedState
+  = -- | @"Provisioning"@
+    CommissionedState'Provisioning
+  | -- | @"Provisioned"@
+    CommissionedState'Provisioned
+  | -- | @"Commissioning"@
+    CommissionedState'Commissioning
+  | -- | @"CommissionedNoInternetAdvertise"@
+    CommissionedState'CommissionedNoInternetAdvertise
+  | -- | @"Commissioned"@
+    CommissionedState'Commissioned
+  | -- | @"Decommissioning"@
+    CommissionedState'Decommissioning
+  | -- | @"Deprovisioning"@
+    CommissionedState'Deprovisioning
+  | -- | @"Deprovisioned"@
+    CommissionedState'Deprovisioned
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON CommissionedState where toJSON = A.toJSON . fromCommissionedState
+
+instance A.FromJSON CommissionedState where
+  parseJSON o = P.either P.fail (pure . P.id) . toCommissionedState =<< A.parseJSON o
+
+instance WH.ToHttpApiData CommissionedState where
+  toQueryParam = WH.toQueryParam . fromCommissionedState
+
+instance WH.FromHttpApiData CommissionedState where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toCommissionedState
+
+instance MimeRender MimeMultipartFormData CommissionedState where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'CommissionedState' enum
+fromCommissionedState :: CommissionedState -> Text
+fromCommissionedState = \case
+  CommissionedState'Provisioning -> "Provisioning"
+  CommissionedState'Provisioned -> "Provisioned"
+  CommissionedState'Commissioning -> "Commissioning"
+  CommissionedState'CommissionedNoInternetAdvertise -> "CommissionedNoInternetAdvertise"
+  CommissionedState'Commissioned -> "Commissioned"
+  CommissionedState'Decommissioning -> "Decommissioning"
+  CommissionedState'Deprovisioning -> "Deprovisioning"
+  CommissionedState'Deprovisioned -> "Deprovisioned"
+
+-- | parse 'CommissionedState' enum
+toCommissionedState :: Text -> P.Either String CommissionedState
+toCommissionedState = \case
+  "Provisioning" -> P.Right CommissionedState'Provisioning
+  "Provisioned" -> P.Right CommissionedState'Provisioned
+  "Commissioning" -> P.Right CommissionedState'Commissioning
+  "CommissionedNoInternetAdvertise" -> P.Right CommissionedState'CommissionedNoInternetAdvertise
+  "Commissioned" -> P.Right CommissionedState'Commissioned
+  "Decommissioning" -> P.Right CommissionedState'Decommissioning
+  "Deprovisioning" -> P.Right CommissionedState'Deprovisioning
+  "Deprovisioned" -> P.Right CommissionedState'Deprovisioned
+  s -> P.Left $ "toCommissionedState: enum parse failure: " P.++ P.show s
+
+-- ** CustomIpPrefixType
+
+-- | Enum of 'Text' .
+-- Type of custom IP prefix. Should be Singular, Parent, or Child.
+data CustomIpPrefixType
+  = -- | @"Singular"@
+    CustomIpPrefixType'Singular
+  | -- | @"Parent"@
+    CustomIpPrefixType'Parent
+  | -- | @"Child"@
+    CustomIpPrefixType'Child
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON CustomIpPrefixType where toJSON = A.toJSON . fromCustomIpPrefixType
+
+instance A.FromJSON CustomIpPrefixType where
+  parseJSON o = P.either P.fail (pure . P.id) . toCustomIpPrefixType =<< A.parseJSON o
+
+instance WH.ToHttpApiData CustomIpPrefixType where
+  toQueryParam = WH.toQueryParam . fromCustomIpPrefixType
+
+instance WH.FromHttpApiData CustomIpPrefixType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toCustomIpPrefixType
+
+instance MimeRender MimeMultipartFormData CustomIpPrefixType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'CustomIpPrefixType' enum
+fromCustomIpPrefixType :: CustomIpPrefixType -> Text
+fromCustomIpPrefixType = \case
+  CustomIpPrefixType'Singular -> "Singular"
+  CustomIpPrefixType'Parent -> "Parent"
+  CustomIpPrefixType'Child -> "Child"
+
+-- | parse 'CustomIpPrefixType' enum
+toCustomIpPrefixType :: Text -> P.Either String CustomIpPrefixType
+toCustomIpPrefixType = \case
+  "Singular" -> P.Right CustomIpPrefixType'Singular
+  "Parent" -> P.Right CustomIpPrefixType'Parent
+  "Child" -> P.Right CustomIpPrefixType'Child
+  s -> P.Left $ "toCustomIpPrefixType: enum parse failure: " P.++ P.show s
+
+-- ** DdosContinent
+
+-- | Enum of 'Text' .
+-- A continent used for DDoS geographic source matching.
+data DdosContinent
+  = -- | @"Africa"@
+    DdosContinent'Africa
+  | -- | @"Antarctica"@
+    DdosContinent'Antarctica
+  | -- | @"Asia"@
+    DdosContinent'Asia
+  | -- | @"Europe"@
+    DdosContinent'Europe
+  | -- | @"NorthAmerica"@
+    DdosContinent'NorthAmerica
+  | -- | @"Oceania"@
+    DdosContinent'Oceania
+  | -- | @"SouthAmerica"@
+    DdosContinent'SouthAmerica
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON DdosContinent where toJSON = A.toJSON . fromDdosContinent
+
+instance A.FromJSON DdosContinent where
+  parseJSON o = P.either P.fail (pure . P.id) . toDdosContinent =<< A.parseJSON o
+
+instance WH.ToHttpApiData DdosContinent where
+  toQueryParam = WH.toQueryParam . fromDdosContinent
+
+instance WH.FromHttpApiData DdosContinent where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toDdosContinent
+
+instance MimeRender MimeMultipartFormData DdosContinent where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'DdosContinent' enum
+fromDdosContinent :: DdosContinent -> Text
+fromDdosContinent = \case
+  DdosContinent'Africa -> "Africa"
+  DdosContinent'Antarctica -> "Antarctica"
+  DdosContinent'Asia -> "Asia"
+  DdosContinent'Europe -> "Europe"
+  DdosContinent'NorthAmerica -> "NorthAmerica"
+  DdosContinent'Oceania -> "Oceania"
+  DdosContinent'SouthAmerica -> "SouthAmerica"
+
+-- | parse 'DdosContinent' enum
+toDdosContinent :: Text -> P.Either String DdosContinent
+toDdosContinent = \case
+  "Africa" -> P.Right DdosContinent'Africa
+  "Antarctica" -> P.Right DdosContinent'Antarctica
+  "Asia" -> P.Right DdosContinent'Asia
+  "Europe" -> P.Right DdosContinent'Europe
+  "NorthAmerica" -> P.Right DdosContinent'NorthAmerica
+  "Oceania" -> P.Right DdosContinent'Oceania
+  "SouthAmerica" -> P.Right DdosContinent'SouthAmerica
+  s -> P.Left $ "toDdosContinent: enum parse failure: " P.++ P.show s
+
+-- ** DdosDetectionMode
+
+-- | Enum of 'Text' .
+-- The detection mode for the DDoS detection rule.
+data DdosDetectionMode
+  = -- | @"TrafficThreshold"@
+    DdosDetectionMode'TrafficThreshold
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON DdosDetectionMode where toJSON = A.toJSON . fromDdosDetectionMode
+
+instance A.FromJSON DdosDetectionMode where
+  parseJSON o = P.either P.fail (pure . P.id) . toDdosDetectionMode =<< A.parseJSON o
+
+instance WH.ToHttpApiData DdosDetectionMode where
+  toQueryParam = WH.toQueryParam . fromDdosDetectionMode
+
+instance WH.FromHttpApiData DdosDetectionMode where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toDdosDetectionMode
+
+instance MimeRender MimeMultipartFormData DdosDetectionMode where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'DdosDetectionMode' enum
+fromDdosDetectionMode :: DdosDetectionMode -> Text
+fromDdosDetectionMode = \case
+  DdosDetectionMode'TrafficThreshold -> "TrafficThreshold"
+
+-- | parse 'DdosDetectionMode' enum
+toDdosDetectionMode :: Text -> P.Either String DdosDetectionMode
+toDdosDetectionMode = \case
+  "TrafficThreshold" -> P.Right DdosDetectionMode'TrafficThreshold
+  s -> P.Left $ "toDdosDetectionMode: enum parse failure: " P.++ P.show s
+
+-- ** DdosMitigationTrafficScope
+
+-- | Enum of 'Text' .
+-- The traffic protocol to which a DDoS mitigation rule applies.
+data DdosMitigationTrafficScope
+  = -- | @"Tcp"@
+    DdosMitigationTrafficScope'Tcp
+  | -- | @"Udp"@
+    DdosMitigationTrafficScope'Udp
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON DdosMitigationTrafficScope where
+  toJSON = A.toJSON . fromDdosMitigationTrafficScope
+
+instance A.FromJSON DdosMitigationTrafficScope where
+  parseJSON o = P.either P.fail (pure . P.id) . toDdosMitigationTrafficScope =<< A.parseJSON o
+
+instance WH.ToHttpApiData DdosMitigationTrafficScope where
+  toQueryParam = WH.toQueryParam . fromDdosMitigationTrafficScope
+
+instance WH.FromHttpApiData DdosMitigationTrafficScope where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toDdosMitigationTrafficScope
+
+instance MimeRender MimeMultipartFormData DdosMitigationTrafficScope where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'DdosMitigationTrafficScope' enum
+fromDdosMitigationTrafficScope :: DdosMitigationTrafficScope -> Text
+fromDdosMitigationTrafficScope = \case
+  DdosMitigationTrafficScope'Tcp -> "Tcp"
+  DdosMitigationTrafficScope'Udp -> "Udp"
+
+-- | parse 'DdosMitigationTrafficScope' enum
+toDdosMitigationTrafficScope :: Text -> P.Either String DdosMitigationTrafficScope
+toDdosMitigationTrafficScope = \case
+  "Tcp" -> P.Right DdosMitigationTrafficScope'Tcp
+  "Udp" -> P.Right DdosMitigationTrafficScope'Udp
+  s -> P.Left $ "toDdosMitigationTrafficScope: enum parse failure: " P.++ P.show s
 
 -- ** DdosSettingsProtectionMode
 
@@ -8248,6 +18131,87 @@ toDdosSettingsProtectionMode = \case
   "Enabled" -> P.Right DdosSettingsProtectionMode'Enabled
   "Disabled" -> P.Right DdosSettingsProtectionMode'Disabled
   s -> P.Left $ "toDdosSettingsProtectionMode: enum parse failure: " P.++ P.show s
+
+-- ** DdosSourcePolicyActionType
+
+-- | Enum of 'Text' .
+-- The action applied to traffic matching a source policy override.
+data DdosSourcePolicyActionType
+  = -- | @"Deny"@
+    DdosSourcePolicyActionType'Deny
+  | -- | @"Permit"@
+    DdosSourcePolicyActionType'Permit
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON DdosSourcePolicyActionType where
+  toJSON = A.toJSON . fromDdosSourcePolicyActionType
+
+instance A.FromJSON DdosSourcePolicyActionType where
+  parseJSON o = P.either P.fail (pure . P.id) . toDdosSourcePolicyActionType =<< A.parseJSON o
+
+instance WH.ToHttpApiData DdosSourcePolicyActionType where
+  toQueryParam = WH.toQueryParam . fromDdosSourcePolicyActionType
+
+instance WH.FromHttpApiData DdosSourcePolicyActionType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toDdosSourcePolicyActionType
+
+instance MimeRender MimeMultipartFormData DdosSourcePolicyActionType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'DdosSourcePolicyActionType' enum
+fromDdosSourcePolicyActionType :: DdosSourcePolicyActionType -> Text
+fromDdosSourcePolicyActionType = \case
+  DdosSourcePolicyActionType'Deny -> "Deny"
+  DdosSourcePolicyActionType'Permit -> "Permit"
+
+-- | parse 'DdosSourcePolicyActionType' enum
+toDdosSourcePolicyActionType :: Text -> P.Either String DdosSourcePolicyActionType
+toDdosSourcePolicyActionType = \case
+  "Deny" -> P.Right DdosSourcePolicyActionType'Deny
+  "Permit" -> P.Right DdosSourcePolicyActionType'Permit
+  s -> P.Left $ "toDdosSourcePolicyActionType: enum parse failure: " P.++ P.show s
+
+-- ** DdosTrafficType
+
+-- | Enum of 'Text' .
+-- The traffic type (one of Tcp, Udp, TcpSyn) that the detection rule will be applied upon.
+data DdosTrafficType
+  = -- | @"Tcp"@
+    DdosTrafficType'Tcp
+  | -- | @"Udp"@
+    DdosTrafficType'Udp
+  | -- | @"TcpSyn"@
+    DdosTrafficType'TcpSyn
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON DdosTrafficType where toJSON = A.toJSON . fromDdosTrafficType
+
+instance A.FromJSON DdosTrafficType where
+  parseJSON o = P.either P.fail (pure . P.id) . toDdosTrafficType =<< A.parseJSON o
+
+instance WH.ToHttpApiData DdosTrafficType where
+  toQueryParam = WH.toQueryParam . fromDdosTrafficType
+
+instance WH.FromHttpApiData DdosTrafficType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toDdosTrafficType
+
+instance MimeRender MimeMultipartFormData DdosTrafficType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'DdosTrafficType' enum
+fromDdosTrafficType :: DdosTrafficType -> Text
+fromDdosTrafficType = \case
+  DdosTrafficType'Tcp -> "Tcp"
+  DdosTrafficType'Udp -> "Udp"
+  DdosTrafficType'TcpSyn -> "TcpSyn"
+
+-- | parse 'DdosTrafficType' enum
+toDdosTrafficType :: Text -> P.Either String DdosTrafficType
+toDdosTrafficType = \case
+  "Tcp" -> P.Right DdosTrafficType'Tcp
+  "Udp" -> P.Right DdosTrafficType'Udp
+  "TcpSyn" -> P.Right DdosTrafficType'TcpSyn
+  s -> P.Left $ "toDdosTrafficType: enum parse failure: " P.++ P.show s
 
 -- ** DeleteOptions
 
@@ -8325,6 +18289,52 @@ toDisablePeeringRoute = \case
   "All" -> P.Right DisablePeeringRoute'All
   s -> P.Left $ "toDisablePeeringRoute: enum parse failure: " P.++ P.show s
 
+-- ** E'CreatedByType
+
+-- | Enum of 'Text' .
+-- The type of identity that created the resource.
+data E'CreatedByType
+  = -- | @"User"@
+    E'CreatedByType'User
+  | -- | @"Application"@
+    E'CreatedByType'Application
+  | -- | @"ManagedIdentity"@
+    E'CreatedByType'ManagedIdentity
+  | -- | @"Key"@
+    E'CreatedByType'Key
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON E'CreatedByType where toJSON = A.toJSON . fromE'CreatedByType
+
+instance A.FromJSON E'CreatedByType where
+  parseJSON o = P.either P.fail (pure . P.id) . toE'CreatedByType =<< A.parseJSON o
+
+instance WH.ToHttpApiData E'CreatedByType where
+  toQueryParam = WH.toQueryParam . fromE'CreatedByType
+
+instance WH.FromHttpApiData E'CreatedByType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'CreatedByType
+
+instance MimeRender MimeMultipartFormData E'CreatedByType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'CreatedByType' enum
+fromE'CreatedByType :: E'CreatedByType -> Text
+fromE'CreatedByType = \case
+  E'CreatedByType'User -> "User"
+  E'CreatedByType'Application -> "Application"
+  E'CreatedByType'ManagedIdentity -> "ManagedIdentity"
+  E'CreatedByType'Key -> "Key"
+
+-- | parse 'E'CreatedByType' enum
+toE'CreatedByType :: Text -> P.Either String E'CreatedByType
+toE'CreatedByType = \case
+  "User" -> P.Right E'CreatedByType'User
+  "Application" -> P.Right E'CreatedByType'Application
+  "ManagedIdentity" -> P.Right E'CreatedByType'ManagedIdentity
+  "Key" -> P.Right E'CreatedByType'Key
+  s -> P.Left $ "toE'CreatedByType: enum parse failure: " P.++ P.show s
+
 -- ** E'DetailLevel
 
 -- | Enum of 'Text'
@@ -8399,6 +18409,93 @@ toE'IpVersionType = \case
   "IPv6" -> P.Right E'IpVersionType'IPv6
   "DualStack" -> P.Right E'IpVersionType'DualStack
   s -> P.Left $ "toE'IpVersionType: enum parse failure: " P.++ P.show s
+
+-- ** E'LoadDistribution
+
+-- | Enum of 'Text' .
+-- The load distribution policy. Default uses a five-tuple hash of source IP, destination IP, source port, destination port, and protocol. SourceIP uses a two-tuple hash of source IP and destination IP. SourceIPProtocol uses a three-tuple hash of source IP, destination IP, and protocol. When omitted, Default is used.
+data E'LoadDistribution
+  = -- | @"Default"@
+    E'LoadDistribution'Default
+  | -- | @"SourceIP"@
+    E'LoadDistribution'SourceIP
+  | -- | @"SourceIPProtocol"@
+    E'LoadDistribution'SourceIPProtocol
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON E'LoadDistribution where toJSON = A.toJSON . fromE'LoadDistribution
+
+instance A.FromJSON E'LoadDistribution where
+  parseJSON o = P.either P.fail (pure . P.id) . toE'LoadDistribution =<< A.parseJSON o
+
+instance WH.ToHttpApiData E'LoadDistribution where
+  toQueryParam = WH.toQueryParam . fromE'LoadDistribution
+
+instance WH.FromHttpApiData E'LoadDistribution where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'LoadDistribution
+
+instance MimeRender MimeMultipartFormData E'LoadDistribution where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'LoadDistribution' enum
+fromE'LoadDistribution :: E'LoadDistribution -> Text
+fromE'LoadDistribution = \case
+  E'LoadDistribution'Default -> "Default"
+  E'LoadDistribution'SourceIP -> "SourceIP"
+  E'LoadDistribution'SourceIPProtocol -> "SourceIPProtocol"
+
+-- | parse 'E'LoadDistribution' enum
+toE'LoadDistribution :: Text -> P.Either String E'LoadDistribution
+toE'LoadDistribution = \case
+  "Default" -> P.Right E'LoadDistribution'Default
+  "SourceIP" -> P.Right E'LoadDistribution'SourceIP
+  "SourceIPProtocol" -> P.Right E'LoadDistribution'SourceIPProtocol
+  s -> P.Left $ "toE'LoadDistribution: enum parse failure: " P.++ P.show s
+
+-- ** E'Name
+
+-- | Enum of 'Text' .
+-- The name of the sku of this Bastion Host.
+data E'Name
+  = -- | @"Basic"@
+    E'Name'Basic
+  | -- | @"Standard"@
+    E'Name'Standard
+  | -- | @"Developer"@
+    E'Name'Developer
+  | -- | @"Premium"@
+    E'Name'Premium
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON E'Name where toJSON = A.toJSON . fromE'Name
+
+instance A.FromJSON E'Name where
+  parseJSON o = P.either P.fail (pure . P.id) . toE'Name =<< A.parseJSON o
+
+instance WH.ToHttpApiData E'Name where toQueryParam = WH.toQueryParam . fromE'Name
+
+instance WH.FromHttpApiData E'Name where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'Name
+
+instance MimeRender MimeMultipartFormData E'Name where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'Name' enum
+fromE'Name :: E'Name -> Text
+fromE'Name = \case
+  E'Name'Basic -> "Basic"
+  E'Name'Standard -> "Standard"
+  E'Name'Developer -> "Developer"
+  E'Name'Premium -> "Premium"
+
+-- | parse 'E'Name' enum
+toE'Name :: Text -> P.Either String E'Name
+toE'Name = \case
+  "Basic" -> P.Right E'Name'Basic
+  "Standard" -> P.Right E'Name'Standard
+  "Developer" -> P.Right E'Name'Developer
+  "Premium" -> P.Right E'Name'Premium
+  s -> P.Left $ "toE'Name: enum parse failure: " P.++ P.show s
 
 -- ** E'PrivateEndpointNetworkPolicies
 
@@ -8487,6 +18584,73 @@ toE'PrivateLinkServiceNetworkPolicies = \case
   "Enabled" -> P.Right E'PrivateLinkServiceNetworkPolicies'Enabled
   "Disabled" -> P.Right E'PrivateLinkServiceNetworkPolicies'Disabled
   s -> P.Left $ "toE'PrivateLinkServiceNetworkPolicies: enum parse failure: " P.++ P.show s
+
+-- ** E'SingletonResource
+
+-- | Enum of 'Text'
+data E'SingletonResource
+  = -- | @"swap"@
+    E'SingletonResource'Swap
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON E'SingletonResource where toJSON = A.toJSON . fromE'SingletonResource
+
+instance A.FromJSON E'SingletonResource where
+  parseJSON o = P.either P.fail (pure . P.id) . toE'SingletonResource =<< A.parseJSON o
+
+instance WH.ToHttpApiData E'SingletonResource where
+  toQueryParam = WH.toQueryParam . fromE'SingletonResource
+
+instance WH.FromHttpApiData E'SingletonResource where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'SingletonResource
+
+instance MimeRender MimeMultipartFormData E'SingletonResource where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'SingletonResource' enum
+fromE'SingletonResource :: E'SingletonResource -> Text
+fromE'SingletonResource = \case
+  E'SingletonResource'Swap -> "swap"
+
+-- | parse 'E'SingletonResource' enum
+toE'SingletonResource :: Text -> P.Either String E'SingletonResource
+toE'SingletonResource = \case
+  "swap" -> P.Right E'SingletonResource'Swap
+  s -> P.Left $ "toE'SingletonResource: enum parse failure: " P.++ P.show s
+
+-- ** E'SyncRemoteAddressSpace
+
+-- | Enum of 'Text'
+data E'SyncRemoteAddressSpace
+  = -- | @"true"@
+    E'SyncRemoteAddressSpace'True
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON E'SyncRemoteAddressSpace where
+  toJSON = A.toJSON . fromE'SyncRemoteAddressSpace
+
+instance A.FromJSON E'SyncRemoteAddressSpace where
+  parseJSON o = P.either P.fail (pure . P.id) . toE'SyncRemoteAddressSpace =<< A.parseJSON o
+
+instance WH.ToHttpApiData E'SyncRemoteAddressSpace where
+  toQueryParam = WH.toQueryParam . fromE'SyncRemoteAddressSpace
+
+instance WH.FromHttpApiData E'SyncRemoteAddressSpace where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'SyncRemoteAddressSpace
+
+instance MimeRender MimeMultipartFormData E'SyncRemoteAddressSpace where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'SyncRemoteAddressSpace' enum
+fromE'SyncRemoteAddressSpace :: E'SyncRemoteAddressSpace -> Text
+fromE'SyncRemoteAddressSpace = \case
+  E'SyncRemoteAddressSpace'True -> "true"
+
+-- | parse 'E'SyncRemoteAddressSpace' enum
+toE'SyncRemoteAddressSpace :: Text -> P.Either String E'SyncRemoteAddressSpace
+toE'SyncRemoteAddressSpace = \case
+  "true" -> P.Right E'SyncRemoteAddressSpace'True
+  s -> P.Left $ "toE'SyncRemoteAddressSpace: enum parse failure: " P.++ P.show s
 
 -- ** EffectiveRouteSource
 
@@ -8775,6 +18939,71 @@ toGatewayLoadBalancerTunnelProtocol = \case
   "VXLAN" -> P.Right GatewayLoadBalancerTunnelProtocol'VXLAN
   s -> P.Left $ "toGatewayLoadBalancerTunnelProtocol: enum parse failure: " P.++ P.show s
 
+-- ** Geo
+
+-- | Enum of 'Text' .
+-- The Geo for CIDR advertising. Should be an Geo code.
+data Geo
+  = -- | @"GLOBAL"@
+    Geo'GLOBAL
+  | -- | @"AFRI"@
+    Geo'AFRI
+  | -- | @"APAC"@
+    Geo'APAC
+  | -- | @"EURO"@
+    Geo'EURO
+  | -- | @"LATAM"@
+    Geo'LATAM
+  | -- | @"NAM"@
+    Geo'NAM
+  | -- | @"ME"@
+    Geo'ME
+  | -- | @"OCEANIA"@
+    Geo'OCEANIA
+  | -- | @"AQ"@
+    Geo'AQ
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON Geo where toJSON = A.toJSON . fromGeo
+
+instance A.FromJSON Geo where
+  parseJSON o = P.either P.fail (pure . P.id) . toGeo =<< A.parseJSON o
+
+instance WH.ToHttpApiData Geo where toQueryParam = WH.toQueryParam . fromGeo
+
+instance WH.FromHttpApiData Geo where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toGeo
+
+instance MimeRender MimeMultipartFormData Geo where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'Geo' enum
+fromGeo :: Geo -> Text
+fromGeo = \case
+  Geo'GLOBAL -> "GLOBAL"
+  Geo'AFRI -> "AFRI"
+  Geo'APAC -> "APAC"
+  Geo'EURO -> "EURO"
+  Geo'LATAM -> "LATAM"
+  Geo'NAM -> "NAM"
+  Geo'ME -> "ME"
+  Geo'OCEANIA -> "OCEANIA"
+  Geo'AQ -> "AQ"
+
+-- | parse 'Geo' enum
+toGeo :: Text -> P.Either String Geo
+toGeo = \case
+  "GLOBAL" -> P.Right Geo'GLOBAL
+  "AFRI" -> P.Right Geo'AFRI
+  "APAC" -> P.Right Geo'APAC
+  "EURO" -> P.Right Geo'EURO
+  "LATAM" -> P.Right Geo'LATAM
+  "NAM" -> P.Right Geo'NAM
+  "ME" -> P.Right Geo'ME
+  "OCEANIA" -> P.Right Geo'OCEANIA
+  "AQ" -> P.Right Geo'AQ
+  s -> P.Left $ "toGeo: enum parse failure: " P.++ P.show s
+
 -- ** IPAllocationMethod
 
 -- | Enum of 'Text' .
@@ -8849,6 +19078,159 @@ toIPVersion = \case
   "IPv4" -> P.Right IPVersion'IPv4
   "IPv6" -> P.Right IPVersion'IPv6
   s -> P.Left $ "toIPVersion: enum parse failure: " P.++ P.show s
+
+-- ** InboundSecurityRuleType
+
+-- | Enum of 'Text' .
+-- Rule Type. This should be either AutoExpire or Permanent. Auto Expire Rule only creates NSG rules. Permanent Rule creates NSG rule and SLB LB Rule.
+data InboundSecurityRuleType
+  = -- | @"AutoExpire"@
+    InboundSecurityRuleType'AutoExpire
+  | -- | @"Permanent"@
+    InboundSecurityRuleType'Permanent
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON InboundSecurityRuleType where
+  toJSON = A.toJSON . fromInboundSecurityRuleType
+
+instance A.FromJSON InboundSecurityRuleType where
+  parseJSON o = P.either P.fail (pure . P.id) . toInboundSecurityRuleType =<< A.parseJSON o
+
+instance WH.ToHttpApiData InboundSecurityRuleType where
+  toQueryParam = WH.toQueryParam . fromInboundSecurityRuleType
+
+instance WH.FromHttpApiData InboundSecurityRuleType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toInboundSecurityRuleType
+
+instance MimeRender MimeMultipartFormData InboundSecurityRuleType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'InboundSecurityRuleType' enum
+fromInboundSecurityRuleType :: InboundSecurityRuleType -> Text
+fromInboundSecurityRuleType = \case
+  InboundSecurityRuleType'AutoExpire -> "AutoExpire"
+  InboundSecurityRuleType'Permanent -> "Permanent"
+
+-- | parse 'InboundSecurityRuleType' enum
+toInboundSecurityRuleType :: Text -> P.Either String InboundSecurityRuleType
+toInboundSecurityRuleType = \case
+  "AutoExpire" -> P.Right InboundSecurityRuleType'AutoExpire
+  "Permanent" -> P.Right InboundSecurityRuleType'Permanent
+  s -> P.Left $ "toInboundSecurityRuleType: enum parse failure: " P.++ P.show s
+
+-- ** InboundSecurityRulesProtocol
+
+-- | Enum of 'Text' .
+-- Protocol. This should be either TCP or UDP.
+data InboundSecurityRulesProtocol
+  = -- | @"TCP"@
+    InboundSecurityRulesProtocol'TCP
+  | -- | @"UDP"@
+    InboundSecurityRulesProtocol'UDP
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON InboundSecurityRulesProtocol where
+  toJSON = A.toJSON . fromInboundSecurityRulesProtocol
+
+instance A.FromJSON InboundSecurityRulesProtocol where
+  parseJSON o = P.either P.fail (pure . P.id) . toInboundSecurityRulesProtocol =<< A.parseJSON o
+
+instance WH.ToHttpApiData InboundSecurityRulesProtocol where
+  toQueryParam = WH.toQueryParam . fromInboundSecurityRulesProtocol
+
+instance WH.FromHttpApiData InboundSecurityRulesProtocol where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toInboundSecurityRulesProtocol
+
+instance MimeRender MimeMultipartFormData InboundSecurityRulesProtocol where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'InboundSecurityRulesProtocol' enum
+fromInboundSecurityRulesProtocol :: InboundSecurityRulesProtocol -> Text
+fromInboundSecurityRulesProtocol = \case
+  InboundSecurityRulesProtocol'TCP -> "TCP"
+  InboundSecurityRulesProtocol'UDP -> "UDP"
+
+-- | parse 'InboundSecurityRulesProtocol' enum
+toInboundSecurityRulesProtocol :: Text -> P.Either String InboundSecurityRulesProtocol
+toInboundSecurityRulesProtocol = \case
+  "TCP" -> P.Right InboundSecurityRulesProtocol'TCP
+  "UDP" -> P.Right InboundSecurityRulesProtocol'UDP
+  s -> P.Left $ "toInboundSecurityRulesProtocol: enum parse failure: " P.++ P.show s
+
+-- ** IpAllocationType
+
+-- | Enum of 'Text' .
+-- IpAllocation type.
+data IpAllocationType
+  = -- | @"Undefined"@
+    IpAllocationType'Undefined
+  | -- | @"Hypernet"@
+    IpAllocationType'Hypernet
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON IpAllocationType where toJSON = A.toJSON . fromIpAllocationType
+
+instance A.FromJSON IpAllocationType where
+  parseJSON o = P.either P.fail (pure . P.id) . toIpAllocationType =<< A.parseJSON o
+
+instance WH.ToHttpApiData IpAllocationType where
+  toQueryParam = WH.toQueryParam . fromIpAllocationType
+
+instance WH.FromHttpApiData IpAllocationType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toIpAllocationType
+
+instance MimeRender MimeMultipartFormData IpAllocationType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'IpAllocationType' enum
+fromIpAllocationType :: IpAllocationType -> Text
+fromIpAllocationType = \case
+  IpAllocationType'Undefined -> "Undefined"
+  IpAllocationType'Hypernet -> "Hypernet"
+
+-- | parse 'IpAllocationType' enum
+toIpAllocationType :: Text -> P.Either String IpAllocationType
+toIpAllocationType = \case
+  "Undefined" -> P.Right IpAllocationType'Undefined
+  "Hypernet" -> P.Right IpAllocationType'Hypernet
+  s -> P.Left $ "toIpAllocationType: enum parse failure: " P.++ P.show s
+
+-- ** IpType
+
+-- | Enum of 'Text' .
+-- Enumeration to indicate the IP type.
+data IpType
+  = -- | @"IPv4"@
+    IpType'IPv4
+  | -- | @"IPv6"@
+    IpType'IPv6
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON IpType where toJSON = A.toJSON . fromIpType
+
+instance A.FromJSON IpType where
+  parseJSON o = P.either P.fail (pure . P.id) . toIpType =<< A.parseJSON o
+
+instance WH.ToHttpApiData IpType where toQueryParam = WH.toQueryParam . fromIpType
+
+instance WH.FromHttpApiData IpType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toIpType
+
+instance MimeRender MimeMultipartFormData IpType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'IpType' enum
+fromIpType :: IpType -> Text
+fromIpType = \case
+  IpType'IPv4 -> "IPv4"
+  IpType'IPv6 -> "IPv6"
+
+-- | parse 'IpType' enum
+toIpType :: Text -> P.Either String IpType
+toIpType = \case
+  "IPv4" -> P.Right IpType'IPv4
+  "IPv6" -> P.Right IpType'IPv6
+  s -> P.Left $ "toIpType: enum parse failure: " P.++ P.show s
 
 -- ** IsRollback
 
@@ -9212,6 +19594,44 @@ toLoadDistribution = \case
   "SourceIPProtocol" -> P.Right LoadDistribution'SourceIPProtocol
   s -> P.Left $ "toLoadDistribution: enum parse failure: " P.++ P.show s
 
+-- ** MigrationType
+
+-- | Enum of 'Text' .
+-- The type of migration workflow performed on a Network Virtual Appliance.
+data MigrationType
+  = -- | @"MigrateToNewOSVersion"@
+    MigrationType'MigrateToNewOSVersion
+  | -- | @"MigrateToNewILBArchitecture"@
+    MigrationType'MigrateToNewILBArchitecture
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON MigrationType where toJSON = A.toJSON . fromMigrationType
+
+instance A.FromJSON MigrationType where
+  parseJSON o = P.either P.fail (pure . P.id) . toMigrationType =<< A.parseJSON o
+
+instance WH.ToHttpApiData MigrationType where
+  toQueryParam = WH.toQueryParam . fromMigrationType
+
+instance WH.FromHttpApiData MigrationType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toMigrationType
+
+instance MimeRender MimeMultipartFormData MigrationType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'MigrationType' enum
+fromMigrationType :: MigrationType -> Text
+fromMigrationType = \case
+  MigrationType'MigrateToNewOSVersion -> "MigrateToNewOSVersion"
+  MigrationType'MigrateToNewILBArchitecture -> "MigrateToNewILBArchitecture"
+
+-- | parse 'MigrationType' enum
+toMigrationType :: Text -> P.Either String MigrationType
+toMigrationType = \case
+  "MigrateToNewOSVersion" -> P.Right MigrationType'MigrateToNewOSVersion
+  "MigrateToNewILBArchitecture" -> P.Right MigrationType'MigrateToNewILBArchitecture
+  s -> P.Left $ "toMigrationType: enum parse failure: " P.++ P.show s
+
 -- ** Nat64State
 
 -- | Enum of 'Text' .
@@ -9479,6 +19899,176 @@ toNetworkInterfaceNicType = \case
   "Elastic" -> P.Right NetworkInterfaceNicType'Elastic
   s -> P.Left $ "toNetworkInterfaceNicType: enum parse failure: " P.++ P.show s
 
+-- ** NetworkProtocol
+
+-- | Enum of 'Text' .
+-- Network Protocol.
+data NetworkProtocol
+  = -- | @"Any"@
+    NetworkProtocol'Any
+  | -- | @"TCP"@
+    NetworkProtocol'TCP
+  | -- | @"UDP"@
+    NetworkProtocol'UDP
+  | -- | @"ICMP"@
+    NetworkProtocol'ICMP
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON NetworkProtocol where toJSON = A.toJSON . fromNetworkProtocol
+
+instance A.FromJSON NetworkProtocol where
+  parseJSON o = P.either P.fail (pure . P.id) . toNetworkProtocol =<< A.parseJSON o
+
+instance WH.ToHttpApiData NetworkProtocol where
+  toQueryParam = WH.toQueryParam . fromNetworkProtocol
+
+instance WH.FromHttpApiData NetworkProtocol where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toNetworkProtocol
+
+instance MimeRender MimeMultipartFormData NetworkProtocol where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'NetworkProtocol' enum
+fromNetworkProtocol :: NetworkProtocol -> Text
+fromNetworkProtocol = \case
+  NetworkProtocol'Any -> "Any"
+  NetworkProtocol'TCP -> "TCP"
+  NetworkProtocol'UDP -> "UDP"
+  NetworkProtocol'ICMP -> "ICMP"
+
+-- | parse 'NetworkProtocol' enum
+toNetworkProtocol :: Text -> P.Either String NetworkProtocol
+toNetworkProtocol = \case
+  "Any" -> P.Right NetworkProtocol'Any
+  "TCP" -> P.Right NetworkProtocol'TCP
+  "UDP" -> P.Right NetworkProtocol'UDP
+  "ICMP" -> P.Right NetworkProtocol'ICMP
+  s -> P.Left $ "toNetworkProtocol: enum parse failure: " P.++ P.show s
+
+-- ** NicTypeInRequest
+
+-- | Enum of 'Text' .
+-- NIC type. This should be either PublicNic or PrivateNic.
+data NicTypeInRequest
+  = -- | @"PublicNic"@
+    NicTypeInRequest'PublicNic
+  | -- | @"PrivateNic"@
+    NicTypeInRequest'PrivateNic
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON NicTypeInRequest where toJSON = A.toJSON . fromNicTypeInRequest
+
+instance A.FromJSON NicTypeInRequest where
+  parseJSON o = P.either P.fail (pure . P.id) . toNicTypeInRequest =<< A.parseJSON o
+
+instance WH.ToHttpApiData NicTypeInRequest where
+  toQueryParam = WH.toQueryParam . fromNicTypeInRequest
+
+instance WH.FromHttpApiData NicTypeInRequest where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toNicTypeInRequest
+
+instance MimeRender MimeMultipartFormData NicTypeInRequest where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'NicTypeInRequest' enum
+fromNicTypeInRequest :: NicTypeInRequest -> Text
+fromNicTypeInRequest = \case
+  NicTypeInRequest'PublicNic -> "PublicNic"
+  NicTypeInRequest'PrivateNic -> "PrivateNic"
+
+-- | parse 'NicTypeInRequest' enum
+toNicTypeInRequest :: Text -> P.Either String NicTypeInRequest
+toNicTypeInRequest = \case
+  "PublicNic" -> P.Right NicTypeInRequest'PublicNic
+  "PrivateNic" -> P.Right NicTypeInRequest'PrivateNic
+  s -> P.Left $ "toNicTypeInRequest: enum parse failure: " P.++ P.show s
+
+-- ** NicTypeInResponse
+
+-- | Enum of 'Text' .
+-- NIC type - PublicNic, PrivateNic, or AdditionalNic; AdditionalPrivateNic and AdditionalPublicNic are only supported for NVAs deployed in VNets.
+data NicTypeInResponse
+  = -- | @"PublicNic"@
+    NicTypeInResponse'PublicNic
+  | -- | @"PrivateNic"@
+    NicTypeInResponse'PrivateNic
+  | -- | @"AdditionalNic"@
+    NicTypeInResponse'AdditionalNic
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON NicTypeInResponse where toJSON = A.toJSON . fromNicTypeInResponse
+
+instance A.FromJSON NicTypeInResponse where
+  parseJSON o = P.either P.fail (pure . P.id) . toNicTypeInResponse =<< A.parseJSON o
+
+instance WH.ToHttpApiData NicTypeInResponse where
+  toQueryParam = WH.toQueryParam . fromNicTypeInResponse
+
+instance WH.FromHttpApiData NicTypeInResponse where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toNicTypeInResponse
+
+instance MimeRender MimeMultipartFormData NicTypeInResponse where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'NicTypeInResponse' enum
+fromNicTypeInResponse :: NicTypeInResponse -> Text
+fromNicTypeInResponse = \case
+  NicTypeInResponse'PublicNic -> "PublicNic"
+  NicTypeInResponse'PrivateNic -> "PrivateNic"
+  NicTypeInResponse'AdditionalNic -> "AdditionalNic"
+
+-- | parse 'NicTypeInResponse' enum
+toNicTypeInResponse :: Text -> P.Either String NicTypeInResponse
+toNicTypeInResponse = \case
+  "PublicNic" -> P.Right NicTypeInResponse'PublicNic
+  "PrivateNic" -> P.Right NicTypeInResponse'PrivateNic
+  "AdditionalNic" -> P.Right NicTypeInResponse'AdditionalNic
+  s -> P.Left $ "toNicTypeInResponse: enum parse failure: " P.++ P.show s
+
+-- ** NvaNicType
+
+-- | Enum of 'Text'
+data NvaNicType
+  = -- | @"PrivateNic"@
+    NvaNicType'PrivateNic
+  | -- | @"PublicNic"@
+    NvaNicType'PublicNic
+  | -- | @"AdditionalPrivateNic"@
+    NvaNicType'AdditionalPrivateNic
+  | -- | @"AdditionalPublicNic"@
+    NvaNicType'AdditionalPublicNic
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON NvaNicType where toJSON = A.toJSON . fromNvaNicType
+
+instance A.FromJSON NvaNicType where
+  parseJSON o = P.either P.fail (pure . P.id) . toNvaNicType =<< A.parseJSON o
+
+instance WH.ToHttpApiData NvaNicType where toQueryParam = WH.toQueryParam . fromNvaNicType
+
+instance WH.FromHttpApiData NvaNicType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toNvaNicType
+
+instance MimeRender MimeMultipartFormData NvaNicType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'NvaNicType' enum
+fromNvaNicType :: NvaNicType -> Text
+fromNvaNicType = \case
+  NvaNicType'PrivateNic -> "PrivateNic"
+  NvaNicType'PublicNic -> "PublicNic"
+  NvaNicType'AdditionalPrivateNic -> "AdditionalPrivateNic"
+  NvaNicType'AdditionalPublicNic -> "AdditionalPublicNic"
+
+-- | parse 'NvaNicType' enum
+toNvaNicType :: Text -> P.Either String NvaNicType
+toNvaNicType = \case
+  "PrivateNic" -> P.Right NvaNicType'PrivateNic
+  "PublicNic" -> P.Right NvaNicType'PublicNic
+  "AdditionalPrivateNic" -> P.Right NvaNicType'AdditionalPrivateNic
+  "AdditionalPublicNic" -> P.Right NvaNicType'AdditionalPublicNic
+  s -> P.Left $ "toNvaNicType: enum parse failure: " P.++ P.show s
+
 -- ** PrivateEndpointBillingSku
 
 -- | Enum of 'Text' .
@@ -9637,6 +20227,72 @@ toProbeProtocol = \case
   "Tcp" -> P.Right ProbeProtocol'Tcp
   "Https" -> P.Right ProbeProtocol'Https
   s -> P.Left $ "toProbeProtocol: enum parse failure: " P.++ P.show s
+
+-- ** ProtocolType
+
+-- | Enum of 'Text' .
+-- RNM supported protocol types.
+data ProtocolType
+  = -- | @"DoNotUse"@
+    ProtocolType'DoNotUse
+  | -- | @"Icmp"@
+    ProtocolType'Icmp
+  | -- | @"Tcp"@
+    ProtocolType'Tcp
+  | -- | @"Udp"@
+    ProtocolType'Udp
+  | -- | @"Gre"@
+    ProtocolType'Gre
+  | -- | @"Esp"@
+    ProtocolType'Esp
+  | -- | @"Ah"@
+    ProtocolType'Ah
+  | -- | @"Vxlan"@
+    ProtocolType'Vxlan
+  | -- | @"All"@
+    ProtocolType'All
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON ProtocolType where toJSON = A.toJSON . fromProtocolType
+
+instance A.FromJSON ProtocolType where
+  parseJSON o = P.either P.fail (pure . P.id) . toProtocolType =<< A.parseJSON o
+
+instance WH.ToHttpApiData ProtocolType where
+  toQueryParam = WH.toQueryParam . fromProtocolType
+
+instance WH.FromHttpApiData ProtocolType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toProtocolType
+
+instance MimeRender MimeMultipartFormData ProtocolType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'ProtocolType' enum
+fromProtocolType :: ProtocolType -> Text
+fromProtocolType = \case
+  ProtocolType'DoNotUse -> "DoNotUse"
+  ProtocolType'Icmp -> "Icmp"
+  ProtocolType'Tcp -> "Tcp"
+  ProtocolType'Udp -> "Udp"
+  ProtocolType'Gre -> "Gre"
+  ProtocolType'Esp -> "Esp"
+  ProtocolType'Ah -> "Ah"
+  ProtocolType'Vxlan -> "Vxlan"
+  ProtocolType'All -> "All"
+
+-- | parse 'ProtocolType' enum
+toProtocolType :: Text -> P.Either String ProtocolType
+toProtocolType = \case
+  "DoNotUse" -> P.Right ProtocolType'DoNotUse
+  "Icmp" -> P.Right ProtocolType'Icmp
+  "Tcp" -> P.Right ProtocolType'Tcp
+  "Udp" -> P.Right ProtocolType'Udp
+  "Gre" -> P.Right ProtocolType'Gre
+  "Esp" -> P.Right ProtocolType'Esp
+  "Ah" -> P.Right ProtocolType'Ah
+  "Vxlan" -> P.Right ProtocolType'Vxlan
+  "All" -> P.Right ProtocolType'All
+  s -> P.Left $ "toProtocolType: enum parse failure: " P.++ P.show s
 
 -- ** ProvisioningState
 
@@ -9825,6 +20481,84 @@ toPublicIPAddressSkuTier = \case
   "Global" -> P.Right PublicIPAddressSkuTier'Global
   s -> P.Left $ "toPublicIPAddressSkuTier: enum parse failure: " P.++ P.show s
 
+-- ** PublicIPPrefixSkuName
+
+-- | Enum of 'Text' .
+-- Name of a public IP prefix SKU.
+data PublicIPPrefixSkuName
+  = -- | @"Standard"@
+    PublicIPPrefixSkuName'Standard
+  | -- | @"StandardV2"@
+    PublicIPPrefixSkuName'StandardV2
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON PublicIPPrefixSkuName where
+  toJSON = A.toJSON . fromPublicIPPrefixSkuName
+
+instance A.FromJSON PublicIPPrefixSkuName where
+  parseJSON o = P.either P.fail (pure . P.id) . toPublicIPPrefixSkuName =<< A.parseJSON o
+
+instance WH.ToHttpApiData PublicIPPrefixSkuName where
+  toQueryParam = WH.toQueryParam . fromPublicIPPrefixSkuName
+
+instance WH.FromHttpApiData PublicIPPrefixSkuName where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toPublicIPPrefixSkuName
+
+instance MimeRender MimeMultipartFormData PublicIPPrefixSkuName where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'PublicIPPrefixSkuName' enum
+fromPublicIPPrefixSkuName :: PublicIPPrefixSkuName -> Text
+fromPublicIPPrefixSkuName = \case
+  PublicIPPrefixSkuName'Standard -> "Standard"
+  PublicIPPrefixSkuName'StandardV2 -> "StandardV2"
+
+-- | parse 'PublicIPPrefixSkuName' enum
+toPublicIPPrefixSkuName :: Text -> P.Either String PublicIPPrefixSkuName
+toPublicIPPrefixSkuName = \case
+  "Standard" -> P.Right PublicIPPrefixSkuName'Standard
+  "StandardV2" -> P.Right PublicIPPrefixSkuName'StandardV2
+  s -> P.Left $ "toPublicIPPrefixSkuName: enum parse failure: " P.++ P.show s
+
+-- ** PublicIPPrefixSkuTier
+
+-- | Enum of 'Text' .
+-- Tier of a public IP prefix SKU.
+data PublicIPPrefixSkuTier
+  = -- | @"Regional"@
+    PublicIPPrefixSkuTier'Regional
+  | -- | @"Global"@
+    PublicIPPrefixSkuTier'Global
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON PublicIPPrefixSkuTier where
+  toJSON = A.toJSON . fromPublicIPPrefixSkuTier
+
+instance A.FromJSON PublicIPPrefixSkuTier where
+  parseJSON o = P.either P.fail (pure . P.id) . toPublicIPPrefixSkuTier =<< A.parseJSON o
+
+instance WH.ToHttpApiData PublicIPPrefixSkuTier where
+  toQueryParam = WH.toQueryParam . fromPublicIPPrefixSkuTier
+
+instance WH.FromHttpApiData PublicIPPrefixSkuTier where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toPublicIPPrefixSkuTier
+
+instance MimeRender MimeMultipartFormData PublicIPPrefixSkuTier where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'PublicIPPrefixSkuTier' enum
+fromPublicIPPrefixSkuTier :: PublicIPPrefixSkuTier -> Text
+fromPublicIPPrefixSkuTier = \case
+  PublicIPPrefixSkuTier'Regional -> "Regional"
+  PublicIPPrefixSkuTier'Global -> "Global"
+
+-- | parse 'PublicIPPrefixSkuTier' enum
+toPublicIPPrefixSkuTier :: Text -> P.Either String PublicIPPrefixSkuTier
+toPublicIPPrefixSkuTier = \case
+  "Regional" -> P.Right PublicIPPrefixSkuTier'Regional
+  "Global" -> P.Right PublicIPPrefixSkuTier'Global
+  s -> P.Left $ "toPublicIPPrefixSkuTier: enum parse failure: " P.++ P.show s
+
 -- ** PublicIpAddressDnsSettingsDomainNameLabelScope
 
 -- | Enum of 'Text' .
@@ -9979,6 +20713,100 @@ toRouteNextHopType = \case
   "None" -> P.Right RouteNextHopType'None
   s -> P.Left $ "toRouteNextHopType: enum parse failure: " P.++ P.show s
 
+-- ** SecurityPartnerProviderConnectionStatus
+
+-- | Enum of 'Text' .
+-- The current state of the connection with Security Partner Provider.
+data SecurityPartnerProviderConnectionStatus
+  = -- | @"Unknown"@
+    SecurityPartnerProviderConnectionStatus'Unknown
+  | -- | @"PartiallyConnected"@
+    SecurityPartnerProviderConnectionStatus'PartiallyConnected
+  | -- | @"Connected"@
+    SecurityPartnerProviderConnectionStatus'Connected
+  | -- | @"NotConnected"@
+    SecurityPartnerProviderConnectionStatus'NotConnected
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON SecurityPartnerProviderConnectionStatus where
+  toJSON = A.toJSON . fromSecurityPartnerProviderConnectionStatus
+
+instance A.FromJSON SecurityPartnerProviderConnectionStatus where
+  parseJSON o =
+    P.either P.fail (pure . P.id) . toSecurityPartnerProviderConnectionStatus
+      =<< A.parseJSON o
+
+instance WH.ToHttpApiData SecurityPartnerProviderConnectionStatus where
+  toQueryParam = WH.toQueryParam . fromSecurityPartnerProviderConnectionStatus
+
+instance WH.FromHttpApiData SecurityPartnerProviderConnectionStatus where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toSecurityPartnerProviderConnectionStatus
+
+instance MimeRender MimeMultipartFormData SecurityPartnerProviderConnectionStatus where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'SecurityPartnerProviderConnectionStatus' enum
+fromSecurityPartnerProviderConnectionStatus
+  :: SecurityPartnerProviderConnectionStatus -> Text
+fromSecurityPartnerProviderConnectionStatus = \case
+  SecurityPartnerProviderConnectionStatus'Unknown -> "Unknown"
+  SecurityPartnerProviderConnectionStatus'PartiallyConnected -> "PartiallyConnected"
+  SecurityPartnerProviderConnectionStatus'Connected -> "Connected"
+  SecurityPartnerProviderConnectionStatus'NotConnected -> "NotConnected"
+
+-- | parse 'SecurityPartnerProviderConnectionStatus' enum
+toSecurityPartnerProviderConnectionStatus
+  :: Text -> P.Either String SecurityPartnerProviderConnectionStatus
+toSecurityPartnerProviderConnectionStatus = \case
+  "Unknown" -> P.Right SecurityPartnerProviderConnectionStatus'Unknown
+  "PartiallyConnected" -> P.Right SecurityPartnerProviderConnectionStatus'PartiallyConnected
+  "Connected" -> P.Right SecurityPartnerProviderConnectionStatus'Connected
+  "NotConnected" -> P.Right SecurityPartnerProviderConnectionStatus'NotConnected
+  s ->
+    P.Left $ "toSecurityPartnerProviderConnectionStatus: enum parse failure: " P.++ P.show s
+
+-- ** SecurityProviderName
+
+-- | Enum of 'Text' .
+-- The Security Providers.
+data SecurityProviderName
+  = -- | @"ZScaler"@
+    SecurityProviderName'ZScaler
+  | -- | @"IBoss"@
+    SecurityProviderName'IBoss
+  | -- | @"Checkpoint"@
+    SecurityProviderName'Checkpoint
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON SecurityProviderName where toJSON = A.toJSON . fromSecurityProviderName
+
+instance A.FromJSON SecurityProviderName where
+  parseJSON o = P.either P.fail (pure . P.id) . toSecurityProviderName =<< A.parseJSON o
+
+instance WH.ToHttpApiData SecurityProviderName where
+  toQueryParam = WH.toQueryParam . fromSecurityProviderName
+
+instance WH.FromHttpApiData SecurityProviderName where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toSecurityProviderName
+
+instance MimeRender MimeMultipartFormData SecurityProviderName where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'SecurityProviderName' enum
+fromSecurityProviderName :: SecurityProviderName -> Text
+fromSecurityProviderName = \case
+  SecurityProviderName'ZScaler -> "ZScaler"
+  SecurityProviderName'IBoss -> "IBoss"
+  SecurityProviderName'Checkpoint -> "Checkpoint"
+
+-- | parse 'SecurityProviderName' enum
+toSecurityProviderName :: Text -> P.Either String SecurityProviderName
+toSecurityProviderName = \case
+  "ZScaler" -> P.Right SecurityProviderName'ZScaler
+  "IBoss" -> P.Right SecurityProviderName'IBoss
+  "Checkpoint" -> P.Right SecurityProviderName'Checkpoint
+  s -> P.Left $ "toSecurityProviderName: enum parse failure: " P.++ P.show s
+
 -- ** SecurityRuleAccess
 
 -- | Enum of 'Text' .
@@ -10110,6 +20938,45 @@ toSecurityRuleProtocol = \case
   "Ah" -> P.Right SecurityRuleProtocol'Ah
   s -> P.Left $ "toSecurityRuleProtocol: enum parse failure: " P.++ P.show s
 
+-- ** SessionRecordingIdentityType
+
+-- | Enum of 'Text' .
+-- The type of identity to use
+data SessionRecordingIdentityType
+  = -- | @"SystemAssigned"@
+    SessionRecordingIdentityType'SystemAssigned
+  | -- | @"UserAssigned"@
+    SessionRecordingIdentityType'UserAssigned
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON SessionRecordingIdentityType where
+  toJSON = A.toJSON . fromSessionRecordingIdentityType
+
+instance A.FromJSON SessionRecordingIdentityType where
+  parseJSON o = P.either P.fail (pure . P.id) . toSessionRecordingIdentityType =<< A.parseJSON o
+
+instance WH.ToHttpApiData SessionRecordingIdentityType where
+  toQueryParam = WH.toQueryParam . fromSessionRecordingIdentityType
+
+instance WH.FromHttpApiData SessionRecordingIdentityType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toSessionRecordingIdentityType
+
+instance MimeRender MimeMultipartFormData SessionRecordingIdentityType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'SessionRecordingIdentityType' enum
+fromSessionRecordingIdentityType :: SessionRecordingIdentityType -> Text
+fromSessionRecordingIdentityType = \case
+  SessionRecordingIdentityType'SystemAssigned -> "SystemAssigned"
+  SessionRecordingIdentityType'UserAssigned -> "UserAssigned"
+
+-- | parse 'SessionRecordingIdentityType' enum
+toSessionRecordingIdentityType :: Text -> P.Either String SessionRecordingIdentityType
+toSessionRecordingIdentityType = \case
+  "SystemAssigned" -> P.Right SessionRecordingIdentityType'SystemAssigned
+  "UserAssigned" -> P.Right SessionRecordingIdentityType'UserAssigned
+  s -> P.Left $ "toSessionRecordingIdentityType: enum parse failure: " P.++ P.show s
+
 -- ** SharingScope
 
 -- | Enum of 'Text' .
@@ -10147,6 +21014,43 @@ toSharingScope = \case
   "Tenant" -> P.Right SharingScope'Tenant
   "DelegatedServices" -> P.Right SharingScope'DelegatedServices
   s -> P.Left $ "toSharingScope: enum parse failure: " P.++ P.show s
+
+-- ** SlotType
+
+-- | Enum of 'Text' .
+-- Specifies slot info on a cloud service
+data SlotType
+  = -- | @"Production"@
+    SlotType'Production
+  | -- | @"Staging"@
+    SlotType'Staging
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON SlotType where toJSON = A.toJSON . fromSlotType
+
+instance A.FromJSON SlotType where
+  parseJSON o = P.either P.fail (pure . P.id) . toSlotType =<< A.parseJSON o
+
+instance WH.ToHttpApiData SlotType where toQueryParam = WH.toQueryParam . fromSlotType
+
+instance WH.FromHttpApiData SlotType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toSlotType
+
+instance MimeRender MimeMultipartFormData SlotType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'SlotType' enum
+fromSlotType :: SlotType -> Text
+fromSlotType = \case
+  SlotType'Production -> "Production"
+  SlotType'Staging -> "Staging"
+
+-- | parse 'SlotType' enum
+toSlotType :: Text -> P.Either String SlotType
+toSlotType = \case
+  "Production" -> P.Right SlotType'Production
+  "Staging" -> P.Right SlotType'Staging
+  s -> P.Left $ "toSlotType: enum parse failure: " P.++ P.show s
 
 -- ** SyncMode
 
@@ -10230,6 +21134,39 @@ toTransportProtocol = \case
   "All" -> P.Right TransportProtocol'All
   "Quic" -> P.Right TransportProtocol'Quic
   s -> P.Left $ "toTransportProtocol: enum parse failure: " P.++ P.show s
+
+-- ** UsageUnit
+
+-- | Enum of 'Text' .
+-- An enum describing the unit of measurement.
+data UsageUnit
+  = -- | @"Count"@
+    UsageUnit'Count
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON UsageUnit where toJSON = A.toJSON . fromUsageUnit
+
+instance A.FromJSON UsageUnit where
+  parseJSON o = P.either P.fail (pure . P.id) . toUsageUnit =<< A.parseJSON o
+
+instance WH.ToHttpApiData UsageUnit where toQueryParam = WH.toQueryParam . fromUsageUnit
+
+instance WH.FromHttpApiData UsageUnit where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toUsageUnit
+
+instance MimeRender MimeMultipartFormData UsageUnit where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'UsageUnit' enum
+fromUsageUnit :: UsageUnit -> Text
+fromUsageUnit = \case
+  UsageUnit'Count -> "Count"
+
+-- | parse 'UsageUnit' enum
+toUsageUnit :: Text -> P.Either String UsageUnit
+toUsageUnit = \case
+  "Count" -> P.Right UsageUnit'Count
+  s -> P.Left $ "toUsageUnit: enum parse failure: " P.++ P.show s
 
 -- ** VirtualNetworkEncryptionEnforcement
 

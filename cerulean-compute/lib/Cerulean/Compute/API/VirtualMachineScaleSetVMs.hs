@@ -293,8 +293,8 @@ virtualMachineScaleSetVMsGet (ApiVersion apiVersion) (SubscriptionId subscriptio
 data VirtualMachineScaleSetVMsGet
 
 -- | /Optional Param/ "$expand" - The expand expression to apply on the operation. 'InstanceView' will retrieve the instance view of the virtual machine. 'UserData' will retrieve the UserData of the virtual machine.
-instance HasOptionalParam VirtualMachineScaleSetVMsGet Expand4 where
-  applyOptionalParam req (Expand4 xs) =
+instance HasOptionalParam VirtualMachineScaleSetVMsGet Expand5 where
+  applyOptionalParam req (Expand5 xs) =
     req `addQuery` toQuery ("$expand", Just xs)
 
 -- | @application/json@

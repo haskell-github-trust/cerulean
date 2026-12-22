@@ -11,13 +11,19 @@
 -- |
 -- Module : Cerulean.Resources.API
 module Cerulean.Resources.API (
+  module Cerulean.Resources.API.DeploymentOperations,
   module Cerulean.Resources.API.Deployments,
+  module Cerulean.Resources.API.Operations,
+  module Cerulean.Resources.API.Providers,
   module Cerulean.Resources.API.ResourceGroups,
   module Cerulean.Resources.API.Resources,
   module Cerulean.Resources.API.Tags,
 ) where
 
+import Cerulean.Resources.API.DeploymentOperations
 import Cerulean.Resources.API.Deployments
+import Cerulean.Resources.API.Operations
+import Cerulean.Resources.API.Providers
 import Cerulean.Resources.API.ResourceGroups
 import Cerulean.Resources.API.Resources
 import Cerulean.Resources.API.Tags

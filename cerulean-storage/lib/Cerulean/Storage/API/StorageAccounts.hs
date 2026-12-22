@@ -75,6 +75,46 @@ import qualified Prelude as P
 
 -- ** StorageAccounts
 
+-- *** privateLinkResourcesListByStorageAccount
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Storage\/storageAccounts\/{accountName}\/privateLinkResources@
+--
+-- Gets the private link resources that need to be created for a storage account.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+privateLinkResourcesListByStorageAccount
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> AccountName
+  -- ^ "accountName" -  The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
+  -> AzureRequest
+       PrivateLinkResourcesListByStorageAccount
+       MimeNoContent
+       PrivateLinkResourceListResult
+       MimeJSON
+privateLinkResourcesListByStorageAccount (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (AccountName accountName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Storage/storageAccounts/"
+    , toPath accountName
+    , "/privateLinkResources"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data PrivateLinkResourcesListByStorageAccount
+
+-- | @application/json@
+instance Produces PrivateLinkResourcesListByStorageAccount MimeJSON
+
 -- *** storageAccountsAbortHierarchicalNamespaceMigration
 
 -- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Storage\/storageAccounts\/{accountName}\/aborthnsonmigration@
@@ -786,3 +826,53 @@ instance Consumes StorageAccountsUpdate MimeJSON
 
 -- | @application/json@
 instance Produces StorageAccountsUpdate MimeJSON
+
+-- *** storageTaskAssignmentsInstancesReportList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Storage\/storageAccounts\/{accountName}\/reports@
+--
+-- Fetch the report summary of all the storage task assignments and instances in an account
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+storageTaskAssignmentsInstancesReportList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> AccountName
+  -- ^ "accountName" -  The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
+  -> AzureRequest
+       StorageTaskAssignmentsInstancesReportList
+       MimeNoContent
+       StorageTaskReportSummary
+       MimeJSON
+storageTaskAssignmentsInstancesReportList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (AccountName accountName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Storage/storageAccounts/"
+    , toPath accountName
+    , "/reports"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data StorageTaskAssignmentsInstancesReportList
+
+-- | /Optional Param/ "$maxpagesize" - Optional, specifies the maximum number of storage task assignment instances to be included in the list response.
+instance HasOptionalParam StorageTaskAssignmentsInstancesReportList MaxpagesizeInt where
+  applyOptionalParam req (MaxpagesizeInt xs) =
+    req `addQuery` toQuery ("$maxpagesize", Just xs)
+
+-- | /Optional Param/ "$filter" - Optional. When specified, it can be used to query using reporting properties. See [Constructing Filter Strings](https://learn.microsoft.com/rest/api/storageservices/querying-tables-and-entities#constructing-filter-strings) for details.
+instance HasOptionalParam StorageTaskAssignmentsInstancesReportList Filter where
+  applyOptionalParam req (Filter xs) =
+    req `addQuery` toQuery ("$filter", Just xs)
+
+-- | @application/json@
+instance Produces StorageTaskAssignmentsInstancesReportList MimeJSON

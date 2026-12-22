@@ -10,4 +10,8 @@ packages:
   - cerulean-servicebus
   - cerulean-network
   - cerulean-resources
+  - cerulean-keyvault
+  - cerulean-containerregistry
+  - cerulean-authorization
+  - cerulean-msi
 ...

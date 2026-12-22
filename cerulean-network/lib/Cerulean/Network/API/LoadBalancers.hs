@@ -75,6 +75,745 @@ import qualified Prelude as P
 
 -- ** LoadBalancers
 
+-- *** inboundNatRulesCreateOrUpdate
+
+-- | @PUT \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/loadBalancers\/{loadBalancerName}\/inboundNatRules\/{inboundNatRuleName}@
+--
+-- Creates or updates a load balancer inbound NAT rule.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+inboundNatRulesCreateOrUpdate
+  :: (Consumes InboundNatRulesCreateOrUpdate MimeJSON, MimeRender MimeJSON InboundNatRule)
+  => InboundNatRule
+  -- ^ "inboundNatRuleParameters" -  Parameters supplied to the create or update inbound NAT rule operation.
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> LoadBalancerName
+  -- ^ "loadBalancerName" -  The name of the load balancer.
+  -> InboundNatRuleName
+  -- ^ "inboundNatRuleName" -  The name of the inbound NAT rule.
+  -> AzureRequest InboundNatRulesCreateOrUpdate MimeJSON InboundNatRule MimeJSON
+inboundNatRulesCreateOrUpdate inboundNatRuleParameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (LoadBalancerName loadBalancerName) (InboundNatRuleName inboundNatRuleName) =
+  _mkRequest
+    "PUT"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/loadBalancers/"
+    , toPath loadBalancerName
+    , "/inboundNatRules/"
+    , toPath inboundNatRuleName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` inboundNatRuleParameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data InboundNatRulesCreateOrUpdate
+
+-- | /Body Param/ "inboundNatRuleParameters" - Parameters supplied to the create or update inbound NAT rule operation.
+instance HasBodyParam InboundNatRulesCreateOrUpdate InboundNatRule
+
+-- | @application/json@
+instance Consumes InboundNatRulesCreateOrUpdate MimeJSON
+
+-- | @application/json@
+instance Produces InboundNatRulesCreateOrUpdate MimeJSON
+
+-- *** inboundNatRulesDelete
+
+-- | @DELETE \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/loadBalancers\/{loadBalancerName}\/inboundNatRules\/{inboundNatRuleName}@
+--
+-- Deletes the specified load balancer inbound NAT rule.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+inboundNatRulesDelete
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> LoadBalancerName
+  -- ^ "loadBalancerName" -  The name of the load balancer.
+  -> InboundNatRuleName
+  -- ^ "inboundNatRuleName" -  The name of the inbound NAT rule.
+  -> AzureRequest InboundNatRulesDelete MimeNoContent NoContent MimeNoContent
+inboundNatRulesDelete (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (LoadBalancerName loadBalancerName) (InboundNatRuleName inboundNatRuleName) =
+  _mkRequest
+    "DELETE"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/loadBalancers/"
+    , toPath loadBalancerName
+    , "/inboundNatRules/"
+    , toPath inboundNatRuleName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data InboundNatRulesDelete
+
+instance Produces InboundNatRulesDelete MimeNoContent
+
+-- *** inboundNatRulesGet
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/loadBalancers\/{loadBalancerName}\/inboundNatRules\/{inboundNatRuleName}@
+--
+-- Gets the specified load balancer inbound NAT rule.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+inboundNatRulesGet
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> LoadBalancerName
+  -- ^ "loadBalancerName" -  The name of the load balancer.
+  -> InboundNatRuleName
+  -- ^ "inboundNatRuleName" -  The name of the inbound NAT rule.
+  -> AzureRequest InboundNatRulesGet MimeNoContent InboundNatRule MimeJSON
+inboundNatRulesGet (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (LoadBalancerName loadBalancerName) (InboundNatRuleName inboundNatRuleName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/loadBalancers/"
+    , toPath loadBalancerName
+    , "/inboundNatRules/"
+    , toPath inboundNatRuleName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data InboundNatRulesGet
+
+-- | /Optional Param/ "$expand" - Expands referenced resources.
+instance HasOptionalParam InboundNatRulesGet Expand where
+  applyOptionalParam req (Expand xs) =
+    req `addQuery` toQuery ("$expand", Just xs)
+
+-- | @application/json@
+instance Produces InboundNatRulesGet MimeJSON
+
+-- *** inboundNatRulesList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/loadBalancers\/{loadBalancerName}\/inboundNatRules@
+--
+-- Gets all the inbound NAT rules in a load balancer.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+inboundNatRulesList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> LoadBalancerName
+  -- ^ "loadBalancerName" -  The name of the load balancer.
+  -> AzureRequest InboundNatRulesList MimeNoContent InboundNatRuleListResult MimeJSON
+inboundNatRulesList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (LoadBalancerName loadBalancerName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/loadBalancers/"
+    , toPath loadBalancerName
+    , "/inboundNatRules"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data InboundNatRulesList
+
+-- | @application/json@
+instance Produces InboundNatRulesList MimeJSON
+
+-- *** loadBalancerBackendAddressPoolsCreateOrUpdate
+
+-- | @PUT \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/loadBalancers\/{loadBalancerName}\/backendAddressPools\/{backendAddressPoolName}@
+--
+-- Creates or updates a load balancer backend address pool.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+loadBalancerBackendAddressPoolsCreateOrUpdate
+  :: ( Consumes LoadBalancerBackendAddressPoolsCreateOrUpdate MimeJSON
+     , MimeRender MimeJSON BackendAddressPool
+     )
+  => BackendAddressPool
+  -- ^ "parameters" -  Parameters supplied to the create or update load balancer backend address pool operation.
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> LoadBalancerName
+  -- ^ "loadBalancerName" -  The name of the load balancer.
+  -> BackendAddressPoolName
+  -- ^ "backendAddressPoolName" -  The name of the backend address pool.
+  -> AzureRequest
+       LoadBalancerBackendAddressPoolsCreateOrUpdate
+       MimeJSON
+       BackendAddressPool
+       MimeJSON
+loadBalancerBackendAddressPoolsCreateOrUpdate parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (LoadBalancerName loadBalancerName) (BackendAddressPoolName backendAddressPoolName) =
+  _mkRequest
+    "PUT"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/loadBalancers/"
+    , toPath loadBalancerName
+    , "/backendAddressPools/"
+    , toPath backendAddressPoolName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data LoadBalancerBackendAddressPoolsCreateOrUpdate
+
+-- | /Body Param/ "parameters" - Parameters supplied to the create or update load balancer backend address pool operation.
+instance HasBodyParam LoadBalancerBackendAddressPoolsCreateOrUpdate BackendAddressPool
+
+-- | @application/json@
+instance Consumes LoadBalancerBackendAddressPoolsCreateOrUpdate MimeJSON
+
+-- | @application/json@
+instance Produces LoadBalancerBackendAddressPoolsCreateOrUpdate MimeJSON
+
+-- *** loadBalancerBackendAddressPoolsDelete
+
+-- | @DELETE \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/loadBalancers\/{loadBalancerName}\/backendAddressPools\/{backendAddressPoolName}@
+--
+-- Deletes the specified load balancer backend address pool.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+loadBalancerBackendAddressPoolsDelete
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> LoadBalancerName
+  -- ^ "loadBalancerName" -  The name of the load balancer.
+  -> BackendAddressPoolName
+  -- ^ "backendAddressPoolName" -  The name of the backend address pool.
+  -> AzureRequest LoadBalancerBackendAddressPoolsDelete MimeNoContent NoContent MimeNoContent
+loadBalancerBackendAddressPoolsDelete (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (LoadBalancerName loadBalancerName) (BackendAddressPoolName backendAddressPoolName) =
+  _mkRequest
+    "DELETE"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/loadBalancers/"
+    , toPath loadBalancerName
+    , "/backendAddressPools/"
+    , toPath backendAddressPoolName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data LoadBalancerBackendAddressPoolsDelete
+
+instance Produces LoadBalancerBackendAddressPoolsDelete MimeNoContent
+
+-- *** loadBalancerBackendAddressPoolsGet
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/loadBalancers\/{loadBalancerName}\/backendAddressPools\/{backendAddressPoolName}@
+--
+-- Gets load balancer backend address pool.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+loadBalancerBackendAddressPoolsGet
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> LoadBalancerName
+  -- ^ "loadBalancerName" -  The name of the load balancer.
+  -> BackendAddressPoolName
+  -- ^ "backendAddressPoolName" -  The name of the backend address pool.
+  -> AzureRequest LoadBalancerBackendAddressPoolsGet MimeNoContent BackendAddressPool MimeJSON
+loadBalancerBackendAddressPoolsGet (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (LoadBalancerName loadBalancerName) (BackendAddressPoolName backendAddressPoolName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/loadBalancers/"
+    , toPath loadBalancerName
+    , "/backendAddressPools/"
+    , toPath backendAddressPoolName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data LoadBalancerBackendAddressPoolsGet
+
+-- | @application/json@
+instance Produces LoadBalancerBackendAddressPoolsGet MimeJSON
+
+-- *** loadBalancerBackendAddressPoolsList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/loadBalancers\/{loadBalancerName}\/backendAddressPools@
+--
+-- Gets all the load balancer backed address pools.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+loadBalancerBackendAddressPoolsList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> LoadBalancerName
+  -- ^ "loadBalancerName" -  The name of the load balancer.
+  -> AzureRequest
+       LoadBalancerBackendAddressPoolsList
+       MimeNoContent
+       LoadBalancerBackendAddressPoolListResult
+       MimeJSON
+loadBalancerBackendAddressPoolsList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (LoadBalancerName loadBalancerName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/loadBalancers/"
+    , toPath loadBalancerName
+    , "/backendAddressPools"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data LoadBalancerBackendAddressPoolsList
+
+-- | @application/json@
+instance Produces LoadBalancerBackendAddressPoolsList MimeJSON
+
+-- *** loadBalancerFrontendIPConfigurationsGet
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/loadBalancers\/{loadBalancerName}\/frontendIPConfigurations\/{frontendIPConfigurationName}@
+--
+-- Gets load balancer frontend IP configuration.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+loadBalancerFrontendIPConfigurationsGet
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> LoadBalancerName
+  -- ^ "loadBalancerName" -  The name of the load balancer.
+  -> FrontendIpConfigurationName
+  -- ^ "frontendIpConfigurationName" -  The name of the resource that is unique within the set of frontend IP configurations used by the load balancer. This name can be used to access the resource.
+  -> AzureRequest
+       LoadBalancerFrontendIPConfigurationsGet
+       MimeNoContent
+       FrontendIPConfiguration
+       MimeJSON
+loadBalancerFrontendIPConfigurationsGet (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (LoadBalancerName loadBalancerName) (FrontendIpConfigurationName frontendIpConfigurationName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/loadBalancers/"
+    , toPath loadBalancerName
+    , "/frontendIPConfigurations/"
+    , toPath frontendIpConfigurationName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data LoadBalancerFrontendIPConfigurationsGet
+
+-- | @application/json@
+instance Produces LoadBalancerFrontendIPConfigurationsGet MimeJSON
+
+-- *** loadBalancerFrontendIPConfigurationsList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/loadBalancers\/{loadBalancerName}\/frontendIPConfigurations@
+--
+-- Gets all the load balancer frontend IP configurations.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+loadBalancerFrontendIPConfigurationsList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> LoadBalancerName
+  -- ^ "loadBalancerName" -  The name of the load balancer.
+  -> AzureRequest
+       LoadBalancerFrontendIPConfigurationsList
+       MimeNoContent
+       LoadBalancerFrontendIPConfigurationListResult
+       MimeJSON
+loadBalancerFrontendIPConfigurationsList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (LoadBalancerName loadBalancerName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/loadBalancers/"
+    , toPath loadBalancerName
+    , "/frontendIPConfigurations"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data LoadBalancerFrontendIPConfigurationsList
+
+-- | @application/json@
+instance Produces LoadBalancerFrontendIPConfigurationsList MimeJSON
+
+-- *** loadBalancerLoadBalancingRulesGet
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/loadBalancers\/{loadBalancerName}\/loadBalancingRules\/{loadBalancingRuleName}@
+--
+-- Gets the specified load balancer load balancing rule.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+loadBalancerLoadBalancingRulesGet
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> LoadBalancerName
+  -- ^ "loadBalancerName" -  The name of the load balancer.
+  -> LoadBalancingRuleName
+  -- ^ "loadBalancingRuleName" -  The name of the load balancing rule.
+  -> AzureRequest LoadBalancerLoadBalancingRulesGet MimeNoContent LoadBalancingRule MimeJSON
+loadBalancerLoadBalancingRulesGet (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (LoadBalancerName loadBalancerName) (LoadBalancingRuleName loadBalancingRuleName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/loadBalancers/"
+    , toPath loadBalancerName
+    , "/loadBalancingRules/"
+    , toPath loadBalancingRuleName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data LoadBalancerLoadBalancingRulesGet
+
+-- | @application/json@
+instance Produces LoadBalancerLoadBalancingRulesGet MimeJSON
+
+-- *** loadBalancerLoadBalancingRulesHealth
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{groupName}\/providers\/Microsoft.Network\/loadBalancers\/{loadBalancerName}\/loadBalancingRules\/{loadBalancingRuleName}\/health@
+--
+-- Get health details of a load balancing rule.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+loadBalancerLoadBalancingRulesHealth
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> GroupName
+  -- ^ "groupName"
+  -> LoadBalancerName
+  -- ^ "loadBalancerName" -  The name of the load balancer.
+  -> LoadBalancingRuleName
+  -- ^ "loadBalancingRuleName" -  The name of the load balancing rule.
+  -> AzureRequest
+       LoadBalancerLoadBalancingRulesHealth
+       MimeNoContent
+       LoadBalancerHealthPerRule
+       MimeJSON
+loadBalancerLoadBalancingRulesHealth (ApiVersion apiVersion) (SubscriptionId subscriptionId) (GroupName groupName) (LoadBalancerName loadBalancerName) (LoadBalancingRuleName loadBalancingRuleName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath groupName
+    , "/providers/Microsoft.Network/loadBalancers/"
+    , toPath loadBalancerName
+    , "/loadBalancingRules/"
+    , toPath loadBalancingRuleName
+    , "/health"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data LoadBalancerLoadBalancingRulesHealth
+
+-- | @application/json@
+instance Produces LoadBalancerLoadBalancingRulesHealth MimeJSON
+
+-- *** loadBalancerLoadBalancingRulesList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/loadBalancers\/{loadBalancerName}\/loadBalancingRules@
+--
+-- Gets all the load balancing rules in a load balancer.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+loadBalancerLoadBalancingRulesList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> LoadBalancerName
+  -- ^ "loadBalancerName" -  The name of the load balancer.
+  -> AzureRequest
+       LoadBalancerLoadBalancingRulesList
+       MimeNoContent
+       LoadBalancerLoadBalancingRuleListResult
+       MimeJSON
+loadBalancerLoadBalancingRulesList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (LoadBalancerName loadBalancerName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/loadBalancers/"
+    , toPath loadBalancerName
+    , "/loadBalancingRules"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data LoadBalancerLoadBalancingRulesList
+
+-- | @application/json@
+instance Produces LoadBalancerLoadBalancingRulesList MimeJSON
+
+-- *** loadBalancerNetworkInterfacesList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/loadBalancers\/{loadBalancerName}\/networkInterfaces@
+--
+-- Gets associated load balancer network interfaces.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+loadBalancerNetworkInterfacesList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> LoadBalancerName
+  -- ^ "loadBalancerName" -  The name of the load balancer.
+  -> AzureRequest
+       LoadBalancerNetworkInterfacesList
+       MimeNoContent
+       NetworkInterfaceListResult
+       MimeJSON
+loadBalancerNetworkInterfacesList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (LoadBalancerName loadBalancerName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/loadBalancers/"
+    , toPath loadBalancerName
+    , "/networkInterfaces"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data LoadBalancerNetworkInterfacesList
+
+-- | @application/json@
+instance Produces LoadBalancerNetworkInterfacesList MimeJSON
+
+-- *** loadBalancerOutboundRulesGet
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/loadBalancers\/{loadBalancerName}\/outboundRules\/{outboundRuleName}@
+--
+-- Gets the specified load balancer outbound rule.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+loadBalancerOutboundRulesGet
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> LoadBalancerName
+  -- ^ "loadBalancerName" -  The name of the load balancer.
+  -> OutboundRuleName
+  -- ^ "outboundRuleName" -  The name of the outbound rule.
+  -> AzureRequest LoadBalancerOutboundRulesGet MimeNoContent OutboundRule MimeJSON
+loadBalancerOutboundRulesGet (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (LoadBalancerName loadBalancerName) (OutboundRuleName outboundRuleName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/loadBalancers/"
+    , toPath loadBalancerName
+    , "/outboundRules/"
+    , toPath outboundRuleName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data LoadBalancerOutboundRulesGet
+
+-- | @application/json@
+instance Produces LoadBalancerOutboundRulesGet MimeJSON
+
+-- *** loadBalancerOutboundRulesList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/loadBalancers\/{loadBalancerName}\/outboundRules@
+--
+-- Gets all the outbound rules in a load balancer.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+loadBalancerOutboundRulesList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> LoadBalancerName
+  -- ^ "loadBalancerName" -  The name of the load balancer.
+  -> AzureRequest
+       LoadBalancerOutboundRulesList
+       MimeNoContent
+       LoadBalancerOutboundRuleListResult
+       MimeJSON
+loadBalancerOutboundRulesList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (LoadBalancerName loadBalancerName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/loadBalancers/"
+    , toPath loadBalancerName
+    , "/outboundRules"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data LoadBalancerOutboundRulesList
+
+-- | @application/json@
+instance Produces LoadBalancerOutboundRulesList MimeJSON
+
+-- *** loadBalancerProbesGet
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/loadBalancers\/{loadBalancerName}\/probes\/{probeName}@
+--
+-- Gets load balancer probe.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+loadBalancerProbesGet
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> LoadBalancerName
+  -- ^ "loadBalancerName" -  The name of the load balancer.
+  -> ProbeName
+  -- ^ "probeName" -  The name of the probe.
+  -> AzureRequest LoadBalancerProbesGet MimeNoContent Probe MimeJSON
+loadBalancerProbesGet (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (LoadBalancerName loadBalancerName) (ProbeName probeName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/loadBalancers/"
+    , toPath loadBalancerName
+    , "/probes/"
+    , toPath probeName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data LoadBalancerProbesGet
+
+-- | @application/json@
+instance Produces LoadBalancerProbesGet MimeJSON
+
+-- *** loadBalancerProbesList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/loadBalancers\/{loadBalancerName}\/probes@
+--
+-- Gets all the load balancer probes.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+loadBalancerProbesList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> LoadBalancerName
+  -- ^ "loadBalancerName" -  The name of the load balancer.
+  -> AzureRequest LoadBalancerProbesList MimeNoContent LoadBalancerProbeListResult MimeJSON
+loadBalancerProbesList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (LoadBalancerName loadBalancerName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/loadBalancers/"
+    , toPath loadBalancerName
+    , "/probes"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data LoadBalancerProbesList
+
+-- | @application/json@
+instance Produces LoadBalancerProbesList MimeJSON
+
 -- *** loadBalancersCreateOrUpdate
 
 -- | @PUT \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/loadBalancers\/{loadBalancerName}@

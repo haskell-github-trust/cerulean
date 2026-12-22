@@ -2,7 +2,7 @@
 name: cerulean-sql
 synopsis: Client for the Azure Sql resource management API
 description: |
-  Generated client for the Azure Sql resource management API (a subset of operations),
+  Generated client for the Azure Sql resource management API,
   built on cerulean-core.
 library:
   source-dirs: lib

@@ -11,9 +11,15 @@
 -- |
 -- Module : Cerulean.ServiceBus.API
 module Cerulean.ServiceBus.API (
+  module Cerulean.ServiceBus.API.ArmDisasterRecoveries,
   module Cerulean.ServiceBus.API.ApiDefault,
+  module Cerulean.ServiceBus.API.DisasterRecoveryConfigs,
+  module Cerulean.ServiceBus.API.MigrationConfigs,
   module Cerulean.ServiceBus.API.Namespaces,
   module Cerulean.ServiceBus.API.NamespacesAuthorizationRule,
+  module Cerulean.ServiceBus.API.NetworkSecurityPerimeterConfigurations,
+  module Cerulean.ServiceBus.API.Operations,
+  module Cerulean.ServiceBus.API.PrivateEndpointConnections,
   module Cerulean.ServiceBus.API.Queues,
   module Cerulean.ServiceBus.API.Rules,
   module Cerulean.ServiceBus.API.Subscriptions,
@@ -21,8 +27,14 @@ module Cerulean.ServiceBus.API (
 ) where
 
 import Cerulean.ServiceBus.API.ApiDefault
+import Cerulean.ServiceBus.API.ArmDisasterRecoveries
+import Cerulean.ServiceBus.API.DisasterRecoveryConfigs
+import Cerulean.ServiceBus.API.MigrationConfigs
 import Cerulean.ServiceBus.API.Namespaces
 import Cerulean.ServiceBus.API.NamespacesAuthorizationRule
+import Cerulean.ServiceBus.API.NetworkSecurityPerimeterConfigurations
+import Cerulean.ServiceBus.API.Operations
+import Cerulean.ServiceBus.API.PrivateEndpointConnections
 import Cerulean.ServiceBus.API.Queues
 import Cerulean.ServiceBus.API.Rules
 import Cerulean.ServiceBus.API.Subscriptions

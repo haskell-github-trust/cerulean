@@ -11,21 +11,91 @@
 -- |
 -- Module : Cerulean.Network.API
 module Cerulean.Network.API (
+  module Cerulean.Network.API.AddressPrefixSets,
+  module Cerulean.Network.API.ApplicationSecurityGroups,
+  module Cerulean.Network.API.BastionHosts,
+  module Cerulean.Network.API.BastionShareableLink,
+  module Cerulean.Network.API.CustomIpPrefixes,
+  module Cerulean.Network.API.DdosCustomPolicies,
+  module Cerulean.Network.API.DdosProtectionPlans,
   module Cerulean.Network.API.ApiDefault,
+  module Cerulean.Network.API.DscpConfiguration,
+  module Cerulean.Network.API.DscpConfigurations,
+  module Cerulean.Network.API.IpAllocations,
+  module Cerulean.Network.API.IpGroups,
+  module Cerulean.Network.API.IpamPools,
   module Cerulean.Network.API.LoadBalancers,
+  module Cerulean.Network.API.NatGateways,
   module Cerulean.Network.API.NetworkInterfaces,
+  module Cerulean.Network.API.NetworkProfiles,
   module Cerulean.Network.API.NetworkSecurityGroups,
+  module Cerulean.Network.API.NetworkVirtualAppliances,
+  module Cerulean.Network.API.PrivateDnsZoneGroups,
+  module Cerulean.Network.API.PrivateEndpoints,
+  module Cerulean.Network.API.PrivateLinkService,
+  module Cerulean.Network.API.PrivateLinkServices,
   module Cerulean.Network.API.PublicIPAddresses,
+  module Cerulean.Network.API.PublicIPPrefixes,
+  module Cerulean.Network.API.ReachabilityAnalysisIntent,
+  module Cerulean.Network.API.ReachabilityAnalysisIntents,
+  module Cerulean.Network.API.ReachabilityAnalysisRuns,
+  module Cerulean.Network.API.RouteTables,
+  module Cerulean.Network.API.Routes,
+  module Cerulean.Network.API.SecurityPartnerProviders,
   module Cerulean.Network.API.SecurityRules,
+  module Cerulean.Network.API.StaticCidrs,
   module Cerulean.Network.API.Subnets,
+  module Cerulean.Network.API.Usages,
+  module Cerulean.Network.API.VerifierWorkspaces,
+  module Cerulean.Network.API.VipSwap,
+  module Cerulean.Network.API.VirtualApplianceSites,
+  module Cerulean.Network.API.VirtualApplianceSkus,
+  module Cerulean.Network.API.VirtualNetworkPeerings,
   module Cerulean.Network.API.VirtualNetworks,
+  module Cerulean.Network.API.VirtualRouterPeerings,
+  module Cerulean.Network.API.VirtualRouters,
 ) where
 
+import Cerulean.Network.API.AddressPrefixSets
 import Cerulean.Network.API.ApiDefault
+import Cerulean.Network.API.ApplicationSecurityGroups
+import Cerulean.Network.API.BastionHosts
+import Cerulean.Network.API.BastionShareableLink
+import Cerulean.Network.API.CustomIpPrefixes
+import Cerulean.Network.API.DdosCustomPolicies
+import Cerulean.Network.API.DdosProtectionPlans
+import Cerulean.Network.API.DscpConfiguration
+import Cerulean.Network.API.DscpConfigurations
+import Cerulean.Network.API.IpAllocations
+import Cerulean.Network.API.IpGroups
+import Cerulean.Network.API.IpamPools
 import Cerulean.Network.API.LoadBalancers
+import Cerulean.Network.API.NatGateways
 import Cerulean.Network.API.NetworkInterfaces
+import Cerulean.Network.API.NetworkProfiles
 import Cerulean.Network.API.NetworkSecurityGroups
+import Cerulean.Network.API.NetworkVirtualAppliances
+import Cerulean.Network.API.PrivateDnsZoneGroups
+import Cerulean.Network.API.PrivateEndpoints
+import Cerulean.Network.API.PrivateLinkService
+import Cerulean.Network.API.PrivateLinkServices
 import Cerulean.Network.API.PublicIPAddresses
+import Cerulean.Network.API.PublicIPPrefixes
+import Cerulean.Network.API.ReachabilityAnalysisIntent
+import Cerulean.Network.API.ReachabilityAnalysisIntents
+import Cerulean.Network.API.ReachabilityAnalysisRuns
+import Cerulean.Network.API.RouteTables
+import Cerulean.Network.API.Routes
+import Cerulean.Network.API.SecurityPartnerProviders
 import Cerulean.Network.API.SecurityRules
+import Cerulean.Network.API.StaticCidrs
 import Cerulean.Network.API.Subnets
+import Cerulean.Network.API.Usages
+import Cerulean.Network.API.VerifierWorkspaces
+import Cerulean.Network.API.VipSwap
+import Cerulean.Network.API.VirtualApplianceSites
+import Cerulean.Network.API.VirtualApplianceSkus
+import Cerulean.Network.API.VirtualNetworkPeerings
 import Cerulean.Network.API.VirtualNetworks
+import Cerulean.Network.API.VirtualRouterPeerings
+import Cerulean.Network.API.VirtualRouters

@@ -75,6 +75,391 @@ import qualified Prelude as P
 
 -- ** Default
 
+-- *** availableDelegationsList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/providers\/Microsoft.Network\/locations\/{location}\/availableDelegations@
+--
+-- Gets all of the available subnet delegations for this subscription in this region.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+availableDelegationsList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> Location
+  -- ^ "location" -  The name of the Azure region.
+  -> AzureRequest AvailableDelegationsList MimeNoContent AvailableDelegationsResult MimeJSON
+availableDelegationsList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (Location location) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/providers/Microsoft.Network/locations/"
+    , toPath location
+    , "/availableDelegations"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data AvailableDelegationsList
+
+-- | @application/json@
+instance Produces AvailableDelegationsList MimeJSON
+
+-- *** availableEndpointServicesList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/providers\/Microsoft.Network\/locations\/{location}\/virtualNetworkAvailableEndpointServices@
+--
+-- List what values of endpoint services are available for use.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+availableEndpointServicesList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> Location
+  -- ^ "location" -  The name of the Azure region.
+  -> AzureRequest
+       AvailableEndpointServicesList
+       MimeNoContent
+       EndpointServicesListResult
+       MimeJSON
+availableEndpointServicesList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (Location location) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/providers/Microsoft.Network/locations/"
+    , toPath location
+    , "/virtualNetworkAvailableEndpointServices"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data AvailableEndpointServicesList
+
+-- | @application/json@
+instance Produces AvailableEndpointServicesList MimeJSON
+
+-- *** availablePrivateEndpointTypesList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/providers\/Microsoft.Network\/locations\/{location}\/availablePrivateEndpointTypes@
+--
+-- Returns all of the resource types that can be linked to a Private Endpoint in this subscription in this region.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+availablePrivateEndpointTypesList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> Location
+  -- ^ "location" -  The name of the Azure region.
+  -> AzureRequest
+       AvailablePrivateEndpointTypesList
+       MimeNoContent
+       AvailablePrivateEndpointTypesResult
+       MimeJSON
+availablePrivateEndpointTypesList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (Location location) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/providers/Microsoft.Network/locations/"
+    , toPath location
+    , "/availablePrivateEndpointTypes"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data AvailablePrivateEndpointTypesList
+
+-- | @application/json@
+instance Produces AvailablePrivateEndpointTypesList MimeJSON
+
+-- *** availablePrivateEndpointTypesListByResourceGroup
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/locations\/{location}\/availablePrivateEndpointTypes@
+--
+-- Returns all of the resource types that can be linked to a Private Endpoint in this subscription in this region.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+availablePrivateEndpointTypesListByResourceGroup
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> Location
+  -- ^ "location" -  The name of the Azure region.
+  -> AzureRequest
+       AvailablePrivateEndpointTypesListByResourceGroup
+       MimeNoContent
+       AvailablePrivateEndpointTypesResult
+       MimeJSON
+availablePrivateEndpointTypesListByResourceGroup (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (Location location) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/locations/"
+    , toPath location
+    , "/availablePrivateEndpointTypes"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data AvailablePrivateEndpointTypesListByResourceGroup
+
+-- | @application/json@
+instance Produces AvailablePrivateEndpointTypesListByResourceGroup MimeJSON
+
+-- *** availableResourceGroupDelegationsList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/locations\/{location}\/availableDelegations@
+--
+-- Gets all of the available subnet delegations for this resource group in this region.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+availableResourceGroupDelegationsList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> Location
+  -- ^ "location" -  The name of the Azure region.
+  -> AzureRequest
+       AvailableResourceGroupDelegationsList
+       MimeNoContent
+       AvailableDelegationsResult
+       MimeJSON
+availableResourceGroupDelegationsList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (Location location) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/locations/"
+    , toPath location
+    , "/availableDelegations"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data AvailableResourceGroupDelegationsList
+
+-- | @application/json@
+instance Produces AvailableResourceGroupDelegationsList MimeJSON
+
+-- *** availableServiceAliasesList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/providers\/Microsoft.Network\/locations\/{location}\/availableServiceAliases@
+--
+-- Gets all available service aliases for this subscription in this region.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+availableServiceAliasesList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> Location
+  -- ^ "location" -  The name of the Azure region.
+  -> AzureRequest
+       AvailableServiceAliasesList
+       MimeNoContent
+       AvailableServiceAliasesResult
+       MimeJSON
+availableServiceAliasesList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (Location location) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/providers/Microsoft.Network/locations/"
+    , toPath location
+    , "/availableServiceAliases"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data AvailableServiceAliasesList
+
+-- | @application/json@
+instance Produces AvailableServiceAliasesList MimeJSON
+
+-- *** availableServiceAliasesListByResourceGroup
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/locations\/{location}\/availableServiceAliases@
+--
+-- Gets all available service aliases for this resource group in this region.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+availableServiceAliasesListByResourceGroup
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> Location
+  -- ^ "location" -  The name of the Azure region.
+  -> AzureRequest
+       AvailableServiceAliasesListByResourceGroup
+       MimeNoContent
+       AvailableServiceAliasesResult
+       MimeJSON
+availableServiceAliasesListByResourceGroup (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (Location location) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/locations/"
+    , toPath location
+    , "/availableServiceAliases"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data AvailableServiceAliasesListByResourceGroup
+
+-- | @application/json@
+instance Produces AvailableServiceAliasesListByResourceGroup MimeJSON
+
+-- *** checkDnsNameAvailability
+
+-- | @GET \/subscriptions\/{subscriptionId}\/providers\/Microsoft.Network\/locations\/{location}\/checkDnsNameAvailability@
+--
+-- Checks whether a domain name in the cloudapp.azure.com zone is available for use.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+checkDnsNameAvailability
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> Location
+  -- ^ "location" -  The name of the Azure region.
+  -> DomainNameLabel
+  -- ^ "domainNameLabel" -  The domain name to be verified. It must conform to the following regular expression: ^[a-z][a-z0-9-]{1,61}[a-z0-9]$.
+  -> AzureRequest CheckDnsNameAvailability MimeNoContent DnsNameAvailabilityResult MimeJSON
+checkDnsNameAvailability (ApiVersion apiVersion) (SubscriptionId subscriptionId) (Location location) (DomainNameLabel domainNameLabel) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/providers/Microsoft.Network/locations/"
+    , toPath location
+    , "/checkDnsNameAvailability"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+    `addQuery` toQuery ("domainNameLabel", Just domainNameLabel)
+
+data CheckDnsNameAvailability
+
+-- | @application/json@
+instance Produces CheckDnsNameAvailability MimeJSON
+
+-- *** inboundSecurityRuleCreateOrUpdate
+
+-- | @PUT \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/networkVirtualAppliances\/{networkVirtualApplianceName}\/inboundSecurityRules\/{ruleCollectionName}@
+--
+-- Creates or updates the specified Network Virtual Appliance Inbound Security Rules.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+inboundSecurityRuleCreateOrUpdate
+  :: ( Consumes InboundSecurityRuleCreateOrUpdate MimeJSON
+     , MimeRender MimeJSON InboundSecurityRule
+     )
+  => InboundSecurityRule
+  -- ^ "parameters" -  Parameters supplied to the create or update Network Virtual Appliance Inbound Security Rules operation.
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> NetworkVirtualApplianceName
+  -- ^ "networkVirtualApplianceName" -  The name of Network Virtual Appliance.
+  -> RuleCollectionName
+  -- ^ "ruleCollectionName" -  The name of the resource that is unique within a resource group. This name can be used to access the resource.
+  -> AzureRequest InboundSecurityRuleCreateOrUpdate MimeJSON InboundSecurityRule MimeJSON
+inboundSecurityRuleCreateOrUpdate parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (NetworkVirtualApplianceName networkVirtualApplianceName) (RuleCollectionName ruleCollectionName) =
+  _mkRequest
+    "PUT"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/networkVirtualAppliances/"
+    , toPath networkVirtualApplianceName
+    , "/inboundSecurityRules/"
+    , toPath ruleCollectionName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data InboundSecurityRuleCreateOrUpdate
+
+-- | /Body Param/ "parameters" - Parameters supplied to the create or update Network Virtual Appliance Inbound Security Rules operation.
+instance HasBodyParam InboundSecurityRuleCreateOrUpdate InboundSecurityRule
+
+-- | @application/json@
+instance Consumes InboundSecurityRuleCreateOrUpdate MimeJSON
+
+-- | @application/json@
+instance Produces InboundSecurityRuleCreateOrUpdate MimeJSON
+
+-- *** inboundSecurityRuleGet
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/networkVirtualAppliances\/{networkVirtualApplianceName}\/inboundSecurityRules\/{ruleCollectionName}@
+--
+-- Retrieves the available specified Network Virtual Appliance Inbound Security Rules Collection.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+inboundSecurityRuleGet
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> NetworkVirtualApplianceName
+  -- ^ "networkVirtualApplianceName" -  The name of Network Virtual Appliance.
+  -> RuleCollectionName
+  -- ^ "ruleCollectionName" -  The name of the resource that is unique within a resource group. This name can be used to access the resource.
+  -> AzureRequest InboundSecurityRuleGet MimeNoContent InboundSecurityRule MimeJSON
+inboundSecurityRuleGet (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (NetworkVirtualApplianceName networkVirtualApplianceName) (RuleCollectionName ruleCollectionName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/networkVirtualAppliances/"
+    , toPath networkVirtualApplianceName
+    , "/inboundSecurityRules/"
+    , toPath ruleCollectionName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data InboundSecurityRuleGet
+
+-- | @application/json@
+instance Produces InboundSecurityRuleGet MimeJSON
+
 -- *** publicIPAddressesGetCloudServicePublicIPAddress
 
 -- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/microsoft.Compute\/cloudServices\/{cloudServiceName}\/roleInstances\/{roleInstanceName}\/networkInterfaces\/{networkInterfaceName}\/ipconfigurations\/{ipConfigurationName}\/publicipaddresses\/{publicIpAddressName}@
@@ -226,6 +611,172 @@ data PublicIPAddressesListCloudServiceRoleInstancePublicIPAddresses
 
 -- | @application/json@
 instance Produces PublicIPAddressesListCloudServiceRoleInstancePublicIPAddresses MimeJSON
+
+-- *** resourceNavigationLinksList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/virtualNetworks\/{virtualNetworkName}\/subnets\/{subnetName}\/resourceNavigationLinks@
+--
+-- Gets a list of resource navigation links for a subnet.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+resourceNavigationLinksList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VirtualNetworkName
+  -- ^ "virtualNetworkName" -  The name of the virtual network.
+  -> SubnetName
+  -- ^ "subnetName" -  The name of the subnet.
+  -> AzureRequest
+       ResourceNavigationLinksList
+       MimeNoContent
+       ResourceNavigationLinksListResult
+       MimeJSON
+resourceNavigationLinksList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VirtualNetworkName virtualNetworkName) (SubnetName subnetName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/virtualNetworks/"
+    , toPath virtualNetworkName
+    , "/subnets/"
+    , toPath subnetName
+    , "/resourceNavigationLinks"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ResourceNavigationLinksList
+
+-- | @application/json@
+instance Produces ResourceNavigationLinksList MimeJSON
+
+-- *** serviceAssociationLinksList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/virtualNetworks\/{virtualNetworkName}\/subnets\/{subnetName}\/serviceAssociationLinks@
+--
+-- Gets a list of service association links for a subnet.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+serviceAssociationLinksList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> VirtualNetworkName
+  -- ^ "virtualNetworkName" -  The name of the virtual network.
+  -> SubnetName
+  -- ^ "subnetName" -  The name of the subnet.
+  -> AzureRequest
+       ServiceAssociationLinksList
+       MimeNoContent
+       ServiceAssociationLinksListResult
+       MimeJSON
+serviceAssociationLinksList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (VirtualNetworkName virtualNetworkName) (SubnetName subnetName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/virtualNetworks/"
+    , toPath virtualNetworkName
+    , "/subnets/"
+    , toPath subnetName
+    , "/serviceAssociationLinks"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ServiceAssociationLinksList
+
+-- | @application/json@
+instance Produces ServiceAssociationLinksList MimeJSON
+
+-- *** serviceTagInformationList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/providers\/Microsoft.Network\/locations\/{location}\/serviceTagDetails@
+--
+-- Gets a list of service tag information resources with pagination.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+serviceTagInformationList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> Location
+  -- ^ "location" -  The name of the Azure region.
+  -> AzureRequest
+       ServiceTagInformationList
+       MimeNoContent
+       ServiceTagInformationListResult
+       MimeJSON
+serviceTagInformationList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (Location location) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/providers/Microsoft.Network/locations/"
+    , toPath location
+    , "/serviceTagDetails"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ServiceTagInformationList
+
+-- | /Optional Param/ "noAddressPrefixes" - Do not return address prefixes for the tag(s).
+instance HasOptionalParam ServiceTagInformationList NoAddressPrefixes where
+  applyOptionalParam req (NoAddressPrefixes xs) =
+    req `addQuery` toQuery ("noAddressPrefixes", Just xs)
+
+-- | /Optional Param/ "tagName" - Return tag information for a particular tag.
+instance HasOptionalParam ServiceTagInformationList TagName where
+  applyOptionalParam req (TagName xs) =
+    req `addQuery` toQuery ("tagName", Just xs)
+
+-- | @application/json@
+instance Produces ServiceTagInformationList MimeJSON
+
+-- *** serviceTagsList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/providers\/Microsoft.Network\/locations\/{location}\/serviceTags@
+--
+-- Gets a list of service tag information resources.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+serviceTagsList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> Location
+  -- ^ "location" -  The name of the Azure region.
+  -> AzureRequest ServiceTagsList MimeNoContent ServiceTagsListResult MimeJSON
+serviceTagsList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (Location location) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/providers/Microsoft.Network/locations/"
+    , toPath location
+    , "/serviceTags"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ServiceTagsList
+
+-- | @application/json@
+instance Produces ServiceTagsList MimeJSON
 
 -- *** subnetsPrepareNetworkPolicies
 
