@@ -75,6 +75,58 @@ import qualified Prelude as P
 
 -- ** Namespaces
 
+-- *** disasterRecoveryConfigsCheckNameAvailability
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ServiceBus\/namespaces\/{namespaceName}\/disasterRecoveryConfigs\/CheckNameAvailability@
+--
+-- Check the give namespace name availability.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+disasterRecoveryConfigsCheckNameAvailability
+  :: ( Consumes DisasterRecoveryConfigsCheckNameAvailability MimeJSON
+     , MimeRender MimeJSON CheckNameAvailability
+     )
+  => CheckNameAvailability
+  -- ^ "parameters" -  Parameters to check availability of the given namespace name
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> NamespaceName
+  -- ^ "namespaceName" -  The namespace name
+  -> AzureRequest
+       DisasterRecoveryConfigsCheckNameAvailability
+       MimeJSON
+       CheckNameAvailabilityResult
+       MimeJSON
+disasterRecoveryConfigsCheckNameAvailability parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (NamespaceName namespaceName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ServiceBus/namespaces/"
+    , toPath namespaceName
+    , "/disasterRecoveryConfigs/CheckNameAvailability"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` parameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data DisasterRecoveryConfigsCheckNameAvailability
+
+-- | /Body Param/ "parameters" - Parameters to check availability of the given namespace name
+instance HasBodyParam DisasterRecoveryConfigsCheckNameAvailability CheckNameAvailability
+
+-- | @application/json@
+instance Consumes DisasterRecoveryConfigsCheckNameAvailability MimeJSON
+
+-- | @application/json@
+instance Produces DisasterRecoveryConfigsCheckNameAvailability MimeJSON
+
 -- *** namespacesCreateOrUpdate
 
 -- | @PUT \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ServiceBus\/namespaces\/{namespaceName}@
@@ -455,3 +507,39 @@ instance Consumes NamespacesUpdate MimeJSON
 
 -- | @application/json@
 instance Produces NamespacesUpdate MimeJSON
+
+-- *** privateLinkResourcesGet
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.ServiceBus\/namespaces\/{namespaceName}\/privateLinkResources@
+--
+-- Gets lists of resources that supports Privatelinks.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+privateLinkResourcesGet
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> NamespaceName
+  -- ^ "namespaceName" -  The namespace name
+  -> AzureRequest PrivateLinkResourcesGet MimeNoContent PrivateLinkResourcesListResult MimeJSON
+privateLinkResourcesGet (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (NamespaceName namespaceName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.ServiceBus/namespaces/"
+    , toPath namespaceName
+    , "/privateLinkResources"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data PrivateLinkResourcesGet
+
+-- | @application/json@
+instance Produces PrivateLinkResourcesGet MimeJSON

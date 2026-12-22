@@ -75,6 +75,308 @@ import qualified Prelude as P
 
 -- ** NetworkInterfaces
 
+-- *** networkInterfaceIPConfigurationsGet
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/networkInterfaces\/{networkInterfaceName}\/ipConfigurations\/{ipConfigurationName}@
+--
+-- Gets the specified network interface ip configuration.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+networkInterfaceIPConfigurationsGet
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> NetworkInterfaceName
+  -- ^ "networkInterfaceName" -  The name of the network interface.
+  -> IpConfigurationName
+  -- ^ "ipConfigurationName" -  The name of the ip configuration.
+  -> AzureRequest
+       NetworkInterfaceIPConfigurationsGet
+       MimeNoContent
+       NetworkInterfaceIPConfiguration
+       MimeJSON
+networkInterfaceIPConfigurationsGet (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (NetworkInterfaceName networkInterfaceName) (IpConfigurationName ipConfigurationName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/networkInterfaces/"
+    , toPath networkInterfaceName
+    , "/ipConfigurations/"
+    , toPath ipConfigurationName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data NetworkInterfaceIPConfigurationsGet
+
+-- | @application/json@
+instance Produces NetworkInterfaceIPConfigurationsGet MimeJSON
+
+-- *** networkInterfaceIPConfigurationsList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/networkInterfaces\/{networkInterfaceName}\/ipConfigurations@
+--
+-- Get all ip configurations in a network interface.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+networkInterfaceIPConfigurationsList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> NetworkInterfaceName
+  -- ^ "networkInterfaceName" -  The name of the network interface.
+  -> AzureRequest
+       NetworkInterfaceIPConfigurationsList
+       MimeNoContent
+       NetworkInterfaceIPConfigurationListResult
+       MimeJSON
+networkInterfaceIPConfigurationsList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (NetworkInterfaceName networkInterfaceName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/networkInterfaces/"
+    , toPath networkInterfaceName
+    , "/ipConfigurations"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data NetworkInterfaceIPConfigurationsList
+
+-- | @application/json@
+instance Produces NetworkInterfaceIPConfigurationsList MimeJSON
+
+-- *** networkInterfaceLoadBalancersList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/networkInterfaces\/{networkInterfaceName}\/loadBalancers@
+--
+-- List all load balancers in a network interface.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+networkInterfaceLoadBalancersList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> NetworkInterfaceName
+  -- ^ "networkInterfaceName" -  The name of the network interface.
+  -> AzureRequest
+       NetworkInterfaceLoadBalancersList
+       MimeNoContent
+       NetworkInterfaceLoadBalancerListResult
+       MimeJSON
+networkInterfaceLoadBalancersList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (NetworkInterfaceName networkInterfaceName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/networkInterfaces/"
+    , toPath networkInterfaceName
+    , "/loadBalancers"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data NetworkInterfaceLoadBalancersList
+
+-- | @application/json@
+instance Produces NetworkInterfaceLoadBalancersList MimeJSON
+
+-- *** networkInterfaceTapConfigurationsCreateOrUpdate
+
+-- | @PUT \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/networkInterfaces\/{networkInterfaceName}\/tapConfigurations\/{tapConfigurationName}@
+--
+-- Creates or updates a Tap configuration in the specified NetworkInterface.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+networkInterfaceTapConfigurationsCreateOrUpdate
+  :: ( Consumes NetworkInterfaceTapConfigurationsCreateOrUpdate MimeJSON
+     , MimeRender MimeJSON NetworkInterfaceTapConfiguration
+     )
+  => NetworkInterfaceTapConfiguration
+  -- ^ "tapConfigurationParameters" -  Parameters supplied to the create or update tap configuration operation.
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> NetworkInterfaceName
+  -- ^ "networkInterfaceName" -  The name of the network interface.
+  -> TapConfigurationName
+  -- ^ "tapConfigurationName" -  The name of the resource that is unique within a resource group. This name can be used to access the resource.
+  -> AzureRequest
+       NetworkInterfaceTapConfigurationsCreateOrUpdate
+       MimeJSON
+       NetworkInterfaceTapConfiguration
+       MimeJSON
+networkInterfaceTapConfigurationsCreateOrUpdate tapConfigurationParameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (NetworkInterfaceName networkInterfaceName) (TapConfigurationName tapConfigurationName) =
+  _mkRequest
+    "PUT"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/networkInterfaces/"
+    , toPath networkInterfaceName
+    , "/tapConfigurations/"
+    , toPath tapConfigurationName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` tapConfigurationParameters
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data NetworkInterfaceTapConfigurationsCreateOrUpdate
+
+-- | /Body Param/ "tapConfigurationParameters" - Parameters supplied to the create or update tap configuration operation.
+instance
+  HasBodyParam
+    NetworkInterfaceTapConfigurationsCreateOrUpdate
+    NetworkInterfaceTapConfiguration
+
+-- | @application/json@
+instance Consumes NetworkInterfaceTapConfigurationsCreateOrUpdate MimeJSON
+
+-- | @application/json@
+instance Produces NetworkInterfaceTapConfigurationsCreateOrUpdate MimeJSON
+
+-- *** networkInterfaceTapConfigurationsDelete
+
+-- | @DELETE \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/networkInterfaces\/{networkInterfaceName}\/tapConfigurations\/{tapConfigurationName}@
+--
+-- Deletes the specified tap configuration from the NetworkInterface.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+networkInterfaceTapConfigurationsDelete
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> NetworkInterfaceName
+  -- ^ "networkInterfaceName" -  The name of the network interface.
+  -> TapConfigurationName
+  -- ^ "tapConfigurationName" -  The name of the resource that is unique within a resource group. This name can be used to access the resource.
+  -> AzureRequest NetworkInterfaceTapConfigurationsDelete MimeNoContent NoContent MimeNoContent
+networkInterfaceTapConfigurationsDelete (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (NetworkInterfaceName networkInterfaceName) (TapConfigurationName tapConfigurationName) =
+  _mkRequest
+    "DELETE"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/networkInterfaces/"
+    , toPath networkInterfaceName
+    , "/tapConfigurations/"
+    , toPath tapConfigurationName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data NetworkInterfaceTapConfigurationsDelete
+
+instance Produces NetworkInterfaceTapConfigurationsDelete MimeNoContent
+
+-- *** networkInterfaceTapConfigurationsGet
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/networkInterfaces\/{networkInterfaceName}\/tapConfigurations\/{tapConfigurationName}@
+--
+-- Get the specified tap configuration on a network interface.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+networkInterfaceTapConfigurationsGet
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> NetworkInterfaceName
+  -- ^ "networkInterfaceName" -  The name of the network interface.
+  -> TapConfigurationName
+  -- ^ "tapConfigurationName" -  The name of the resource that is unique within a resource group. This name can be used to access the resource.
+  -> AzureRequest
+       NetworkInterfaceTapConfigurationsGet
+       MimeNoContent
+       NetworkInterfaceTapConfiguration
+       MimeJSON
+networkInterfaceTapConfigurationsGet (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (NetworkInterfaceName networkInterfaceName) (TapConfigurationName tapConfigurationName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/networkInterfaces/"
+    , toPath networkInterfaceName
+    , "/tapConfigurations/"
+    , toPath tapConfigurationName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data NetworkInterfaceTapConfigurationsGet
+
+-- | @application/json@
+instance Produces NetworkInterfaceTapConfigurationsGet MimeJSON
+
+-- *** networkInterfaceTapConfigurationsList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/networkInterfaces\/{networkInterfaceName}\/tapConfigurations@
+--
+-- Get all Tap configurations in a network interface.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+networkInterfaceTapConfigurationsList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> NetworkInterfaceName
+  -- ^ "networkInterfaceName" -  The name of the network interface.
+  -> AzureRequest
+       NetworkInterfaceTapConfigurationsList
+       MimeNoContent
+       NetworkInterfaceTapConfigurationListResult
+       MimeJSON
+networkInterfaceTapConfigurationsList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (NetworkInterfaceName networkInterfaceName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/networkInterfaces/"
+    , toPath networkInterfaceName
+    , "/tapConfigurations"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data NetworkInterfaceTapConfigurationsList
+
+-- | @application/json@
+instance Produces NetworkInterfaceTapConfigurationsList MimeJSON
+
 -- *** networkInterfacesCreateOrUpdate
 
 -- | @PUT \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/networkInterfaces\/{networkInterfaceName}@

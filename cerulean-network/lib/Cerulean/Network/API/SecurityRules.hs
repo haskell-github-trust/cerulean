@@ -75,6 +75,81 @@ import qualified Prelude as P
 
 -- ** SecurityRules
 
+-- *** defaultSecurityRulesGet
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/networkSecurityGroups\/{networkSecurityGroupName}\/defaultSecurityRules\/{defaultSecurityRuleName}@
+--
+-- Get the specified default network security rule.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+defaultSecurityRulesGet
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> NetworkSecurityGroupName
+  -- ^ "networkSecurityGroupName" -  The name of the network security group.
+  -> DefaultSecurityRuleName
+  -- ^ "defaultSecurityRuleName" -  The name of the default security rule.
+  -> AzureRequest DefaultSecurityRulesGet MimeNoContent SecurityRule MimeJSON
+defaultSecurityRulesGet (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (NetworkSecurityGroupName networkSecurityGroupName) (DefaultSecurityRuleName defaultSecurityRuleName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/networkSecurityGroups/"
+    , toPath networkSecurityGroupName
+    , "/defaultSecurityRules/"
+    , toPath defaultSecurityRuleName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data DefaultSecurityRulesGet
+
+-- | @application/json@
+instance Produces DefaultSecurityRulesGet MimeJSON
+
+-- *** defaultSecurityRulesList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/networkSecurityGroups\/{networkSecurityGroupName}\/defaultSecurityRules@
+--
+-- Gets all default security rules in a network security group.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+defaultSecurityRulesList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> NetworkSecurityGroupName
+  -- ^ "networkSecurityGroupName" -  The name of the network security group.
+  -> AzureRequest DefaultSecurityRulesList MimeNoContent SecurityRuleListResult MimeJSON
+defaultSecurityRulesList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (NetworkSecurityGroupName networkSecurityGroupName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.Network/networkSecurityGroups/"
+    , toPath networkSecurityGroupName
+    , "/defaultSecurityRules"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data DefaultSecurityRulesList
+
+-- | @application/json@
+instance Produces DefaultSecurityRulesList MimeJSON
+
 -- *** securityRulesCreateOrUpdate
 
 -- | @PUT \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.Network\/networkSecurityGroups\/{networkSecurityGroupName}\/securityRules\/{securityRuleName}@

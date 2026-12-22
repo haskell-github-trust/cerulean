@@ -94,9 +94,42 @@ newtype ApiVersion = ApiVersion {unApiVersion :: Text} deriving (P.Eq, P.Show)
 newtype AvailabilitySetName = AvailabilitySetName {unAvailabilitySetName :: Text}
   deriving (P.Eq, P.Show)
 
+-- ** CapacityReservationGroupName
+
+newtype CapacityReservationGroupName = CapacityReservationGroupName {unCapacityReservationGroupName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** CapacityReservationName
+
+newtype CapacityReservationName = CapacityReservationName {unCapacityReservationName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** CommandId
+
+newtype CommandId = CommandId {unCommandId :: Text} deriving (P.Eq, P.Show)
+
+-- ** DiskAccessName
+
+newtype DiskAccessName = DiskAccessName {unDiskAccessName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** DiskEncryptionSetName
+
+newtype DiskEncryptionSetName = DiskEncryptionSetName {unDiskEncryptionSetName :: Text}
+  deriving (P.Eq, P.Show)
+
 -- ** DiskName
 
 newtype DiskName = DiskName {unDiskName :: Text} deriving (P.Eq, P.Show)
+
+-- ** DiskRestorePointName
+
+newtype DiskRestorePointName = DiskRestorePointName {unDiskRestorePointName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** EdgeZone
+
+newtype EdgeZone = EdgeZone {unEdgeZone :: Text} deriving (P.Eq, P.Show)
 
 -- ** Expand
 
@@ -113,6 +146,18 @@ newtype Expand3 = Expand3 {unExpand3 :: E'Expand2} deriving (P.Eq, P.Show)
 -- ** Expand4
 
 newtype Expand4 = Expand4 {unExpand4 :: E'Expand3} deriving (P.Eq, P.Show)
+
+-- ** Expand5
+
+newtype Expand5 = Expand5 {unExpand5 :: E'Expand4} deriving (P.Eq, P.Show)
+
+-- ** Expand6
+
+newtype Expand6 = Expand6 {unExpand6 :: E'Expand5} deriving (P.Eq, P.Show)
+
+-- ** Expand7
+
+newtype Expand7 = Expand7 {unExpand7 :: E'Expand6} deriving (P.Eq, P.Show)
 
 -- ** Filter
 
@@ -131,6 +176,14 @@ newtype ForceDeletion = ForceDeletion {unForceDeletion :: Bool} deriving (P.Eq, 
 
 newtype Hibernate = Hibernate {unHibernate :: Bool} deriving (P.Eq, P.Show)
 
+-- ** HostGroupName
+
+newtype HostGroupName = HostGroupName {unHostGroupName :: Text} deriving (P.Eq, P.Show)
+
+-- ** HostName
+
+newtype HostName = HostName {unHostName :: Text} deriving (P.Eq, P.Show)
+
 -- ** IfMatch
 
 newtype IfMatch = IfMatch {unIfMatch :: Text} deriving (P.Eq, P.Show)
@@ -143,13 +196,40 @@ newtype IfNoneMatch = IfNoneMatch {unIfNoneMatch :: Text} deriving (P.Eq, P.Show
 
 newtype ImageName = ImageName {unImageName :: Text} deriving (P.Eq, P.Show)
 
+-- ** IncludeColocationStatus
+
+newtype IncludeColocationStatus = IncludeColocationStatus {unIncludeColocationStatus :: Text}
+  deriving (P.Eq, P.Show)
+
 -- ** InstanceId
 
 newtype InstanceId = InstanceId {unInstanceId :: Text} deriving (P.Eq, P.Show)
 
+-- ** InterconnectBlockName
+
+newtype InterconnectBlockName = InterconnectBlockName {unInterconnectBlockName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** LifecycleHookEventName
+
+newtype LifecycleHookEventName = LifecycleHookEventName {unLifecycleHookEventName :: Text}
+  deriving (P.Eq, P.Show)
+
 -- ** Location
 
 newtype Location = Location {unLocation :: Text} deriving (P.Eq, P.Show)
+
+-- ** Offer
+
+newtype Offer = Offer {unOffer :: Text} deriving (P.Eq, P.Show)
+
+-- ** Orderby
+
+newtype Orderby = Orderby {unOrderby :: Text} deriving (P.Eq, P.Show)
+
+-- ** ParamType
+
+newtype ParamType = ParamType {unParamType :: Text} deriving (P.Eq, P.Show)
 
 -- ** PlacementGroupId
 
@@ -161,9 +241,43 @@ newtype PlacementGroupId = PlacementGroupId {unPlacementGroupId :: Text}
 newtype PlatformUpdateDomain = PlatformUpdateDomain {unPlatformUpdateDomain :: Int}
   deriving (P.Eq, P.Show)
 
+-- ** PrivateEndpointConnectionName
+
+newtype PrivateEndpointConnectionName = PrivateEndpointConnectionName {unPrivateEndpointConnectionName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** ProximityPlacementGroupName
+
+newtype ProximityPlacementGroupName = ProximityPlacementGroupName {unProximityPlacementGroupName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** PublisherName
+
+newtype PublisherName = PublisherName {unPublisherName :: Text} deriving (P.Eq, P.Show)
+
 -- ** ResourceGroupName
 
 newtype ResourceGroupName = ResourceGroupName {unResourceGroupName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** ResourceIdsOnly
+
+newtype ResourceIdsOnly = ResourceIdsOnly {unResourceIdsOnly :: E'ResourceIdsOnly}
+  deriving (P.Eq, P.Show)
+
+-- ** RestorePointCollectionName
+
+newtype RestorePointCollectionName = RestorePointCollectionName {unRestorePointCollectionName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** RestorePointName
+
+newtype RestorePointName = RestorePointName {unRestorePointName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** RunCommandName
+
+newtype RunCommandName = RunCommandName {unRunCommandName :: Text}
   deriving (P.Eq, P.Show)
 
 -- ** SasUriExpirationTimeInMinutes
@@ -179,9 +293,18 @@ newtype Select = Select {unSelect :: Text} deriving (P.Eq, P.Show)
 
 newtype SkipShutdown = SkipShutdown {unSkipShutdown :: Bool} deriving (P.Eq, P.Show)
 
+-- ** Skus
+
+newtype Skus = Skus {unSkus :: Text} deriving (P.Eq, P.Show)
+
 -- ** SnapshotName
 
 newtype SnapshotName = SnapshotName {unSnapshotName :: Text} deriving (P.Eq, P.Show)
+
+-- ** SshPublicKeyName
+
+newtype SshPublicKeyName = SshPublicKeyName {unSshPublicKeyName :: Text}
+  deriving (P.Eq, P.Show)
 
 -- ** StatusOnly
 
@@ -192,18 +315,41 @@ newtype StatusOnly = StatusOnly {unStatusOnly :: Text} deriving (P.Eq, P.Show)
 newtype SubscriptionId = SubscriptionId {unSubscriptionId :: Text}
   deriving (P.Eq, P.Show)
 
+-- ** Top
+
+newtype Top = Top {unTop :: Int} deriving (P.Eq, P.Show)
+
+-- ** Version
+
+newtype Version = Version {unVersion :: Text} deriving (P.Eq, P.Show)
+
 -- ** VirtualMachineScaleSetName
 
 newtype VirtualMachineScaleSetName = VirtualMachineScaleSetName {unVirtualMachineScaleSetName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** VmExtensionName
+
+newtype VmExtensionName = VmExtensionName {unVmExtensionName :: Text}
   deriving (P.Eq, P.Show)
 
 -- ** VmName
 
 newtype VmName = VmName {unVmName :: Text} deriving (P.Eq, P.Show)
 
+-- ** VmRestorePointName
+
+newtype VmRestorePointName = VmRestorePointName {unVmRestorePointName :: Text}
+  deriving (P.Eq, P.Show)
+
 -- ** VmScaleSetName
 
 newtype VmScaleSetName = VmScaleSetName {unVmScaleSetName :: Text}
+  deriving (P.Eq, P.Show)
+
+-- ** VmssExtensionName
+
+newtype VmssExtensionName = VmssExtensionName {unVmssExtensionName :: Text}
   deriving (P.Eq, P.Show)
 
 -- ** Zone
@@ -400,6 +546,42 @@ mkAllInstancesDown
 mkAllInstancesDown =
   AllInstancesDown
     { allInstancesDownAutomaticallyApprove = Nothing
+    }
+
+-- ** AlternativeOption
+
+-- | AlternativeOption
+-- Describes the alternative option specified by the Publisher for this image when this image is deprecated.
+data AlternativeOption = AlternativeOption
+  { alternativeOptionType :: !(Maybe AlternativeType)
+  -- ^ "type"
+  , alternativeOptionValue :: !(Maybe Text)
+  -- ^ "value" - Indicates the alternative option value specified by the Publisher. This is the Offer name when the type is Offer or the Plan name when the type is Plan.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AlternativeOption
+instance A.FromJSON AlternativeOption where
+  parseJSON = A.withObject "AlternativeOption" $ \o ->
+    AlternativeOption
+      <$> (o .:? "type")
+      <*> (o .:? "value")
+
+-- | ToJSON AlternativeOption
+instance A.ToJSON AlternativeOption where
+  toJSON AlternativeOption{..} =
+    _omitNulls
+      [ "type" .= alternativeOptionType
+      , "value" .= alternativeOptionValue
+      ]
+
+-- | Construct a value of type 'AlternativeOption' (by applying it's required fields, if any)
+mkAlternativeOption
+  :: AlternativeOption
+mkAlternativeOption =
+  AlternativeOption
+    { alternativeOptionType = Nothing
+    , alternativeOptionValue = Nothing
     }
 
 -- ** ApiEntityReference
@@ -636,6 +818,39 @@ mkAutomaticOSUpgradePolicy =
     , automaticOSUpgradePolicyDisableAutomaticRollback = Nothing
     , automaticOSUpgradePolicyUseRollingUpgradePolicy = Nothing
     , automaticOSUpgradePolicyOsRollingUpgradeDeferral = Nothing
+    }
+
+-- ** AutomaticOSUpgradeProperties
+
+-- | AutomaticOSUpgradeProperties
+-- Describes automatic OS upgrade properties on the image.
+data AutomaticOSUpgradeProperties = AutomaticOSUpgradeProperties
+  { automaticOSUpgradePropertiesAutomaticOsUpgradeSupported :: !(Bool)
+  -- ^ /Required/ "automaticOSUpgradeSupported" - Specifies whether automatic OS upgrade is supported on the image.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AutomaticOSUpgradeProperties
+instance A.FromJSON AutomaticOSUpgradeProperties where
+  parseJSON = A.withObject "AutomaticOSUpgradeProperties" $ \o ->
+    AutomaticOSUpgradeProperties
+      <$> (o .: "automaticOSUpgradeSupported")
+
+-- | ToJSON AutomaticOSUpgradeProperties
+instance A.ToJSON AutomaticOSUpgradeProperties where
+  toJSON AutomaticOSUpgradeProperties{..} =
+    _omitNulls
+      [ "automaticOSUpgradeSupported" .= automaticOSUpgradePropertiesAutomaticOsUpgradeSupported
+      ]
+
+-- | Construct a value of type 'AutomaticOSUpgradeProperties' (by applying it's required fields, if any)
+mkAutomaticOSUpgradeProperties
+  :: Bool
+  -- ^ 'automaticOSUpgradePropertiesAutomaticOsUpgradeSupported': Specifies whether automatic OS upgrade is supported on the image.
+  -> AutomaticOSUpgradeProperties
+mkAutomaticOSUpgradeProperties automaticOSUpgradePropertiesAutomaticOsUpgradeSupported =
+  AutomaticOSUpgradeProperties
+    { automaticOSUpgradePropertiesAutomaticOsUpgradeSupported
     }
 
 -- ** AutomaticRepairsPolicy
@@ -1159,6 +1374,427 @@ mkBootDiagnosticsInstanceView =
     , bootDiagnosticsInstanceViewStatus = Nothing
     }
 
+-- ** CapacityReservation
+
+-- | CapacityReservation
+data CapacityReservation = CapacityReservation
+  { capacityReservationId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , capacityReservationName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  , capacityReservationType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , capacityReservationLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , capacityReservationTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , capacityReservationProperties :: !(Maybe CapacityReservationProperties)
+  -- ^ "properties"
+  , capacityReservationSku :: !(Sku)
+  -- ^ /Required/ "sku"
+  , capacityReservationZones :: !(Maybe [Text])
+  -- ^ "zones" - The availability zones.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CapacityReservation
+instance A.FromJSON CapacityReservation where
+  parseJSON = A.withObject "CapacityReservation" $ \o ->
+    CapacityReservation
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .: "sku")
+      <*> (o .:? "zones")
+
+-- | ToJSON CapacityReservation
+instance A.ToJSON CapacityReservation where
+  toJSON CapacityReservation{..} =
+    _omitNulls
+      [ "id" .= capacityReservationId
+      , "name" .= capacityReservationName
+      , "type" .= capacityReservationType
+      , "location" .= capacityReservationLocation
+      , "tags" .= capacityReservationTags
+      , "properties" .= capacityReservationProperties
+      , "sku" .= capacityReservationSku
+      , "zones" .= capacityReservationZones
+      ]
+
+-- | Construct a value of type 'CapacityReservation' (by applying it's required fields, if any)
+mkCapacityReservation
+  :: Text
+  -- ^ 'capacityReservationLocation': The geo-location where the resource lives
+  -> Sku
+  -- ^ 'capacityReservationSku'
+  -> CapacityReservation
+mkCapacityReservation capacityReservationLocation capacityReservationSku =
+  CapacityReservation
+    { capacityReservationId = Nothing
+    , capacityReservationName = Nothing
+    , capacityReservationType = Nothing
+    , capacityReservationLocation
+    , capacityReservationTags = Nothing
+    , capacityReservationProperties = Nothing
+    , capacityReservationSku
+    , capacityReservationZones = Nothing
+    }
+
+-- ** CapacityReservationGroup
+
+-- | CapacityReservationGroup
+data CapacityReservationGroup = CapacityReservationGroup
+  { capacityReservationGroupId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , capacityReservationGroupName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  , capacityReservationGroupType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , capacityReservationGroupLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , capacityReservationGroupTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , capacityReservationGroupProperties :: !(Maybe CapacityReservationGroupProperties)
+  -- ^ "properties"
+  , capacityReservationGroupZones :: !(Maybe [Text])
+  -- ^ "zones" - The availability zones.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CapacityReservationGroup
+instance A.FromJSON CapacityReservationGroup where
+  parseJSON = A.withObject "CapacityReservationGroup" $ \o ->
+    CapacityReservationGroup
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "zones")
+
+-- | ToJSON CapacityReservationGroup
+instance A.ToJSON CapacityReservationGroup where
+  toJSON CapacityReservationGroup{..} =
+    _omitNulls
+      [ "id" .= capacityReservationGroupId
+      , "name" .= capacityReservationGroupName
+      , "type" .= capacityReservationGroupType
+      , "location" .= capacityReservationGroupLocation
+      , "tags" .= capacityReservationGroupTags
+      , "properties" .= capacityReservationGroupProperties
+      , "zones" .= capacityReservationGroupZones
+      ]
+
+-- | Construct a value of type 'CapacityReservationGroup' (by applying it's required fields, if any)
+mkCapacityReservationGroup
+  :: Text
+  -- ^ 'capacityReservationGroupLocation': The geo-location where the resource lives
+  -> CapacityReservationGroup
+mkCapacityReservationGroup capacityReservationGroupLocation =
+  CapacityReservationGroup
+    { capacityReservationGroupId = Nothing
+    , capacityReservationGroupName = Nothing
+    , capacityReservationGroupType = Nothing
+    , capacityReservationGroupLocation
+    , capacityReservationGroupTags = Nothing
+    , capacityReservationGroupProperties = Nothing
+    , capacityReservationGroupZones = Nothing
+    }
+
+-- ** CapacityReservationGroupInstanceView
+
+-- | CapacityReservationGroupInstanceView
+data CapacityReservationGroupInstanceView = CapacityReservationGroupInstanceView
+  { capacityReservationGroupInstanceViewCapacityReservations
+      :: !(Maybe [CapacityReservationInstanceViewWithName])
+  -- ^ /ReadOnly/ "capacityReservations" - List of instance view of the capacity reservations under the capacity reservation group.
+  , capacityReservationGroupInstanceViewSharedSubscriptionIds
+      :: !(Maybe [SubResourceReadOnly])
+  -- ^ /ReadOnly/ "sharedSubscriptionIds" - List of the subscriptions that the capacity reservation group is shared with. **Note:** Minimum api-version: 2023-09-01. Please refer to https://aka.ms/computereservationsharing for more details.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CapacityReservationGroupInstanceView
+instance A.FromJSON CapacityReservationGroupInstanceView where
+  parseJSON = A.withObject "CapacityReservationGroupInstanceView" $ \o ->
+    CapacityReservationGroupInstanceView
+      <$> (o .:? "capacityReservations")
+      <*> (o .:? "sharedSubscriptionIds")
+
+-- | ToJSON CapacityReservationGroupInstanceView
+instance A.ToJSON CapacityReservationGroupInstanceView where
+  toJSON CapacityReservationGroupInstanceView{..} =
+    _omitNulls
+      [ "capacityReservations" .= capacityReservationGroupInstanceViewCapacityReservations
+      , "sharedSubscriptionIds" .= capacityReservationGroupInstanceViewSharedSubscriptionIds
+      ]
+
+-- | Construct a value of type 'CapacityReservationGroupInstanceView' (by applying it's required fields, if any)
+mkCapacityReservationGroupInstanceView
+  :: CapacityReservationGroupInstanceView
+mkCapacityReservationGroupInstanceView =
+  CapacityReservationGroupInstanceView
+    { capacityReservationGroupInstanceViewCapacityReservations = Nothing
+    , capacityReservationGroupInstanceViewSharedSubscriptionIds = Nothing
+    }
+
+-- ** CapacityReservationGroupListResult
+
+-- | CapacityReservationGroupListResult
+-- The List capacity reservation group with resource group response.
+data CapacityReservationGroupListResult = CapacityReservationGroupListResult
+  { capacityReservationGroupListResultValue :: !([CapacityReservationGroup])
+  -- ^ /Required/ "value" - The list of capacity reservation groups.
+  , capacityReservationGroupListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The URI to fetch the next page of capacity reservation groups. Call ListNext() with this URI to fetch the next page of capacity reservation groups.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CapacityReservationGroupListResult
+instance A.FromJSON CapacityReservationGroupListResult where
+  parseJSON = A.withObject "CapacityReservationGroupListResult" $ \o ->
+    CapacityReservationGroupListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON CapacityReservationGroupListResult
+instance A.ToJSON CapacityReservationGroupListResult where
+  toJSON CapacityReservationGroupListResult{..} =
+    _omitNulls
+      [ "value" .= capacityReservationGroupListResultValue
+      , "nextLink" .= capacityReservationGroupListResultNextLink
+      ]
+
+-- | Construct a value of type 'CapacityReservationGroupListResult' (by applying it's required fields, if any)
+mkCapacityReservationGroupListResult
+  :: [CapacityReservationGroup]
+  -- ^ 'capacityReservationGroupListResultValue': The list of capacity reservation groups.
+  -> CapacityReservationGroupListResult
+mkCapacityReservationGroupListResult capacityReservationGroupListResultValue =
+  CapacityReservationGroupListResult
+    { capacityReservationGroupListResultValue
+    , capacityReservationGroupListResultNextLink = Nothing
+    }
+
+-- ** CapacityReservationGroupProperties
+
+-- | CapacityReservationGroupProperties
+-- capacity reservation group Properties.
+data CapacityReservationGroupProperties = CapacityReservationGroupProperties
+  { capacityReservationGroupPropertiesCapacityReservations :: !(Maybe [SubResourceReadOnly])
+  -- ^ /ReadOnly/ "capacityReservations" - A list of all capacity reservation resource ids that belong to capacity reservation group.
+  , capacityReservationGroupPropertiesVirtualMachinesAssociated
+      :: !(Maybe [SubResourceReadOnly])
+  -- ^ /ReadOnly/ "virtualMachinesAssociated" - A list of references to all virtual machines associated to the capacity reservation group.
+  , capacityReservationGroupPropertiesInstanceView
+      :: !(Maybe CapacityReservationGroupInstanceView)
+  -- ^ "instanceView"
+  , capacityReservationGroupPropertiesSharingProfile :: !(Maybe ResourceSharingProfile)
+  -- ^ "sharingProfile"
+  , capacityReservationGroupPropertiesReservationType :: !(Maybe ReservationType)
+  -- ^ "reservationType"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CapacityReservationGroupProperties
+instance A.FromJSON CapacityReservationGroupProperties where
+  parseJSON = A.withObject "CapacityReservationGroupProperties" $ \o ->
+    CapacityReservationGroupProperties
+      <$> (o .:? "capacityReservations")
+      <*> (o .:? "virtualMachinesAssociated")
+      <*> (o .:? "instanceView")
+      <*> (o .:? "sharingProfile")
+      <*> (o .:? "reservationType")
+
+-- | ToJSON CapacityReservationGroupProperties
+instance A.ToJSON CapacityReservationGroupProperties where
+  toJSON CapacityReservationGroupProperties{..} =
+    _omitNulls
+      [ "capacityReservations" .= capacityReservationGroupPropertiesCapacityReservations
+      , "virtualMachinesAssociated" .= capacityReservationGroupPropertiesVirtualMachinesAssociated
+      , "instanceView" .= capacityReservationGroupPropertiesInstanceView
+      , "sharingProfile" .= capacityReservationGroupPropertiesSharingProfile
+      , "reservationType" .= capacityReservationGroupPropertiesReservationType
+      ]
+
+-- | Construct a value of type 'CapacityReservationGroupProperties' (by applying it's required fields, if any)
+mkCapacityReservationGroupProperties
+  :: CapacityReservationGroupProperties
+mkCapacityReservationGroupProperties =
+  CapacityReservationGroupProperties
+    { capacityReservationGroupPropertiesCapacityReservations = Nothing
+    , capacityReservationGroupPropertiesVirtualMachinesAssociated = Nothing
+    , capacityReservationGroupPropertiesInstanceView = Nothing
+    , capacityReservationGroupPropertiesSharingProfile = Nothing
+    , capacityReservationGroupPropertiesReservationType = Nothing
+    }
+
+-- ** CapacityReservationGroupUpdate
+
+-- | CapacityReservationGroupUpdate
+data CapacityReservationGroupUpdate = CapacityReservationGroupUpdate
+  { capacityReservationGroupUpdateTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  , capacityReservationGroupUpdateProperties :: !(Maybe CapacityReservationGroupProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CapacityReservationGroupUpdate
+instance A.FromJSON CapacityReservationGroupUpdate where
+  parseJSON = A.withObject "CapacityReservationGroupUpdate" $ \o ->
+    CapacityReservationGroupUpdate
+      <$> (o .:? "tags")
+      <*> (o .:? "properties")
+
+-- | ToJSON CapacityReservationGroupUpdate
+instance A.ToJSON CapacityReservationGroupUpdate where
+  toJSON CapacityReservationGroupUpdate{..} =
+    _omitNulls
+      [ "tags" .= capacityReservationGroupUpdateTags
+      , "properties" .= capacityReservationGroupUpdateProperties
+      ]
+
+-- | Construct a value of type 'CapacityReservationGroupUpdate' (by applying it's required fields, if any)
+mkCapacityReservationGroupUpdate
+  :: CapacityReservationGroupUpdate
+mkCapacityReservationGroupUpdate =
+  CapacityReservationGroupUpdate
+    { capacityReservationGroupUpdateTags = Nothing
+    , capacityReservationGroupUpdateProperties = Nothing
+    }
+
+-- ** CapacityReservationInstanceView
+
+-- | CapacityReservationInstanceView
+-- The instance view of a capacity reservation that provides as snapshot of the runtime properties of the capacity reservation that is managed by the platform and can change outside of control plane operations.
+data CapacityReservationInstanceView = CapacityReservationInstanceView
+  { capacityReservationInstanceViewUtilizationInfo :: !(Maybe CapacityReservationUtilization)
+  -- ^ "utilizationInfo"
+  , capacityReservationInstanceViewStatuses :: !(Maybe [InstanceViewStatus])
+  -- ^ "statuses" - The resource status information.
+  , capacityReservationInstanceViewReservationStateInfo
+      :: !(Maybe CapacityReservationStateInfo)
+  -- ^ "reservationStateInfo"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CapacityReservationInstanceView
+instance A.FromJSON CapacityReservationInstanceView where
+  parseJSON = A.withObject "CapacityReservationInstanceView" $ \o ->
+    CapacityReservationInstanceView
+      <$> (o .:? "utilizationInfo")
+      <*> (o .:? "statuses")
+      <*> (o .:? "reservationStateInfo")
+
+-- | ToJSON CapacityReservationInstanceView
+instance A.ToJSON CapacityReservationInstanceView where
+  toJSON CapacityReservationInstanceView{..} =
+    _omitNulls
+      [ "utilizationInfo" .= capacityReservationInstanceViewUtilizationInfo
+      , "statuses" .= capacityReservationInstanceViewStatuses
+      , "reservationStateInfo" .= capacityReservationInstanceViewReservationStateInfo
+      ]
+
+-- | Construct a value of type 'CapacityReservationInstanceView' (by applying it's required fields, if any)
+mkCapacityReservationInstanceView
+  :: CapacityReservationInstanceView
+mkCapacityReservationInstanceView =
+  CapacityReservationInstanceView
+    { capacityReservationInstanceViewUtilizationInfo = Nothing
+    , capacityReservationInstanceViewStatuses = Nothing
+    , capacityReservationInstanceViewReservationStateInfo = Nothing
+    }
+
+-- ** CapacityReservationInstanceViewWithName
+
+-- | CapacityReservationInstanceViewWithName
+data CapacityReservationInstanceViewWithName = CapacityReservationInstanceViewWithName
+  { capacityReservationInstanceViewWithNameUtilizationInfo
+      :: !(Maybe CapacityReservationUtilization)
+  -- ^ "utilizationInfo"
+  , capacityReservationInstanceViewWithNameStatuses :: !(Maybe [InstanceViewStatus])
+  -- ^ "statuses" - The resource status information.
+  , capacityReservationInstanceViewWithNameReservationStateInfo
+      :: !(Maybe CapacityReservationStateInfo)
+  -- ^ "reservationStateInfo"
+  , capacityReservationInstanceViewWithNameName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the capacity reservation.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CapacityReservationInstanceViewWithName
+instance A.FromJSON CapacityReservationInstanceViewWithName where
+  parseJSON = A.withObject "CapacityReservationInstanceViewWithName" $ \o ->
+    CapacityReservationInstanceViewWithName
+      <$> (o .:? "utilizationInfo")
+      <*> (o .:? "statuses")
+      <*> (o .:? "reservationStateInfo")
+      <*> (o .:? "name")
+
+-- | ToJSON CapacityReservationInstanceViewWithName
+instance A.ToJSON CapacityReservationInstanceViewWithName where
+  toJSON CapacityReservationInstanceViewWithName{..} =
+    _omitNulls
+      [ "utilizationInfo" .= capacityReservationInstanceViewWithNameUtilizationInfo
+      , "statuses" .= capacityReservationInstanceViewWithNameStatuses
+      , "reservationStateInfo" .= capacityReservationInstanceViewWithNameReservationStateInfo
+      , "name" .= capacityReservationInstanceViewWithNameName
+      ]
+
+-- | Construct a value of type 'CapacityReservationInstanceViewWithName' (by applying it's required fields, if any)
+mkCapacityReservationInstanceViewWithName
+  :: CapacityReservationInstanceViewWithName
+mkCapacityReservationInstanceViewWithName =
+  CapacityReservationInstanceViewWithName
+    { capacityReservationInstanceViewWithNameUtilizationInfo = Nothing
+    , capacityReservationInstanceViewWithNameStatuses = Nothing
+    , capacityReservationInstanceViewWithNameReservationStateInfo = Nothing
+    , capacityReservationInstanceViewWithNameName = Nothing
+    }
+
+-- ** CapacityReservationListResult
+
+-- | CapacityReservationListResult
+-- The list capacity reservation operation response.
+data CapacityReservationListResult = CapacityReservationListResult
+  { capacityReservationListResultValue :: !([CapacityReservation])
+  -- ^ /Required/ "value" - The list of capacity reservations.
+  , capacityReservationListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The URI to fetch the next page of capacity reservations. Call ListNext() with this URI to fetch the next page of capacity reservations.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CapacityReservationListResult
+instance A.FromJSON CapacityReservationListResult where
+  parseJSON = A.withObject "CapacityReservationListResult" $ \o ->
+    CapacityReservationListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON CapacityReservationListResult
+instance A.ToJSON CapacityReservationListResult where
+  toJSON CapacityReservationListResult{..} =
+    _omitNulls
+      [ "value" .= capacityReservationListResultValue
+      , "nextLink" .= capacityReservationListResultNextLink
+      ]
+
+-- | Construct a value of type 'CapacityReservationListResult' (by applying it's required fields, if any)
+mkCapacityReservationListResult
+  :: [CapacityReservation]
+  -- ^ 'capacityReservationListResultValue': The list of capacity reservations.
+  -> CapacityReservationListResult
+mkCapacityReservationListResult capacityReservationListResultValue =
+  CapacityReservationListResult
+    { capacityReservationListResultValue
+    , capacityReservationListResultNextLink = Nothing
+    }
+
 -- ** CapacityReservationProfile
 
 -- | CapacityReservationProfile
@@ -1194,6 +1830,186 @@ mkCapacityReservationProfile =
   CapacityReservationProfile
     { capacityReservationProfileCapacityReservationGroup = Nothing
     , capacityReservationProfileDisableCapacityReservationAssignment = Nothing
+    }
+
+-- ** CapacityReservationProperties
+
+-- | CapacityReservationProperties
+-- Properties of the Capacity reservation.
+data CapacityReservationProperties = CapacityReservationProperties
+  { capacityReservationPropertiesReservationId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "reservationId" - A unique id generated and assigned to the capacity reservation by the platform which does not change throughout the lifetime of the resource.
+  , capacityReservationPropertiesPlatformFaultDomainCount :: !(Maybe Int)
+  -- ^ /ReadOnly/ "platformFaultDomainCount" - Specifies the value of fault domain count that Capacity Reservation supports for requested VM size. **Note:** The fault domain count specified for a resource (like virtual machines scale set) must be less than or equal to this value if it deploys using capacity reservation. Minimum api-version: 2022-08-01.
+  , capacityReservationPropertiesVirtualMachinesAssociated :: !(Maybe [SubResourceReadOnly])
+  -- ^ /ReadOnly/ "virtualMachinesAssociated" - A list of all virtual machine resource ids that are associated with the capacity reservation.
+  , capacityReservationPropertiesProvisioningTime :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "provisioningTime" - The date time when the capacity reservation was last updated.
+  , capacityReservationPropertiesProvisioningState :: !(Maybe Text)
+  -- ^ /ReadOnly/ "provisioningState" - The provisioning state, which only appears in the response.
+  , capacityReservationPropertiesInstanceView :: !(Maybe CapacityReservationInstanceView)
+  -- ^ "instanceView"
+  , capacityReservationPropertiesTimeCreated :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "timeCreated" - Specifies the time at which the Capacity Reservation resource was created. Minimum api-version: 2021-11-01.
+  , capacityReservationPropertiesScheduleProfile :: !(Maybe ScheduleProfile)
+  -- ^ "scheduleProfile"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CapacityReservationProperties
+instance A.FromJSON CapacityReservationProperties where
+  parseJSON = A.withObject "CapacityReservationProperties" $ \o ->
+    CapacityReservationProperties
+      <$> (o .:? "reservationId")
+      <*> (o .:? "platformFaultDomainCount")
+      <*> (o .:? "virtualMachinesAssociated")
+      <*> (o .:? "provisioningTime")
+      <*> (o .:? "provisioningState")
+      <*> (o .:? "instanceView")
+      <*> (o .:? "timeCreated")
+      <*> (o .:? "scheduleProfile")
+
+-- | ToJSON CapacityReservationProperties
+instance A.ToJSON CapacityReservationProperties where
+  toJSON CapacityReservationProperties{..} =
+    _omitNulls
+      [ "reservationId" .= capacityReservationPropertiesReservationId
+      , "platformFaultDomainCount" .= capacityReservationPropertiesPlatformFaultDomainCount
+      , "virtualMachinesAssociated" .= capacityReservationPropertiesVirtualMachinesAssociated
+      , "provisioningTime" .= capacityReservationPropertiesProvisioningTime
+      , "provisioningState" .= capacityReservationPropertiesProvisioningState
+      , "instanceView" .= capacityReservationPropertiesInstanceView
+      , "timeCreated" .= capacityReservationPropertiesTimeCreated
+      , "scheduleProfile" .= capacityReservationPropertiesScheduleProfile
+      ]
+
+-- | Construct a value of type 'CapacityReservationProperties' (by applying it's required fields, if any)
+mkCapacityReservationProperties
+  :: CapacityReservationProperties
+mkCapacityReservationProperties =
+  CapacityReservationProperties
+    { capacityReservationPropertiesReservationId = Nothing
+    , capacityReservationPropertiesPlatformFaultDomainCount = Nothing
+    , capacityReservationPropertiesVirtualMachinesAssociated = Nothing
+    , capacityReservationPropertiesProvisioningTime = Nothing
+    , capacityReservationPropertiesProvisioningState = Nothing
+    , capacityReservationPropertiesInstanceView = Nothing
+    , capacityReservationPropertiesTimeCreated = Nothing
+    , capacityReservationPropertiesScheduleProfile = Nothing
+    }
+
+-- ** CapacityReservationStateInfo
+
+-- | CapacityReservationStateInfo
+-- Details related to the current state for a Future capacity reservation.
+data CapacityReservationStateInfo = CapacityReservationStateInfo
+  { capacityReservationStateInfoReservationState :: !(Maybe ReservationState)
+  -- ^ "reservationState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CapacityReservationStateInfo
+instance A.FromJSON CapacityReservationStateInfo where
+  parseJSON = A.withObject "CapacityReservationStateInfo" $ \o ->
+    CapacityReservationStateInfo
+      <$> (o .:? "reservationState")
+
+-- | ToJSON CapacityReservationStateInfo
+instance A.ToJSON CapacityReservationStateInfo where
+  toJSON CapacityReservationStateInfo{..} =
+    _omitNulls
+      [ "reservationState" .= capacityReservationStateInfoReservationState
+      ]
+
+-- | Construct a value of type 'CapacityReservationStateInfo' (by applying it's required fields, if any)
+mkCapacityReservationStateInfo
+  :: CapacityReservationStateInfo
+mkCapacityReservationStateInfo =
+  CapacityReservationStateInfo
+    { capacityReservationStateInfoReservationState = Nothing
+    }
+
+-- ** CapacityReservationUpdate
+
+-- | CapacityReservationUpdate
+data CapacityReservationUpdate = CapacityReservationUpdate
+  { capacityReservationUpdateTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  , capacityReservationUpdateProperties :: !(Maybe CapacityReservationProperties)
+  -- ^ "properties"
+  , capacityReservationUpdateSku :: !(Maybe Sku)
+  -- ^ "sku"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CapacityReservationUpdate
+instance A.FromJSON CapacityReservationUpdate where
+  parseJSON = A.withObject "CapacityReservationUpdate" $ \o ->
+    CapacityReservationUpdate
+      <$> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "sku")
+
+-- | ToJSON CapacityReservationUpdate
+instance A.ToJSON CapacityReservationUpdate where
+  toJSON CapacityReservationUpdate{..} =
+    _omitNulls
+      [ "tags" .= capacityReservationUpdateTags
+      , "properties" .= capacityReservationUpdateProperties
+      , "sku" .= capacityReservationUpdateSku
+      ]
+
+-- | Construct a value of type 'CapacityReservationUpdate' (by applying it's required fields, if any)
+mkCapacityReservationUpdate
+  :: CapacityReservationUpdate
+mkCapacityReservationUpdate =
+  CapacityReservationUpdate
+    { capacityReservationUpdateTags = Nothing
+    , capacityReservationUpdateProperties = Nothing
+    , capacityReservationUpdateSku = Nothing
+    }
+
+-- ** CapacityReservationUtilization
+
+-- | CapacityReservationUtilization
+-- Represents the capacity reservation utilization in terms of resources allocated.
+data CapacityReservationUtilization = CapacityReservationUtilization
+  { capacityReservationUtilizationCurrentCapacity :: !(Maybe Int)
+  -- ^ /ReadOnly/ "currentCapacity" - The value provides the current capacity of the VM size which was reserved successfully and for which the customer is getting billed. Minimum api-version: 2022-08-01.
+  , capacityReservationUtilizationVirtualMachinesAllocated :: !(Maybe [SubResourceReadOnly])
+  -- ^ /ReadOnly/ "virtualMachinesAllocated" - A list of all virtual machines resource ids allocated against the capacity reservation.
+  , capacityReservationUtilizationUsedReservedCountBySubscription
+      :: !(Maybe (Map.Map String Int))
+  -- ^ /ReadOnly/ "usedReservedCountBySubscription" - For open capacity reservations, this provides a map of the used reserved capacity count keyed by the subscription id (a GUID) that is consuming the capacity, i.e. each entry maps a consuming subscription id to the count of reserved capacity it is currently using. This is populated only for open capacity reservations and is not reported for targeted and block capacity reservations, which instead report allocation through virtualMachinesAllocated. Minimum api-version: 2026-04-01.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON CapacityReservationUtilization
+instance A.FromJSON CapacityReservationUtilization where
+  parseJSON = A.withObject "CapacityReservationUtilization" $ \o ->
+    CapacityReservationUtilization
+      <$> (o .:? "currentCapacity")
+      <*> (o .:? "virtualMachinesAllocated")
+      <*> (o .:? "usedReservedCountBySubscription")
+
+-- | ToJSON CapacityReservationUtilization
+instance A.ToJSON CapacityReservationUtilization where
+  toJSON CapacityReservationUtilization{..} =
+    _omitNulls
+      [ "currentCapacity" .= capacityReservationUtilizationCurrentCapacity
+      , "virtualMachinesAllocated" .= capacityReservationUtilizationVirtualMachinesAllocated
+      , "usedReservedCountBySubscription"
+          .= capacityReservationUtilizationUsedReservedCountBySubscription
+      ]
+
+-- | Construct a value of type 'CapacityReservationUtilization' (by applying it's required fields, if any)
+mkCapacityReservationUtilization
+  :: CapacityReservationUtilization
+mkCapacityReservationUtilization =
+  CapacityReservationUtilization
+    { capacityReservationUtilizationCurrentCapacity = Nothing
+    , capacityReservationUtilizationVirtualMachinesAllocated = Nothing
+    , capacityReservationUtilizationUsedReservedCountBySubscription = Nothing
     }
 
 -- ** CloudError
@@ -1547,6 +2363,37 @@ mkDataDisk dataDiskLun dataDiskCreateOption =
     , dataDiskDeleteOption = Nothing
     }
 
+-- ** DataDiskImage
+
+-- | DataDiskImage
+-- Contains the data disk images information.
+data DataDiskImage = DataDiskImage
+  { dataDiskImageLun :: !(Maybe Int)
+  -- ^ /ReadOnly/ "lun" - Specifies the logical unit number of the data disk. This value is used to identify data disks within the VM and therefore must be unique for each data disk attached to a VM.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DataDiskImage
+instance A.FromJSON DataDiskImage where
+  parseJSON = A.withObject "DataDiskImage" $ \o ->
+    DataDiskImage
+      <$> (o .:? "lun")
+
+-- | ToJSON DataDiskImage
+instance A.ToJSON DataDiskImage where
+  toJSON DataDiskImage{..} =
+    _omitNulls
+      [ "lun" .= dataDiskImageLun
+      ]
+
+-- | Construct a value of type 'DataDiskImage' (by applying it's required fields, if any)
+mkDataDiskImage
+  :: DataDiskImage
+mkDataDiskImage =
+  DataDiskImage
+    { dataDiskImageLun = Nothing
+    }
+
 -- ** DataDisksToAttach
 
 -- | DataDisksToAttach
@@ -1641,6 +2488,664 @@ mkDataDisksToDetach dataDisksToDetachDiskId =
   DataDisksToDetach
     { dataDisksToDetachDiskId
     , dataDisksToDetachDetachOption = Nothing
+    }
+
+-- ** DedicatedHost
+
+-- | DedicatedHost
+data DedicatedHost = DedicatedHost
+  { dedicatedHostId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , dedicatedHostName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  , dedicatedHostType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , dedicatedHostLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , dedicatedHostTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , dedicatedHostProperties :: !(Maybe DedicatedHostProperties)
+  -- ^ "properties"
+  , dedicatedHostSku :: !(Sku)
+  -- ^ /Required/ "sku"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DedicatedHost
+instance A.FromJSON DedicatedHost where
+  parseJSON = A.withObject "DedicatedHost" $ \o ->
+    DedicatedHost
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .: "sku")
+
+-- | ToJSON DedicatedHost
+instance A.ToJSON DedicatedHost where
+  toJSON DedicatedHost{..} =
+    _omitNulls
+      [ "id" .= dedicatedHostId
+      , "name" .= dedicatedHostName
+      , "type" .= dedicatedHostType
+      , "location" .= dedicatedHostLocation
+      , "tags" .= dedicatedHostTags
+      , "properties" .= dedicatedHostProperties
+      , "sku" .= dedicatedHostSku
+      ]
+
+-- | Construct a value of type 'DedicatedHost' (by applying it's required fields, if any)
+mkDedicatedHost
+  :: Text
+  -- ^ 'dedicatedHostLocation': The geo-location where the resource lives
+  -> Sku
+  -- ^ 'dedicatedHostSku'
+  -> DedicatedHost
+mkDedicatedHost dedicatedHostLocation dedicatedHostSku =
+  DedicatedHost
+    { dedicatedHostId = Nothing
+    , dedicatedHostName = Nothing
+    , dedicatedHostType = Nothing
+    , dedicatedHostLocation
+    , dedicatedHostTags = Nothing
+    , dedicatedHostProperties = Nothing
+    , dedicatedHostSku
+    }
+
+-- ** DedicatedHostAllocatableVM
+
+-- | DedicatedHostAllocatableVM
+-- Represents the dedicated host unutilized capacity in terms of a specific VM size.
+data DedicatedHostAllocatableVM = DedicatedHostAllocatableVM
+  { dedicatedHostAllocatableVMVmSize :: !(Maybe Text)
+  -- ^ "vmSize" - VM size in terms of which the unutilized capacity is represented.
+  , dedicatedHostAllocatableVMCount :: !(Maybe Double)
+  -- ^ "count" - Maximum number of VMs of size vmSize that can fit in the dedicated host&#39;s remaining capacity.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DedicatedHostAllocatableVM
+instance A.FromJSON DedicatedHostAllocatableVM where
+  parseJSON = A.withObject "DedicatedHostAllocatableVM" $ \o ->
+    DedicatedHostAllocatableVM
+      <$> (o .:? "vmSize")
+      <*> (o .:? "count")
+
+-- | ToJSON DedicatedHostAllocatableVM
+instance A.ToJSON DedicatedHostAllocatableVM where
+  toJSON DedicatedHostAllocatableVM{..} =
+    _omitNulls
+      [ "vmSize" .= dedicatedHostAllocatableVMVmSize
+      , "count" .= dedicatedHostAllocatableVMCount
+      ]
+
+-- | Construct a value of type 'DedicatedHostAllocatableVM' (by applying it's required fields, if any)
+mkDedicatedHostAllocatableVM
+  :: DedicatedHostAllocatableVM
+mkDedicatedHostAllocatableVM =
+  DedicatedHostAllocatableVM
+    { dedicatedHostAllocatableVMVmSize = Nothing
+    , dedicatedHostAllocatableVMCount = Nothing
+    }
+
+-- ** DedicatedHostAvailableCapacity
+
+-- | DedicatedHostAvailableCapacity
+-- Dedicated host unutilized capacity.
+data DedicatedHostAvailableCapacity = DedicatedHostAvailableCapacity
+  { dedicatedHostAvailableCapacityAllocatableVms :: !(Maybe [DedicatedHostAllocatableVM])
+  -- ^ "allocatableVMs" - The unutilized capacity of the dedicated host represented in terms of each VM size that is allowed to be deployed to the dedicated host.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DedicatedHostAvailableCapacity
+instance A.FromJSON DedicatedHostAvailableCapacity where
+  parseJSON = A.withObject "DedicatedHostAvailableCapacity" $ \o ->
+    DedicatedHostAvailableCapacity
+      <$> (o .:? "allocatableVMs")
+
+-- | ToJSON DedicatedHostAvailableCapacity
+instance A.ToJSON DedicatedHostAvailableCapacity where
+  toJSON DedicatedHostAvailableCapacity{..} =
+    _omitNulls
+      [ "allocatableVMs" .= dedicatedHostAvailableCapacityAllocatableVms
+      ]
+
+-- | Construct a value of type 'DedicatedHostAvailableCapacity' (by applying it's required fields, if any)
+mkDedicatedHostAvailableCapacity
+  :: DedicatedHostAvailableCapacity
+mkDedicatedHostAvailableCapacity =
+  DedicatedHostAvailableCapacity
+    { dedicatedHostAvailableCapacityAllocatableVms = Nothing
+    }
+
+-- ** DedicatedHostGroup
+
+-- | DedicatedHostGroup
+data DedicatedHostGroup = DedicatedHostGroup
+  { dedicatedHostGroupId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , dedicatedHostGroupName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  , dedicatedHostGroupType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , dedicatedHostGroupLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , dedicatedHostGroupTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , dedicatedHostGroupProperties :: !(Maybe DedicatedHostGroupProperties)
+  -- ^ "properties"
+  , dedicatedHostGroupZones :: !(Maybe [Text])
+  -- ^ "zones" - The availability zones.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DedicatedHostGroup
+instance A.FromJSON DedicatedHostGroup where
+  parseJSON = A.withObject "DedicatedHostGroup" $ \o ->
+    DedicatedHostGroup
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "zones")
+
+-- | ToJSON DedicatedHostGroup
+instance A.ToJSON DedicatedHostGroup where
+  toJSON DedicatedHostGroup{..} =
+    _omitNulls
+      [ "id" .= dedicatedHostGroupId
+      , "name" .= dedicatedHostGroupName
+      , "type" .= dedicatedHostGroupType
+      , "location" .= dedicatedHostGroupLocation
+      , "tags" .= dedicatedHostGroupTags
+      , "properties" .= dedicatedHostGroupProperties
+      , "zones" .= dedicatedHostGroupZones
+      ]
+
+-- | Construct a value of type 'DedicatedHostGroup' (by applying it's required fields, if any)
+mkDedicatedHostGroup
+  :: Text
+  -- ^ 'dedicatedHostGroupLocation': The geo-location where the resource lives
+  -> DedicatedHostGroup
+mkDedicatedHostGroup dedicatedHostGroupLocation =
+  DedicatedHostGroup
+    { dedicatedHostGroupId = Nothing
+    , dedicatedHostGroupName = Nothing
+    , dedicatedHostGroupType = Nothing
+    , dedicatedHostGroupLocation
+    , dedicatedHostGroupTags = Nothing
+    , dedicatedHostGroupProperties = Nothing
+    , dedicatedHostGroupZones = Nothing
+    }
+
+-- ** DedicatedHostGroupInstanceView
+
+-- | DedicatedHostGroupInstanceView
+data DedicatedHostGroupInstanceView = DedicatedHostGroupInstanceView
+  { dedicatedHostGroupInstanceViewHosts :: !(Maybe [DedicatedHostInstanceViewWithName])
+  -- ^ "hosts" - List of instance view of the dedicated hosts under the dedicated host group.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DedicatedHostGroupInstanceView
+instance A.FromJSON DedicatedHostGroupInstanceView where
+  parseJSON = A.withObject "DedicatedHostGroupInstanceView" $ \o ->
+    DedicatedHostGroupInstanceView
+      <$> (o .:? "hosts")
+
+-- | ToJSON DedicatedHostGroupInstanceView
+instance A.ToJSON DedicatedHostGroupInstanceView where
+  toJSON DedicatedHostGroupInstanceView{..} =
+    _omitNulls
+      [ "hosts" .= dedicatedHostGroupInstanceViewHosts
+      ]
+
+-- | Construct a value of type 'DedicatedHostGroupInstanceView' (by applying it's required fields, if any)
+mkDedicatedHostGroupInstanceView
+  :: DedicatedHostGroupInstanceView
+mkDedicatedHostGroupInstanceView =
+  DedicatedHostGroupInstanceView
+    { dedicatedHostGroupInstanceViewHosts = Nothing
+    }
+
+-- ** DedicatedHostGroupListResult
+
+-- | DedicatedHostGroupListResult
+-- The List Dedicated Host Group with resource group response.
+data DedicatedHostGroupListResult = DedicatedHostGroupListResult
+  { dedicatedHostGroupListResultValue :: !([DedicatedHostGroup])
+  -- ^ /Required/ "value" - The list of dedicated host groups.
+  , dedicatedHostGroupListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The URI to fetch the next page of Dedicated Host Groups. Call ListNext() with this URI to fetch the next page of Dedicated Host Groups.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DedicatedHostGroupListResult
+instance A.FromJSON DedicatedHostGroupListResult where
+  parseJSON = A.withObject "DedicatedHostGroupListResult" $ \o ->
+    DedicatedHostGroupListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON DedicatedHostGroupListResult
+instance A.ToJSON DedicatedHostGroupListResult where
+  toJSON DedicatedHostGroupListResult{..} =
+    _omitNulls
+      [ "value" .= dedicatedHostGroupListResultValue
+      , "nextLink" .= dedicatedHostGroupListResultNextLink
+      ]
+
+-- | Construct a value of type 'DedicatedHostGroupListResult' (by applying it's required fields, if any)
+mkDedicatedHostGroupListResult
+  :: [DedicatedHostGroup]
+  -- ^ 'dedicatedHostGroupListResultValue': The list of dedicated host groups.
+  -> DedicatedHostGroupListResult
+mkDedicatedHostGroupListResult dedicatedHostGroupListResultValue =
+  DedicatedHostGroupListResult
+    { dedicatedHostGroupListResultValue
+    , dedicatedHostGroupListResultNextLink = Nothing
+    }
+
+-- ** DedicatedHostGroupProperties
+
+-- | DedicatedHostGroupProperties
+-- Dedicated Host Group Properties.
+data DedicatedHostGroupProperties = DedicatedHostGroupProperties
+  { dedicatedHostGroupPropertiesPlatformFaultDomainCount :: !(Int)
+  -- ^ /Required/ "platformFaultDomainCount" - Number of fault domains that the host group can span.
+  , dedicatedHostGroupPropertiesHosts :: !(Maybe [SubResourceReadOnly])
+  -- ^ /ReadOnly/ "hosts" - A list of references to all dedicated hosts in the dedicated host group.
+  , dedicatedHostGroupPropertiesInstanceView :: !(Maybe DedicatedHostGroupInstanceView)
+  -- ^ "instanceView"
+  , dedicatedHostGroupPropertiesSupportAutomaticPlacement :: !(Maybe Bool)
+  -- ^ "supportAutomaticPlacement" - Specifies whether virtual machines or virtual machine scale sets can be placed automatically on the dedicated host group. Automatic placement means resources are allocated on dedicated hosts, that are chosen by Azure, under the dedicated host group. The value is defaulted to &#39;false&#39; when not provided. Minimum api-version: 2020-06-01.
+  , dedicatedHostGroupPropertiesAdditionalCapabilities
+      :: !(Maybe DedicatedHostGroupPropertiesAdditionalCapabilities)
+  -- ^ "additionalCapabilities"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DedicatedHostGroupProperties
+instance A.FromJSON DedicatedHostGroupProperties where
+  parseJSON = A.withObject "DedicatedHostGroupProperties" $ \o ->
+    DedicatedHostGroupProperties
+      <$> (o .: "platformFaultDomainCount")
+      <*> (o .:? "hosts")
+      <*> (o .:? "instanceView")
+      <*> (o .:? "supportAutomaticPlacement")
+      <*> (o .:? "additionalCapabilities")
+
+-- | ToJSON DedicatedHostGroupProperties
+instance A.ToJSON DedicatedHostGroupProperties where
+  toJSON DedicatedHostGroupProperties{..} =
+    _omitNulls
+      [ "platformFaultDomainCount" .= dedicatedHostGroupPropertiesPlatformFaultDomainCount
+      , "hosts" .= dedicatedHostGroupPropertiesHosts
+      , "instanceView" .= dedicatedHostGroupPropertiesInstanceView
+      , "supportAutomaticPlacement" .= dedicatedHostGroupPropertiesSupportAutomaticPlacement
+      , "additionalCapabilities" .= dedicatedHostGroupPropertiesAdditionalCapabilities
+      ]
+
+-- | Construct a value of type 'DedicatedHostGroupProperties' (by applying it's required fields, if any)
+mkDedicatedHostGroupProperties
+  :: Int
+  -- ^ 'dedicatedHostGroupPropertiesPlatformFaultDomainCount': Number of fault domains that the host group can span.
+  -> DedicatedHostGroupProperties
+mkDedicatedHostGroupProperties dedicatedHostGroupPropertiesPlatformFaultDomainCount =
+  DedicatedHostGroupProperties
+    { dedicatedHostGroupPropertiesPlatformFaultDomainCount
+    , dedicatedHostGroupPropertiesHosts = Nothing
+    , dedicatedHostGroupPropertiesInstanceView = Nothing
+    , dedicatedHostGroupPropertiesSupportAutomaticPlacement = Nothing
+    , dedicatedHostGroupPropertiesAdditionalCapabilities = Nothing
+    }
+
+-- ** DedicatedHostGroupPropertiesAdditionalCapabilities
+
+-- | DedicatedHostGroupPropertiesAdditionalCapabilities
+-- Enables or disables a capability on the dedicated host group. Minimum api-version: 2022-03-01.
+data DedicatedHostGroupPropertiesAdditionalCapabilities = DedicatedHostGroupPropertiesAdditionalCapabilities
+  { dedicatedHostGroupPropertiesAdditionalCapabilitiesUltraSsdEnabled :: !(Maybe Bool)
+  -- ^ "ultraSSDEnabled" - The flag that enables or disables a capability to have UltraSSD Enabled Virtual Machines on Dedicated Hosts of the Dedicated Host Group. For the Virtual Machines to be UltraSSD Enabled, UltraSSDEnabled flag for the resource needs to be set true as well. The value is defaulted to &#39;false&#39; when not provided. Please refer to https://docs.microsoft.com/en-us/azure/virtual-machines/disks-enable-ultra-ssd for more details on Ultra SSD feature. **Note:** The ultraSSDEnabled setting can only be enabled for Host Groups that are created as zonal. Minimum api-version: 2022-03-01.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DedicatedHostGroupPropertiesAdditionalCapabilities
+instance A.FromJSON DedicatedHostGroupPropertiesAdditionalCapabilities where
+  parseJSON = A.withObject "DedicatedHostGroupPropertiesAdditionalCapabilities" $ \o ->
+    DedicatedHostGroupPropertiesAdditionalCapabilities
+      <$> (o .:? "ultraSSDEnabled")
+
+-- | ToJSON DedicatedHostGroupPropertiesAdditionalCapabilities
+instance A.ToJSON DedicatedHostGroupPropertiesAdditionalCapabilities where
+  toJSON DedicatedHostGroupPropertiesAdditionalCapabilities{..} =
+    _omitNulls
+      [ "ultraSSDEnabled" .= dedicatedHostGroupPropertiesAdditionalCapabilitiesUltraSsdEnabled
+      ]
+
+-- | Construct a value of type 'DedicatedHostGroupPropertiesAdditionalCapabilities' (by applying it's required fields, if any)
+mkDedicatedHostGroupPropertiesAdditionalCapabilities
+  :: DedicatedHostGroupPropertiesAdditionalCapabilities
+mkDedicatedHostGroupPropertiesAdditionalCapabilities =
+  DedicatedHostGroupPropertiesAdditionalCapabilities
+    { dedicatedHostGroupPropertiesAdditionalCapabilitiesUltraSsdEnabled = Nothing
+    }
+
+-- ** DedicatedHostGroupUpdate
+
+-- | DedicatedHostGroupUpdate
+data DedicatedHostGroupUpdate = DedicatedHostGroupUpdate
+  { dedicatedHostGroupUpdateTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  , dedicatedHostGroupUpdateProperties :: !(Maybe DedicatedHostGroupProperties)
+  -- ^ "properties"
+  , dedicatedHostGroupUpdateZones :: !(Maybe [Text])
+  -- ^ "zones" - Availability Zone to use for this host group. Only single zone is supported. The zone can be assigned only during creation. If not provided, the group supports all zones in the region. If provided, enforces each host in the group to be in the same zone.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DedicatedHostGroupUpdate
+instance A.FromJSON DedicatedHostGroupUpdate where
+  parseJSON = A.withObject "DedicatedHostGroupUpdate" $ \o ->
+    DedicatedHostGroupUpdate
+      <$> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "zones")
+
+-- | ToJSON DedicatedHostGroupUpdate
+instance A.ToJSON DedicatedHostGroupUpdate where
+  toJSON DedicatedHostGroupUpdate{..} =
+    _omitNulls
+      [ "tags" .= dedicatedHostGroupUpdateTags
+      , "properties" .= dedicatedHostGroupUpdateProperties
+      , "zones" .= dedicatedHostGroupUpdateZones
+      ]
+
+-- | Construct a value of type 'DedicatedHostGroupUpdate' (by applying it's required fields, if any)
+mkDedicatedHostGroupUpdate
+  :: DedicatedHostGroupUpdate
+mkDedicatedHostGroupUpdate =
+  DedicatedHostGroupUpdate
+    { dedicatedHostGroupUpdateTags = Nothing
+    , dedicatedHostGroupUpdateProperties = Nothing
+    , dedicatedHostGroupUpdateZones = Nothing
+    }
+
+-- ** DedicatedHostInstanceView
+
+-- | DedicatedHostInstanceView
+-- The instance view of a dedicated host.
+data DedicatedHostInstanceView = DedicatedHostInstanceView
+  { dedicatedHostInstanceViewAssetId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "assetId" - Specifies the unique id of the dedicated physical machine on which the dedicated host resides.
+  , dedicatedHostInstanceViewAvailableCapacity :: !(Maybe DedicatedHostAvailableCapacity)
+  -- ^ "availableCapacity"
+  , dedicatedHostInstanceViewStatuses :: !(Maybe [InstanceViewStatus])
+  -- ^ "statuses" - The resource status information.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DedicatedHostInstanceView
+instance A.FromJSON DedicatedHostInstanceView where
+  parseJSON = A.withObject "DedicatedHostInstanceView" $ \o ->
+    DedicatedHostInstanceView
+      <$> (o .:? "assetId")
+      <*> (o .:? "availableCapacity")
+      <*> (o .:? "statuses")
+
+-- | ToJSON DedicatedHostInstanceView
+instance A.ToJSON DedicatedHostInstanceView where
+  toJSON DedicatedHostInstanceView{..} =
+    _omitNulls
+      [ "assetId" .= dedicatedHostInstanceViewAssetId
+      , "availableCapacity" .= dedicatedHostInstanceViewAvailableCapacity
+      , "statuses" .= dedicatedHostInstanceViewStatuses
+      ]
+
+-- | Construct a value of type 'DedicatedHostInstanceView' (by applying it's required fields, if any)
+mkDedicatedHostInstanceView
+  :: DedicatedHostInstanceView
+mkDedicatedHostInstanceView =
+  DedicatedHostInstanceView
+    { dedicatedHostInstanceViewAssetId = Nothing
+    , dedicatedHostInstanceViewAvailableCapacity = Nothing
+    , dedicatedHostInstanceViewStatuses = Nothing
+    }
+
+-- ** DedicatedHostInstanceViewWithName
+
+-- | DedicatedHostInstanceViewWithName
+data DedicatedHostInstanceViewWithName = DedicatedHostInstanceViewWithName
+  { dedicatedHostInstanceViewWithNameAssetId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "assetId" - Specifies the unique id of the dedicated physical machine on which the dedicated host resides.
+  , dedicatedHostInstanceViewWithNameAvailableCapacity
+      :: !(Maybe DedicatedHostAvailableCapacity)
+  -- ^ "availableCapacity"
+  , dedicatedHostInstanceViewWithNameStatuses :: !(Maybe [InstanceViewStatus])
+  -- ^ "statuses" - The resource status information.
+  , dedicatedHostInstanceViewWithNameName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the dedicated host.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DedicatedHostInstanceViewWithName
+instance A.FromJSON DedicatedHostInstanceViewWithName where
+  parseJSON = A.withObject "DedicatedHostInstanceViewWithName" $ \o ->
+    DedicatedHostInstanceViewWithName
+      <$> (o .:? "assetId")
+      <*> (o .:? "availableCapacity")
+      <*> (o .:? "statuses")
+      <*> (o .:? "name")
+
+-- | ToJSON DedicatedHostInstanceViewWithName
+instance A.ToJSON DedicatedHostInstanceViewWithName where
+  toJSON DedicatedHostInstanceViewWithName{..} =
+    _omitNulls
+      [ "assetId" .= dedicatedHostInstanceViewWithNameAssetId
+      , "availableCapacity" .= dedicatedHostInstanceViewWithNameAvailableCapacity
+      , "statuses" .= dedicatedHostInstanceViewWithNameStatuses
+      , "name" .= dedicatedHostInstanceViewWithNameName
+      ]
+
+-- | Construct a value of type 'DedicatedHostInstanceViewWithName' (by applying it's required fields, if any)
+mkDedicatedHostInstanceViewWithName
+  :: DedicatedHostInstanceViewWithName
+mkDedicatedHostInstanceViewWithName =
+  DedicatedHostInstanceViewWithName
+    { dedicatedHostInstanceViewWithNameAssetId = Nothing
+    , dedicatedHostInstanceViewWithNameAvailableCapacity = Nothing
+    , dedicatedHostInstanceViewWithNameStatuses = Nothing
+    , dedicatedHostInstanceViewWithNameName = Nothing
+    }
+
+-- ** DedicatedHostListResult
+
+-- | DedicatedHostListResult
+-- The list dedicated host operation response.
+data DedicatedHostListResult = DedicatedHostListResult
+  { dedicatedHostListResultValue :: !([DedicatedHost])
+  -- ^ /Required/ "value" - The list of dedicated hosts.
+  , dedicatedHostListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The URI to fetch the next page of dedicated hosts. Call ListNext() with this URI to fetch the next page of dedicated hosts.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DedicatedHostListResult
+instance A.FromJSON DedicatedHostListResult where
+  parseJSON = A.withObject "DedicatedHostListResult" $ \o ->
+    DedicatedHostListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON DedicatedHostListResult
+instance A.ToJSON DedicatedHostListResult where
+  toJSON DedicatedHostListResult{..} =
+    _omitNulls
+      [ "value" .= dedicatedHostListResultValue
+      , "nextLink" .= dedicatedHostListResultNextLink
+      ]
+
+-- | Construct a value of type 'DedicatedHostListResult' (by applying it's required fields, if any)
+mkDedicatedHostListResult
+  :: [DedicatedHost]
+  -- ^ 'dedicatedHostListResultValue': The list of dedicated hosts.
+  -> DedicatedHostListResult
+mkDedicatedHostListResult dedicatedHostListResultValue =
+  DedicatedHostListResult
+    { dedicatedHostListResultValue
+    , dedicatedHostListResultNextLink = Nothing
+    }
+
+-- ** DedicatedHostProperties
+
+-- | DedicatedHostProperties
+-- Properties of the dedicated host.
+data DedicatedHostProperties = DedicatedHostProperties
+  { dedicatedHostPropertiesPlatformFaultDomain :: !(Maybe Int)
+  -- ^ "platformFaultDomain" - Fault domain of the dedicated host within a dedicated host group.
+  , dedicatedHostPropertiesAutoReplaceOnFailure :: !(Maybe Bool)
+  -- ^ "autoReplaceOnFailure" - Specifies whether the dedicated host should be replaced automatically in case of a failure. The value is defaulted to &#39;true&#39; when not provided.
+  , dedicatedHostPropertiesHostId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "hostId" - A unique id generated and assigned to the dedicated host by the platform. Does not change throughout the lifetime of the host.
+  , dedicatedHostPropertiesVirtualMachines :: !(Maybe [SubResourceReadOnly])
+  -- ^ /ReadOnly/ "virtualMachines" - A list of references to all virtual machines in the Dedicated Host.
+  , dedicatedHostPropertiesLicenseType :: !(Maybe DedicatedHostLicenseTypes)
+  -- ^ "licenseType"
+  , dedicatedHostPropertiesProvisioningTime :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "provisioningTime" - The date when the host was first provisioned.
+  , dedicatedHostPropertiesProvisioningState :: !(Maybe Text)
+  -- ^ /ReadOnly/ "provisioningState" - The provisioning state, which only appears in the response.
+  , dedicatedHostPropertiesInstanceView :: !(Maybe DedicatedHostInstanceView)
+  -- ^ "instanceView"
+  , dedicatedHostPropertiesTimeCreated :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "timeCreated" - Specifies the time at which the Dedicated Host resource was created. Minimum api-version: 2021-11-01.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DedicatedHostProperties
+instance A.FromJSON DedicatedHostProperties where
+  parseJSON = A.withObject "DedicatedHostProperties" $ \o ->
+    DedicatedHostProperties
+      <$> (o .:? "platformFaultDomain")
+      <*> (o .:? "autoReplaceOnFailure")
+      <*> (o .:? "hostId")
+      <*> (o .:? "virtualMachines")
+      <*> (o .:? "licenseType")
+      <*> (o .:? "provisioningTime")
+      <*> (o .:? "provisioningState")
+      <*> (o .:? "instanceView")
+      <*> (o .:? "timeCreated")
+
+-- | ToJSON DedicatedHostProperties
+instance A.ToJSON DedicatedHostProperties where
+  toJSON DedicatedHostProperties{..} =
+    _omitNulls
+      [ "platformFaultDomain" .= dedicatedHostPropertiesPlatformFaultDomain
+      , "autoReplaceOnFailure" .= dedicatedHostPropertiesAutoReplaceOnFailure
+      , "hostId" .= dedicatedHostPropertiesHostId
+      , "virtualMachines" .= dedicatedHostPropertiesVirtualMachines
+      , "licenseType" .= dedicatedHostPropertiesLicenseType
+      , "provisioningTime" .= dedicatedHostPropertiesProvisioningTime
+      , "provisioningState" .= dedicatedHostPropertiesProvisioningState
+      , "instanceView" .= dedicatedHostPropertiesInstanceView
+      , "timeCreated" .= dedicatedHostPropertiesTimeCreated
+      ]
+
+-- | Construct a value of type 'DedicatedHostProperties' (by applying it's required fields, if any)
+mkDedicatedHostProperties
+  :: DedicatedHostProperties
+mkDedicatedHostProperties =
+  DedicatedHostProperties
+    { dedicatedHostPropertiesPlatformFaultDomain = Nothing
+    , dedicatedHostPropertiesAutoReplaceOnFailure = Nothing
+    , dedicatedHostPropertiesHostId = Nothing
+    , dedicatedHostPropertiesVirtualMachines = Nothing
+    , dedicatedHostPropertiesLicenseType = Nothing
+    , dedicatedHostPropertiesProvisioningTime = Nothing
+    , dedicatedHostPropertiesProvisioningState = Nothing
+    , dedicatedHostPropertiesInstanceView = Nothing
+    , dedicatedHostPropertiesTimeCreated = Nothing
+    }
+
+-- ** DedicatedHostSizeListResult
+
+-- | DedicatedHostSizeListResult
+-- The List Dedicated Host sizes operation response.
+data DedicatedHostSizeListResult = DedicatedHostSizeListResult
+  { dedicatedHostSizeListResultValue :: !(Maybe [Text])
+  -- ^ "value" - The list of dedicated host sizes.
+  , dedicatedHostSizeListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DedicatedHostSizeListResult
+instance A.FromJSON DedicatedHostSizeListResult where
+  parseJSON = A.withObject "DedicatedHostSizeListResult" $ \o ->
+    DedicatedHostSizeListResult
+      <$> (o .:? "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON DedicatedHostSizeListResult
+instance A.ToJSON DedicatedHostSizeListResult where
+  toJSON DedicatedHostSizeListResult{..} =
+    _omitNulls
+      [ "value" .= dedicatedHostSizeListResultValue
+      , "nextLink" .= dedicatedHostSizeListResultNextLink
+      ]
+
+-- | Construct a value of type 'DedicatedHostSizeListResult' (by applying it's required fields, if any)
+mkDedicatedHostSizeListResult
+  :: DedicatedHostSizeListResult
+mkDedicatedHostSizeListResult =
+  DedicatedHostSizeListResult
+    { dedicatedHostSizeListResultValue = Nothing
+    , dedicatedHostSizeListResultNextLink = Nothing
+    }
+
+-- ** DedicatedHostUpdate
+
+-- | DedicatedHostUpdate
+data DedicatedHostUpdate = DedicatedHostUpdate
+  { dedicatedHostUpdateTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  , dedicatedHostUpdateProperties :: !(Maybe DedicatedHostProperties)
+  -- ^ "properties"
+  , dedicatedHostUpdateSku :: !(Maybe Sku)
+  -- ^ "sku"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DedicatedHostUpdate
+instance A.FromJSON DedicatedHostUpdate where
+  parseJSON = A.withObject "DedicatedHostUpdate" $ \o ->
+    DedicatedHostUpdate
+      <$> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "sku")
+
+-- | ToJSON DedicatedHostUpdate
+instance A.ToJSON DedicatedHostUpdate where
+  toJSON DedicatedHostUpdate{..} =
+    _omitNulls
+      [ "tags" .= dedicatedHostUpdateTags
+      , "properties" .= dedicatedHostUpdateProperties
+      , "sku" .= dedicatedHostUpdateSku
+      ]
+
+-- | Construct a value of type 'DedicatedHostUpdate' (by applying it's required fields, if any)
+mkDedicatedHostUpdate
+  :: DedicatedHostUpdate
+mkDedicatedHostUpdate =
+  DedicatedHostUpdate
+    { dedicatedHostUpdateTags = Nothing
+    , dedicatedHostUpdateProperties = Nothing
+    , dedicatedHostUpdateSku = Nothing
     }
 
 -- ** DefaultVirtualMachineScaleSetInfo
@@ -1753,6 +3258,37 @@ mkDiffDiskSettings =
     , diffDiskSettingsEnableFullCaching = Nothing
     }
 
+-- ** DisallowedConfiguration
+
+-- | DisallowedConfiguration
+-- Specifies the disallowed configuration for a virtual machine image.
+data DisallowedConfiguration = DisallowedConfiguration
+  { disallowedConfigurationVmDiskType :: !(Maybe VmDiskTypes)
+  -- ^ "vmDiskType"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DisallowedConfiguration
+instance A.FromJSON DisallowedConfiguration where
+  parseJSON = A.withObject "DisallowedConfiguration" $ \o ->
+    DisallowedConfiguration
+      <$> (o .:? "vmDiskType")
+
+-- | ToJSON DisallowedConfiguration
+instance A.ToJSON DisallowedConfiguration where
+  toJSON DisallowedConfiguration{..} =
+    _omitNulls
+      [ "vmDiskType" .= disallowedConfigurationVmDiskType
+      ]
+
+-- | Construct a value of type 'DisallowedConfiguration' (by applying it's required fields, if any)
+mkDisallowedConfiguration
+  :: DisallowedConfiguration
+mkDisallowedConfiguration =
+  DisallowedConfiguration
+    { disallowedConfigurationVmDiskType = Nothing
+    }
+
 -- ** Disk
 
 -- | Disk
@@ -1835,6 +3371,177 @@ mkDisk diskLocation =
     , diskExtendedLocation = Nothing
     }
 
+-- ** DiskAccess
+
+-- | DiskAccess
+data DiskAccess = DiskAccess
+  { diskAccessId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , diskAccessName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  , diskAccessType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , diskAccessLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , diskAccessTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , diskAccessProperties :: !(Maybe DiskAccessProperties)
+  -- ^ "properties"
+  , diskAccessExtendedLocation :: !(Maybe ExtendedLocation)
+  -- ^ "extendedLocation"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DiskAccess
+instance A.FromJSON DiskAccess where
+  parseJSON = A.withObject "DiskAccess" $ \o ->
+    DiskAccess
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "extendedLocation")
+
+-- | ToJSON DiskAccess
+instance A.ToJSON DiskAccess where
+  toJSON DiskAccess{..} =
+    _omitNulls
+      [ "id" .= diskAccessId
+      , "name" .= diskAccessName
+      , "type" .= diskAccessType
+      , "location" .= diskAccessLocation
+      , "tags" .= diskAccessTags
+      , "properties" .= diskAccessProperties
+      , "extendedLocation" .= diskAccessExtendedLocation
+      ]
+
+-- | Construct a value of type 'DiskAccess' (by applying it's required fields, if any)
+mkDiskAccess
+  :: Text
+  -- ^ 'diskAccessLocation': The geo-location where the resource lives
+  -> DiskAccess
+mkDiskAccess diskAccessLocation =
+  DiskAccess
+    { diskAccessId = Nothing
+    , diskAccessName = Nothing
+    , diskAccessType = Nothing
+    , diskAccessLocation
+    , diskAccessTags = Nothing
+    , diskAccessProperties = Nothing
+    , diskAccessExtendedLocation = Nothing
+    }
+
+-- ** DiskAccessList
+
+-- | DiskAccessList
+-- The List disk access operation response.
+data DiskAccessList = DiskAccessList
+  { diskAccessListValue :: !([DiskAccess])
+  -- ^ /Required/ "value" - The DiskAccess items on this page
+  , diskAccessListNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DiskAccessList
+instance A.FromJSON DiskAccessList where
+  parseJSON = A.withObject "DiskAccessList" $ \o ->
+    DiskAccessList
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON DiskAccessList
+instance A.ToJSON DiskAccessList where
+  toJSON DiskAccessList{..} =
+    _omitNulls
+      [ "value" .= diskAccessListValue
+      , "nextLink" .= diskAccessListNextLink
+      ]
+
+-- | Construct a value of type 'DiskAccessList' (by applying it's required fields, if any)
+mkDiskAccessList
+  :: [DiskAccess]
+  -- ^ 'diskAccessListValue': The DiskAccess items on this page
+  -> DiskAccessList
+mkDiskAccessList diskAccessListValue =
+  DiskAccessList
+    { diskAccessListValue
+    , diskAccessListNextLink = Nothing
+    }
+
+-- ** DiskAccessProperties
+
+-- | DiskAccessProperties
+data DiskAccessProperties = DiskAccessProperties
+  { diskAccessPropertiesPrivateEndpointConnections :: !(Maybe [PrivateEndpointConnection])
+  -- ^ /ReadOnly/ "privateEndpointConnections" - A readonly collection of private endpoint connections created on the disk. Currently only one endpoint connection is supported.
+  , diskAccessPropertiesProvisioningState :: !(Maybe Text)
+  -- ^ /ReadOnly/ "provisioningState" - The disk access resource provisioning state.
+  , diskAccessPropertiesTimeCreated :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "timeCreated" - The time when the disk access was created.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DiskAccessProperties
+instance A.FromJSON DiskAccessProperties where
+  parseJSON = A.withObject "DiskAccessProperties" $ \o ->
+    DiskAccessProperties
+      <$> (o .:? "privateEndpointConnections")
+      <*> (o .:? "provisioningState")
+      <*> (o .:? "timeCreated")
+
+-- | ToJSON DiskAccessProperties
+instance A.ToJSON DiskAccessProperties where
+  toJSON DiskAccessProperties{..} =
+    _omitNulls
+      [ "privateEndpointConnections" .= diskAccessPropertiesPrivateEndpointConnections
+      , "provisioningState" .= diskAccessPropertiesProvisioningState
+      , "timeCreated" .= diskAccessPropertiesTimeCreated
+      ]
+
+-- | Construct a value of type 'DiskAccessProperties' (by applying it's required fields, if any)
+mkDiskAccessProperties
+  :: DiskAccessProperties
+mkDiskAccessProperties =
+  DiskAccessProperties
+    { diskAccessPropertiesPrivateEndpointConnections = Nothing
+    , diskAccessPropertiesProvisioningState = Nothing
+    , diskAccessPropertiesTimeCreated = Nothing
+    }
+
+-- ** DiskAccessUpdate
+
+-- | DiskAccessUpdate
+-- Used for updating a disk access resource.
+data DiskAccessUpdate = DiskAccessUpdate
+  { diskAccessUpdateTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DiskAccessUpdate
+instance A.FromJSON DiskAccessUpdate where
+  parseJSON = A.withObject "DiskAccessUpdate" $ \o ->
+    DiskAccessUpdate
+      <$> (o .:? "tags")
+
+-- | ToJSON DiskAccessUpdate
+instance A.ToJSON DiskAccessUpdate where
+  toJSON DiskAccessUpdate{..} =
+    _omitNulls
+      [ "tags" .= diskAccessUpdateTags
+      ]
+
+-- | Construct a value of type 'DiskAccessUpdate' (by applying it's required fields, if any)
+mkDiskAccessUpdate
+  :: DiskAccessUpdate
+mkDiskAccessUpdate =
+  DiskAccessUpdate
+    { diskAccessUpdateTags = Nothing
+    }
+
 -- ** DiskAvailabilityPolicy
 
 -- | DiskAvailabilityPolicy
@@ -1866,6 +3573,106 @@ mkDiskAvailabilityPolicy =
     { diskAvailabilityPolicyActionOnDiskDelay = Nothing
     }
 
+-- ** DiskEncryptionSet
+
+-- | DiskEncryptionSet
+data DiskEncryptionSet = DiskEncryptionSet
+  { diskEncryptionSetId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , diskEncryptionSetName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  , diskEncryptionSetType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , diskEncryptionSetLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , diskEncryptionSetTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , diskEncryptionSetProperties :: !(Maybe EncryptionSetProperties)
+  -- ^ "properties"
+  , diskEncryptionSetIdentity :: !(Maybe EncryptionSetIdentity)
+  -- ^ "identity"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DiskEncryptionSet
+instance A.FromJSON DiskEncryptionSet where
+  parseJSON = A.withObject "DiskEncryptionSet" $ \o ->
+    DiskEncryptionSet
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "identity")
+
+-- | ToJSON DiskEncryptionSet
+instance A.ToJSON DiskEncryptionSet where
+  toJSON DiskEncryptionSet{..} =
+    _omitNulls
+      [ "id" .= diskEncryptionSetId
+      , "name" .= diskEncryptionSetName
+      , "type" .= diskEncryptionSetType
+      , "location" .= diskEncryptionSetLocation
+      , "tags" .= diskEncryptionSetTags
+      , "properties" .= diskEncryptionSetProperties
+      , "identity" .= diskEncryptionSetIdentity
+      ]
+
+-- | Construct a value of type 'DiskEncryptionSet' (by applying it's required fields, if any)
+mkDiskEncryptionSet
+  :: Text
+  -- ^ 'diskEncryptionSetLocation': The geo-location where the resource lives
+  -> DiskEncryptionSet
+mkDiskEncryptionSet diskEncryptionSetLocation =
+  DiskEncryptionSet
+    { diskEncryptionSetId = Nothing
+    , diskEncryptionSetName = Nothing
+    , diskEncryptionSetType = Nothing
+    , diskEncryptionSetLocation
+    , diskEncryptionSetTags = Nothing
+    , diskEncryptionSetProperties = Nothing
+    , diskEncryptionSetIdentity = Nothing
+    }
+
+-- ** DiskEncryptionSetList
+
+-- | DiskEncryptionSetList
+-- The List disk encryption set operation response.
+data DiskEncryptionSetList = DiskEncryptionSetList
+  { diskEncryptionSetListValue :: !([DiskEncryptionSet])
+  -- ^ /Required/ "value" - The DiskEncryptionSet items on this page
+  , diskEncryptionSetListNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DiskEncryptionSetList
+instance A.FromJSON DiskEncryptionSetList where
+  parseJSON = A.withObject "DiskEncryptionSetList" $ \o ->
+    DiskEncryptionSetList
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON DiskEncryptionSetList
+instance A.ToJSON DiskEncryptionSetList where
+  toJSON DiskEncryptionSetList{..} =
+    _omitNulls
+      [ "value" .= diskEncryptionSetListValue
+      , "nextLink" .= diskEncryptionSetListNextLink
+      ]
+
+-- | Construct a value of type 'DiskEncryptionSetList' (by applying it's required fields, if any)
+mkDiskEncryptionSetList
+  :: [DiskEncryptionSet]
+  -- ^ 'diskEncryptionSetListValue': The DiskEncryptionSet items on this page
+  -> DiskEncryptionSetList
+mkDiskEncryptionSetList diskEncryptionSetListValue =
+  DiskEncryptionSetList
+    { diskEncryptionSetListValue
+    , diskEncryptionSetListNextLink = Nothing
+    }
+
 -- ** DiskEncryptionSetParameters
 
 -- | DiskEncryptionSetParameters
@@ -1895,6 +3702,94 @@ mkDiskEncryptionSetParameters
 mkDiskEncryptionSetParameters =
   DiskEncryptionSetParameters
     { diskEncryptionSetParametersId = Nothing
+    }
+
+-- ** DiskEncryptionSetUpdate
+
+-- | DiskEncryptionSetUpdate
+-- disk encryption set update resource.
+data DiskEncryptionSetUpdate = DiskEncryptionSetUpdate
+  { diskEncryptionSetUpdateProperties :: !(Maybe DiskEncryptionSetUpdateProperties)
+  -- ^ "properties"
+  , diskEncryptionSetUpdateTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  , diskEncryptionSetUpdateIdentity :: !(Maybe EncryptionSetIdentity)
+  -- ^ "identity"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DiskEncryptionSetUpdate
+instance A.FromJSON DiskEncryptionSetUpdate where
+  parseJSON = A.withObject "DiskEncryptionSetUpdate" $ \o ->
+    DiskEncryptionSetUpdate
+      <$> (o .:? "properties")
+      <*> (o .:? "tags")
+      <*> (o .:? "identity")
+
+-- | ToJSON DiskEncryptionSetUpdate
+instance A.ToJSON DiskEncryptionSetUpdate where
+  toJSON DiskEncryptionSetUpdate{..} =
+    _omitNulls
+      [ "properties" .= diskEncryptionSetUpdateProperties
+      , "tags" .= diskEncryptionSetUpdateTags
+      , "identity" .= diskEncryptionSetUpdateIdentity
+      ]
+
+-- | Construct a value of type 'DiskEncryptionSetUpdate' (by applying it's required fields, if any)
+mkDiskEncryptionSetUpdate
+  :: DiskEncryptionSetUpdate
+mkDiskEncryptionSetUpdate =
+  DiskEncryptionSetUpdate
+    { diskEncryptionSetUpdateProperties = Nothing
+    , diskEncryptionSetUpdateTags = Nothing
+    , diskEncryptionSetUpdateIdentity = Nothing
+    }
+
+-- ** DiskEncryptionSetUpdateProperties
+
+-- | DiskEncryptionSetUpdateProperties
+-- disk encryption set resource update properties.
+data DiskEncryptionSetUpdateProperties = DiskEncryptionSetUpdateProperties
+  { diskEncryptionSetUpdatePropertiesEncryptionType :: !(Maybe DiskEncryptionSetType)
+  -- ^ "encryptionType"
+  , diskEncryptionSetUpdatePropertiesActiveKey :: !(Maybe KeyForDiskEncryptionSet)
+  -- ^ "activeKey"
+  , diskEncryptionSetUpdatePropertiesRotationToLatestKeyVersionEnabled :: !(Maybe Bool)
+  -- ^ "rotationToLatestKeyVersionEnabled" - Set this flag to true to enable auto-updating of this disk encryption set to the latest key version.
+  , diskEncryptionSetUpdatePropertiesFederatedClientId :: !(Maybe Text)
+  -- ^ "federatedClientId" - Multi-tenant application client id to access key vault in a different tenant. Setting the value to &#39;None&#39; will clear the property.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DiskEncryptionSetUpdateProperties
+instance A.FromJSON DiskEncryptionSetUpdateProperties where
+  parseJSON = A.withObject "DiskEncryptionSetUpdateProperties" $ \o ->
+    DiskEncryptionSetUpdateProperties
+      <$> (o .:? "encryptionType")
+      <*> (o .:? "activeKey")
+      <*> (o .:? "rotationToLatestKeyVersionEnabled")
+      <*> (o .:? "federatedClientId")
+
+-- | ToJSON DiskEncryptionSetUpdateProperties
+instance A.ToJSON DiskEncryptionSetUpdateProperties where
+  toJSON DiskEncryptionSetUpdateProperties{..} =
+    _omitNulls
+      [ "encryptionType" .= diskEncryptionSetUpdatePropertiesEncryptionType
+      , "activeKey" .= diskEncryptionSetUpdatePropertiesActiveKey
+      , "rotationToLatestKeyVersionEnabled"
+          .= diskEncryptionSetUpdatePropertiesRotationToLatestKeyVersionEnabled
+      , "federatedClientId" .= diskEncryptionSetUpdatePropertiesFederatedClientId
+      ]
+
+-- | Construct a value of type 'DiskEncryptionSetUpdateProperties' (by applying it's required fields, if any)
+mkDiskEncryptionSetUpdateProperties
+  :: DiskEncryptionSetUpdateProperties
+mkDiskEncryptionSetUpdateProperties =
+  DiskEncryptionSetUpdateProperties
+    { diskEncryptionSetUpdatePropertiesEncryptionType = Nothing
+    , diskEncryptionSetUpdatePropertiesActiveKey = Nothing
+    , diskEncryptionSetUpdatePropertiesRotationToLatestKeyVersionEnabled = Nothing
+    , diskEncryptionSetUpdatePropertiesFederatedClientId = Nothing
     }
 
 -- ** DiskEncryptionSettings
@@ -2267,6 +4162,340 @@ mkDiskPurchasePlan diskPurchasePlanName diskPurchasePlanPublisher diskPurchasePl
     , diskPurchasePlanPromotionCode = Nothing
     }
 
+-- ** DiskRestorePoint
+
+-- | DiskRestorePoint
+data DiskRestorePoint = DiskRestorePoint
+  { diskRestorePointId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , diskRestorePointName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  , diskRestorePointType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , diskRestorePointLocation :: !(Text)
+  -- ^ /Required/ "location" - Resource location
+  , diskRestorePointTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  , diskRestorePointProperties :: !(Maybe DiskRestorePointProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DiskRestorePoint
+instance A.FromJSON DiskRestorePoint where
+  parseJSON = A.withObject "DiskRestorePoint" $ \o ->
+    DiskRestorePoint
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+
+-- | ToJSON DiskRestorePoint
+instance A.ToJSON DiskRestorePoint where
+  toJSON DiskRestorePoint{..} =
+    _omitNulls
+      [ "id" .= diskRestorePointId
+      , "name" .= diskRestorePointName
+      , "type" .= diskRestorePointType
+      , "location" .= diskRestorePointLocation
+      , "tags" .= diskRestorePointTags
+      , "properties" .= diskRestorePointProperties
+      ]
+
+-- | Construct a value of type 'DiskRestorePoint' (by applying it's required fields, if any)
+mkDiskRestorePoint
+  :: Text
+  -- ^ 'diskRestorePointLocation': Resource location
+  -> DiskRestorePoint
+mkDiskRestorePoint diskRestorePointLocation =
+  DiskRestorePoint
+    { diskRestorePointId = Nothing
+    , diskRestorePointName = Nothing
+    , diskRestorePointType = Nothing
+    , diskRestorePointLocation
+    , diskRestorePointTags = Nothing
+    , diskRestorePointProperties = Nothing
+    }
+
+-- ** DiskRestorePointAttributes
+
+-- | DiskRestorePointAttributes
+data DiskRestorePointAttributes = DiskRestorePointAttributes
+  { diskRestorePointAttributesId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , diskRestorePointAttributesEncryption :: !(Maybe RestorePointEncryption)
+  -- ^ "encryption"
+  , diskRestorePointAttributesSourceDiskRestorePoint :: !(Maybe ApiEntityReference)
+  -- ^ "sourceDiskRestorePoint"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DiskRestorePointAttributes
+instance A.FromJSON DiskRestorePointAttributes where
+  parseJSON = A.withObject "DiskRestorePointAttributes" $ \o ->
+    DiskRestorePointAttributes
+      <$> (o .:? "id")
+      <*> (o .:? "encryption")
+      <*> (o .:? "sourceDiskRestorePoint")
+
+-- | ToJSON DiskRestorePointAttributes
+instance A.ToJSON DiskRestorePointAttributes where
+  toJSON DiskRestorePointAttributes{..} =
+    _omitNulls
+      [ "id" .= diskRestorePointAttributesId
+      , "encryption" .= diskRestorePointAttributesEncryption
+      , "sourceDiskRestorePoint" .= diskRestorePointAttributesSourceDiskRestorePoint
+      ]
+
+-- | Construct a value of type 'DiskRestorePointAttributes' (by applying it's required fields, if any)
+mkDiskRestorePointAttributes
+  :: DiskRestorePointAttributes
+mkDiskRestorePointAttributes =
+  DiskRestorePointAttributes
+    { diskRestorePointAttributesId = Nothing
+    , diskRestorePointAttributesEncryption = Nothing
+    , diskRestorePointAttributesSourceDiskRestorePoint = Nothing
+    }
+
+-- ** DiskRestorePointInstanceView
+
+-- | DiskRestorePointInstanceView
+-- The instance view of a disk restore point.
+data DiskRestorePointInstanceView = DiskRestorePointInstanceView
+  { diskRestorePointInstanceViewId :: !(Maybe Text)
+  -- ^ "id" - Disk restore point Id.
+  , diskRestorePointInstanceViewSnapshotAccessState :: !(Maybe CommonSnapshotAccessState)
+  -- ^ "snapshotAccessState"
+  , diskRestorePointInstanceViewReplicationStatus
+      :: !(Maybe DiskRestorePointReplicationStatus)
+  -- ^ "replicationStatus"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DiskRestorePointInstanceView
+instance A.FromJSON DiskRestorePointInstanceView where
+  parseJSON = A.withObject "DiskRestorePointInstanceView" $ \o ->
+    DiskRestorePointInstanceView
+      <$> (o .:? "id")
+      <*> (o .:? "snapshotAccessState")
+      <*> (o .:? "replicationStatus")
+
+-- | ToJSON DiskRestorePointInstanceView
+instance A.ToJSON DiskRestorePointInstanceView where
+  toJSON DiskRestorePointInstanceView{..} =
+    _omitNulls
+      [ "id" .= diskRestorePointInstanceViewId
+      , "snapshotAccessState" .= diskRestorePointInstanceViewSnapshotAccessState
+      , "replicationStatus" .= diskRestorePointInstanceViewReplicationStatus
+      ]
+
+-- | Construct a value of type 'DiskRestorePointInstanceView' (by applying it's required fields, if any)
+mkDiskRestorePointInstanceView
+  :: DiskRestorePointInstanceView
+mkDiskRestorePointInstanceView =
+  DiskRestorePointInstanceView
+    { diskRestorePointInstanceViewId = Nothing
+    , diskRestorePointInstanceViewSnapshotAccessState = Nothing
+    , diskRestorePointInstanceViewReplicationStatus = Nothing
+    }
+
+-- ** DiskRestorePointList
+
+-- | DiskRestorePointList
+-- The List Disk Restore Points operation response.
+data DiskRestorePointList = DiskRestorePointList
+  { diskRestorePointListValue :: !([DiskRestorePoint])
+  -- ^ /Required/ "value" - The DiskRestorePoint items on this page
+  , diskRestorePointListNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DiskRestorePointList
+instance A.FromJSON DiskRestorePointList where
+  parseJSON = A.withObject "DiskRestorePointList" $ \o ->
+    DiskRestorePointList
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON DiskRestorePointList
+instance A.ToJSON DiskRestorePointList where
+  toJSON DiskRestorePointList{..} =
+    _omitNulls
+      [ "value" .= diskRestorePointListValue
+      , "nextLink" .= diskRestorePointListNextLink
+      ]
+
+-- | Construct a value of type 'DiskRestorePointList' (by applying it's required fields, if any)
+mkDiskRestorePointList
+  :: [DiskRestorePoint]
+  -- ^ 'diskRestorePointListValue': The DiskRestorePoint items on this page
+  -> DiskRestorePointList
+mkDiskRestorePointList diskRestorePointListValue =
+  DiskRestorePointList
+    { diskRestorePointListValue
+    , diskRestorePointListNextLink = Nothing
+    }
+
+-- ** DiskRestorePointProperties
+
+-- | DiskRestorePointProperties
+-- Properties of an incremental disk restore point
+data DiskRestorePointProperties = DiskRestorePointProperties
+  { diskRestorePointPropertiesTimeCreated :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "timeCreated" - The timestamp of restorePoint creation
+  , diskRestorePointPropertiesSourceResourceId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "sourceResourceId" - arm id of source disk or source disk restore point.
+  , diskRestorePointPropertiesOsType :: !(Maybe CommonOperatingSystemTypes)
+  -- ^ "osType"
+  , diskRestorePointPropertiesHyperVGeneration :: !(Maybe CommonHyperVGeneration)
+  -- ^ "hyperVGeneration"
+  , diskRestorePointPropertiesPurchasePlan :: !(Maybe DiskPurchasePlan)
+  -- ^ "purchasePlan"
+  , diskRestorePointPropertiesSupportedCapabilities :: !(Maybe SupportedCapabilities)
+  -- ^ "supportedCapabilities"
+  , diskRestorePointPropertiesFamilyId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "familyId" - id of the backing snapshot&#39;s MIS family
+  , diskRestorePointPropertiesSourceUniqueId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "sourceUniqueId" - unique incarnation id of the source disk
+  , diskRestorePointPropertiesEncryption :: !(Maybe Encryption)
+  -- ^ "encryption"
+  , diskRestorePointPropertiesSupportsHibernation :: !(Maybe Bool)
+  -- ^ "supportsHibernation" - Indicates the OS on a disk supports hibernation.
+  , diskRestorePointPropertiesNetworkAccessPolicy :: !(Maybe NetworkAccessPolicy)
+  -- ^ "networkAccessPolicy"
+  , diskRestorePointPropertiesPublicNetworkAccess :: !(Maybe PublicNetworkAccess)
+  -- ^ "publicNetworkAccess"
+  , diskRestorePointPropertiesDiskAccessId :: !(Maybe Text)
+  -- ^ "diskAccessId" - ARM id of the DiskAccess resource for using private endpoints on disks.
+  , diskRestorePointPropertiesCompletionPercent :: !(Maybe Float)
+  -- ^ "completionPercent" - Percentage complete for the background copy of disk restore point when source resource is from a different region.
+  , diskRestorePointPropertiesReplicationState :: !(Maybe Text)
+  -- ^ /ReadOnly/ "replicationState" - Replication state of disk restore point when source resource is from a different region.
+  , diskRestorePointPropertiesSourceResourceLocation :: !(Maybe Text)
+  -- ^ /ReadOnly/ "sourceResourceLocation" - Location of source disk or source disk restore point when source resource is from a different region.
+  , diskRestorePointPropertiesSecurityProfile :: !(Maybe DiskSecurityProfile)
+  -- ^ "securityProfile"
+  , diskRestorePointPropertiesLogicalSectorSize :: !(Maybe Int)
+  -- ^ /ReadOnly/ "logicalSectorSize" - Logical sector size in bytes for disk restore points of UltraSSD_LRS and PremiumV2_LRS disks. Supported values are 512 and 4096. 4096 is the default.
+  , diskRestorePointPropertiesSnapshotAccessState :: !(Maybe CommonSnapshotAccessState)
+  -- ^ "snapshotAccessState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DiskRestorePointProperties
+instance A.FromJSON DiskRestorePointProperties where
+  parseJSON = A.withObject "DiskRestorePointProperties" $ \o ->
+    DiskRestorePointProperties
+      <$> (o .:? "timeCreated")
+      <*> (o .:? "sourceResourceId")
+      <*> (o .:? "osType")
+      <*> (o .:? "hyperVGeneration")
+      <*> (o .:? "purchasePlan")
+      <*> (o .:? "supportedCapabilities")
+      <*> (o .:? "familyId")
+      <*> (o .:? "sourceUniqueId")
+      <*> (o .:? "encryption")
+      <*> (o .:? "supportsHibernation")
+      <*> (o .:? "networkAccessPolicy")
+      <*> (o .:? "publicNetworkAccess")
+      <*> (o .:? "diskAccessId")
+      <*> (o .:? "completionPercent")
+      <*> (o .:? "replicationState")
+      <*> (o .:? "sourceResourceLocation")
+      <*> (o .:? "securityProfile")
+      <*> (o .:? "logicalSectorSize")
+      <*> (o .:? "snapshotAccessState")
+
+-- | ToJSON DiskRestorePointProperties
+instance A.ToJSON DiskRestorePointProperties where
+  toJSON DiskRestorePointProperties{..} =
+    _omitNulls
+      [ "timeCreated" .= diskRestorePointPropertiesTimeCreated
+      , "sourceResourceId" .= diskRestorePointPropertiesSourceResourceId
+      , "osType" .= diskRestorePointPropertiesOsType
+      , "hyperVGeneration" .= diskRestorePointPropertiesHyperVGeneration
+      , "purchasePlan" .= diskRestorePointPropertiesPurchasePlan
+      , "supportedCapabilities" .= diskRestorePointPropertiesSupportedCapabilities
+      , "familyId" .= diskRestorePointPropertiesFamilyId
+      , "sourceUniqueId" .= diskRestorePointPropertiesSourceUniqueId
+      , "encryption" .= diskRestorePointPropertiesEncryption
+      , "supportsHibernation" .= diskRestorePointPropertiesSupportsHibernation
+      , "networkAccessPolicy" .= diskRestorePointPropertiesNetworkAccessPolicy
+      , "publicNetworkAccess" .= diskRestorePointPropertiesPublicNetworkAccess
+      , "diskAccessId" .= diskRestorePointPropertiesDiskAccessId
+      , "completionPercent" .= diskRestorePointPropertiesCompletionPercent
+      , "replicationState" .= diskRestorePointPropertiesReplicationState
+      , "sourceResourceLocation" .= diskRestorePointPropertiesSourceResourceLocation
+      , "securityProfile" .= diskRestorePointPropertiesSecurityProfile
+      , "logicalSectorSize" .= diskRestorePointPropertiesLogicalSectorSize
+      , "snapshotAccessState" .= diskRestorePointPropertiesSnapshotAccessState
+      ]
+
+-- | Construct a value of type 'DiskRestorePointProperties' (by applying it's required fields, if any)
+mkDiskRestorePointProperties
+  :: DiskRestorePointProperties
+mkDiskRestorePointProperties =
+  DiskRestorePointProperties
+    { diskRestorePointPropertiesTimeCreated = Nothing
+    , diskRestorePointPropertiesSourceResourceId = Nothing
+    , diskRestorePointPropertiesOsType = Nothing
+    , diskRestorePointPropertiesHyperVGeneration = Nothing
+    , diskRestorePointPropertiesPurchasePlan = Nothing
+    , diskRestorePointPropertiesSupportedCapabilities = Nothing
+    , diskRestorePointPropertiesFamilyId = Nothing
+    , diskRestorePointPropertiesSourceUniqueId = Nothing
+    , diskRestorePointPropertiesEncryption = Nothing
+    , diskRestorePointPropertiesSupportsHibernation = Nothing
+    , diskRestorePointPropertiesNetworkAccessPolicy = Nothing
+    , diskRestorePointPropertiesPublicNetworkAccess = Nothing
+    , diskRestorePointPropertiesDiskAccessId = Nothing
+    , diskRestorePointPropertiesCompletionPercent = Nothing
+    , diskRestorePointPropertiesReplicationState = Nothing
+    , diskRestorePointPropertiesSourceResourceLocation = Nothing
+    , diskRestorePointPropertiesSecurityProfile = Nothing
+    , diskRestorePointPropertiesLogicalSectorSize = Nothing
+    , diskRestorePointPropertiesSnapshotAccessState = Nothing
+    }
+
+-- ** DiskRestorePointReplicationStatus
+
+-- | DiskRestorePointReplicationStatus
+-- The instance view of a disk restore point.
+data DiskRestorePointReplicationStatus = DiskRestorePointReplicationStatus
+  { diskRestorePointReplicationStatusStatus :: !(Maybe InstanceViewStatus)
+  -- ^ "status"
+  , diskRestorePointReplicationStatusCompletionPercent :: !(Maybe Int)
+  -- ^ "completionPercent" - Replication completion percentage.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DiskRestorePointReplicationStatus
+instance A.FromJSON DiskRestorePointReplicationStatus where
+  parseJSON = A.withObject "DiskRestorePointReplicationStatus" $ \o ->
+    DiskRestorePointReplicationStatus
+      <$> (o .:? "status")
+      <*> (o .:? "completionPercent")
+
+-- | ToJSON DiskRestorePointReplicationStatus
+instance A.ToJSON DiskRestorePointReplicationStatus where
+  toJSON DiskRestorePointReplicationStatus{..} =
+    _omitNulls
+      [ "status" .= diskRestorePointReplicationStatusStatus
+      , "completionPercent" .= diskRestorePointReplicationStatusCompletionPercent
+      ]
+
+-- | Construct a value of type 'DiskRestorePointReplicationStatus' (by applying it's required fields, if any)
+mkDiskRestorePointReplicationStatus
+  :: DiskRestorePointReplicationStatus
+mkDiskRestorePointReplicationStatus =
+  DiskRestorePointReplicationStatus
+    { diskRestorePointReplicationStatusStatus = Nothing
+    , diskRestorePointReplicationStatusCompletionPercent = Nothing
+    }
+
 -- ** DiskSecurityProfile
 
 -- | DiskSecurityProfile
@@ -2583,6 +4812,119 @@ mkEncryptionIdentity =
     { encryptionIdentityUserAssignedIdentityResourceId = Nothing
     }
 
+-- ** EncryptionSetIdentity
+
+-- | EncryptionSetIdentity
+-- The managed identity for the disk encryption set. It should be given permission on the key vault before it can be used to encrypt disks.
+data EncryptionSetIdentity = EncryptionSetIdentity
+  { encryptionSetIdentityType :: !(Maybe DiskEncryptionSetIdentityType)
+  -- ^ "type"
+  , encryptionSetIdentityPrincipalId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "principalId" - The object id of the Managed Identity Resource. This will be sent to the RP from ARM via the x-ms-identity-principal-id header in the PUT request if the resource has a systemAssigned(implicit) identity
+  , encryptionSetIdentityTenantId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "tenantId" - The tenant id of the Managed Identity Resource. This will be sent to the RP from ARM via the x-ms-client-tenant-id header in the PUT request if the resource has a systemAssigned(implicit) identity
+  , encryptionSetIdentityUserAssignedIdentities
+      :: !(Maybe (Map.Map String CommonUserAssignedIdentitiesValue))
+  -- ^ "userAssignedIdentities" - The list of user identities associated with the disk encryption set. The user identity dictionary key references will be ARM resource ids in the form: &#39;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}&#39;.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON EncryptionSetIdentity
+instance A.FromJSON EncryptionSetIdentity where
+  parseJSON = A.withObject "EncryptionSetIdentity" $ \o ->
+    EncryptionSetIdentity
+      <$> (o .:? "type")
+      <*> (o .:? "principalId")
+      <*> (o .:? "tenantId")
+      <*> (o .:? "userAssignedIdentities")
+
+-- | ToJSON EncryptionSetIdentity
+instance A.ToJSON EncryptionSetIdentity where
+  toJSON EncryptionSetIdentity{..} =
+    _omitNulls
+      [ "type" .= encryptionSetIdentityType
+      , "principalId" .= encryptionSetIdentityPrincipalId
+      , "tenantId" .= encryptionSetIdentityTenantId
+      , "userAssignedIdentities" .= encryptionSetIdentityUserAssignedIdentities
+      ]
+
+-- | Construct a value of type 'EncryptionSetIdentity' (by applying it's required fields, if any)
+mkEncryptionSetIdentity
+  :: EncryptionSetIdentity
+mkEncryptionSetIdentity =
+  EncryptionSetIdentity
+    { encryptionSetIdentityType = Nothing
+    , encryptionSetIdentityPrincipalId = Nothing
+    , encryptionSetIdentityTenantId = Nothing
+    , encryptionSetIdentityUserAssignedIdentities = Nothing
+    }
+
+-- ** EncryptionSetProperties
+
+-- | EncryptionSetProperties
+data EncryptionSetProperties = EncryptionSetProperties
+  { encryptionSetPropertiesEncryptionType :: !(Maybe DiskEncryptionSetType)
+  -- ^ "encryptionType"
+  , encryptionSetPropertiesActiveKey :: !(Maybe KeyForDiskEncryptionSet)
+  -- ^ "activeKey"
+  , encryptionSetPropertiesPreviousKeys :: !(Maybe [KeyForDiskEncryptionSet])
+  -- ^ /ReadOnly/ "previousKeys" - A readonly collection of key vault keys previously used by this disk encryption set while a key rotation is in progress. It will be empty if there is no ongoing key rotation.
+  , encryptionSetPropertiesProvisioningState :: !(Maybe Text)
+  -- ^ /ReadOnly/ "provisioningState" - The disk encryption set provisioning state.
+  , encryptionSetPropertiesRotationToLatestKeyVersionEnabled :: !(Maybe Bool)
+  -- ^ "rotationToLatestKeyVersionEnabled" - Set this flag to true to enable auto-updating of this disk encryption set to the latest key version.
+  , encryptionSetPropertiesLastKeyRotationTimestamp :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "lastKeyRotationTimestamp" - The time when the active key of this disk encryption set was updated.
+  , encryptionSetPropertiesAutoKeyRotationError :: !(Maybe ApiError)
+  -- ^ "autoKeyRotationError"
+  , encryptionSetPropertiesFederatedClientId :: !(Maybe Text)
+  -- ^ "federatedClientId" - Multi-tenant application client id to access key vault in a different tenant. Setting the value to &#39;None&#39; will clear the property.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON EncryptionSetProperties
+instance A.FromJSON EncryptionSetProperties where
+  parseJSON = A.withObject "EncryptionSetProperties" $ \o ->
+    EncryptionSetProperties
+      <$> (o .:? "encryptionType")
+      <*> (o .:? "activeKey")
+      <*> (o .:? "previousKeys")
+      <*> (o .:? "provisioningState")
+      <*> (o .:? "rotationToLatestKeyVersionEnabled")
+      <*> (o .:? "lastKeyRotationTimestamp")
+      <*> (o .:? "autoKeyRotationError")
+      <*> (o .:? "federatedClientId")
+
+-- | ToJSON EncryptionSetProperties
+instance A.ToJSON EncryptionSetProperties where
+  toJSON EncryptionSetProperties{..} =
+    _omitNulls
+      [ "encryptionType" .= encryptionSetPropertiesEncryptionType
+      , "activeKey" .= encryptionSetPropertiesActiveKey
+      , "previousKeys" .= encryptionSetPropertiesPreviousKeys
+      , "provisioningState" .= encryptionSetPropertiesProvisioningState
+      , "rotationToLatestKeyVersionEnabled"
+          .= encryptionSetPropertiesRotationToLatestKeyVersionEnabled
+      , "lastKeyRotationTimestamp" .= encryptionSetPropertiesLastKeyRotationTimestamp
+      , "autoKeyRotationError" .= encryptionSetPropertiesAutoKeyRotationError
+      , "federatedClientId" .= encryptionSetPropertiesFederatedClientId
+      ]
+
+-- | Construct a value of type 'EncryptionSetProperties' (by applying it's required fields, if any)
+mkEncryptionSetProperties
+  :: EncryptionSetProperties
+mkEncryptionSetProperties =
+  EncryptionSetProperties
+    { encryptionSetPropertiesEncryptionType = Nothing
+    , encryptionSetPropertiesActiveKey = Nothing
+    , encryptionSetPropertiesPreviousKeys = Nothing
+    , encryptionSetPropertiesProvisioningState = Nothing
+    , encryptionSetPropertiesRotationToLatestKeyVersionEnabled = Nothing
+    , encryptionSetPropertiesLastKeyRotationTimestamp = Nothing
+    , encryptionSetPropertiesAutoKeyRotationError = Nothing
+    , encryptionSetPropertiesFederatedClientId = Nothing
+    }
+
 -- ** EncryptionSettingsCollection
 
 -- | EncryptionSettingsCollection
@@ -2662,6 +5004,126 @@ mkEncryptionSettingsElement =
     , encryptionSettingsElementKeyEncryptionKey = Nothing
     }
 
+-- ** ErrorAdditionalInfo
+
+-- | ErrorAdditionalInfo
+-- The resource management error additional info.
+data ErrorAdditionalInfo = ErrorAdditionalInfo
+  { errorAdditionalInfoType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The additional info type.
+  , errorAdditionalInfoInfo :: !(Maybe A.Value)
+  -- ^ /ReadOnly/ "info" - The additional info.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ErrorAdditionalInfo
+instance A.FromJSON ErrorAdditionalInfo where
+  parseJSON = A.withObject "ErrorAdditionalInfo" $ \o ->
+    ErrorAdditionalInfo
+      <$> (o .:? "type")
+      <*> (o .:? "info")
+
+-- | ToJSON ErrorAdditionalInfo
+instance A.ToJSON ErrorAdditionalInfo where
+  toJSON ErrorAdditionalInfo{..} =
+    _omitNulls
+      [ "type" .= errorAdditionalInfoType
+      , "info" .= errorAdditionalInfoInfo
+      ]
+
+-- | Construct a value of type 'ErrorAdditionalInfo' (by applying it's required fields, if any)
+mkErrorAdditionalInfo
+  :: ErrorAdditionalInfo
+mkErrorAdditionalInfo =
+  ErrorAdditionalInfo
+    { errorAdditionalInfoType = Nothing
+    , errorAdditionalInfoInfo = Nothing
+    }
+
+-- ** ErrorDetail
+
+-- | ErrorDetail
+-- The error detail.
+data ErrorDetail = ErrorDetail
+  { errorDetailCode :: !(Maybe Text)
+  -- ^ /ReadOnly/ "code" - The error code.
+  , errorDetailMessage :: !(Maybe Text)
+  -- ^ /ReadOnly/ "message" - The error message.
+  , errorDetailTarget :: !(Maybe Text)
+  -- ^ /ReadOnly/ "target" - The error target.
+  , errorDetailDetails :: !(Maybe [ErrorDetail])
+  -- ^ /ReadOnly/ "details" - The error details.
+  , errorDetailAdditionalInfo :: !(Maybe [ErrorAdditionalInfo])
+  -- ^ /ReadOnly/ "additionalInfo" - The error additional info.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ErrorDetail
+instance A.FromJSON ErrorDetail where
+  parseJSON = A.withObject "ErrorDetail" $ \o ->
+    ErrorDetail
+      <$> (o .:? "code")
+      <*> (o .:? "message")
+      <*> (o .:? "target")
+      <*> (o .:? "details")
+      <*> (o .:? "additionalInfo")
+
+-- | ToJSON ErrorDetail
+instance A.ToJSON ErrorDetail where
+  toJSON ErrorDetail{..} =
+    _omitNulls
+      [ "code" .= errorDetailCode
+      , "message" .= errorDetailMessage
+      , "target" .= errorDetailTarget
+      , "details" .= errorDetailDetails
+      , "additionalInfo" .= errorDetailAdditionalInfo
+      ]
+
+-- | Construct a value of type 'ErrorDetail' (by applying it's required fields, if any)
+mkErrorDetail
+  :: ErrorDetail
+mkErrorDetail =
+  ErrorDetail
+    { errorDetailCode = Nothing
+    , errorDetailMessage = Nothing
+    , errorDetailTarget = Nothing
+    , errorDetailDetails = Nothing
+    , errorDetailAdditionalInfo = Nothing
+    }
+
+-- ** ErrorResponse
+
+-- | ErrorResponse
+-- Error response
+--
+-- Common error response for all Azure Resource Manager APIs to return error details for failed operations. (This also follows the OData error response format.).
+data ErrorResponse = ErrorResponse
+  { errorResponseError :: !(Maybe ErrorDetail)
+  -- ^ "error"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ErrorResponse
+instance A.FromJSON ErrorResponse where
+  parseJSON = A.withObject "ErrorResponse" $ \o ->
+    ErrorResponse
+      <$> (o .:? "error")
+
+-- | ToJSON ErrorResponse
+instance A.ToJSON ErrorResponse where
+  toJSON ErrorResponse{..} =
+    _omitNulls
+      [ "error" .= errorResponseError
+      ]
+
+-- | Construct a value of type 'ErrorResponse' (by applying it's required fields, if any)
+mkErrorResponse
+  :: ErrorResponse
+mkErrorResponse =
+  ErrorResponse
+    { errorResponseError = Nothing
+    }
+
 -- ** EventGridAndResourceGraph
 
 -- | EventGridAndResourceGraph
@@ -2732,6 +5194,75 @@ mkExtendedLocation =
   ExtendedLocation
     { extendedLocationName = Nothing
     , extendedLocationType = Nothing
+    }
+
+-- ** ExtensionFeatureMetadata
+
+-- | ExtensionFeatureMetadata
+-- Additional metadata about extension features, including compliance and capability tags.
+data ExtensionFeatureMetadata = ExtensionFeatureMetadata
+  { extensionFeatureMetadataExtensionFeatureTags :: !(Maybe [ExtensionFeatureTag])
+  -- ^ "extensionFeatureTags" - List of additional metadata properties (e.g., compliance flags, supported features).
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ExtensionFeatureMetadata
+instance A.FromJSON ExtensionFeatureMetadata where
+  parseJSON = A.withObject "ExtensionFeatureMetadata" $ \o ->
+    ExtensionFeatureMetadata
+      <$> (o .:? "extensionFeatureTags")
+
+-- | ToJSON ExtensionFeatureMetadata
+instance A.ToJSON ExtensionFeatureMetadata where
+  toJSON ExtensionFeatureMetadata{..} =
+    _omitNulls
+      [ "extensionFeatureTags" .= extensionFeatureMetadataExtensionFeatureTags
+      ]
+
+-- | Construct a value of type 'ExtensionFeatureMetadata' (by applying it's required fields, if any)
+mkExtensionFeatureMetadata
+  :: ExtensionFeatureMetadata
+mkExtensionFeatureMetadata =
+  ExtensionFeatureMetadata
+    { extensionFeatureMetadataExtensionFeatureTags = Nothing
+    }
+
+-- ** ExtensionFeatureTag
+
+-- | ExtensionFeatureTag
+-- Represents a key-value pair for extension feature metadata.
+data ExtensionFeatureTag = ExtensionFeatureTag
+  { extensionFeatureTagKey :: !(Text)
+  -- ^ /Required/ "key" - The key of the feature tag.
+  , extensionFeatureTagValue :: !(Maybe Text)
+  -- ^ "value" - The value of the feature tag.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ExtensionFeatureTag
+instance A.FromJSON ExtensionFeatureTag where
+  parseJSON = A.withObject "ExtensionFeatureTag" $ \o ->
+    ExtensionFeatureTag
+      <$> (o .: "key")
+      <*> (o .:? "value")
+
+-- | ToJSON ExtensionFeatureTag
+instance A.ToJSON ExtensionFeatureTag where
+  toJSON ExtensionFeatureTag{..} =
+    _omitNulls
+      [ "key" .= extensionFeatureTagKey
+      , "value" .= extensionFeatureTagValue
+      ]
+
+-- | Construct a value of type 'ExtensionFeatureTag' (by applying it's required fields, if any)
+mkExtensionFeatureTag
+  :: Text
+  -- ^ 'extensionFeatureTagKey': The key of the feature tag.
+  -> ExtensionFeatureTag
+mkExtensionFeatureTag extensionFeatureTagKey =
+  ExtensionFeatureTag
+    { extensionFeatureTagKey
+    , extensionFeatureTagValue = Nothing
     }
 
 -- ** ExternalHealthPolicy
@@ -3068,6 +5599,47 @@ mkImageDataDisk imageDataDiskLun =
     , imageDataDiskStorageAccountType = Nothing
     , imageDataDiskDiskEncryptionSet = Nothing
     , imageDataDiskLun
+    }
+
+-- ** ImageDeprecationStatus
+
+-- | ImageDeprecationStatus
+-- Describes image deprecation status properties on the image.
+data ImageDeprecationStatus = ImageDeprecationStatus
+  { imageDeprecationStatusImageState :: !(Maybe ImageState)
+  -- ^ "imageState"
+  , imageDeprecationStatusScheduledDeprecationTime :: !(Maybe DateTime)
+  -- ^ "scheduledDeprecationTime" - The time, in future, at which this image will be marked as deprecated. This scheduled time is chosen by the Publisher.
+  , imageDeprecationStatusAlternativeOption :: !(Maybe AlternativeOption)
+  -- ^ "alternativeOption"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ImageDeprecationStatus
+instance A.FromJSON ImageDeprecationStatus where
+  parseJSON = A.withObject "ImageDeprecationStatus" $ \o ->
+    ImageDeprecationStatus
+      <$> (o .:? "imageState")
+      <*> (o .:? "scheduledDeprecationTime")
+      <*> (o .:? "alternativeOption")
+
+-- | ToJSON ImageDeprecationStatus
+instance A.ToJSON ImageDeprecationStatus where
+  toJSON ImageDeprecationStatus{..} =
+    _omitNulls
+      [ "imageState" .= imageDeprecationStatusImageState
+      , "scheduledDeprecationTime" .= imageDeprecationStatusScheduledDeprecationTime
+      , "alternativeOption" .= imageDeprecationStatusAlternativeOption
+      ]
+
+-- | Construct a value of type 'ImageDeprecationStatus' (by applying it's required fields, if any)
+mkImageDeprecationStatus
+  :: ImageDeprecationStatus
+mkImageDeprecationStatus =
+  ImageDeprecationStatus
+    { imageDeprecationStatusImageState = Nothing
+    , imageDeprecationStatusScheduledDeprecationTime = Nothing
+    , imageDeprecationStatusAlternativeOption = Nothing
     }
 
 -- ** ImageDisk
@@ -3694,6 +6266,154 @@ mkInstanceViewStatus =
     , instanceViewStatusTime = Nothing
     }
 
+-- ** InterconnectBlock
+
+-- | InterconnectBlock
+data InterconnectBlock = InterconnectBlock
+  { interconnectBlockId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , interconnectBlockName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  , interconnectBlockType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , interconnectBlockLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , interconnectBlockTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , interconnectBlockProperties :: !(Maybe InterconnectBlockProperties)
+  -- ^ "properties"
+  , interconnectBlockSku :: !(Sku)
+  -- ^ /Required/ "sku"
+  , interconnectBlockZones :: !(Maybe [Text])
+  -- ^ "zones" - The availability zones.
+  , interconnectBlockPlacement :: !(Maybe Placement)
+  -- ^ "placement"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON InterconnectBlock
+instance A.FromJSON InterconnectBlock where
+  parseJSON = A.withObject "InterconnectBlock" $ \o ->
+    InterconnectBlock
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .: "sku")
+      <*> (o .:? "zones")
+      <*> (o .:? "placement")
+
+-- | ToJSON InterconnectBlock
+instance A.ToJSON InterconnectBlock where
+  toJSON InterconnectBlock{..} =
+    _omitNulls
+      [ "id" .= interconnectBlockId
+      , "name" .= interconnectBlockName
+      , "type" .= interconnectBlockType
+      , "location" .= interconnectBlockLocation
+      , "tags" .= interconnectBlockTags
+      , "properties" .= interconnectBlockProperties
+      , "sku" .= interconnectBlockSku
+      , "zones" .= interconnectBlockZones
+      , "placement" .= interconnectBlockPlacement
+      ]
+
+-- | Construct a value of type 'InterconnectBlock' (by applying it's required fields, if any)
+mkInterconnectBlock
+  :: Text
+  -- ^ 'interconnectBlockLocation': The geo-location where the resource lives
+  -> Sku
+  -- ^ 'interconnectBlockSku'
+  -> InterconnectBlock
+mkInterconnectBlock interconnectBlockLocation interconnectBlockSku =
+  InterconnectBlock
+    { interconnectBlockId = Nothing
+    , interconnectBlockName = Nothing
+    , interconnectBlockType = Nothing
+    , interconnectBlockLocation
+    , interconnectBlockTags = Nothing
+    , interconnectBlockProperties = Nothing
+    , interconnectBlockSku
+    , interconnectBlockZones = Nothing
+    , interconnectBlockPlacement = Nothing
+    }
+
+-- ** InterconnectBlockInstanceView
+
+-- | InterconnectBlockInstanceView
+-- The instance view of an Interconnect Block.
+data InterconnectBlockInstanceView = InterconnectBlockInstanceView
+  { interconnectBlockInstanceViewCurrentCapacity :: !(Maybe Int)
+  -- ^ /ReadOnly/ "currentCapacity" - The current capacity allocated for this Interconnect Block.
+  , interconnectBlockInstanceViewStatuses :: !(Maybe [InstanceViewStatus])
+  -- ^ /ReadOnly/ "statuses" - The resource status information.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON InterconnectBlockInstanceView
+instance A.FromJSON InterconnectBlockInstanceView where
+  parseJSON = A.withObject "InterconnectBlockInstanceView" $ \o ->
+    InterconnectBlockInstanceView
+      <$> (o .:? "currentCapacity")
+      <*> (o .:? "statuses")
+
+-- | ToJSON InterconnectBlockInstanceView
+instance A.ToJSON InterconnectBlockInstanceView where
+  toJSON InterconnectBlockInstanceView{..} =
+    _omitNulls
+      [ "currentCapacity" .= interconnectBlockInstanceViewCurrentCapacity
+      , "statuses" .= interconnectBlockInstanceViewStatuses
+      ]
+
+-- | Construct a value of type 'InterconnectBlockInstanceView' (by applying it's required fields, if any)
+mkInterconnectBlockInstanceView
+  :: InterconnectBlockInstanceView
+mkInterconnectBlockInstanceView =
+  InterconnectBlockInstanceView
+    { interconnectBlockInstanceViewCurrentCapacity = Nothing
+    , interconnectBlockInstanceViewStatuses = Nothing
+    }
+
+-- ** InterconnectBlockListResult
+
+-- | InterconnectBlockListResult
+-- The list Interconnect Block operation response.
+data InterconnectBlockListResult = InterconnectBlockListResult
+  { interconnectBlockListResultValue :: !([InterconnectBlock])
+  -- ^ /Required/ "value" - The list of Interconnect Blocks.
+  , interconnectBlockListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The URI to fetch the next page of Interconnect Blocks. Call ListNext() with this URI to fetch the next page of Interconnect Blocks.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON InterconnectBlockListResult
+instance A.FromJSON InterconnectBlockListResult where
+  parseJSON = A.withObject "InterconnectBlockListResult" $ \o ->
+    InterconnectBlockListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON InterconnectBlockListResult
+instance A.ToJSON InterconnectBlockListResult where
+  toJSON InterconnectBlockListResult{..} =
+    _omitNulls
+      [ "value" .= interconnectBlockListResultValue
+      , "nextLink" .= interconnectBlockListResultNextLink
+      ]
+
+-- | Construct a value of type 'InterconnectBlockListResult' (by applying it's required fields, if any)
+mkInterconnectBlockListResult
+  :: [InterconnectBlock]
+  -- ^ 'interconnectBlockListResultValue': The list of Interconnect Blocks.
+  -> InterconnectBlockListResult
+mkInterconnectBlockListResult interconnectBlockListResultValue =
+  InterconnectBlockListResult
+    { interconnectBlockListResultValue
+    , interconnectBlockListResultNextLink = Nothing
+    }
+
 -- ** InterconnectBlockProfile
 
 -- | InterconnectBlockProfile
@@ -3723,6 +6443,104 @@ mkInterconnectBlockProfile
 mkInterconnectBlockProfile =
   InterconnectBlockProfile
     { interconnectBlockProfileInterconnectBlock = Nothing
+    }
+
+-- ** InterconnectBlockProperties
+
+-- | InterconnectBlockProperties
+-- Properties of the Interconnect Block.
+data InterconnectBlockProperties = InterconnectBlockProperties
+  { interconnectBlockPropertiesVirtualMachinesAssociated :: !(Maybe [SubResourceReadOnly])
+  -- ^ /ReadOnly/ "virtualMachinesAssociated" - A list of all virtual machine resource ids that are associated with the Interconnect Block.
+  , interconnectBlockPropertiesInterconnectGroup :: !(ApiEntityReference)
+  -- ^ /Required/ "interconnectGroup"
+  , interconnectBlockPropertiesInterconnectBlockId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "interconnectBlockId" - A unique id (GUID) generated and assigned to the Interconnect Block by the platform which does not change throughout the lifetime of the resource.
+  , interconnectBlockPropertiesProvisioningTime :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "provisioningTime" - The date time when the Interconnect Block was last updated.
+  , interconnectBlockPropertiesProvisioningState :: !(Maybe Text)
+  -- ^ /ReadOnly/ "provisioningState" - The provisioning state, which only appears in the response.
+  , interconnectBlockPropertiesInstanceView :: !(Maybe InterconnectBlockInstanceView)
+  -- ^ "instanceView"
+  , interconnectBlockPropertiesTimeCreated :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "timeCreated" - Specifies the time at which the Interconnect Block resource was created.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON InterconnectBlockProperties
+instance A.FromJSON InterconnectBlockProperties where
+  parseJSON = A.withObject "InterconnectBlockProperties" $ \o ->
+    InterconnectBlockProperties
+      <$> (o .:? "virtualMachinesAssociated")
+      <*> (o .: "interconnectGroup")
+      <*> (o .:? "interconnectBlockId")
+      <*> (o .:? "provisioningTime")
+      <*> (o .:? "provisioningState")
+      <*> (o .:? "instanceView")
+      <*> (o .:? "timeCreated")
+
+-- | ToJSON InterconnectBlockProperties
+instance A.ToJSON InterconnectBlockProperties where
+  toJSON InterconnectBlockProperties{..} =
+    _omitNulls
+      [ "virtualMachinesAssociated" .= interconnectBlockPropertiesVirtualMachinesAssociated
+      , "interconnectGroup" .= interconnectBlockPropertiesInterconnectGroup
+      , "interconnectBlockId" .= interconnectBlockPropertiesInterconnectBlockId
+      , "provisioningTime" .= interconnectBlockPropertiesProvisioningTime
+      , "provisioningState" .= interconnectBlockPropertiesProvisioningState
+      , "instanceView" .= interconnectBlockPropertiesInstanceView
+      , "timeCreated" .= interconnectBlockPropertiesTimeCreated
+      ]
+
+-- | Construct a value of type 'InterconnectBlockProperties' (by applying it's required fields, if any)
+mkInterconnectBlockProperties
+  :: ApiEntityReference
+  -- ^ 'interconnectBlockPropertiesInterconnectGroup'
+  -> InterconnectBlockProperties
+mkInterconnectBlockProperties interconnectBlockPropertiesInterconnectGroup =
+  InterconnectBlockProperties
+    { interconnectBlockPropertiesVirtualMachinesAssociated = Nothing
+    , interconnectBlockPropertiesInterconnectGroup
+    , interconnectBlockPropertiesInterconnectBlockId = Nothing
+    , interconnectBlockPropertiesProvisioningTime = Nothing
+    , interconnectBlockPropertiesProvisioningState = Nothing
+    , interconnectBlockPropertiesInstanceView = Nothing
+    , interconnectBlockPropertiesTimeCreated = Nothing
+    }
+
+-- ** InterconnectBlockUpdate
+
+-- | InterconnectBlockUpdate
+data InterconnectBlockUpdate = InterconnectBlockUpdate
+  { interconnectBlockUpdateTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  , interconnectBlockUpdateSku :: !(Maybe Sku)
+  -- ^ "sku"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON InterconnectBlockUpdate
+instance A.FromJSON InterconnectBlockUpdate where
+  parseJSON = A.withObject "InterconnectBlockUpdate" $ \o ->
+    InterconnectBlockUpdate
+      <$> (o .:? "tags")
+      <*> (o .:? "sku")
+
+-- | ToJSON InterconnectBlockUpdate
+instance A.ToJSON InterconnectBlockUpdate where
+  toJSON InterconnectBlockUpdate{..} =
+    _omitNulls
+      [ "tags" .= interconnectBlockUpdateTags
+      , "sku" .= interconnectBlockUpdateSku
+      ]
+
+-- | Construct a value of type 'InterconnectBlockUpdate' (by applying it's required fields, if any)
+mkInterconnectBlockUpdate
+  :: InterconnectBlockUpdate
+mkInterconnectBlockUpdate =
+  InterconnectBlockUpdate
+    { interconnectBlockUpdateTags = Nothing
+    , interconnectBlockUpdateSku = Nothing
     }
 
 -- ** InterconnectGroupProfile
@@ -3790,6 +6608,44 @@ mkInterconnectInstanceView
 mkInterconnectInstanceView =
   InterconnectInstanceView
     { interconnectInstanceViewInterconnectSubgroupId = Nothing
+    }
+
+-- ** KeyForDiskEncryptionSet
+
+-- | KeyForDiskEncryptionSet
+-- Key Vault Key Url to be used for server side encryption of Managed Disks and Snapshots
+data KeyForDiskEncryptionSet = KeyForDiskEncryptionSet
+  { keyForDiskEncryptionSetSourceVault :: !(Maybe SourceVault)
+  -- ^ "sourceVault"
+  , keyForDiskEncryptionSetKeyUrl :: !(Text)
+  -- ^ /Required/ "keyUrl" - Fully versioned Key Url pointing to a key in KeyVault. Version segment of the Url is required regardless of rotationToLatestKeyVersionEnabled value.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON KeyForDiskEncryptionSet
+instance A.FromJSON KeyForDiskEncryptionSet where
+  parseJSON = A.withObject "KeyForDiskEncryptionSet" $ \o ->
+    KeyForDiskEncryptionSet
+      <$> (o .:? "sourceVault")
+      <*> (o .: "keyUrl")
+
+-- | ToJSON KeyForDiskEncryptionSet
+instance A.ToJSON KeyForDiskEncryptionSet where
+  toJSON KeyForDiskEncryptionSet{..} =
+    _omitNulls
+      [ "sourceVault" .= keyForDiskEncryptionSetSourceVault
+      , "keyUrl" .= keyForDiskEncryptionSetKeyUrl
+      ]
+
+-- | Construct a value of type 'KeyForDiskEncryptionSet' (by applying it's required fields, if any)
+mkKeyForDiskEncryptionSet
+  :: Text
+  -- ^ 'keyForDiskEncryptionSetKeyUrl': Fully versioned Key Url pointing to a key in KeyVault. Version segment of the Url is required regardless of rotationToLatestKeyVersionEnabled value.
+  -> KeyForDiskEncryptionSet
+mkKeyForDiskEncryptionSet keyForDiskEncryptionSetKeyUrl =
+  KeyForDiskEncryptionSet
+    { keyForDiskEncryptionSetSourceVault = Nothing
+    , keyForDiskEncryptionSetKeyUrl
     }
 
 -- ** KeyVaultAndKeyReference
@@ -4282,6 +7138,178 @@ mkLinuxVMGuestPatchAutomaticByPlatformSettings =
     { linuxVMGuestPatchAutomaticByPlatformSettingsRebootSetting = Nothing
     , linuxVMGuestPatchAutomaticByPlatformSettingsBypassPlatformSafetyChecksOnUserSchedule =
         Nothing
+    }
+
+-- ** ListUsagesResult
+
+-- | ListUsagesResult
+-- The List Usages operation response.
+data ListUsagesResult = ListUsagesResult
+  { listUsagesResultValue :: !([Usage])
+  -- ^ /Required/ "value" - The list of compute resource usages.
+  , listUsagesResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The URI to fetch the next page of compute resource usage information. Call ListNext() with this to fetch the next page of compute resource usage information.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ListUsagesResult
+instance A.FromJSON ListUsagesResult where
+  parseJSON = A.withObject "ListUsagesResult" $ \o ->
+    ListUsagesResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON ListUsagesResult
+instance A.ToJSON ListUsagesResult where
+  toJSON ListUsagesResult{..} =
+    _omitNulls
+      [ "value" .= listUsagesResultValue
+      , "nextLink" .= listUsagesResultNextLink
+      ]
+
+-- | Construct a value of type 'ListUsagesResult' (by applying it's required fields, if any)
+mkListUsagesResult
+  :: [Usage]
+  -- ^ 'listUsagesResultValue': The list of compute resource usages.
+  -> ListUsagesResult
+mkListUsagesResult listUsagesResultValue =
+  ListUsagesResult
+    { listUsagesResultValue
+    , listUsagesResultNextLink = Nothing
+    }
+
+-- ** LogAnalyticsInputBase
+
+-- | LogAnalyticsInputBase
+-- Api input base class for LogAnalytics Api.
+data LogAnalyticsInputBase = LogAnalyticsInputBase
+  { logAnalyticsInputBaseBlobContainerSasUri :: !(Text)
+  -- ^ /Required/ "blobContainerSasUri" - SAS Uri of the logging blob container to which LogAnalytics Api writes output logs to.
+  , logAnalyticsInputBaseFromTime :: !(DateTime)
+  -- ^ /Required/ "fromTime" - From time of the query
+  , logAnalyticsInputBaseToTime :: !(DateTime)
+  -- ^ /Required/ "toTime" - To time of the query
+  , logAnalyticsInputBaseGroupByThrottlePolicy :: !(Maybe Bool)
+  -- ^ "groupByThrottlePolicy" - Group query result by Throttle Policy applied.
+  , logAnalyticsInputBaseGroupByOperationName :: !(Maybe Bool)
+  -- ^ "groupByOperationName" - Group query result by Operation Name.
+  , logAnalyticsInputBaseGroupByResourceName :: !(Maybe Bool)
+  -- ^ "groupByResourceName" - Group query result by Resource Name.
+  , logAnalyticsInputBaseGroupByClientApplicationId :: !(Maybe Bool)
+  -- ^ "groupByClientApplicationId" - Group query result by Client Application ID.
+  , logAnalyticsInputBaseGroupByUserAgent :: !(Maybe Bool)
+  -- ^ "groupByUserAgent" - Group query result by User Agent.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON LogAnalyticsInputBase
+instance A.FromJSON LogAnalyticsInputBase where
+  parseJSON = A.withObject "LogAnalyticsInputBase" $ \o ->
+    LogAnalyticsInputBase
+      <$> (o .: "blobContainerSasUri")
+      <*> (o .: "fromTime")
+      <*> (o .: "toTime")
+      <*> (o .:? "groupByThrottlePolicy")
+      <*> (o .:? "groupByOperationName")
+      <*> (o .:? "groupByResourceName")
+      <*> (o .:? "groupByClientApplicationId")
+      <*> (o .:? "groupByUserAgent")
+
+-- | ToJSON LogAnalyticsInputBase
+instance A.ToJSON LogAnalyticsInputBase where
+  toJSON LogAnalyticsInputBase{..} =
+    _omitNulls
+      [ "blobContainerSasUri" .= logAnalyticsInputBaseBlobContainerSasUri
+      , "fromTime" .= logAnalyticsInputBaseFromTime
+      , "toTime" .= logAnalyticsInputBaseToTime
+      , "groupByThrottlePolicy" .= logAnalyticsInputBaseGroupByThrottlePolicy
+      , "groupByOperationName" .= logAnalyticsInputBaseGroupByOperationName
+      , "groupByResourceName" .= logAnalyticsInputBaseGroupByResourceName
+      , "groupByClientApplicationId" .= logAnalyticsInputBaseGroupByClientApplicationId
+      , "groupByUserAgent" .= logAnalyticsInputBaseGroupByUserAgent
+      ]
+
+-- | Construct a value of type 'LogAnalyticsInputBase' (by applying it's required fields, if any)
+mkLogAnalyticsInputBase
+  :: Text
+  -- ^ 'logAnalyticsInputBaseBlobContainerSasUri': SAS Uri of the logging blob container to which LogAnalytics Api writes output logs to.
+  -> DateTime
+  -- ^ 'logAnalyticsInputBaseFromTime': From time of the query
+  -> DateTime
+  -- ^ 'logAnalyticsInputBaseToTime': To time of the query
+  -> LogAnalyticsInputBase
+mkLogAnalyticsInputBase logAnalyticsInputBaseBlobContainerSasUri logAnalyticsInputBaseFromTime logAnalyticsInputBaseToTime =
+  LogAnalyticsInputBase
+    { logAnalyticsInputBaseBlobContainerSasUri
+    , logAnalyticsInputBaseFromTime
+    , logAnalyticsInputBaseToTime
+    , logAnalyticsInputBaseGroupByThrottlePolicy = Nothing
+    , logAnalyticsInputBaseGroupByOperationName = Nothing
+    , logAnalyticsInputBaseGroupByResourceName = Nothing
+    , logAnalyticsInputBaseGroupByClientApplicationId = Nothing
+    , logAnalyticsInputBaseGroupByUserAgent = Nothing
+    }
+
+-- ** LogAnalyticsOperationResult
+
+-- | LogAnalyticsOperationResult
+-- LogAnalytics operation status response
+data LogAnalyticsOperationResult = LogAnalyticsOperationResult
+  { logAnalyticsOperationResultProperties :: !(Maybe LogAnalyticsOutput)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON LogAnalyticsOperationResult
+instance A.FromJSON LogAnalyticsOperationResult where
+  parseJSON = A.withObject "LogAnalyticsOperationResult" $ \o ->
+    LogAnalyticsOperationResult
+      <$> (o .:? "properties")
+
+-- | ToJSON LogAnalyticsOperationResult
+instance A.ToJSON LogAnalyticsOperationResult where
+  toJSON LogAnalyticsOperationResult{..} =
+    _omitNulls
+      [ "properties" .= logAnalyticsOperationResultProperties
+      ]
+
+-- | Construct a value of type 'LogAnalyticsOperationResult' (by applying it's required fields, if any)
+mkLogAnalyticsOperationResult
+  :: LogAnalyticsOperationResult
+mkLogAnalyticsOperationResult =
+  LogAnalyticsOperationResult
+    { logAnalyticsOperationResultProperties = Nothing
+    }
+
+-- ** LogAnalyticsOutput
+
+-- | LogAnalyticsOutput
+-- LogAnalytics output properties
+data LogAnalyticsOutput = LogAnalyticsOutput
+  { logAnalyticsOutputOutput :: !(Maybe Text)
+  -- ^ /ReadOnly/ "output" - Output file Uri path to blob container.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON LogAnalyticsOutput
+instance A.FromJSON LogAnalyticsOutput where
+  parseJSON = A.withObject "LogAnalyticsOutput" $ \o ->
+    LogAnalyticsOutput
+      <$> (o .:? "output")
+
+-- | ToJSON LogAnalyticsOutput
+instance A.ToJSON LogAnalyticsOutput where
+  toJSON LogAnalyticsOutput{..} =
+    _omitNulls
+      [ "output" .= logAnalyticsOutputOutput
+      ]
+
+-- | Construct a value of type 'LogAnalyticsOutput' (by applying it's required fields, if any)
+mkLogAnalyticsOutput
+  :: LogAnalyticsOutput
+mkLogAnalyticsOutput =
+  LogAnalyticsOutput
+    { logAnalyticsOutputOutput = Nothing
     }
 
 -- ** MaintenanceRedeployStatus
@@ -4838,6 +7866,39 @@ mkOSDisk oSDiskCreateOption =
     , oSDiskDeleteOption = Nothing
     }
 
+-- ** OSDiskImage
+
+-- | OSDiskImage
+-- Contains the os disk image information.
+data OSDiskImage = OSDiskImage
+  { oSDiskImageOperatingSystem :: !(CommonOperatingSystemTypes)
+  -- ^ /Required/ "operatingSystem"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON OSDiskImage
+instance A.FromJSON OSDiskImage where
+  parseJSON = A.withObject "OSDiskImage" $ \o ->
+    OSDiskImage
+      <$> (o .: "operatingSystem")
+
+-- | ToJSON OSDiskImage
+instance A.ToJSON OSDiskImage where
+  toJSON OSDiskImage{..} =
+    _omitNulls
+      [ "operatingSystem" .= oSDiskImageOperatingSystem
+      ]
+
+-- | Construct a value of type 'OSDiskImage' (by applying it's required fields, if any)
+mkOSDiskImage
+  :: CommonOperatingSystemTypes
+  -- ^ 'oSDiskImageOperatingSystem'
+  -> OSDiskImage
+mkOSDiskImage oSDiskImageOperatingSystem =
+  OSDiskImage
+    { oSDiskImageOperatingSystem
+    }
+
 -- ** OSImageNotificationProfile
 
 -- | OSImageNotificationProfile
@@ -4978,6 +8039,141 @@ mkOSProfileProvisioningData =
   OSProfileProvisioningData
     { oSProfileProvisioningDataAdminPassword = Nothing
     , oSProfileProvisioningDataCustomData = Nothing
+    }
+
+-- ** Operation
+
+-- | Operation
+-- REST API Operation
+--
+-- Details of a REST API operation, returned from the Resource Provider Operations API
+data Operation = Operation
+  { operationName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the operation, as per Resource-Based Access Control (RBAC). Examples: \&quot;Microsoft.Compute/virtualMachines/write\&quot;, \&quot;Microsoft.Compute/virtualMachines/capture/action\&quot;
+  , operationIsDataAction :: !(Maybe Bool)
+  -- ^ /ReadOnly/ "isDataAction" - Whether the operation applies to data-plane. This is \&quot;true\&quot; for data-plane operations and \&quot;false\&quot; for ARM/control-plane operations.
+  , operationDisplay :: !(Maybe OperationDisplay)
+  -- ^ "display"
+  , operationOrigin :: !(Maybe E'Origin)
+  -- ^ /ReadOnly/ "origin" - The intended executor of the operation; as in Resource Based Access Control (RBAC) and audit logs UX. Default value is \&quot;user,system\&quot;
+  , operationActionType :: !(Maybe E'ActionType)
+  -- ^ /ReadOnly/ "actionType" - Enum. Indicates the action type. \&quot;Internal\&quot; refers to actions that are for internal only APIs.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON Operation
+instance A.FromJSON Operation where
+  parseJSON = A.withObject "Operation" $ \o ->
+    Operation
+      <$> (o .:? "name")
+      <*> (o .:? "isDataAction")
+      <*> (o .:? "display")
+      <*> (o .:? "origin")
+      <*> (o .:? "actionType")
+
+-- | ToJSON Operation
+instance A.ToJSON Operation where
+  toJSON Operation{..} =
+    _omitNulls
+      [ "name" .= operationName
+      , "isDataAction" .= operationIsDataAction
+      , "display" .= operationDisplay
+      , "origin" .= operationOrigin
+      , "actionType" .= operationActionType
+      ]
+
+-- | Construct a value of type 'Operation' (by applying it's required fields, if any)
+mkOperation
+  :: Operation
+mkOperation =
+  Operation
+    { operationName = Nothing
+    , operationIsDataAction = Nothing
+    , operationDisplay = Nothing
+    , operationOrigin = Nothing
+    , operationActionType = Nothing
+    }
+
+-- ** OperationDisplay
+
+-- | OperationDisplay
+-- Localized display information for this particular operation.
+data OperationDisplay = OperationDisplay
+  { operationDisplayProvider :: !(Maybe Text)
+  -- ^ /ReadOnly/ "provider" - The localized friendly form of the resource provider name, e.g. \&quot;Microsoft Monitoring Insights\&quot; or \&quot;Microsoft Compute\&quot;.
+  , operationDisplayResource :: !(Maybe Text)
+  -- ^ /ReadOnly/ "resource" - The localized friendly name of the resource type related to this operation. E.g. \&quot;Virtual Machines\&quot; or \&quot;Job Schedule Collections\&quot;.
+  , operationDisplayOperation :: !(Maybe Text)
+  -- ^ /ReadOnly/ "operation" - The concise, localized friendly name for the operation; suitable for dropdowns. E.g. \&quot;Create or Update Virtual Machine\&quot;, \&quot;Restart Virtual Machine\&quot;.
+  , operationDisplayDescription :: !(Maybe Text)
+  -- ^ /ReadOnly/ "description" - The short, localized friendly description of the operation; suitable for tool tips and detailed views.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON OperationDisplay
+instance A.FromJSON OperationDisplay where
+  parseJSON = A.withObject "OperationDisplay" $ \o ->
+    OperationDisplay
+      <$> (o .:? "provider")
+      <*> (o .:? "resource")
+      <*> (o .:? "operation")
+      <*> (o .:? "description")
+
+-- | ToJSON OperationDisplay
+instance A.ToJSON OperationDisplay where
+  toJSON OperationDisplay{..} =
+    _omitNulls
+      [ "provider" .= operationDisplayProvider
+      , "resource" .= operationDisplayResource
+      , "operation" .= operationDisplayOperation
+      , "description" .= operationDisplayDescription
+      ]
+
+-- | Construct a value of type 'OperationDisplay' (by applying it's required fields, if any)
+mkOperationDisplay
+  :: OperationDisplay
+mkOperationDisplay =
+  OperationDisplay
+    { operationDisplayProvider = Nothing
+    , operationDisplayResource = Nothing
+    , operationDisplayOperation = Nothing
+    , operationDisplayDescription = Nothing
+    }
+
+-- ** OperationListResult
+
+-- | OperationListResult
+-- A list of REST API operations supported by an Azure Resource Provider. It contains an URL link to get the next set of results.
+data OperationListResult = OperationListResult
+  { operationListResultValue :: !(Maybe [Operation])
+  -- ^ /ReadOnly/ "value" - List of operations supported by the resource provider
+  , operationListResultNextLink :: !(Maybe Text)
+  -- ^ /ReadOnly/ "nextLink" - URL to get the next set of operation list results (if there are any).
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON OperationListResult
+instance A.FromJSON OperationListResult where
+  parseJSON = A.withObject "OperationListResult" $ \o ->
+    OperationListResult
+      <$> (o .:? "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON OperationListResult
+instance A.ToJSON OperationListResult where
+  toJSON OperationListResult{..} =
+    _omitNulls
+      [ "value" .= operationListResultValue
+      , "nextLink" .= operationListResultNextLink
+      ]
+
+-- | Construct a value of type 'OperationListResult' (by applying it's required fields, if any)
+mkOperationListResult
+  :: OperationListResult
+mkOperationListResult =
+  OperationListResult
+    { operationListResultValue = Nothing
+    , operationListResultNextLink = Nothing
     }
 
 -- ** OperationRecoverySettings
@@ -5335,6 +8531,337 @@ mkPriorityMixPolicy =
     , priorityMixPolicyRegularPriorityPercentageAboveBase = Nothing
     }
 
+-- ** PrivateEndpoint
+
+-- | PrivateEndpoint
+-- The Private Endpoint resource.
+data PrivateEndpoint = PrivateEndpoint
+  { privateEndpointId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - The ARM identifier for Private Endpoint
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateEndpoint
+instance A.FromJSON PrivateEndpoint where
+  parseJSON = A.withObject "PrivateEndpoint" $ \o ->
+    PrivateEndpoint
+      <$> (o .:? "id")
+
+-- | ToJSON PrivateEndpoint
+instance A.ToJSON PrivateEndpoint where
+  toJSON PrivateEndpoint{..} =
+    _omitNulls
+      [ "id" .= privateEndpointId
+      ]
+
+-- | Construct a value of type 'PrivateEndpoint' (by applying it's required fields, if any)
+mkPrivateEndpoint
+  :: PrivateEndpoint
+mkPrivateEndpoint =
+  PrivateEndpoint
+    { privateEndpointId = Nothing
+    }
+
+-- ** PrivateEndpointConnection
+
+-- | PrivateEndpointConnection
+data PrivateEndpointConnection = PrivateEndpointConnection
+  { privateEndpointConnectionId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , privateEndpointConnectionName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  , privateEndpointConnectionType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , privateEndpointConnectionLocation :: !(Text)
+  -- ^ /Required/ "location" - Resource location
+  , privateEndpointConnectionTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  , privateEndpointConnectionProperties :: !(Maybe PrivateEndpointConnectionProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateEndpointConnection
+instance A.FromJSON PrivateEndpointConnection where
+  parseJSON = A.withObject "PrivateEndpointConnection" $ \o ->
+    PrivateEndpointConnection
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+
+-- | ToJSON PrivateEndpointConnection
+instance A.ToJSON PrivateEndpointConnection where
+  toJSON PrivateEndpointConnection{..} =
+    _omitNulls
+      [ "id" .= privateEndpointConnectionId
+      , "name" .= privateEndpointConnectionName
+      , "type" .= privateEndpointConnectionType
+      , "location" .= privateEndpointConnectionLocation
+      , "tags" .= privateEndpointConnectionTags
+      , "properties" .= privateEndpointConnectionProperties
+      ]
+
+-- | Construct a value of type 'PrivateEndpointConnection' (by applying it's required fields, if any)
+mkPrivateEndpointConnection
+  :: Text
+  -- ^ 'privateEndpointConnectionLocation': Resource location
+  -> PrivateEndpointConnection
+mkPrivateEndpointConnection privateEndpointConnectionLocation =
+  PrivateEndpointConnection
+    { privateEndpointConnectionId = Nothing
+    , privateEndpointConnectionName = Nothing
+    , privateEndpointConnectionType = Nothing
+    , privateEndpointConnectionLocation
+    , privateEndpointConnectionTags = Nothing
+    , privateEndpointConnectionProperties = Nothing
+    }
+
+-- ** PrivateEndpointConnectionListResult
+
+-- | PrivateEndpointConnectionListResult
+-- A list of private link resources
+data PrivateEndpointConnectionListResult = PrivateEndpointConnectionListResult
+  { privateEndpointConnectionListResultValue :: !([PrivateEndpointConnection])
+  -- ^ /Required/ "value" - The PrivateEndpointConnection items on this page
+  , privateEndpointConnectionListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateEndpointConnectionListResult
+instance A.FromJSON PrivateEndpointConnectionListResult where
+  parseJSON = A.withObject "PrivateEndpointConnectionListResult" $ \o ->
+    PrivateEndpointConnectionListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON PrivateEndpointConnectionListResult
+instance A.ToJSON PrivateEndpointConnectionListResult where
+  toJSON PrivateEndpointConnectionListResult{..} =
+    _omitNulls
+      [ "value" .= privateEndpointConnectionListResultValue
+      , "nextLink" .= privateEndpointConnectionListResultNextLink
+      ]
+
+-- | Construct a value of type 'PrivateEndpointConnectionListResult' (by applying it's required fields, if any)
+mkPrivateEndpointConnectionListResult
+  :: [PrivateEndpointConnection]
+  -- ^ 'privateEndpointConnectionListResultValue': The PrivateEndpointConnection items on this page
+  -> PrivateEndpointConnectionListResult
+mkPrivateEndpointConnectionListResult privateEndpointConnectionListResultValue =
+  PrivateEndpointConnectionListResult
+    { privateEndpointConnectionListResultValue
+    , privateEndpointConnectionListResultNextLink = Nothing
+    }
+
+-- ** PrivateEndpointConnectionProperties
+
+-- | PrivateEndpointConnectionProperties
+-- Properties of the PrivateEndpointConnectProperties.
+data PrivateEndpointConnectionProperties = PrivateEndpointConnectionProperties
+  { privateEndpointConnectionPropertiesPrivateEndpoint :: !(Maybe PrivateEndpoint)
+  -- ^ "privateEndpoint"
+  , privateEndpointConnectionPropertiesPrivateLinkServiceConnectionState
+      :: !(PrivateLinkServiceConnectionState)
+  -- ^ /Required/ "privateLinkServiceConnectionState"
+  , privateEndpointConnectionPropertiesProvisioningState
+      :: !(Maybe PrivateEndpointConnectionProvisioningState)
+  -- ^ "provisioningState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateEndpointConnectionProperties
+instance A.FromJSON PrivateEndpointConnectionProperties where
+  parseJSON = A.withObject "PrivateEndpointConnectionProperties" $ \o ->
+    PrivateEndpointConnectionProperties
+      <$> (o .:? "privateEndpoint")
+      <*> (o .: "privateLinkServiceConnectionState")
+      <*> (o .:? "provisioningState")
+
+-- | ToJSON PrivateEndpointConnectionProperties
+instance A.ToJSON PrivateEndpointConnectionProperties where
+  toJSON PrivateEndpointConnectionProperties{..} =
+    _omitNulls
+      [ "privateEndpoint" .= privateEndpointConnectionPropertiesPrivateEndpoint
+      , "privateLinkServiceConnectionState"
+          .= privateEndpointConnectionPropertiesPrivateLinkServiceConnectionState
+      , "provisioningState" .= privateEndpointConnectionPropertiesProvisioningState
+      ]
+
+-- | Construct a value of type 'PrivateEndpointConnectionProperties' (by applying it's required fields, if any)
+mkPrivateEndpointConnectionProperties
+  :: PrivateLinkServiceConnectionState
+  -- ^ 'privateEndpointConnectionPropertiesPrivateLinkServiceConnectionState'
+  -> PrivateEndpointConnectionProperties
+mkPrivateEndpointConnectionProperties privateEndpointConnectionPropertiesPrivateLinkServiceConnectionState =
+  PrivateEndpointConnectionProperties
+    { privateEndpointConnectionPropertiesPrivateEndpoint = Nothing
+    , privateEndpointConnectionPropertiesPrivateLinkServiceConnectionState
+    , privateEndpointConnectionPropertiesProvisioningState = Nothing
+    }
+
+-- ** PrivateLinkResource
+
+-- | PrivateLinkResource
+-- A private link resource
+data PrivateLinkResource = PrivateLinkResource
+  { privateLinkResourceProperties :: !(Maybe PrivateLinkResourceProperties)
+  -- ^ "properties"
+  , privateLinkResourceId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - private link resource Id
+  , privateLinkResourceName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - private link resource name
+  , privateLinkResourceType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - private link resource type
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateLinkResource
+instance A.FromJSON PrivateLinkResource where
+  parseJSON = A.withObject "PrivateLinkResource" $ \o ->
+    PrivateLinkResource
+      <$> (o .:? "properties")
+      <*> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+
+-- | ToJSON PrivateLinkResource
+instance A.ToJSON PrivateLinkResource where
+  toJSON PrivateLinkResource{..} =
+    _omitNulls
+      [ "properties" .= privateLinkResourceProperties
+      , "id" .= privateLinkResourceId
+      , "name" .= privateLinkResourceName
+      , "type" .= privateLinkResourceType
+      ]
+
+-- | Construct a value of type 'PrivateLinkResource' (by applying it's required fields, if any)
+mkPrivateLinkResource
+  :: PrivateLinkResource
+mkPrivateLinkResource =
+  PrivateLinkResource
+    { privateLinkResourceProperties = Nothing
+    , privateLinkResourceId = Nothing
+    , privateLinkResourceName = Nothing
+    , privateLinkResourceType = Nothing
+    }
+
+-- ** PrivateLinkResourceListResult
+
+-- | PrivateLinkResourceListResult
+-- A list of private link resources
+data PrivateLinkResourceListResult = PrivateLinkResourceListResult
+  { privateLinkResourceListResultValue :: !(Maybe [PrivateLinkResource])
+  -- ^ "value" - Array of private link resources
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateLinkResourceListResult
+instance A.FromJSON PrivateLinkResourceListResult where
+  parseJSON = A.withObject "PrivateLinkResourceListResult" $ \o ->
+    PrivateLinkResourceListResult
+      <$> (o .:? "value")
+
+-- | ToJSON PrivateLinkResourceListResult
+instance A.ToJSON PrivateLinkResourceListResult where
+  toJSON PrivateLinkResourceListResult{..} =
+    _omitNulls
+      [ "value" .= privateLinkResourceListResultValue
+      ]
+
+-- | Construct a value of type 'PrivateLinkResourceListResult' (by applying it's required fields, if any)
+mkPrivateLinkResourceListResult
+  :: PrivateLinkResourceListResult
+mkPrivateLinkResourceListResult =
+  PrivateLinkResourceListResult
+    { privateLinkResourceListResultValue = Nothing
+    }
+
+-- ** PrivateLinkResourceProperties
+
+-- | PrivateLinkResourceProperties
+-- Properties of a private link resource.
+data PrivateLinkResourceProperties = PrivateLinkResourceProperties
+  { privateLinkResourcePropertiesGroupId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "groupId" - The private link resource group id.
+  , privateLinkResourcePropertiesRequiredMembers :: !(Maybe [Text])
+  -- ^ /ReadOnly/ "requiredMembers" - The private link resource required member names.
+  , privateLinkResourcePropertiesRequiredZoneNames :: !(Maybe [Text])
+  -- ^ "requiredZoneNames" - The private link resource DNS zone name.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateLinkResourceProperties
+instance A.FromJSON PrivateLinkResourceProperties where
+  parseJSON = A.withObject "PrivateLinkResourceProperties" $ \o ->
+    PrivateLinkResourceProperties
+      <$> (o .:? "groupId")
+      <*> (o .:? "requiredMembers")
+      <*> (o .:? "requiredZoneNames")
+
+-- | ToJSON PrivateLinkResourceProperties
+instance A.ToJSON PrivateLinkResourceProperties where
+  toJSON PrivateLinkResourceProperties{..} =
+    _omitNulls
+      [ "groupId" .= privateLinkResourcePropertiesGroupId
+      , "requiredMembers" .= privateLinkResourcePropertiesRequiredMembers
+      , "requiredZoneNames" .= privateLinkResourcePropertiesRequiredZoneNames
+      ]
+
+-- | Construct a value of type 'PrivateLinkResourceProperties' (by applying it's required fields, if any)
+mkPrivateLinkResourceProperties
+  :: PrivateLinkResourceProperties
+mkPrivateLinkResourceProperties =
+  PrivateLinkResourceProperties
+    { privateLinkResourcePropertiesGroupId = Nothing
+    , privateLinkResourcePropertiesRequiredMembers = Nothing
+    , privateLinkResourcePropertiesRequiredZoneNames = Nothing
+    }
+
+-- ** PrivateLinkServiceConnectionState
+
+-- | PrivateLinkServiceConnectionState
+-- A collection of information about the state of the connection between service consumer and provider.
+data PrivateLinkServiceConnectionState = PrivateLinkServiceConnectionState
+  { privateLinkServiceConnectionStateStatus :: !(Maybe PrivateEndpointServiceConnectionStatus)
+  -- ^ "status"
+  , privateLinkServiceConnectionStateDescription :: !(Maybe Text)
+  -- ^ "description" - The reason for approval/rejection of the connection.
+  , privateLinkServiceConnectionStateActionsRequired :: !(Maybe Text)
+  -- ^ "actionsRequired" - A message indicating if changes on the service provider require any updates on the consumer.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateLinkServiceConnectionState
+instance A.FromJSON PrivateLinkServiceConnectionState where
+  parseJSON = A.withObject "PrivateLinkServiceConnectionState" $ \o ->
+    PrivateLinkServiceConnectionState
+      <$> (o .:? "status")
+      <*> (o .:? "description")
+      <*> (o .:? "actionsRequired")
+
+-- | ToJSON PrivateLinkServiceConnectionState
+instance A.ToJSON PrivateLinkServiceConnectionState where
+  toJSON PrivateLinkServiceConnectionState{..} =
+    _omitNulls
+      [ "status" .= privateLinkServiceConnectionStateStatus
+      , "description" .= privateLinkServiceConnectionStateDescription
+      , "actionsRequired" .= privateLinkServiceConnectionStateActionsRequired
+      ]
+
+-- | Construct a value of type 'PrivateLinkServiceConnectionState' (by applying it's required fields, if any)
+mkPrivateLinkServiceConnectionState
+  :: PrivateLinkServiceConnectionState
+mkPrivateLinkServiceConnectionState =
+  PrivateLinkServiceConnectionState
+    { privateLinkServiceConnectionStateStatus = Nothing
+    , privateLinkServiceConnectionStateDescription = Nothing
+    , privateLinkServiceConnectionStateActionsRequired = Nothing
+    }
+
 -- ** PropertyUpdatesInProgress
 
 -- | PropertyUpdatesInProgress
@@ -5364,6 +8891,230 @@ mkPropertyUpdatesInProgress
 mkPropertyUpdatesInProgress =
   PropertyUpdatesInProgress
     { propertyUpdatesInProgressTargetTier = Nothing
+    }
+
+-- ** ProximityPlacementGroup
+
+-- | ProximityPlacementGroup
+data ProximityPlacementGroup = ProximityPlacementGroup
+  { proximityPlacementGroupId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , proximityPlacementGroupName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  , proximityPlacementGroupType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , proximityPlacementGroupLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , proximityPlacementGroupTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , proximityPlacementGroupProperties :: !(Maybe ProximityPlacementGroupProperties)
+  -- ^ "properties"
+  , proximityPlacementGroupZones :: !(Maybe [Text])
+  -- ^ "zones" - The availability zones.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ProximityPlacementGroup
+instance A.FromJSON ProximityPlacementGroup where
+  parseJSON = A.withObject "ProximityPlacementGroup" $ \o ->
+    ProximityPlacementGroup
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+      <*> (o .:? "zones")
+
+-- | ToJSON ProximityPlacementGroup
+instance A.ToJSON ProximityPlacementGroup where
+  toJSON ProximityPlacementGroup{..} =
+    _omitNulls
+      [ "id" .= proximityPlacementGroupId
+      , "name" .= proximityPlacementGroupName
+      , "type" .= proximityPlacementGroupType
+      , "location" .= proximityPlacementGroupLocation
+      , "tags" .= proximityPlacementGroupTags
+      , "properties" .= proximityPlacementGroupProperties
+      , "zones" .= proximityPlacementGroupZones
+      ]
+
+-- | Construct a value of type 'ProximityPlacementGroup' (by applying it's required fields, if any)
+mkProximityPlacementGroup
+  :: Text
+  -- ^ 'proximityPlacementGroupLocation': The geo-location where the resource lives
+  -> ProximityPlacementGroup
+mkProximityPlacementGroup proximityPlacementGroupLocation =
+  ProximityPlacementGroup
+    { proximityPlacementGroupId = Nothing
+    , proximityPlacementGroupName = Nothing
+    , proximityPlacementGroupType = Nothing
+    , proximityPlacementGroupLocation
+    , proximityPlacementGroupTags = Nothing
+    , proximityPlacementGroupProperties = Nothing
+    , proximityPlacementGroupZones = Nothing
+    }
+
+-- ** ProximityPlacementGroupListResult
+
+-- | ProximityPlacementGroupListResult
+-- The List Proximity Placement Group operation response.
+data ProximityPlacementGroupListResult = ProximityPlacementGroupListResult
+  { proximityPlacementGroupListResultValue :: !([ProximityPlacementGroup])
+  -- ^ /Required/ "value" - The list of proximity placement groups.
+  , proximityPlacementGroupListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The URI to fetch the next page of proximity placement groups.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ProximityPlacementGroupListResult
+instance A.FromJSON ProximityPlacementGroupListResult where
+  parseJSON = A.withObject "ProximityPlacementGroupListResult" $ \o ->
+    ProximityPlacementGroupListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON ProximityPlacementGroupListResult
+instance A.ToJSON ProximityPlacementGroupListResult where
+  toJSON ProximityPlacementGroupListResult{..} =
+    _omitNulls
+      [ "value" .= proximityPlacementGroupListResultValue
+      , "nextLink" .= proximityPlacementGroupListResultNextLink
+      ]
+
+-- | Construct a value of type 'ProximityPlacementGroupListResult' (by applying it's required fields, if any)
+mkProximityPlacementGroupListResult
+  :: [ProximityPlacementGroup]
+  -- ^ 'proximityPlacementGroupListResultValue': The list of proximity placement groups.
+  -> ProximityPlacementGroupListResult
+mkProximityPlacementGroupListResult proximityPlacementGroupListResultValue =
+  ProximityPlacementGroupListResult
+    { proximityPlacementGroupListResultValue
+    , proximityPlacementGroupListResultNextLink = Nothing
+    }
+
+-- ** ProximityPlacementGroupProperties
+
+-- | ProximityPlacementGroupProperties
+-- Describes the properties of a Proximity Placement Group.
+data ProximityPlacementGroupProperties = ProximityPlacementGroupProperties
+  { proximityPlacementGroupPropertiesProximityPlacementGroupType
+      :: !(Maybe ProximityPlacementGroupType)
+  -- ^ "proximityPlacementGroupType"
+  , proximityPlacementGroupPropertiesVirtualMachines
+      :: !(Maybe [SubResourceWithColocationStatus])
+  -- ^ /ReadOnly/ "virtualMachines" - A list of references to all virtual machines in the proximity placement group.
+  , proximityPlacementGroupPropertiesVirtualMachineScaleSets
+      :: !(Maybe [SubResourceWithColocationStatus])
+  -- ^ /ReadOnly/ "virtualMachineScaleSets" - A list of references to all virtual machine scale sets in the proximity placement group.
+  , proximityPlacementGroupPropertiesAvailabilitySets
+      :: !(Maybe [SubResourceWithColocationStatus])
+  -- ^ /ReadOnly/ "availabilitySets" - A list of references to all availability sets in the proximity placement group.
+  , proximityPlacementGroupPropertiesColocationStatus :: !(Maybe InstanceViewStatus)
+  -- ^ "colocationStatus"
+  , proximityPlacementGroupPropertiesIntent
+      :: !(Maybe ProximityPlacementGroupPropertiesIntent)
+  -- ^ "intent"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ProximityPlacementGroupProperties
+instance A.FromJSON ProximityPlacementGroupProperties where
+  parseJSON = A.withObject "ProximityPlacementGroupProperties" $ \o ->
+    ProximityPlacementGroupProperties
+      <$> (o .:? "proximityPlacementGroupType")
+      <*> (o .:? "virtualMachines")
+      <*> (o .:? "virtualMachineScaleSets")
+      <*> (o .:? "availabilitySets")
+      <*> (o .:? "colocationStatus")
+      <*> (o .:? "intent")
+
+-- | ToJSON ProximityPlacementGroupProperties
+instance A.ToJSON ProximityPlacementGroupProperties where
+  toJSON ProximityPlacementGroupProperties{..} =
+    _omitNulls
+      [ "proximityPlacementGroupType"
+          .= proximityPlacementGroupPropertiesProximityPlacementGroupType
+      , "virtualMachines" .= proximityPlacementGroupPropertiesVirtualMachines
+      , "virtualMachineScaleSets" .= proximityPlacementGroupPropertiesVirtualMachineScaleSets
+      , "availabilitySets" .= proximityPlacementGroupPropertiesAvailabilitySets
+      , "colocationStatus" .= proximityPlacementGroupPropertiesColocationStatus
+      , "intent" .= proximityPlacementGroupPropertiesIntent
+      ]
+
+-- | Construct a value of type 'ProximityPlacementGroupProperties' (by applying it's required fields, if any)
+mkProximityPlacementGroupProperties
+  :: ProximityPlacementGroupProperties
+mkProximityPlacementGroupProperties =
+  ProximityPlacementGroupProperties
+    { proximityPlacementGroupPropertiesProximityPlacementGroupType = Nothing
+    , proximityPlacementGroupPropertiesVirtualMachines = Nothing
+    , proximityPlacementGroupPropertiesVirtualMachineScaleSets = Nothing
+    , proximityPlacementGroupPropertiesAvailabilitySets = Nothing
+    , proximityPlacementGroupPropertiesColocationStatus = Nothing
+    , proximityPlacementGroupPropertiesIntent = Nothing
+    }
+
+-- ** ProximityPlacementGroupPropertiesIntent
+
+-- | ProximityPlacementGroupPropertiesIntent
+-- Specifies the user intent of the proximity placement group.
+data ProximityPlacementGroupPropertiesIntent = ProximityPlacementGroupPropertiesIntent
+  { proximityPlacementGroupPropertiesIntentVmSizes :: !(Maybe [Text])
+  -- ^ "vmSizes" - Specifies possible sizes of virtual machines that can be created in the proximity placement group.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ProximityPlacementGroupPropertiesIntent
+instance A.FromJSON ProximityPlacementGroupPropertiesIntent where
+  parseJSON = A.withObject "ProximityPlacementGroupPropertiesIntent" $ \o ->
+    ProximityPlacementGroupPropertiesIntent
+      <$> (o .:? "vmSizes")
+
+-- | ToJSON ProximityPlacementGroupPropertiesIntent
+instance A.ToJSON ProximityPlacementGroupPropertiesIntent where
+  toJSON ProximityPlacementGroupPropertiesIntent{..} =
+    _omitNulls
+      [ "vmSizes" .= proximityPlacementGroupPropertiesIntentVmSizes
+      ]
+
+-- | Construct a value of type 'ProximityPlacementGroupPropertiesIntent' (by applying it's required fields, if any)
+mkProximityPlacementGroupPropertiesIntent
+  :: ProximityPlacementGroupPropertiesIntent
+mkProximityPlacementGroupPropertiesIntent =
+  ProximityPlacementGroupPropertiesIntent
+    { proximityPlacementGroupPropertiesIntentVmSizes = Nothing
+    }
+
+-- ** ProximityPlacementGroupUpdate
+
+-- | ProximityPlacementGroupUpdate
+-- Specifies information about the proximity placement group.
+data ProximityPlacementGroupUpdate = ProximityPlacementGroupUpdate
+  { proximityPlacementGroupUpdateTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ProximityPlacementGroupUpdate
+instance A.FromJSON ProximityPlacementGroupUpdate where
+  parseJSON = A.withObject "ProximityPlacementGroupUpdate" $ \o ->
+    ProximityPlacementGroupUpdate
+      <$> (o .:? "tags")
+
+-- | ToJSON ProximityPlacementGroupUpdate
+instance A.ToJSON ProximityPlacementGroupUpdate where
+  toJSON ProximityPlacementGroupUpdate{..} =
+    _omitNulls
+      [ "tags" .= proximityPlacementGroupUpdateTags
+      ]
+
+-- | Construct a value of type 'ProximityPlacementGroupUpdate' (by applying it's required fields, if any)
+mkProximityPlacementGroupUpdate
+  :: ProximityPlacementGroupUpdate
+mkProximityPlacementGroupUpdate =
+  ProximityPlacementGroupUpdate
+    { proximityPlacementGroupUpdateTags = Nothing
     }
 
 -- ** ProxyAgentSettings
@@ -5422,6 +9173,61 @@ mkProxyAgentSettings =
     , proxyAgentSettingsAddProxyAgentExtension = Nothing
     }
 
+-- ** ProxyResource
+
+-- | ProxyResource
+-- Proxy Resource
+--
+-- The resource model definition for a Azure Resource Manager proxy resource. It will not have tags and a location
+data ProxyResource = ProxyResource
+  { proxyResourceId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , proxyResourceName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  , proxyResourceType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , proxyResourceLocation :: !(Text)
+  -- ^ /Required/ "location" - Resource location
+  , proxyResourceTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ProxyResource
+instance A.FromJSON ProxyResource where
+  parseJSON = A.withObject "ProxyResource" $ \o ->
+    ProxyResource
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+
+-- | ToJSON ProxyResource
+instance A.ToJSON ProxyResource where
+  toJSON ProxyResource{..} =
+    _omitNulls
+      [ "id" .= proxyResourceId
+      , "name" .= proxyResourceName
+      , "type" .= proxyResourceType
+      , "location" .= proxyResourceLocation
+      , "tags" .= proxyResourceTags
+      ]
+
+-- | Construct a value of type 'ProxyResource' (by applying it's required fields, if any)
+mkProxyResource
+  :: Text
+  -- ^ 'proxyResourceLocation': Resource location
+  -> ProxyResource
+mkProxyResource proxyResourceLocation =
+  ProxyResource
+    { proxyResourceId = Nothing
+    , proxyResourceName = Nothing
+    , proxyResourceType = Nothing
+    , proxyResourceLocation
+    , proxyResourceTags = Nothing
+    }
+
 -- ** PublicIPAddressSku
 
 -- | PublicIPAddressSku
@@ -5456,6 +9262,53 @@ mkPublicIPAddressSku =
   PublicIPAddressSku
     { publicIPAddressSkuName = Nothing
     , publicIPAddressSkuTier = Nothing
+    }
+
+-- ** PurchasePlan
+
+-- | PurchasePlan
+-- Used for establishing the purchase context of any 3rd Party artifact through MarketPlace.
+data PurchasePlan = PurchasePlan
+  { purchasePlanPublisher :: !(Text)
+  -- ^ /Required/ "publisher" - The publisher ID.
+  , purchasePlanName :: !(Text)
+  -- ^ /Required/ "name" - The plan ID.
+  , purchasePlanProduct :: !(Text)
+  -- ^ /Required/ "product" - Specifies the product of the image from the marketplace. This is the same value as Offer under the imageReference element.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PurchasePlan
+instance A.FromJSON PurchasePlan where
+  parseJSON = A.withObject "PurchasePlan" $ \o ->
+    PurchasePlan
+      <$> (o .: "publisher")
+      <*> (o .: "name")
+      <*> (o .: "product")
+
+-- | ToJSON PurchasePlan
+instance A.ToJSON PurchasePlan where
+  toJSON PurchasePlan{..} =
+    _omitNulls
+      [ "publisher" .= purchasePlanPublisher
+      , "name" .= purchasePlanName
+      , "product" .= purchasePlanProduct
+      ]
+
+-- | Construct a value of type 'PurchasePlan' (by applying it's required fields, if any)
+mkPurchasePlan
+  :: Text
+  -- ^ 'purchasePlanPublisher': The publisher ID.
+  -> Text
+  -- ^ 'purchasePlanName': The plan ID.
+  -> Text
+  -- ^ 'purchasePlanProduct': Specifies the product of the image from the marketplace. This is the same value as Offer under the imageReference element.
+  -> PurchasePlan
+mkPurchasePlan purchasePlanPublisher purchasePlanName purchasePlanProduct =
+  PurchasePlan
+    { purchasePlanPublisher
+    , purchasePlanName
+    , purchasePlanProduct
     }
 
 -- ** RecoveryWalkResponse
@@ -5523,6 +9376,84 @@ mkReimageRecoveryPolicy
 mkReimageRecoveryPolicy =
   ReimageRecoveryPolicy
     { reimageRecoveryPolicyEnabled = Nothing
+    }
+
+-- ** RequestRateByIntervalInput
+
+-- | RequestRateByIntervalInput
+data RequestRateByIntervalInput = RequestRateByIntervalInput
+  { requestRateByIntervalInputBlobContainerSasUri :: !(Text)
+  -- ^ /Required/ "blobContainerSasUri" - SAS Uri of the logging blob container to which LogAnalytics Api writes output logs to.
+  , requestRateByIntervalInputFromTime :: !(DateTime)
+  -- ^ /Required/ "fromTime" - From time of the query
+  , requestRateByIntervalInputToTime :: !(DateTime)
+  -- ^ /Required/ "toTime" - To time of the query
+  , requestRateByIntervalInputGroupByThrottlePolicy :: !(Maybe Bool)
+  -- ^ "groupByThrottlePolicy" - Group query result by Throttle Policy applied.
+  , requestRateByIntervalInputGroupByOperationName :: !(Maybe Bool)
+  -- ^ "groupByOperationName" - Group query result by Operation Name.
+  , requestRateByIntervalInputGroupByResourceName :: !(Maybe Bool)
+  -- ^ "groupByResourceName" - Group query result by Resource Name.
+  , requestRateByIntervalInputGroupByClientApplicationId :: !(Maybe Bool)
+  -- ^ "groupByClientApplicationId" - Group query result by Client Application ID.
+  , requestRateByIntervalInputGroupByUserAgent :: !(Maybe Bool)
+  -- ^ "groupByUserAgent" - Group query result by User Agent.
+  , requestRateByIntervalInputIntervalLength :: !(IntervalInMins)
+  -- ^ /Required/ "intervalLength"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RequestRateByIntervalInput
+instance A.FromJSON RequestRateByIntervalInput where
+  parseJSON = A.withObject "RequestRateByIntervalInput" $ \o ->
+    RequestRateByIntervalInput
+      <$> (o .: "blobContainerSasUri")
+      <*> (o .: "fromTime")
+      <*> (o .: "toTime")
+      <*> (o .:? "groupByThrottlePolicy")
+      <*> (o .:? "groupByOperationName")
+      <*> (o .:? "groupByResourceName")
+      <*> (o .:? "groupByClientApplicationId")
+      <*> (o .:? "groupByUserAgent")
+      <*> (o .: "intervalLength")
+
+-- | ToJSON RequestRateByIntervalInput
+instance A.ToJSON RequestRateByIntervalInput where
+  toJSON RequestRateByIntervalInput{..} =
+    _omitNulls
+      [ "blobContainerSasUri" .= requestRateByIntervalInputBlobContainerSasUri
+      , "fromTime" .= requestRateByIntervalInputFromTime
+      , "toTime" .= requestRateByIntervalInputToTime
+      , "groupByThrottlePolicy" .= requestRateByIntervalInputGroupByThrottlePolicy
+      , "groupByOperationName" .= requestRateByIntervalInputGroupByOperationName
+      , "groupByResourceName" .= requestRateByIntervalInputGroupByResourceName
+      , "groupByClientApplicationId" .= requestRateByIntervalInputGroupByClientApplicationId
+      , "groupByUserAgent" .= requestRateByIntervalInputGroupByUserAgent
+      , "intervalLength" .= requestRateByIntervalInputIntervalLength
+      ]
+
+-- | Construct a value of type 'RequestRateByIntervalInput' (by applying it's required fields, if any)
+mkRequestRateByIntervalInput
+  :: Text
+  -- ^ 'requestRateByIntervalInputBlobContainerSasUri': SAS Uri of the logging blob container to which LogAnalytics Api writes output logs to.
+  -> DateTime
+  -- ^ 'requestRateByIntervalInputFromTime': From time of the query
+  -> DateTime
+  -- ^ 'requestRateByIntervalInputToTime': To time of the query
+  -> IntervalInMins
+  -- ^ 'requestRateByIntervalInputIntervalLength'
+  -> RequestRateByIntervalInput
+mkRequestRateByIntervalInput requestRateByIntervalInputBlobContainerSasUri requestRateByIntervalInputFromTime requestRateByIntervalInputToTime requestRateByIntervalInputIntervalLength =
+  RequestRateByIntervalInput
+    { requestRateByIntervalInputBlobContainerSasUri
+    , requestRateByIntervalInputFromTime
+    , requestRateByIntervalInputToTime
+    , requestRateByIntervalInputGroupByThrottlePolicy = Nothing
+    , requestRateByIntervalInputGroupByOperationName = Nothing
+    , requestRateByIntervalInputGroupByResourceName = Nothing
+    , requestRateByIntervalInputGroupByClientApplicationId = Nothing
+    , requestRateByIntervalInputGroupByUserAgent = Nothing
+    , requestRateByIntervalInputIntervalLength
     }
 
 -- ** ResiliencyPolicy
@@ -5722,6 +9653,74 @@ mkResource resourceLocation =
     , resourceTags = Nothing
     }
 
+-- ** ResourceSharingProfile
+
+-- | ResourceSharingProfile
+data ResourceSharingProfile = ResourceSharingProfile
+  { resourceSharingProfileSubscriptionIds :: !(Maybe [SubResource])
+  -- ^ "subscriptionIds" - Specifies an array of subscription resource IDs that capacity reservation group is shared with. Block Capacity Reservations does not support sharing across subscriptions. **Note:** Minimum api-version: 2023-09-01. Please refer to https://aka.ms/computereservationsharing for more details.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ResourceSharingProfile
+instance A.FromJSON ResourceSharingProfile where
+  parseJSON = A.withObject "ResourceSharingProfile" $ \o ->
+    ResourceSharingProfile
+      <$> (o .:? "subscriptionIds")
+
+-- | ToJSON ResourceSharingProfile
+instance A.ToJSON ResourceSharingProfile where
+  toJSON ResourceSharingProfile{..} =
+    _omitNulls
+      [ "subscriptionIds" .= resourceSharingProfileSubscriptionIds
+      ]
+
+-- | Construct a value of type 'ResourceSharingProfile' (by applying it's required fields, if any)
+mkResourceSharingProfile
+  :: ResourceSharingProfile
+mkResourceSharingProfile =
+  ResourceSharingProfile
+    { resourceSharingProfileSubscriptionIds = Nothing
+    }
+
+-- ** ResourceUriList
+
+-- | ResourceUriList
+-- The List resources which are encrypted with the disk encryption set.
+data ResourceUriList = ResourceUriList
+  { resourceUriListValue :: !([Text])
+  -- ^ /Required/ "value" - A list of IDs or Owner IDs of resources which are encrypted with the disk encryption set.
+  , resourceUriListNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The uri to fetch the next page of encrypted resources. Call ListNext() with this to fetch the next page of encrypted resources.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ResourceUriList
+instance A.FromJSON ResourceUriList where
+  parseJSON = A.withObject "ResourceUriList" $ \o ->
+    ResourceUriList
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON ResourceUriList
+instance A.ToJSON ResourceUriList where
+  toJSON ResourceUriList{..} =
+    _omitNulls
+      [ "value" .= resourceUriListValue
+      , "nextLink" .= resourceUriListNextLink
+      ]
+
+-- | Construct a value of type 'ResourceUriList' (by applying it's required fields, if any)
+mkResourceUriList
+  :: [Text]
+  -- ^ 'resourceUriListValue': A list of IDs or Owner IDs of resources which are encrypted with the disk encryption set.
+  -> ResourceUriList
+mkResourceUriList resourceUriListValue =
+  ResourceUriList
+    { resourceUriListValue
+    , resourceUriListNextLink = Nothing
+    }
+
 -- ** RestartRecoveryPolicy
 
 -- | RestartRecoveryPolicy
@@ -5751,6 +9750,662 @@ mkRestartRecoveryPolicy
 mkRestartRecoveryPolicy =
   RestartRecoveryPolicy
     { restartRecoveryPolicyEnabled = Nothing
+    }
+
+-- ** RestorePoint
+
+-- | RestorePoint
+data RestorePoint = RestorePoint
+  { restorePointId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , restorePointName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  , restorePointType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , restorePointLocation :: !(Text)
+  -- ^ /Required/ "location" - Resource location
+  , restorePointTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  , restorePointProperties :: !(Maybe RestorePointProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RestorePoint
+instance A.FromJSON RestorePoint where
+  parseJSON = A.withObject "RestorePoint" $ \o ->
+    RestorePoint
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+
+-- | ToJSON RestorePoint
+instance A.ToJSON RestorePoint where
+  toJSON RestorePoint{..} =
+    _omitNulls
+      [ "id" .= restorePointId
+      , "name" .= restorePointName
+      , "type" .= restorePointType
+      , "location" .= restorePointLocation
+      , "tags" .= restorePointTags
+      , "properties" .= restorePointProperties
+      ]
+
+-- | Construct a value of type 'RestorePoint' (by applying it's required fields, if any)
+mkRestorePoint
+  :: Text
+  -- ^ 'restorePointLocation': Resource location
+  -> RestorePoint
+mkRestorePoint restorePointLocation =
+  RestorePoint
+    { restorePointId = Nothing
+    , restorePointName = Nothing
+    , restorePointType = Nothing
+    , restorePointLocation
+    , restorePointTags = Nothing
+    , restorePointProperties = Nothing
+    }
+
+-- ** RestorePointCollection
+
+-- | RestorePointCollection
+data RestorePointCollection = RestorePointCollection
+  { restorePointCollectionId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , restorePointCollectionName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  , restorePointCollectionType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , restorePointCollectionLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , restorePointCollectionTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , restorePointCollectionProperties :: !(Maybe RestorePointCollectionProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RestorePointCollection
+instance A.FromJSON RestorePointCollection where
+  parseJSON = A.withObject "RestorePointCollection" $ \o ->
+    RestorePointCollection
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+
+-- | ToJSON RestorePointCollection
+instance A.ToJSON RestorePointCollection where
+  toJSON RestorePointCollection{..} =
+    _omitNulls
+      [ "id" .= restorePointCollectionId
+      , "name" .= restorePointCollectionName
+      , "type" .= restorePointCollectionType
+      , "location" .= restorePointCollectionLocation
+      , "tags" .= restorePointCollectionTags
+      , "properties" .= restorePointCollectionProperties
+      ]
+
+-- | Construct a value of type 'RestorePointCollection' (by applying it's required fields, if any)
+mkRestorePointCollection
+  :: Text
+  -- ^ 'restorePointCollectionLocation': The geo-location where the resource lives
+  -> RestorePointCollection
+mkRestorePointCollection restorePointCollectionLocation =
+  RestorePointCollection
+    { restorePointCollectionId = Nothing
+    , restorePointCollectionName = Nothing
+    , restorePointCollectionType = Nothing
+    , restorePointCollectionLocation
+    , restorePointCollectionTags = Nothing
+    , restorePointCollectionProperties = Nothing
+    }
+
+-- ** RestorePointCollectionListResult
+
+-- | RestorePointCollectionListResult
+-- The List restore point collection operation response.
+data RestorePointCollectionListResult = RestorePointCollectionListResult
+  { restorePointCollectionListResultValue :: !([RestorePointCollection])
+  -- ^ /Required/ "value" - Gets the list of restore point collections.
+  , restorePointCollectionListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The uri to fetch the next page of RestorePointCollections. Call ListNext() with this to fetch the next page of RestorePointCollections.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RestorePointCollectionListResult
+instance A.FromJSON RestorePointCollectionListResult where
+  parseJSON = A.withObject "RestorePointCollectionListResult" $ \o ->
+    RestorePointCollectionListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON RestorePointCollectionListResult
+instance A.ToJSON RestorePointCollectionListResult where
+  toJSON RestorePointCollectionListResult{..} =
+    _omitNulls
+      [ "value" .= restorePointCollectionListResultValue
+      , "nextLink" .= restorePointCollectionListResultNextLink
+      ]
+
+-- | Construct a value of type 'RestorePointCollectionListResult' (by applying it's required fields, if any)
+mkRestorePointCollectionListResult
+  :: [RestorePointCollection]
+  -- ^ 'restorePointCollectionListResultValue': Gets the list of restore point collections.
+  -> RestorePointCollectionListResult
+mkRestorePointCollectionListResult restorePointCollectionListResultValue =
+  RestorePointCollectionListResult
+    { restorePointCollectionListResultValue
+    , restorePointCollectionListResultNextLink = Nothing
+    }
+
+-- ** RestorePointCollectionProperties
+
+-- | RestorePointCollectionProperties
+-- The restore point collection properties.
+data RestorePointCollectionProperties = RestorePointCollectionProperties
+  { restorePointCollectionPropertiesSource :: !(Maybe RestorePointCollectionSourceProperties)
+  -- ^ "source"
+  , restorePointCollectionPropertiesProvisioningState :: !(Maybe Text)
+  -- ^ /ReadOnly/ "provisioningState" - The provisioning state of the restore point collection.
+  , restorePointCollectionPropertiesRestorePointCollectionId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "restorePointCollectionId" - The unique id of the restore point collection.
+  , restorePointCollectionPropertiesRestorePoints :: !(Maybe [RestorePoint])
+  -- ^ /ReadOnly/ "restorePoints" - A list containing all restore points created under this restore point collection.
+  , restorePointCollectionPropertiesInstantAccess :: !(Maybe Bool)
+  -- ^ "instantAccess" - This property determines whether instant access snapshot is enabled for restore points created under this restore point collection for Premium SSD v2 or Ultra disk. Instant access snapshot for Premium SSD v2 or Ultra disk is instantaneously available for restoring disk with fast restore performance.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RestorePointCollectionProperties
+instance A.FromJSON RestorePointCollectionProperties where
+  parseJSON = A.withObject "RestorePointCollectionProperties" $ \o ->
+    RestorePointCollectionProperties
+      <$> (o .:? "source")
+      <*> (o .:? "provisioningState")
+      <*> (o .:? "restorePointCollectionId")
+      <*> (o .:? "restorePoints")
+      <*> (o .:? "instantAccess")
+
+-- | ToJSON RestorePointCollectionProperties
+instance A.ToJSON RestorePointCollectionProperties where
+  toJSON RestorePointCollectionProperties{..} =
+    _omitNulls
+      [ "source" .= restorePointCollectionPropertiesSource
+      , "provisioningState" .= restorePointCollectionPropertiesProvisioningState
+      , "restorePointCollectionId" .= restorePointCollectionPropertiesRestorePointCollectionId
+      , "restorePoints" .= restorePointCollectionPropertiesRestorePoints
+      , "instantAccess" .= restorePointCollectionPropertiesInstantAccess
+      ]
+
+-- | Construct a value of type 'RestorePointCollectionProperties' (by applying it's required fields, if any)
+mkRestorePointCollectionProperties
+  :: RestorePointCollectionProperties
+mkRestorePointCollectionProperties =
+  RestorePointCollectionProperties
+    { restorePointCollectionPropertiesSource = Nothing
+    , restorePointCollectionPropertiesProvisioningState = Nothing
+    , restorePointCollectionPropertiesRestorePointCollectionId = Nothing
+    , restorePointCollectionPropertiesRestorePoints = Nothing
+    , restorePointCollectionPropertiesInstantAccess = Nothing
+    }
+
+-- ** RestorePointCollectionSourceProperties
+
+-- | RestorePointCollectionSourceProperties
+-- The properties of the source resource that this restore point collection is created from.
+data RestorePointCollectionSourceProperties = RestorePointCollectionSourceProperties
+  { restorePointCollectionSourcePropertiesLocation :: !(Maybe Text)
+  -- ^ /ReadOnly/ "location" - Location of the source resource used to create this restore point collection.
+  , restorePointCollectionSourcePropertiesId :: !(Maybe Text)
+  -- ^ "id" - Resource Id of the source resource used to create this restore point collection
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RestorePointCollectionSourceProperties
+instance A.FromJSON RestorePointCollectionSourceProperties where
+  parseJSON = A.withObject "RestorePointCollectionSourceProperties" $ \o ->
+    RestorePointCollectionSourceProperties
+      <$> (o .:? "location")
+      <*> (o .:? "id")
+
+-- | ToJSON RestorePointCollectionSourceProperties
+instance A.ToJSON RestorePointCollectionSourceProperties where
+  toJSON RestorePointCollectionSourceProperties{..} =
+    _omitNulls
+      [ "location" .= restorePointCollectionSourcePropertiesLocation
+      , "id" .= restorePointCollectionSourcePropertiesId
+      ]
+
+-- | Construct a value of type 'RestorePointCollectionSourceProperties' (by applying it's required fields, if any)
+mkRestorePointCollectionSourceProperties
+  :: RestorePointCollectionSourceProperties
+mkRestorePointCollectionSourceProperties =
+  RestorePointCollectionSourceProperties
+    { restorePointCollectionSourcePropertiesLocation = Nothing
+    , restorePointCollectionSourcePropertiesId = Nothing
+    }
+
+-- ** RestorePointCollectionUpdate
+
+-- | RestorePointCollectionUpdate
+data RestorePointCollectionUpdate = RestorePointCollectionUpdate
+  { restorePointCollectionUpdateTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  , restorePointCollectionUpdateProperties :: !(Maybe RestorePointCollectionProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RestorePointCollectionUpdate
+instance A.FromJSON RestorePointCollectionUpdate where
+  parseJSON = A.withObject "RestorePointCollectionUpdate" $ \o ->
+    RestorePointCollectionUpdate
+      <$> (o .:? "tags")
+      <*> (o .:? "properties")
+
+-- | ToJSON RestorePointCollectionUpdate
+instance A.ToJSON RestorePointCollectionUpdate where
+  toJSON RestorePointCollectionUpdate{..} =
+    _omitNulls
+      [ "tags" .= restorePointCollectionUpdateTags
+      , "properties" .= restorePointCollectionUpdateProperties
+      ]
+
+-- | Construct a value of type 'RestorePointCollectionUpdate' (by applying it's required fields, if any)
+mkRestorePointCollectionUpdate
+  :: RestorePointCollectionUpdate
+mkRestorePointCollectionUpdate =
+  RestorePointCollectionUpdate
+    { restorePointCollectionUpdateTags = Nothing
+    , restorePointCollectionUpdateProperties = Nothing
+    }
+
+-- ** RestorePointEncryption
+
+-- | RestorePointEncryption
+-- Encryption at rest settings for disk restore point. It is an optional property that can be specified in the input while creating a restore point.
+data RestorePointEncryption = RestorePointEncryption
+  { restorePointEncryptionDiskEncryptionSet :: !(Maybe DiskEncryptionSetParameters)
+  -- ^ "diskEncryptionSet"
+  , restorePointEncryptionType :: !(Maybe RestorePointEncryptionType)
+  -- ^ "type"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RestorePointEncryption
+instance A.FromJSON RestorePointEncryption where
+  parseJSON = A.withObject "RestorePointEncryption" $ \o ->
+    RestorePointEncryption
+      <$> (o .:? "diskEncryptionSet")
+      <*> (o .:? "type")
+
+-- | ToJSON RestorePointEncryption
+instance A.ToJSON RestorePointEncryption where
+  toJSON RestorePointEncryption{..} =
+    _omitNulls
+      [ "diskEncryptionSet" .= restorePointEncryptionDiskEncryptionSet
+      , "type" .= restorePointEncryptionType
+      ]
+
+-- | Construct a value of type 'RestorePointEncryption' (by applying it's required fields, if any)
+mkRestorePointEncryption
+  :: RestorePointEncryption
+mkRestorePointEncryption =
+  RestorePointEncryption
+    { restorePointEncryptionDiskEncryptionSet = Nothing
+    , restorePointEncryptionType = Nothing
+    }
+
+-- ** RestorePointInstanceView
+
+-- | RestorePointInstanceView
+-- The instance view of a restore point.
+data RestorePointInstanceView = RestorePointInstanceView
+  { restorePointInstanceViewDiskRestorePoints :: !(Maybe [DiskRestorePointInstanceView])
+  -- ^ "diskRestorePoints" - The disk restore points information.
+  , restorePointInstanceViewStatuses :: !(Maybe [InstanceViewStatus])
+  -- ^ "statuses" - The aggregate status information for the restore point. The list may include separate aggregate entries for replication and, in supported API versions, Instant Access, as applicable. For more information about Instant Access, see [Use virtual machine restore points](https://learn.microsoft.com/azure/virtual-machines/virtual-machines-create-restore-points#instant-access).
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RestorePointInstanceView
+instance A.FromJSON RestorePointInstanceView where
+  parseJSON = A.withObject "RestorePointInstanceView" $ \o ->
+    RestorePointInstanceView
+      <$> (o .:? "diskRestorePoints")
+      <*> (o .:? "statuses")
+
+-- | ToJSON RestorePointInstanceView
+instance A.ToJSON RestorePointInstanceView where
+  toJSON RestorePointInstanceView{..} =
+    _omitNulls
+      [ "diskRestorePoints" .= restorePointInstanceViewDiskRestorePoints
+      , "statuses" .= restorePointInstanceViewStatuses
+      ]
+
+-- | Construct a value of type 'RestorePointInstanceView' (by applying it's required fields, if any)
+mkRestorePointInstanceView
+  :: RestorePointInstanceView
+mkRestorePointInstanceView =
+  RestorePointInstanceView
+    { restorePointInstanceViewDiskRestorePoints = Nothing
+    , restorePointInstanceViewStatuses = Nothing
+    }
+
+-- ** RestorePointProperties
+
+-- | RestorePointProperties
+-- The restore point properties.
+data RestorePointProperties = RestorePointProperties
+  { restorePointPropertiesExcludeDisks :: !(Maybe [ApiEntityReference])
+  -- ^ "excludeDisks" - List of disk resource ids that the customer wishes to exclude from the restore point. If no disks are specified, all disks will be included.
+  , restorePointPropertiesSourceMetadata :: !(Maybe RestorePointSourceMetadata)
+  -- ^ "sourceMetadata"
+  , restorePointPropertiesProvisioningState :: !(Maybe Text)
+  -- ^ /ReadOnly/ "provisioningState" - Gets the provisioning state of the restore point.
+  , restorePointPropertiesConsistencyMode :: !(Maybe ConsistencyModeTypes)
+  -- ^ "consistencyMode"
+  , restorePointPropertiesTimeCreated :: !(Maybe DateTime)
+  -- ^ "timeCreated" - Gets the creation time of the restore point.
+  , restorePointPropertiesSourceRestorePoint :: !(Maybe ApiEntityReference)
+  -- ^ "sourceRestorePoint"
+  , restorePointPropertiesInstanceView :: !(Maybe RestorePointInstanceView)
+  -- ^ "instanceView"
+  , restorePointPropertiesInstantAccessDurationMinutes :: !(Maybe Int)
+  -- ^ "instantAccessDurationMinutes" - This property determines the time in minutes the snapshot is retained as instant access for restoring Premium SSD v2 or Ultra disk with fast restore performance in this restore point.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RestorePointProperties
+instance A.FromJSON RestorePointProperties where
+  parseJSON = A.withObject "RestorePointProperties" $ \o ->
+    RestorePointProperties
+      <$> (o .:? "excludeDisks")
+      <*> (o .:? "sourceMetadata")
+      <*> (o .:? "provisioningState")
+      <*> (o .:? "consistencyMode")
+      <*> (o .:? "timeCreated")
+      <*> (o .:? "sourceRestorePoint")
+      <*> (o .:? "instanceView")
+      <*> (o .:? "instantAccessDurationMinutes")
+
+-- | ToJSON RestorePointProperties
+instance A.ToJSON RestorePointProperties where
+  toJSON RestorePointProperties{..} =
+    _omitNulls
+      [ "excludeDisks" .= restorePointPropertiesExcludeDisks
+      , "sourceMetadata" .= restorePointPropertiesSourceMetadata
+      , "provisioningState" .= restorePointPropertiesProvisioningState
+      , "consistencyMode" .= restorePointPropertiesConsistencyMode
+      , "timeCreated" .= restorePointPropertiesTimeCreated
+      , "sourceRestorePoint" .= restorePointPropertiesSourceRestorePoint
+      , "instanceView" .= restorePointPropertiesInstanceView
+      , "instantAccessDurationMinutes" .= restorePointPropertiesInstantAccessDurationMinutes
+      ]
+
+-- | Construct a value of type 'RestorePointProperties' (by applying it's required fields, if any)
+mkRestorePointProperties
+  :: RestorePointProperties
+mkRestorePointProperties =
+  RestorePointProperties
+    { restorePointPropertiesExcludeDisks = Nothing
+    , restorePointPropertiesSourceMetadata = Nothing
+    , restorePointPropertiesProvisioningState = Nothing
+    , restorePointPropertiesConsistencyMode = Nothing
+    , restorePointPropertiesTimeCreated = Nothing
+    , restorePointPropertiesSourceRestorePoint = Nothing
+    , restorePointPropertiesInstanceView = Nothing
+    , restorePointPropertiesInstantAccessDurationMinutes = Nothing
+    }
+
+-- ** RestorePointSourceMetadata
+
+-- | RestorePointSourceMetadata
+-- Describes the properties of the Virtual Machine for which the restore point was created. The properties provided are a subset and the snapshot of the overall Virtual Machine properties captured at the time of the restore point creation.
+data RestorePointSourceMetadata = RestorePointSourceMetadata
+  { restorePointSourceMetadataHardwareProfile :: !(Maybe HardwareProfile)
+  -- ^ "hardwareProfile"
+  , restorePointSourceMetadataStorageProfile :: !(Maybe RestorePointSourceVMStorageProfile)
+  -- ^ "storageProfile"
+  , restorePointSourceMetadataOsProfile :: !(Maybe OSProfile)
+  -- ^ "osProfile"
+  , restorePointSourceMetadataDiagnosticsProfile :: !(Maybe DiagnosticsProfile)
+  -- ^ "diagnosticsProfile"
+  , restorePointSourceMetadataLicenseType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "licenseType" - Gets the license type, which is for bring your own license scenario.
+  , restorePointSourceMetadataVmId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "vmId" - Gets the virtual machine unique id.
+  , restorePointSourceMetadataSecurityProfile :: !(Maybe SecurityProfile)
+  -- ^ "securityProfile"
+  , restorePointSourceMetadataLocation :: !(Maybe Text)
+  -- ^ /ReadOnly/ "location" - Location of the VM from which the restore point was created.
+  , restorePointSourceMetadataUserData :: !(Maybe Text)
+  -- ^ /ReadOnly/ "userData" - UserData associated with the source VM for which restore point is captured, which is a base-64 encoded value.
+  , restorePointSourceMetadataHyperVGeneration :: !(Maybe HyperVGenerationTypes)
+  -- ^ "hyperVGeneration"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RestorePointSourceMetadata
+instance A.FromJSON RestorePointSourceMetadata where
+  parseJSON = A.withObject "RestorePointSourceMetadata" $ \o ->
+    RestorePointSourceMetadata
+      <$> (o .:? "hardwareProfile")
+      <*> (o .:? "storageProfile")
+      <*> (o .:? "osProfile")
+      <*> (o .:? "diagnosticsProfile")
+      <*> (o .:? "licenseType")
+      <*> (o .:? "vmId")
+      <*> (o .:? "securityProfile")
+      <*> (o .:? "location")
+      <*> (o .:? "userData")
+      <*> (o .:? "hyperVGeneration")
+
+-- | ToJSON RestorePointSourceMetadata
+instance A.ToJSON RestorePointSourceMetadata where
+  toJSON RestorePointSourceMetadata{..} =
+    _omitNulls
+      [ "hardwareProfile" .= restorePointSourceMetadataHardwareProfile
+      , "storageProfile" .= restorePointSourceMetadataStorageProfile
+      , "osProfile" .= restorePointSourceMetadataOsProfile
+      , "diagnosticsProfile" .= restorePointSourceMetadataDiagnosticsProfile
+      , "licenseType" .= restorePointSourceMetadataLicenseType
+      , "vmId" .= restorePointSourceMetadataVmId
+      , "securityProfile" .= restorePointSourceMetadataSecurityProfile
+      , "location" .= restorePointSourceMetadataLocation
+      , "userData" .= restorePointSourceMetadataUserData
+      , "hyperVGeneration" .= restorePointSourceMetadataHyperVGeneration
+      ]
+
+-- | Construct a value of type 'RestorePointSourceMetadata' (by applying it's required fields, if any)
+mkRestorePointSourceMetadata
+  :: RestorePointSourceMetadata
+mkRestorePointSourceMetadata =
+  RestorePointSourceMetadata
+    { restorePointSourceMetadataHardwareProfile = Nothing
+    , restorePointSourceMetadataStorageProfile = Nothing
+    , restorePointSourceMetadataOsProfile = Nothing
+    , restorePointSourceMetadataDiagnosticsProfile = Nothing
+    , restorePointSourceMetadataLicenseType = Nothing
+    , restorePointSourceMetadataVmId = Nothing
+    , restorePointSourceMetadataSecurityProfile = Nothing
+    , restorePointSourceMetadataLocation = Nothing
+    , restorePointSourceMetadataUserData = Nothing
+    , restorePointSourceMetadataHyperVGeneration = Nothing
+    }
+
+-- ** RestorePointSourceVMDataDisk
+
+-- | RestorePointSourceVMDataDisk
+-- Describes a data disk.
+data RestorePointSourceVMDataDisk = RestorePointSourceVMDataDisk
+  { restorePointSourceVMDataDiskLun :: !(Maybe Int)
+  -- ^ /ReadOnly/ "lun" - Gets the logical unit number.
+  , restorePointSourceVMDataDiskName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Gets the disk name.
+  , restorePointSourceVMDataDiskCaching :: !(Maybe CachingTypes)
+  -- ^ "caching"
+  , restorePointSourceVMDataDiskDiskSizeGb :: !(Maybe Int)
+  -- ^ /ReadOnly/ "diskSizeGB" - Gets the initial disk size in GB for blank data disks, and the new desired size for existing OS and Data disks.
+  , restorePointSourceVMDataDiskManagedDisk :: !(Maybe ManagedDiskParameters)
+  -- ^ "managedDisk"
+  , restorePointSourceVMDataDiskDiskRestorePoint :: !(Maybe DiskRestorePointAttributes)
+  -- ^ "diskRestorePoint"
+  , restorePointSourceVMDataDiskWriteAcceleratorEnabled :: !(Maybe Bool)
+  -- ^ /ReadOnly/ "writeAcceleratorEnabled" - Shows true if the disk is write-accelerator enabled.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RestorePointSourceVMDataDisk
+instance A.FromJSON RestorePointSourceVMDataDisk where
+  parseJSON = A.withObject "RestorePointSourceVMDataDisk" $ \o ->
+    RestorePointSourceVMDataDisk
+      <$> (o .:? "lun")
+      <*> (o .:? "name")
+      <*> (o .:? "caching")
+      <*> (o .:? "diskSizeGB")
+      <*> (o .:? "managedDisk")
+      <*> (o .:? "diskRestorePoint")
+      <*> (o .:? "writeAcceleratorEnabled")
+
+-- | ToJSON RestorePointSourceVMDataDisk
+instance A.ToJSON RestorePointSourceVMDataDisk where
+  toJSON RestorePointSourceVMDataDisk{..} =
+    _omitNulls
+      [ "lun" .= restorePointSourceVMDataDiskLun
+      , "name" .= restorePointSourceVMDataDiskName
+      , "caching" .= restorePointSourceVMDataDiskCaching
+      , "diskSizeGB" .= restorePointSourceVMDataDiskDiskSizeGb
+      , "managedDisk" .= restorePointSourceVMDataDiskManagedDisk
+      , "diskRestorePoint" .= restorePointSourceVMDataDiskDiskRestorePoint
+      , "writeAcceleratorEnabled" .= restorePointSourceVMDataDiskWriteAcceleratorEnabled
+      ]
+
+-- | Construct a value of type 'RestorePointSourceVMDataDisk' (by applying it's required fields, if any)
+mkRestorePointSourceVMDataDisk
+  :: RestorePointSourceVMDataDisk
+mkRestorePointSourceVMDataDisk =
+  RestorePointSourceVMDataDisk
+    { restorePointSourceVMDataDiskLun = Nothing
+    , restorePointSourceVMDataDiskName = Nothing
+    , restorePointSourceVMDataDiskCaching = Nothing
+    , restorePointSourceVMDataDiskDiskSizeGb = Nothing
+    , restorePointSourceVMDataDiskManagedDisk = Nothing
+    , restorePointSourceVMDataDiskDiskRestorePoint = Nothing
+    , restorePointSourceVMDataDiskWriteAcceleratorEnabled = Nothing
+    }
+
+-- ** RestorePointSourceVMOSDisk
+
+-- | RestorePointSourceVMOSDisk
+-- Describes an Operating System disk.
+data RestorePointSourceVMOSDisk = RestorePointSourceVMOSDisk
+  { restorePointSourceVMOSDiskOsType :: !(Maybe OperatingSystemType)
+  -- ^ "osType"
+  , restorePointSourceVMOSDiskEncryptionSettings :: !(Maybe DiskEncryptionSettings)
+  -- ^ "encryptionSettings"
+  , restorePointSourceVMOSDiskName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Gets the disk name.
+  , restorePointSourceVMOSDiskCaching :: !(Maybe CachingTypes)
+  -- ^ "caching"
+  , restorePointSourceVMOSDiskDiskSizeGb :: !(Maybe Int)
+  -- ^ /ReadOnly/ "diskSizeGB" - Gets the disk size in GB.
+  , restorePointSourceVMOSDiskManagedDisk :: !(Maybe ManagedDiskParameters)
+  -- ^ "managedDisk"
+  , restorePointSourceVMOSDiskDiskRestorePoint :: !(Maybe DiskRestorePointAttributes)
+  -- ^ "diskRestorePoint"
+  , restorePointSourceVMOSDiskWriteAcceleratorEnabled :: !(Maybe Bool)
+  -- ^ /ReadOnly/ "writeAcceleratorEnabled" - Shows true if the disk is write-accelerator enabled.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RestorePointSourceVMOSDisk
+instance A.FromJSON RestorePointSourceVMOSDisk where
+  parseJSON = A.withObject "RestorePointSourceVMOSDisk" $ \o ->
+    RestorePointSourceVMOSDisk
+      <$> (o .:? "osType")
+      <*> (o .:? "encryptionSettings")
+      <*> (o .:? "name")
+      <*> (o .:? "caching")
+      <*> (o .:? "diskSizeGB")
+      <*> (o .:? "managedDisk")
+      <*> (o .:? "diskRestorePoint")
+      <*> (o .:? "writeAcceleratorEnabled")
+
+-- | ToJSON RestorePointSourceVMOSDisk
+instance A.ToJSON RestorePointSourceVMOSDisk where
+  toJSON RestorePointSourceVMOSDisk{..} =
+    _omitNulls
+      [ "osType" .= restorePointSourceVMOSDiskOsType
+      , "encryptionSettings" .= restorePointSourceVMOSDiskEncryptionSettings
+      , "name" .= restorePointSourceVMOSDiskName
+      , "caching" .= restorePointSourceVMOSDiskCaching
+      , "diskSizeGB" .= restorePointSourceVMOSDiskDiskSizeGb
+      , "managedDisk" .= restorePointSourceVMOSDiskManagedDisk
+      , "diskRestorePoint" .= restorePointSourceVMOSDiskDiskRestorePoint
+      , "writeAcceleratorEnabled" .= restorePointSourceVMOSDiskWriteAcceleratorEnabled
+      ]
+
+-- | Construct a value of type 'RestorePointSourceVMOSDisk' (by applying it's required fields, if any)
+mkRestorePointSourceVMOSDisk
+  :: RestorePointSourceVMOSDisk
+mkRestorePointSourceVMOSDisk =
+  RestorePointSourceVMOSDisk
+    { restorePointSourceVMOSDiskOsType = Nothing
+    , restorePointSourceVMOSDiskEncryptionSettings = Nothing
+    , restorePointSourceVMOSDiskName = Nothing
+    , restorePointSourceVMOSDiskCaching = Nothing
+    , restorePointSourceVMOSDiskDiskSizeGb = Nothing
+    , restorePointSourceVMOSDiskManagedDisk = Nothing
+    , restorePointSourceVMOSDiskDiskRestorePoint = Nothing
+    , restorePointSourceVMOSDiskWriteAcceleratorEnabled = Nothing
+    }
+
+-- ** RestorePointSourceVMStorageProfile
+
+-- | RestorePointSourceVMStorageProfile
+-- Describes the storage profile.
+data RestorePointSourceVMStorageProfile = RestorePointSourceVMStorageProfile
+  { restorePointSourceVMStorageProfileOsDisk :: !(Maybe RestorePointSourceVMOSDisk)
+  -- ^ "osDisk"
+  , restorePointSourceVMStorageProfileDataDisks :: !(Maybe [RestorePointSourceVMDataDisk])
+  -- ^ "dataDisks" - Gets the data disks of the VM captured at the time of the restore point creation.
+  , restorePointSourceVMStorageProfileDiskControllerType :: !(Maybe DiskControllerTypes)
+  -- ^ "diskControllerType"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RestorePointSourceVMStorageProfile
+instance A.FromJSON RestorePointSourceVMStorageProfile where
+  parseJSON = A.withObject "RestorePointSourceVMStorageProfile" $ \o ->
+    RestorePointSourceVMStorageProfile
+      <$> (o .:? "osDisk")
+      <*> (o .:? "dataDisks")
+      <*> (o .:? "diskControllerType")
+
+-- | ToJSON RestorePointSourceVMStorageProfile
+instance A.ToJSON RestorePointSourceVMStorageProfile where
+  toJSON RestorePointSourceVMStorageProfile{..} =
+    _omitNulls
+      [ "osDisk" .= restorePointSourceVMStorageProfileOsDisk
+      , "dataDisks" .= restorePointSourceVMStorageProfileDataDisks
+      , "diskControllerType" .= restorePointSourceVMStorageProfileDiskControllerType
+      ]
+
+-- | Construct a value of type 'RestorePointSourceVMStorageProfile' (by applying it's required fields, if any)
+mkRestorePointSourceVMStorageProfile
+  :: RestorePointSourceVMStorageProfile
+mkRestorePointSourceVMStorageProfile =
+  RestorePointSourceVMStorageProfile
+    { restorePointSourceVMStorageProfileOsDisk = Nothing
+    , restorePointSourceVMStorageProfileDataDisks = Nothing
+    , restorePointSourceVMStorageProfileDiskControllerType = Nothing
     }
 
 -- ** RetrieveBootDiagnosticsDataResult
@@ -5945,6 +10600,288 @@ mkRollingUpgradeProgressInfo =
     , rollingUpgradeProgressInfoPendingInstanceCount = Nothing
     }
 
+-- ** RollingUpgradeRunningStatus
+
+-- | RollingUpgradeRunningStatus
+-- Information about the current running state of the overall upgrade.
+data RollingUpgradeRunningStatus = RollingUpgradeRunningStatus
+  { rollingUpgradeRunningStatusCode :: !(Maybe RollingUpgradeStatusCode)
+  -- ^ "code"
+  , rollingUpgradeRunningStatusStartTime :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "startTime" - Start time of the upgrade.
+  , rollingUpgradeRunningStatusLastAction :: !(Maybe RollingUpgradeActionType)
+  -- ^ "lastAction"
+  , rollingUpgradeRunningStatusLastActionTime :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "lastActionTime" - Last action time of the upgrade.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RollingUpgradeRunningStatus
+instance A.FromJSON RollingUpgradeRunningStatus where
+  parseJSON = A.withObject "RollingUpgradeRunningStatus" $ \o ->
+    RollingUpgradeRunningStatus
+      <$> (o .:? "code")
+      <*> (o .:? "startTime")
+      <*> (o .:? "lastAction")
+      <*> (o .:? "lastActionTime")
+
+-- | ToJSON RollingUpgradeRunningStatus
+instance A.ToJSON RollingUpgradeRunningStatus where
+  toJSON RollingUpgradeRunningStatus{..} =
+    _omitNulls
+      [ "code" .= rollingUpgradeRunningStatusCode
+      , "startTime" .= rollingUpgradeRunningStatusStartTime
+      , "lastAction" .= rollingUpgradeRunningStatusLastAction
+      , "lastActionTime" .= rollingUpgradeRunningStatusLastActionTime
+      ]
+
+-- | Construct a value of type 'RollingUpgradeRunningStatus' (by applying it's required fields, if any)
+mkRollingUpgradeRunningStatus
+  :: RollingUpgradeRunningStatus
+mkRollingUpgradeRunningStatus =
+  RollingUpgradeRunningStatus
+    { rollingUpgradeRunningStatusCode = Nothing
+    , rollingUpgradeRunningStatusStartTime = Nothing
+    , rollingUpgradeRunningStatusLastAction = Nothing
+    , rollingUpgradeRunningStatusLastActionTime = Nothing
+    }
+
+-- ** RollingUpgradeStatusInfo
+
+-- | RollingUpgradeStatusInfo
+data RollingUpgradeStatusInfo = RollingUpgradeStatusInfo
+  { rollingUpgradeStatusInfoId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , rollingUpgradeStatusInfoName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  , rollingUpgradeStatusInfoType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , rollingUpgradeStatusInfoLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , rollingUpgradeStatusInfoTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , rollingUpgradeStatusInfoProperties :: !(Maybe RollingUpgradeStatusInfoProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RollingUpgradeStatusInfo
+instance A.FromJSON RollingUpgradeStatusInfo where
+  parseJSON = A.withObject "RollingUpgradeStatusInfo" $ \o ->
+    RollingUpgradeStatusInfo
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+
+-- | ToJSON RollingUpgradeStatusInfo
+instance A.ToJSON RollingUpgradeStatusInfo where
+  toJSON RollingUpgradeStatusInfo{..} =
+    _omitNulls
+      [ "id" .= rollingUpgradeStatusInfoId
+      , "name" .= rollingUpgradeStatusInfoName
+      , "type" .= rollingUpgradeStatusInfoType
+      , "location" .= rollingUpgradeStatusInfoLocation
+      , "tags" .= rollingUpgradeStatusInfoTags
+      , "properties" .= rollingUpgradeStatusInfoProperties
+      ]
+
+-- | Construct a value of type 'RollingUpgradeStatusInfo' (by applying it's required fields, if any)
+mkRollingUpgradeStatusInfo
+  :: Text
+  -- ^ 'rollingUpgradeStatusInfoLocation': The geo-location where the resource lives
+  -> RollingUpgradeStatusInfo
+mkRollingUpgradeStatusInfo rollingUpgradeStatusInfoLocation =
+  RollingUpgradeStatusInfo
+    { rollingUpgradeStatusInfoId = Nothing
+    , rollingUpgradeStatusInfoName = Nothing
+    , rollingUpgradeStatusInfoType = Nothing
+    , rollingUpgradeStatusInfoLocation
+    , rollingUpgradeStatusInfoTags = Nothing
+    , rollingUpgradeStatusInfoProperties = Nothing
+    }
+
+-- ** RollingUpgradeStatusInfoProperties
+
+-- | RollingUpgradeStatusInfoProperties
+-- The status of the latest virtual machine scale set rolling upgrade.
+data RollingUpgradeStatusInfoProperties = RollingUpgradeStatusInfoProperties
+  { rollingUpgradeStatusInfoPropertiesPolicy :: !(Maybe RollingUpgradePolicy)
+  -- ^ "policy"
+  , rollingUpgradeStatusInfoPropertiesRunningStatus :: !(Maybe RollingUpgradeRunningStatus)
+  -- ^ "runningStatus"
+  , rollingUpgradeStatusInfoPropertiesProgress :: !(Maybe RollingUpgradeProgressInfo)
+  -- ^ "progress"
+  , rollingUpgradeStatusInfoPropertiesError :: !(Maybe ApiError)
+  -- ^ "error"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RollingUpgradeStatusInfoProperties
+instance A.FromJSON RollingUpgradeStatusInfoProperties where
+  parseJSON = A.withObject "RollingUpgradeStatusInfoProperties" $ \o ->
+    RollingUpgradeStatusInfoProperties
+      <$> (o .:? "policy")
+      <*> (o .:? "runningStatus")
+      <*> (o .:? "progress")
+      <*> (o .:? "error")
+
+-- | ToJSON RollingUpgradeStatusInfoProperties
+instance A.ToJSON RollingUpgradeStatusInfoProperties where
+  toJSON RollingUpgradeStatusInfoProperties{..} =
+    _omitNulls
+      [ "policy" .= rollingUpgradeStatusInfoPropertiesPolicy
+      , "runningStatus" .= rollingUpgradeStatusInfoPropertiesRunningStatus
+      , "progress" .= rollingUpgradeStatusInfoPropertiesProgress
+      , "error" .= rollingUpgradeStatusInfoPropertiesError
+      ]
+
+-- | Construct a value of type 'RollingUpgradeStatusInfoProperties' (by applying it's required fields, if any)
+mkRollingUpgradeStatusInfoProperties
+  :: RollingUpgradeStatusInfoProperties
+mkRollingUpgradeStatusInfoProperties =
+  RollingUpgradeStatusInfoProperties
+    { rollingUpgradeStatusInfoPropertiesPolicy = Nothing
+    , rollingUpgradeStatusInfoPropertiesRunningStatus = Nothing
+    , rollingUpgradeStatusInfoPropertiesProgress = Nothing
+    , rollingUpgradeStatusInfoPropertiesError = Nothing
+    }
+
+-- ** RunCommandDocument
+
+-- | RunCommandDocument
+data RunCommandDocument = RunCommandDocument
+  { runCommandDocumentSchema :: !(Text)
+  -- ^ /Required/ "$schema" - The VM run command schema.
+  , runCommandDocumentId :: !(Text)
+  -- ^ /Required/ "id" - The VM run command id.
+  , runCommandDocumentOsType :: !(CommonOperatingSystemTypes)
+  -- ^ /Required/ "osType"
+  , runCommandDocumentLabel :: !(Text)
+  -- ^ /Required/ "label" - The VM run command label.
+  , runCommandDocumentDescription :: !(Text)
+  -- ^ /Required/ "description" - The VM run command description.
+  , runCommandDocumentScript :: !([Text])
+  -- ^ /Required/ "script" - The script to be executed.
+  , runCommandDocumentParameters :: !(Maybe [RunCommandParameterDefinition])
+  -- ^ "parameters" - The parameters used by the script.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RunCommandDocument
+instance A.FromJSON RunCommandDocument where
+  parseJSON = A.withObject "RunCommandDocument" $ \o ->
+    RunCommandDocument
+      <$> (o .: "$schema")
+      <*> (o .: "id")
+      <*> (o .: "osType")
+      <*> (o .: "label")
+      <*> (o .: "description")
+      <*> (o .: "script")
+      <*> (o .:? "parameters")
+
+-- | ToJSON RunCommandDocument
+instance A.ToJSON RunCommandDocument where
+  toJSON RunCommandDocument{..} =
+    _omitNulls
+      [ "$schema" .= runCommandDocumentSchema
+      , "id" .= runCommandDocumentId
+      , "osType" .= runCommandDocumentOsType
+      , "label" .= runCommandDocumentLabel
+      , "description" .= runCommandDocumentDescription
+      , "script" .= runCommandDocumentScript
+      , "parameters" .= runCommandDocumentParameters
+      ]
+
+-- | Construct a value of type 'RunCommandDocument' (by applying it's required fields, if any)
+mkRunCommandDocument
+  :: Text
+  -- ^ 'runCommandDocumentSchema': The VM run command schema.
+  -> Text
+  -- ^ 'runCommandDocumentId': The VM run command id.
+  -> CommonOperatingSystemTypes
+  -- ^ 'runCommandDocumentOsType'
+  -> Text
+  -- ^ 'runCommandDocumentLabel': The VM run command label.
+  -> Text
+  -- ^ 'runCommandDocumentDescription': The VM run command description.
+  -> [Text]
+  -- ^ 'runCommandDocumentScript': The script to be executed.
+  -> RunCommandDocument
+mkRunCommandDocument runCommandDocumentSchema runCommandDocumentId runCommandDocumentOsType runCommandDocumentLabel runCommandDocumentDescription runCommandDocumentScript =
+  RunCommandDocument
+    { runCommandDocumentSchema
+    , runCommandDocumentId
+    , runCommandDocumentOsType
+    , runCommandDocumentLabel
+    , runCommandDocumentDescription
+    , runCommandDocumentScript
+    , runCommandDocumentParameters = Nothing
+    }
+
+-- ** RunCommandDocumentBase
+
+-- | RunCommandDocumentBase
+-- Describes the properties of a Run Command metadata.
+data RunCommandDocumentBase = RunCommandDocumentBase
+  { runCommandDocumentBaseSchema :: !(Text)
+  -- ^ /Required/ "$schema" - The VM run command schema.
+  , runCommandDocumentBaseId :: !(Text)
+  -- ^ /Required/ "id" - The VM run command id.
+  , runCommandDocumentBaseOsType :: !(CommonOperatingSystemTypes)
+  -- ^ /Required/ "osType"
+  , runCommandDocumentBaseLabel :: !(Text)
+  -- ^ /Required/ "label" - The VM run command label.
+  , runCommandDocumentBaseDescription :: !(Text)
+  -- ^ /Required/ "description" - The VM run command description.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RunCommandDocumentBase
+instance A.FromJSON RunCommandDocumentBase where
+  parseJSON = A.withObject "RunCommandDocumentBase" $ \o ->
+    RunCommandDocumentBase
+      <$> (o .: "$schema")
+      <*> (o .: "id")
+      <*> (o .: "osType")
+      <*> (o .: "label")
+      <*> (o .: "description")
+
+-- | ToJSON RunCommandDocumentBase
+instance A.ToJSON RunCommandDocumentBase where
+  toJSON RunCommandDocumentBase{..} =
+    _omitNulls
+      [ "$schema" .= runCommandDocumentBaseSchema
+      , "id" .= runCommandDocumentBaseId
+      , "osType" .= runCommandDocumentBaseOsType
+      , "label" .= runCommandDocumentBaseLabel
+      , "description" .= runCommandDocumentBaseDescription
+      ]
+
+-- | Construct a value of type 'RunCommandDocumentBase' (by applying it's required fields, if any)
+mkRunCommandDocumentBase
+  :: Text
+  -- ^ 'runCommandDocumentBaseSchema': The VM run command schema.
+  -> Text
+  -- ^ 'runCommandDocumentBaseId': The VM run command id.
+  -> CommonOperatingSystemTypes
+  -- ^ 'runCommandDocumentBaseOsType'
+  -> Text
+  -- ^ 'runCommandDocumentBaseLabel': The VM run command label.
+  -> Text
+  -- ^ 'runCommandDocumentBaseDescription': The VM run command description.
+  -> RunCommandDocumentBase
+mkRunCommandDocumentBase runCommandDocumentBaseSchema runCommandDocumentBaseId runCommandDocumentBaseOsType runCommandDocumentBaseLabel runCommandDocumentBaseDescription =
+  RunCommandDocumentBase
+    { runCommandDocumentBaseSchema
+    , runCommandDocumentBaseId
+    , runCommandDocumentBaseOsType
+    , runCommandDocumentBaseLabel
+    , runCommandDocumentBaseDescription
+    }
+
 -- ** RunCommandInput
 
 -- | RunCommandInput
@@ -6028,6 +10965,130 @@ mkRunCommandInputParameter runCommandInputParameterName runCommandInputParameter
     , runCommandInputParameterValue
     }
 
+-- ** RunCommandListResult
+
+-- | RunCommandListResult
+-- The List Virtual Machine operation response.
+data RunCommandListResult = RunCommandListResult
+  { runCommandListResultValue :: !([RunCommandDocumentBase])
+  -- ^ /Required/ "value" - The list of virtual machine run commands.
+  , runCommandListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The uri to fetch the next page of run commands. Call ListNext() with this to fetch the next page of run commands.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RunCommandListResult
+instance A.FromJSON RunCommandListResult where
+  parseJSON = A.withObject "RunCommandListResult" $ \o ->
+    RunCommandListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON RunCommandListResult
+instance A.ToJSON RunCommandListResult where
+  toJSON RunCommandListResult{..} =
+    _omitNulls
+      [ "value" .= runCommandListResultValue
+      , "nextLink" .= runCommandListResultNextLink
+      ]
+
+-- | Construct a value of type 'RunCommandListResult' (by applying it's required fields, if any)
+mkRunCommandListResult
+  :: [RunCommandDocumentBase]
+  -- ^ 'runCommandListResultValue': The list of virtual machine run commands.
+  -> RunCommandListResult
+mkRunCommandListResult runCommandListResultValue =
+  RunCommandListResult
+    { runCommandListResultValue
+    , runCommandListResultNextLink = Nothing
+    }
+
+-- ** RunCommandManagedIdentity
+
+-- | RunCommandManagedIdentity
+-- Contains clientId or objectId (use only one, not both) of a user-assigned managed identity that has access to storage blob used in Run Command. Use an empty RunCommandManagedIdentity object in case of system-assigned identity. Make sure the Azure storage blob exists in case of scriptUri, and managed identity has been given access to blob's container with 'Storage Blob Data Reader' role assignment with scriptUri blob and 'Storage Blob Data Contributor' for Append blobs(outputBlobUri, errorBlobUri). In case of user assigned identity, make sure you add it under VM's identity. For more info on managed identity and Run Command, refer https://aka.ms/ManagedIdentity and https://aka.ms/RunCommandManaged.
+data RunCommandManagedIdentity = RunCommandManagedIdentity
+  { runCommandManagedIdentityClientId :: !(Maybe Text)
+  -- ^ "clientId" - Client Id (GUID value) of the user-assigned managed identity. ObjectId should not be used if this is provided.
+  , runCommandManagedIdentityObjectId :: !(Maybe Text)
+  -- ^ "objectId" - Object Id (GUID value) of the user-assigned managed identity. ClientId should not be used if this is provided.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RunCommandManagedIdentity
+instance A.FromJSON RunCommandManagedIdentity where
+  parseJSON = A.withObject "RunCommandManagedIdentity" $ \o ->
+    RunCommandManagedIdentity
+      <$> (o .:? "clientId")
+      <*> (o .:? "objectId")
+
+-- | ToJSON RunCommandManagedIdentity
+instance A.ToJSON RunCommandManagedIdentity where
+  toJSON RunCommandManagedIdentity{..} =
+    _omitNulls
+      [ "clientId" .= runCommandManagedIdentityClientId
+      , "objectId" .= runCommandManagedIdentityObjectId
+      ]
+
+-- | Construct a value of type 'RunCommandManagedIdentity' (by applying it's required fields, if any)
+mkRunCommandManagedIdentity
+  :: RunCommandManagedIdentity
+mkRunCommandManagedIdentity =
+  RunCommandManagedIdentity
+    { runCommandManagedIdentityClientId = Nothing
+    , runCommandManagedIdentityObjectId = Nothing
+    }
+
+-- ** RunCommandParameterDefinition
+
+-- | RunCommandParameterDefinition
+-- Describes the properties of a run command parameter.
+data RunCommandParameterDefinition = RunCommandParameterDefinition
+  { runCommandParameterDefinitionName :: !(Text)
+  -- ^ /Required/ "name" - The run command parameter name.
+  , runCommandParameterDefinitionType :: !(Text)
+  -- ^ /Required/ "type" - The run command parameter type.
+  , runCommandParameterDefinitionDefaultValue :: !(Maybe Text)
+  -- ^ "defaultValue" - The run command parameter default value.
+  , runCommandParameterDefinitionRequired :: !(Maybe Bool)
+  -- ^ "required" - The run command parameter required.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RunCommandParameterDefinition
+instance A.FromJSON RunCommandParameterDefinition where
+  parseJSON = A.withObject "RunCommandParameterDefinition" $ \o ->
+    RunCommandParameterDefinition
+      <$> (o .: "name")
+      <*> (o .: "type")
+      <*> (o .:? "defaultValue")
+      <*> (o .:? "required")
+
+-- | ToJSON RunCommandParameterDefinition
+instance A.ToJSON RunCommandParameterDefinition where
+  toJSON RunCommandParameterDefinition{..} =
+    _omitNulls
+      [ "name" .= runCommandParameterDefinitionName
+      , "type" .= runCommandParameterDefinitionType
+      , "defaultValue" .= runCommandParameterDefinitionDefaultValue
+      , "required" .= runCommandParameterDefinitionRequired
+      ]
+
+-- | Construct a value of type 'RunCommandParameterDefinition' (by applying it's required fields, if any)
+mkRunCommandParameterDefinition
+  :: Text
+  -- ^ 'runCommandParameterDefinitionName': The run command parameter name.
+  -> Text
+  -- ^ 'runCommandParameterDefinitionType': The run command parameter type.
+  -> RunCommandParameterDefinition
+mkRunCommandParameterDefinition runCommandParameterDefinitionName runCommandParameterDefinitionType =
+  RunCommandParameterDefinition
+    { runCommandParameterDefinitionName
+    , runCommandParameterDefinitionType
+    , runCommandParameterDefinitionDefaultValue = Nothing
+    , runCommandParameterDefinitionRequired = Nothing
+    }
+
 -- ** RunCommandResult
 
 -- | RunCommandResult
@@ -6097,6 +11158,52 @@ mkScaleInPolicy =
     { scaleInPolicyRules = Nothing
     , scaleInPolicyForceDeletion = Nothing
     , scaleInPolicyPrioritizeUnhealthyVms = Nothing
+    }
+
+-- ** ScheduleProfile
+
+-- | ScheduleProfile
+-- Defines the schedule for Block and Future capacity reservations. Specifies the schedule during which capacity reservation is active and VM or VMSS resource can be allocated using reservation. For Block capacity reservations, the scheduleProfile, start, and end fields are immutable after creation. Please refer to https://aka.ms/blockcapacityreservation for more details. Minimum API version for Block capacity reservations: 2025-04-01. Future capacity reservations must use this property with only a start time, which can be changed until the ‘modifiableUntil’ time. Please refer to https://aka.ms/futurecapacityreservation for more details. Minimum API version for Future capacity reservations: 2026-04-01.
+data ScheduleProfile = ScheduleProfile
+  { scheduleProfileStart :: !(Maybe Text)
+  -- ^ "start" - The required start date for Block or Future capacity reservations. Block capacity reservations: Must be today or within 56 days in the future. For same-day scheduling, requests must be submitted before 11:30 AM UTC. Future capacity reservations: Must be at least 7 days in the future, and maximum 6 months in the future. Minimum API version for Future capacity reservations: 2026-04-01. Example: 2025-06-27, applicable for both Block and Future capacity reservations.
+  , scheduleProfileEnd :: !(Maybe Text)
+  -- ^ "end" - The required end date for Block capacity reservations. Must be after the start date, with a duration of either 1–14 whole days or 3–26 whole weeks. Example: 2025-06-28.
+  , scheduleProfileMinimumCommitmentDays :: !(Maybe Int)
+  -- ^ "minimumCommitmentDays" - The minimum number of days that must pass after the start date before a Future capacity reservation can be updated or deleted once it has been committed. Will be populated with a default value if not provided.
+  , scheduleProfileModifiableUntil :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "modifiableUntil" - The date/time until which a Future capacity reservation can be updated or deleted. Read-only.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ScheduleProfile
+instance A.FromJSON ScheduleProfile where
+  parseJSON = A.withObject "ScheduleProfile" $ \o ->
+    ScheduleProfile
+      <$> (o .:? "start")
+      <*> (o .:? "end")
+      <*> (o .:? "minimumCommitmentDays")
+      <*> (o .:? "modifiableUntil")
+
+-- | ToJSON ScheduleProfile
+instance A.ToJSON ScheduleProfile where
+  toJSON ScheduleProfile{..} =
+    _omitNulls
+      [ "start" .= scheduleProfileStart
+      , "end" .= scheduleProfileEnd
+      , "minimumCommitmentDays" .= scheduleProfileMinimumCommitmentDays
+      , "modifiableUntil" .= scheduleProfileModifiableUntil
+      ]
+
+-- | Construct a value of type 'ScheduleProfile' (by applying it's required fields, if any)
+mkScheduleProfile
+  :: ScheduleProfile
+mkScheduleProfile =
+  ScheduleProfile
+    { scheduleProfileStart = Nothing
+    , scheduleProfileEnd = Nothing
+    , scheduleProfileMinimumCommitmentDays = Nothing
+    , scheduleProfileModifiableUntil = Nothing
     }
 
 -- ** ScheduledEventsAdditionalPublishingTargets
@@ -7049,6 +12156,37 @@ mkSshConfiguration =
     { sshConfigurationPublicKeys = Nothing
     }
 
+-- ** SshGenerateKeyPairInputParameters
+
+-- | SshGenerateKeyPairInputParameters
+-- Parameters for GenerateSshKeyPair.
+data SshGenerateKeyPairInputParameters = SshGenerateKeyPairInputParameters
+  { sshGenerateKeyPairInputParametersEncryptionType :: !(Maybe SshEncryptionTypes)
+  -- ^ "encryptionType"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SshGenerateKeyPairInputParameters
+instance A.FromJSON SshGenerateKeyPairInputParameters where
+  parseJSON = A.withObject "SshGenerateKeyPairInputParameters" $ \o ->
+    SshGenerateKeyPairInputParameters
+      <$> (o .:? "encryptionType")
+
+-- | ToJSON SshGenerateKeyPairInputParameters
+instance A.ToJSON SshGenerateKeyPairInputParameters where
+  toJSON SshGenerateKeyPairInputParameters{..} =
+    _omitNulls
+      [ "encryptionType" .= sshGenerateKeyPairInputParametersEncryptionType
+      ]
+
+-- | Construct a value of type 'SshGenerateKeyPairInputParameters' (by applying it's required fields, if any)
+mkSshGenerateKeyPairInputParameters
+  :: SshGenerateKeyPairInputParameters
+mkSshGenerateKeyPairInputParameters =
+  SshGenerateKeyPairInputParameters
+    { sshGenerateKeyPairInputParametersEncryptionType = Nothing
+    }
+
 -- ** SshPublicKey
 
 -- | SshPublicKey
@@ -7083,6 +12221,214 @@ mkSshPublicKey =
   SshPublicKey
     { sshPublicKeyPath = Nothing
     , sshPublicKeyKeyData = Nothing
+    }
+
+-- ** SshPublicKeyGenerateKeyPairResult
+
+-- | SshPublicKeyGenerateKeyPairResult
+-- Response from generation of an SSH key pair.
+data SshPublicKeyGenerateKeyPairResult = SshPublicKeyGenerateKeyPairResult
+  { sshPublicKeyGenerateKeyPairResultPrivateKey :: !(Text)
+  -- ^ /Required/ "privateKey" - Private key portion of the key pair used to authenticate to a virtual machine through ssh. The private key is returned in RFC3447 format and should be treated as a secret.
+  , sshPublicKeyGenerateKeyPairResultPublicKey :: !(Text)
+  -- ^ /Required/ "publicKey" - Public key portion of the key pair used to authenticate to a virtual machine through ssh. The public key is in ssh-rsa format.
+  , sshPublicKeyGenerateKeyPairResultId :: !(Text)
+  -- ^ /Required/ "id" - The ARM resource id in the form of /subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/providers/Microsoft.Compute/sshPublicKeys/{SshPublicKeyName}
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SshPublicKeyGenerateKeyPairResult
+instance A.FromJSON SshPublicKeyGenerateKeyPairResult where
+  parseJSON = A.withObject "SshPublicKeyGenerateKeyPairResult" $ \o ->
+    SshPublicKeyGenerateKeyPairResult
+      <$> (o .: "privateKey")
+      <*> (o .: "publicKey")
+      <*> (o .: "id")
+
+-- | ToJSON SshPublicKeyGenerateKeyPairResult
+instance A.ToJSON SshPublicKeyGenerateKeyPairResult where
+  toJSON SshPublicKeyGenerateKeyPairResult{..} =
+    _omitNulls
+      [ "privateKey" .= sshPublicKeyGenerateKeyPairResultPrivateKey
+      , "publicKey" .= sshPublicKeyGenerateKeyPairResultPublicKey
+      , "id" .= sshPublicKeyGenerateKeyPairResultId
+      ]
+
+-- | Construct a value of type 'SshPublicKeyGenerateKeyPairResult' (by applying it's required fields, if any)
+mkSshPublicKeyGenerateKeyPairResult
+  :: Text
+  -- ^ 'sshPublicKeyGenerateKeyPairResultPrivateKey': Private key portion of the key pair used to authenticate to a virtual machine through ssh. The private key is returned in RFC3447 format and should be treated as a secret.
+  -> Text
+  -- ^ 'sshPublicKeyGenerateKeyPairResultPublicKey': Public key portion of the key pair used to authenticate to a virtual machine through ssh. The public key is in ssh-rsa format.
+  -> Text
+  -- ^ 'sshPublicKeyGenerateKeyPairResultId': The ARM resource id in the form of /subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/providers/Microsoft.Compute/sshPublicKeys/{SshPublicKeyName}
+  -> SshPublicKeyGenerateKeyPairResult
+mkSshPublicKeyGenerateKeyPairResult sshPublicKeyGenerateKeyPairResultPrivateKey sshPublicKeyGenerateKeyPairResultPublicKey sshPublicKeyGenerateKeyPairResultId =
+  SshPublicKeyGenerateKeyPairResult
+    { sshPublicKeyGenerateKeyPairResultPrivateKey
+    , sshPublicKeyGenerateKeyPairResultPublicKey
+    , sshPublicKeyGenerateKeyPairResultId
+    }
+
+-- ** SshPublicKeyResource
+
+-- | SshPublicKeyResource
+data SshPublicKeyResource = SshPublicKeyResource
+  { sshPublicKeyResourceId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , sshPublicKeyResourceName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  , sshPublicKeyResourceType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , sshPublicKeyResourceLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , sshPublicKeyResourceTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , sshPublicKeyResourceProperties :: !(Maybe SshPublicKeyResourceProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SshPublicKeyResource
+instance A.FromJSON SshPublicKeyResource where
+  parseJSON = A.withObject "SshPublicKeyResource" $ \o ->
+    SshPublicKeyResource
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+
+-- | ToJSON SshPublicKeyResource
+instance A.ToJSON SshPublicKeyResource where
+  toJSON SshPublicKeyResource{..} =
+    _omitNulls
+      [ "id" .= sshPublicKeyResourceId
+      , "name" .= sshPublicKeyResourceName
+      , "type" .= sshPublicKeyResourceType
+      , "location" .= sshPublicKeyResourceLocation
+      , "tags" .= sshPublicKeyResourceTags
+      , "properties" .= sshPublicKeyResourceProperties
+      ]
+
+-- | Construct a value of type 'SshPublicKeyResource' (by applying it's required fields, if any)
+mkSshPublicKeyResource
+  :: Text
+  -- ^ 'sshPublicKeyResourceLocation': The geo-location where the resource lives
+  -> SshPublicKeyResource
+mkSshPublicKeyResource sshPublicKeyResourceLocation =
+  SshPublicKeyResource
+    { sshPublicKeyResourceId = Nothing
+    , sshPublicKeyResourceName = Nothing
+    , sshPublicKeyResourceType = Nothing
+    , sshPublicKeyResourceLocation
+    , sshPublicKeyResourceTags = Nothing
+    , sshPublicKeyResourceProperties = Nothing
+    }
+
+-- ** SshPublicKeyResourceProperties
+
+-- | SshPublicKeyResourceProperties
+-- Properties of the SSH public key.
+data SshPublicKeyResourceProperties = SshPublicKeyResourceProperties
+  { sshPublicKeyResourcePropertiesPublicKey :: !(Maybe Text)
+  -- ^ "publicKey" - SSH public key used to authenticate to a virtual machine through ssh. If this property is not initially provided when the resource is created, the publicKey property will be populated when generateKeyPair is called. If the public key is provided upon resource creation, the provided public key needs to be at least 2048-bit and in ssh-rsa format.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SshPublicKeyResourceProperties
+instance A.FromJSON SshPublicKeyResourceProperties where
+  parseJSON = A.withObject "SshPublicKeyResourceProperties" $ \o ->
+    SshPublicKeyResourceProperties
+      <$> (o .:? "publicKey")
+
+-- | ToJSON SshPublicKeyResourceProperties
+instance A.ToJSON SshPublicKeyResourceProperties where
+  toJSON SshPublicKeyResourceProperties{..} =
+    _omitNulls
+      [ "publicKey" .= sshPublicKeyResourcePropertiesPublicKey
+      ]
+
+-- | Construct a value of type 'SshPublicKeyResourceProperties' (by applying it's required fields, if any)
+mkSshPublicKeyResourceProperties
+  :: SshPublicKeyResourceProperties
+mkSshPublicKeyResourceProperties =
+  SshPublicKeyResourceProperties
+    { sshPublicKeyResourcePropertiesPublicKey = Nothing
+    }
+
+-- ** SshPublicKeyUpdateResource
+
+-- | SshPublicKeyUpdateResource
+data SshPublicKeyUpdateResource = SshPublicKeyUpdateResource
+  { sshPublicKeyUpdateResourceTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  , sshPublicKeyUpdateResourceProperties :: !(Maybe SshPublicKeyResourceProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SshPublicKeyUpdateResource
+instance A.FromJSON SshPublicKeyUpdateResource where
+  parseJSON = A.withObject "SshPublicKeyUpdateResource" $ \o ->
+    SshPublicKeyUpdateResource
+      <$> (o .:? "tags")
+      <*> (o .:? "properties")
+
+-- | ToJSON SshPublicKeyUpdateResource
+instance A.ToJSON SshPublicKeyUpdateResource where
+  toJSON SshPublicKeyUpdateResource{..} =
+    _omitNulls
+      [ "tags" .= sshPublicKeyUpdateResourceTags
+      , "properties" .= sshPublicKeyUpdateResourceProperties
+      ]
+
+-- | Construct a value of type 'SshPublicKeyUpdateResource' (by applying it's required fields, if any)
+mkSshPublicKeyUpdateResource
+  :: SshPublicKeyUpdateResource
+mkSshPublicKeyUpdateResource =
+  SshPublicKeyUpdateResource
+    { sshPublicKeyUpdateResourceTags = Nothing
+    , sshPublicKeyUpdateResourceProperties = Nothing
+    }
+
+-- ** SshPublicKeysGroupListResult
+
+-- | SshPublicKeysGroupListResult
+-- The list SSH public keys operation response.
+data SshPublicKeysGroupListResult = SshPublicKeysGroupListResult
+  { sshPublicKeysGroupListResultValue :: !([SshPublicKeyResource])
+  -- ^ /Required/ "value" - The list of SSH public keys.
+  , sshPublicKeysGroupListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The URI to fetch the next page of SSH public keys. Call ListNext() with this URI to fetch the next page of SSH public keys.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SshPublicKeysGroupListResult
+instance A.FromJSON SshPublicKeysGroupListResult where
+  parseJSON = A.withObject "SshPublicKeysGroupListResult" $ \o ->
+    SshPublicKeysGroupListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON SshPublicKeysGroupListResult
+instance A.ToJSON SshPublicKeysGroupListResult where
+  toJSON SshPublicKeysGroupListResult{..} =
+    _omitNulls
+      [ "value" .= sshPublicKeysGroupListResultValue
+      , "nextLink" .= sshPublicKeysGroupListResultNextLink
+      ]
+
+-- | Construct a value of type 'SshPublicKeysGroupListResult' (by applying it's required fields, if any)
+mkSshPublicKeysGroupListResult
+  :: [SshPublicKeyResource]
+  -- ^ 'sshPublicKeysGroupListResultValue': The list of SSH public keys.
+  -> SshPublicKeysGroupListResult
+mkSshPublicKeysGroupListResult sshPublicKeysGroupListResultValue =
+  SshPublicKeysGroupListResult
+    { sshPublicKeysGroupListResultValue
+    , sshPublicKeysGroupListResultNextLink = Nothing
     }
 
 -- ** StartRecoveryPolicy
@@ -7232,6 +12578,41 @@ mkSubResourceReadOnly =
     { subResourceReadOnlyId = Nothing
     }
 
+-- ** SubResourceWithColocationStatus
+
+-- | SubResourceWithColocationStatus
+data SubResourceWithColocationStatus = SubResourceWithColocationStatus
+  { subResourceWithColocationStatusId :: !(Maybe Text)
+  -- ^ "id" - Resource Id
+  , subResourceWithColocationStatusColocationStatus :: !(Maybe InstanceViewStatus)
+  -- ^ "colocationStatus"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SubResourceWithColocationStatus
+instance A.FromJSON SubResourceWithColocationStatus where
+  parseJSON = A.withObject "SubResourceWithColocationStatus" $ \o ->
+    SubResourceWithColocationStatus
+      <$> (o .:? "id")
+      <*> (o .:? "colocationStatus")
+
+-- | ToJSON SubResourceWithColocationStatus
+instance A.ToJSON SubResourceWithColocationStatus where
+  toJSON SubResourceWithColocationStatus{..} =
+    _omitNulls
+      [ "id" .= subResourceWithColocationStatusId
+      , "colocationStatus" .= subResourceWithColocationStatusColocationStatus
+      ]
+
+-- | Construct a value of type 'SubResourceWithColocationStatus' (by applying it's required fields, if any)
+mkSubResourceWithColocationStatus
+  :: SubResourceWithColocationStatus
+mkSubResourceWithColocationStatus =
+  SubResourceWithColocationStatus
+    { subResourceWithColocationStatusId = Nothing
+    , subResourceWithColocationStatusColocationStatus = Nothing
+    }
+
 -- ** SupportedCapabilities
 
 -- | SupportedCapabilities
@@ -7311,6 +12692,78 @@ mkTerminateNotificationProfile =
   TerminateNotificationProfile
     { terminateNotificationProfileNotBeforeTimeout = Nothing
     , terminateNotificationProfileEnable = Nothing
+    }
+
+-- ** ThrottledRequestsInput
+
+-- | ThrottledRequestsInput
+-- Api request input for LogAnalytics getThrottledRequests Api.
+data ThrottledRequestsInput = ThrottledRequestsInput
+  { throttledRequestsInputBlobContainerSasUri :: !(Text)
+  -- ^ /Required/ "blobContainerSasUri" - SAS Uri of the logging blob container to which LogAnalytics Api writes output logs to.
+  , throttledRequestsInputFromTime :: !(DateTime)
+  -- ^ /Required/ "fromTime" - From time of the query
+  , throttledRequestsInputToTime :: !(DateTime)
+  -- ^ /Required/ "toTime" - To time of the query
+  , throttledRequestsInputGroupByThrottlePolicy :: !(Maybe Bool)
+  -- ^ "groupByThrottlePolicy" - Group query result by Throttle Policy applied.
+  , throttledRequestsInputGroupByOperationName :: !(Maybe Bool)
+  -- ^ "groupByOperationName" - Group query result by Operation Name.
+  , throttledRequestsInputGroupByResourceName :: !(Maybe Bool)
+  -- ^ "groupByResourceName" - Group query result by Resource Name.
+  , throttledRequestsInputGroupByClientApplicationId :: !(Maybe Bool)
+  -- ^ "groupByClientApplicationId" - Group query result by Client Application ID.
+  , throttledRequestsInputGroupByUserAgent :: !(Maybe Bool)
+  -- ^ "groupByUserAgent" - Group query result by User Agent.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ThrottledRequestsInput
+instance A.FromJSON ThrottledRequestsInput where
+  parseJSON = A.withObject "ThrottledRequestsInput" $ \o ->
+    ThrottledRequestsInput
+      <$> (o .: "blobContainerSasUri")
+      <*> (o .: "fromTime")
+      <*> (o .: "toTime")
+      <*> (o .:? "groupByThrottlePolicy")
+      <*> (o .:? "groupByOperationName")
+      <*> (o .:? "groupByResourceName")
+      <*> (o .:? "groupByClientApplicationId")
+      <*> (o .:? "groupByUserAgent")
+
+-- | ToJSON ThrottledRequestsInput
+instance A.ToJSON ThrottledRequestsInput where
+  toJSON ThrottledRequestsInput{..} =
+    _omitNulls
+      [ "blobContainerSasUri" .= throttledRequestsInputBlobContainerSasUri
+      , "fromTime" .= throttledRequestsInputFromTime
+      , "toTime" .= throttledRequestsInputToTime
+      , "groupByThrottlePolicy" .= throttledRequestsInputGroupByThrottlePolicy
+      , "groupByOperationName" .= throttledRequestsInputGroupByOperationName
+      , "groupByResourceName" .= throttledRequestsInputGroupByResourceName
+      , "groupByClientApplicationId" .= throttledRequestsInputGroupByClientApplicationId
+      , "groupByUserAgent" .= throttledRequestsInputGroupByUserAgent
+      ]
+
+-- | Construct a value of type 'ThrottledRequestsInput' (by applying it's required fields, if any)
+mkThrottledRequestsInput
+  :: Text
+  -- ^ 'throttledRequestsInputBlobContainerSasUri': SAS Uri of the logging blob container to which LogAnalytics Api writes output logs to.
+  -> DateTime
+  -- ^ 'throttledRequestsInputFromTime': From time of the query
+  -> DateTime
+  -- ^ 'throttledRequestsInputToTime': To time of the query
+  -> ThrottledRequestsInput
+mkThrottledRequestsInput throttledRequestsInputBlobContainerSasUri throttledRequestsInputFromTime throttledRequestsInputToTime =
+  ThrottledRequestsInput
+    { throttledRequestsInputBlobContainerSasUri
+    , throttledRequestsInputFromTime
+    , throttledRequestsInputToTime
+    , throttledRequestsInputGroupByThrottlePolicy = Nothing
+    , throttledRequestsInputGroupByOperationName = Nothing
+    , throttledRequestsInputGroupByResourceName = Nothing
+    , throttledRequestsInputGroupByClientApplicationId = Nothing
+    , throttledRequestsInputGroupByUserAgent = Nothing
     }
 
 -- ** TrackedResource
@@ -7617,6 +13070,96 @@ mkUpgradePolicy =
     , upgradePolicyAutomaticOsUpgradePolicy = Nothing
     }
 
+-- ** Usage
+
+-- | Usage
+-- Describes Compute Resource Usage.
+data Usage = Usage
+  { usageUnit :: !(E'Unit)
+  -- ^ /Required/ "unit" - An enum describing the unit of usage measurement.
+  , usageCurrentValue :: !(Int)
+  -- ^ /Required/ "currentValue" - The current usage of the resource.
+  , usageLimit :: !(Integer)
+  -- ^ /Required/ "limit" - The maximum permitted usage of the resource.
+  , usageName :: !(UsageName)
+  -- ^ /Required/ "name"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON Usage
+instance A.FromJSON Usage where
+  parseJSON = A.withObject "Usage" $ \o ->
+    Usage
+      <$> (o .: "unit")
+      <*> (o .: "currentValue")
+      <*> (o .: "limit")
+      <*> (o .: "name")
+
+-- | ToJSON Usage
+instance A.ToJSON Usage where
+  toJSON Usage{..} =
+    _omitNulls
+      [ "unit" .= usageUnit
+      , "currentValue" .= usageCurrentValue
+      , "limit" .= usageLimit
+      , "name" .= usageName
+      ]
+
+-- | Construct a value of type 'Usage' (by applying it's required fields, if any)
+mkUsage
+  :: E'Unit
+  -- ^ 'usageUnit': An enum describing the unit of usage measurement.
+  -> Int
+  -- ^ 'usageCurrentValue': The current usage of the resource.
+  -> Integer
+  -- ^ 'usageLimit': The maximum permitted usage of the resource.
+  -> UsageName
+  -- ^ 'usageName'
+  -> Usage
+mkUsage usageUnit usageCurrentValue usageLimit usageName =
+  Usage
+    { usageUnit
+    , usageCurrentValue
+    , usageLimit
+    , usageName
+    }
+
+-- ** UsageName
+
+-- | UsageName
+-- The Usage Names.
+data UsageName = UsageName
+  { usageNameValue :: !(Maybe Text)
+  -- ^ "value" - The name of the resource.
+  , usageNameLocalizedValue :: !(Maybe Text)
+  -- ^ "localizedValue" - The localized name of the resource.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON UsageName
+instance A.FromJSON UsageName where
+  parseJSON = A.withObject "UsageName" $ \o ->
+    UsageName
+      <$> (o .:? "value")
+      <*> (o .:? "localizedValue")
+
+-- | ToJSON UsageName
+instance A.ToJSON UsageName where
+  toJSON UsageName{..} =
+    _omitNulls
+      [ "value" .= usageNameValue
+      , "localizedValue" .= usageNameLocalizedValue
+      ]
+
+-- | Construct a value of type 'UsageName' (by applying it's required fields, if any)
+mkUsageName
+  :: UsageName
+mkUsageName =
+  UsageName
+    { usageNameValue = Nothing
+    , usageNameLocalizedValue = Nothing
+    }
+
 -- ** UserInitiatedReboot
 
 -- | UserInitiatedReboot
@@ -7802,6 +13345,268 @@ mkVMScaleSetConvertToSinglePlacementGroupInput
 mkVMScaleSetConvertToSinglePlacementGroupInput =
   VMScaleSetConvertToSinglePlacementGroupInput
     { vMScaleSetConvertToSinglePlacementGroupInputActivePlacementGroupId = Nothing
+    }
+
+-- ** VMScaleSetLifecycleHookEvent
+
+-- | VMScaleSetLifecycleHookEvent
+data VMScaleSetLifecycleHookEvent = VMScaleSetLifecycleHookEvent
+  { vMScaleSetLifecycleHookEventId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , vMScaleSetLifecycleHookEventName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  , vMScaleSetLifecycleHookEventType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , vMScaleSetLifecycleHookEventLocation :: !(Text)
+  -- ^ /Required/ "location" - Resource location
+  , vMScaleSetLifecycleHookEventTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  , vMScaleSetLifecycleHookEventProperties :: !(Maybe VMScaleSetLifecycleHookEventProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VMScaleSetLifecycleHookEvent
+instance A.FromJSON VMScaleSetLifecycleHookEvent where
+  parseJSON = A.withObject "VMScaleSetLifecycleHookEvent" $ \o ->
+    VMScaleSetLifecycleHookEvent
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+
+-- | ToJSON VMScaleSetLifecycleHookEvent
+instance A.ToJSON VMScaleSetLifecycleHookEvent where
+  toJSON VMScaleSetLifecycleHookEvent{..} =
+    _omitNulls
+      [ "id" .= vMScaleSetLifecycleHookEventId
+      , "name" .= vMScaleSetLifecycleHookEventName
+      , "type" .= vMScaleSetLifecycleHookEventType
+      , "location" .= vMScaleSetLifecycleHookEventLocation
+      , "tags" .= vMScaleSetLifecycleHookEventTags
+      , "properties" .= vMScaleSetLifecycleHookEventProperties
+      ]
+
+-- | Construct a value of type 'VMScaleSetLifecycleHookEvent' (by applying it's required fields, if any)
+mkVMScaleSetLifecycleHookEvent
+  :: Text
+  -- ^ 'vMScaleSetLifecycleHookEventLocation': Resource location
+  -> VMScaleSetLifecycleHookEvent
+mkVMScaleSetLifecycleHookEvent vMScaleSetLifecycleHookEventLocation =
+  VMScaleSetLifecycleHookEvent
+    { vMScaleSetLifecycleHookEventId = Nothing
+    , vMScaleSetLifecycleHookEventName = Nothing
+    , vMScaleSetLifecycleHookEventType = Nothing
+    , vMScaleSetLifecycleHookEventLocation
+    , vMScaleSetLifecycleHookEventTags = Nothing
+    , vMScaleSetLifecycleHookEventProperties = Nothing
+    }
+
+-- ** VMScaleSetLifecycleHookEventAdditionalContext
+
+-- | VMScaleSetLifecycleHookEventAdditionalContext
+-- Additional key-value pairs set on the lifecycle hook event that gives customer some useful context/data. The keys in this dictionary are specific to the lifecycle hook type. Different lifecycle hook events can have different sets of keys in the additional context depending on the lifecycle hook type. For example, for a lifecycle hook event with UpgradeAutoOSScheduling type, the additional context can contain the key \"priority\" that helps customer identify the priority of the Auto OS Upgrade operation triggered on the virtual machine scale set.
+data VMScaleSetLifecycleHookEventAdditionalContext = VMScaleSetLifecycleHookEventAdditionalContext
+  { vMScaleSetLifecycleHookEventAdditionalContextPriority :: !(Maybe Text)
+  -- ^ "priority" - Can only be present for a lifecycle hook event of type \&quot;UpgradeAutoOSScheduling\&quot;. Denotes the priority of the virtual machine scale set lifecycle hook event for the Auto OS Upgrade scheduled on the virtual machine scale set.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VMScaleSetLifecycleHookEventAdditionalContext
+instance A.FromJSON VMScaleSetLifecycleHookEventAdditionalContext where
+  parseJSON = A.withObject "VMScaleSetLifecycleHookEventAdditionalContext" $ \o ->
+    VMScaleSetLifecycleHookEventAdditionalContext
+      <$> (o .:? "priority")
+
+-- | ToJSON VMScaleSetLifecycleHookEventAdditionalContext
+instance A.ToJSON VMScaleSetLifecycleHookEventAdditionalContext where
+  toJSON VMScaleSetLifecycleHookEventAdditionalContext{..} =
+    _omitNulls
+      [ "priority" .= vMScaleSetLifecycleHookEventAdditionalContextPriority
+      ]
+
+-- | Construct a value of type 'VMScaleSetLifecycleHookEventAdditionalContext' (by applying it's required fields, if any)
+mkVMScaleSetLifecycleHookEventAdditionalContext
+  :: VMScaleSetLifecycleHookEventAdditionalContext
+mkVMScaleSetLifecycleHookEventAdditionalContext =
+  VMScaleSetLifecycleHookEventAdditionalContext
+    { vMScaleSetLifecycleHookEventAdditionalContextPriority = Nothing
+    }
+
+-- ** VMScaleSetLifecycleHookEventListResult
+
+-- | VMScaleSetLifecycleHookEventListResult
+-- The List virtual machine scale set lifecycle hook events operation response.
+data VMScaleSetLifecycleHookEventListResult = VMScaleSetLifecycleHookEventListResult
+  { vMScaleSetLifecycleHookEventListResultValue :: !([VMScaleSetLifecycleHookEvent])
+  -- ^ /Required/ "value" - The list of virtual machine scale set lifecycle hook events created for a virtual machine scale set resource.
+  , vMScaleSetLifecycleHookEventListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The uri to fetch the next page of virtual machine scale set lifecycle hook events. Call ListNext() with this to fetch the next page of virtual machine scale set lifecycle hook events.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VMScaleSetLifecycleHookEventListResult
+instance A.FromJSON VMScaleSetLifecycleHookEventListResult where
+  parseJSON = A.withObject "VMScaleSetLifecycleHookEventListResult" $ \o ->
+    VMScaleSetLifecycleHookEventListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON VMScaleSetLifecycleHookEventListResult
+instance A.ToJSON VMScaleSetLifecycleHookEventListResult where
+  toJSON VMScaleSetLifecycleHookEventListResult{..} =
+    _omitNulls
+      [ "value" .= vMScaleSetLifecycleHookEventListResultValue
+      , "nextLink" .= vMScaleSetLifecycleHookEventListResultNextLink
+      ]
+
+-- | Construct a value of type 'VMScaleSetLifecycleHookEventListResult' (by applying it's required fields, if any)
+mkVMScaleSetLifecycleHookEventListResult
+  :: [VMScaleSetLifecycleHookEvent]
+  -- ^ 'vMScaleSetLifecycleHookEventListResultValue': The list of virtual machine scale set lifecycle hook events created for a virtual machine scale set resource.
+  -> VMScaleSetLifecycleHookEventListResult
+mkVMScaleSetLifecycleHookEventListResult vMScaleSetLifecycleHookEventListResultValue =
+  VMScaleSetLifecycleHookEventListResult
+    { vMScaleSetLifecycleHookEventListResultValue
+    , vMScaleSetLifecycleHookEventListResultNextLink = Nothing
+    }
+
+-- ** VMScaleSetLifecycleHookEventProperties
+
+-- | VMScaleSetLifecycleHookEventProperties
+-- Defines the virtual machine scale set lifecycle hook event properties.
+data VMScaleSetLifecycleHookEventProperties = VMScaleSetLifecycleHookEventProperties
+  { vMScaleSetLifecycleHookEventPropertiesType :: !(Maybe VMScaleSetLifecycleHookEventType)
+  -- ^ "type"
+  , vMScaleSetLifecycleHookEventPropertiesWaitUntil :: !(Maybe Text)
+  -- ^ "waitUntil" - Specifies the exact UTC timestamp in ISO 8601 format till which the event would remain in the current lifecycle state waiting for an action from the customer. Beyond this timestamp, the platform will apply the defaultAction for the event.
+  , vMScaleSetLifecycleHookEventPropertiesMaxWaitUntil :: !(Maybe Text)
+  -- ^ /ReadOnly/ "maxWaitUntil" - Specifies the exact UTC timestamp in ISO 8601 format till when the customer can delay the lifecycle hook event. The customer will not be allowed to delay the event to a timestamp beyond this.
+  , vMScaleSetLifecycleHookEventPropertiesTimeCreated :: !(Maybe Text)
+  -- ^ /ReadOnly/ "timeCreated" - The UTC timestamp in ISO 8601 format at which the platform creates the virtual machine scale set lifecycle hook event entity.
+  , vMScaleSetLifecycleHookEventPropertiesDefaultAction :: !(Maybe LifecycleHookAction)
+  -- ^ "defaultAction"
+  , vMScaleSetLifecycleHookEventPropertiesTargetResources
+      :: !(Maybe [VMScaleSetLifecycleHookEventTargetResource])
+  -- ^ "targetResources" - List of target resources which are getting processed in the virtual machine scale set lifecycle hook event.
+  , vMScaleSetLifecycleHookEventPropertiesAdditionalContext
+      :: !(Maybe VMScaleSetLifecycleHookEventAdditionalContext)
+  -- ^ "additionalContext"
+  , vMScaleSetLifecycleHookEventPropertiesState :: !(Maybe VMScaleSetLifecycleHookEventState)
+  -- ^ "state"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VMScaleSetLifecycleHookEventProperties
+instance A.FromJSON VMScaleSetLifecycleHookEventProperties where
+  parseJSON = A.withObject "VMScaleSetLifecycleHookEventProperties" $ \o ->
+    VMScaleSetLifecycleHookEventProperties
+      <$> (o .:? "type")
+      <*> (o .:? "waitUntil")
+      <*> (o .:? "maxWaitUntil")
+      <*> (o .:? "timeCreated")
+      <*> (o .:? "defaultAction")
+      <*> (o .:? "targetResources")
+      <*> (o .:? "additionalContext")
+      <*> (o .:? "state")
+
+-- | ToJSON VMScaleSetLifecycleHookEventProperties
+instance A.ToJSON VMScaleSetLifecycleHookEventProperties where
+  toJSON VMScaleSetLifecycleHookEventProperties{..} =
+    _omitNulls
+      [ "type" .= vMScaleSetLifecycleHookEventPropertiesType
+      , "waitUntil" .= vMScaleSetLifecycleHookEventPropertiesWaitUntil
+      , "maxWaitUntil" .= vMScaleSetLifecycleHookEventPropertiesMaxWaitUntil
+      , "timeCreated" .= vMScaleSetLifecycleHookEventPropertiesTimeCreated
+      , "defaultAction" .= vMScaleSetLifecycleHookEventPropertiesDefaultAction
+      , "targetResources" .= vMScaleSetLifecycleHookEventPropertiesTargetResources
+      , "additionalContext" .= vMScaleSetLifecycleHookEventPropertiesAdditionalContext
+      , "state" .= vMScaleSetLifecycleHookEventPropertiesState
+      ]
+
+-- | Construct a value of type 'VMScaleSetLifecycleHookEventProperties' (by applying it's required fields, if any)
+mkVMScaleSetLifecycleHookEventProperties
+  :: VMScaleSetLifecycleHookEventProperties
+mkVMScaleSetLifecycleHookEventProperties =
+  VMScaleSetLifecycleHookEventProperties
+    { vMScaleSetLifecycleHookEventPropertiesType = Nothing
+    , vMScaleSetLifecycleHookEventPropertiesWaitUntil = Nothing
+    , vMScaleSetLifecycleHookEventPropertiesMaxWaitUntil = Nothing
+    , vMScaleSetLifecycleHookEventPropertiesTimeCreated = Nothing
+    , vMScaleSetLifecycleHookEventPropertiesDefaultAction = Nothing
+    , vMScaleSetLifecycleHookEventPropertiesTargetResources = Nothing
+    , vMScaleSetLifecycleHookEventPropertiesAdditionalContext = Nothing
+    , vMScaleSetLifecycleHookEventPropertiesState = Nothing
+    }
+
+-- ** VMScaleSetLifecycleHookEventTargetResource
+
+-- | VMScaleSetLifecycleHookEventTargetResource
+-- Define a single target ARM resource in a virtual machine scale set lifecycle hook event. Currently, this can be a virtual machine scale set resource or an individual virtual machine resource within a VMScaleSet.
+data VMScaleSetLifecycleHookEventTargetResource = VMScaleSetLifecycleHookEventTargetResource
+  { vMScaleSetLifecycleHookEventTargetResourceResource :: !(Maybe ApiEntityReference)
+  -- ^ "resource"
+  , vMScaleSetLifecycleHookEventTargetResourceActionState :: !(Maybe LifecycleHookActionState)
+  -- ^ "actionState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VMScaleSetLifecycleHookEventTargetResource
+instance A.FromJSON VMScaleSetLifecycleHookEventTargetResource where
+  parseJSON = A.withObject "VMScaleSetLifecycleHookEventTargetResource" $ \o ->
+    VMScaleSetLifecycleHookEventTargetResource
+      <$> (o .:? "resource")
+      <*> (o .:? "actionState")
+
+-- | ToJSON VMScaleSetLifecycleHookEventTargetResource
+instance A.ToJSON VMScaleSetLifecycleHookEventTargetResource where
+  toJSON VMScaleSetLifecycleHookEventTargetResource{..} =
+    _omitNulls
+      [ "resource" .= vMScaleSetLifecycleHookEventTargetResourceResource
+      , "actionState" .= vMScaleSetLifecycleHookEventTargetResourceActionState
+      ]
+
+-- | Construct a value of type 'VMScaleSetLifecycleHookEventTargetResource' (by applying it's required fields, if any)
+mkVMScaleSetLifecycleHookEventTargetResource
+  :: VMScaleSetLifecycleHookEventTargetResource
+mkVMScaleSetLifecycleHookEventTargetResource =
+  VMScaleSetLifecycleHookEventTargetResource
+    { vMScaleSetLifecycleHookEventTargetResourceResource = Nothing
+    , vMScaleSetLifecycleHookEventTargetResourceActionState = Nothing
+    }
+
+-- ** VMScaleSetLifecycleHookEventUpdate
+
+-- | VMScaleSetLifecycleHookEventUpdate
+-- Specifies information about the virtual machine scale set lifecycle hook event.
+data VMScaleSetLifecycleHookEventUpdate = VMScaleSetLifecycleHookEventUpdate
+  { vMScaleSetLifecycleHookEventUpdateProperties
+      :: !(Maybe VMScaleSetLifecycleHookEventProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VMScaleSetLifecycleHookEventUpdate
+instance A.FromJSON VMScaleSetLifecycleHookEventUpdate where
+  parseJSON = A.withObject "VMScaleSetLifecycleHookEventUpdate" $ \o ->
+    VMScaleSetLifecycleHookEventUpdate
+      <$> (o .:? "properties")
+
+-- | ToJSON VMScaleSetLifecycleHookEventUpdate
+instance A.ToJSON VMScaleSetLifecycleHookEventUpdate where
+  toJSON VMScaleSetLifecycleHookEventUpdate{..} =
+    _omitNulls
+      [ "properties" .= vMScaleSetLifecycleHookEventUpdateProperties
+      ]
+
+-- | Construct a value of type 'VMScaleSetLifecycleHookEventUpdate' (by applying it's required fields, if any)
+mkVMScaleSetLifecycleHookEventUpdate
+  :: VMScaleSetLifecycleHookEventUpdate
+mkVMScaleSetLifecycleHookEventUpdate =
+  VMScaleSetLifecycleHookEventUpdate
+    { vMScaleSetLifecycleHookEventUpdateProperties = Nothing
     }
 
 -- ** VMScaleSetScaleOutInput
@@ -8316,6 +14121,103 @@ mkVirtualMachineCaptureResult =
     , virtualMachineCaptureResultResources = Nothing
     }
 
+-- ** VirtualMachineDiagnosticRunCommand
+
+-- | VirtualMachineDiagnosticRunCommand
+data VirtualMachineDiagnosticRunCommand = VirtualMachineDiagnosticRunCommand
+  { virtualMachineDiagnosticRunCommandId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , virtualMachineDiagnosticRunCommandName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  , virtualMachineDiagnosticRunCommandType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , virtualMachineDiagnosticRunCommandLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , virtualMachineDiagnosticRunCommandTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , virtualMachineDiagnosticRunCommandProperties
+      :: !(Maybe VirtualMachineRunCommandProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineDiagnosticRunCommand
+instance A.FromJSON VirtualMachineDiagnosticRunCommand where
+  parseJSON = A.withObject "VirtualMachineDiagnosticRunCommand" $ \o ->
+    VirtualMachineDiagnosticRunCommand
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+
+-- | ToJSON VirtualMachineDiagnosticRunCommand
+instance A.ToJSON VirtualMachineDiagnosticRunCommand where
+  toJSON VirtualMachineDiagnosticRunCommand{..} =
+    _omitNulls
+      [ "id" .= virtualMachineDiagnosticRunCommandId
+      , "name" .= virtualMachineDiagnosticRunCommandName
+      , "type" .= virtualMachineDiagnosticRunCommandType
+      , "location" .= virtualMachineDiagnosticRunCommandLocation
+      , "tags" .= virtualMachineDiagnosticRunCommandTags
+      , "properties" .= virtualMachineDiagnosticRunCommandProperties
+      ]
+
+-- | Construct a value of type 'VirtualMachineDiagnosticRunCommand' (by applying it's required fields, if any)
+mkVirtualMachineDiagnosticRunCommand
+  :: Text
+  -- ^ 'virtualMachineDiagnosticRunCommandLocation': The geo-location where the resource lives
+  -> VirtualMachineDiagnosticRunCommand
+mkVirtualMachineDiagnosticRunCommand virtualMachineDiagnosticRunCommandLocation =
+  VirtualMachineDiagnosticRunCommand
+    { virtualMachineDiagnosticRunCommandId = Nothing
+    , virtualMachineDiagnosticRunCommandName = Nothing
+    , virtualMachineDiagnosticRunCommandType = Nothing
+    , virtualMachineDiagnosticRunCommandLocation
+    , virtualMachineDiagnosticRunCommandTags = Nothing
+    , virtualMachineDiagnosticRunCommandProperties = Nothing
+    }
+
+-- ** VirtualMachineDiagnosticRunCommandsListResult
+
+-- | VirtualMachineDiagnosticRunCommandsListResult
+-- The List diagnostic run command operation response
+data VirtualMachineDiagnosticRunCommandsListResult = VirtualMachineDiagnosticRunCommandsListResult
+  { virtualMachineDiagnosticRunCommandsListResultValue
+      :: !([VirtualMachineDiagnosticRunCommand])
+  -- ^ /Required/ "value" - The list of diagnostic run commands.
+  , virtualMachineDiagnosticRunCommandsListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The uri to fetch the next page of diagnostic run commands.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineDiagnosticRunCommandsListResult
+instance A.FromJSON VirtualMachineDiagnosticRunCommandsListResult where
+  parseJSON = A.withObject "VirtualMachineDiagnosticRunCommandsListResult" $ \o ->
+    VirtualMachineDiagnosticRunCommandsListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON VirtualMachineDiagnosticRunCommandsListResult
+instance A.ToJSON VirtualMachineDiagnosticRunCommandsListResult where
+  toJSON VirtualMachineDiagnosticRunCommandsListResult{..} =
+    _omitNulls
+      [ "value" .= virtualMachineDiagnosticRunCommandsListResultValue
+      , "nextLink" .= virtualMachineDiagnosticRunCommandsListResultNextLink
+      ]
+
+-- | Construct a value of type 'VirtualMachineDiagnosticRunCommandsListResult' (by applying it's required fields, if any)
+mkVirtualMachineDiagnosticRunCommandsListResult
+  :: [VirtualMachineDiagnosticRunCommand]
+  -- ^ 'virtualMachineDiagnosticRunCommandsListResultValue': The list of diagnostic run commands.
+  -> VirtualMachineDiagnosticRunCommandsListResult
+mkVirtualMachineDiagnosticRunCommandsListResult virtualMachineDiagnosticRunCommandsListResultValue =
+  VirtualMachineDiagnosticRunCommandsListResult
+    { virtualMachineDiagnosticRunCommandsListResultValue
+    , virtualMachineDiagnosticRunCommandsListResultNextLink = Nothing
+    }
+
 -- ** VirtualMachineExtension
 
 -- | VirtualMachineExtension
@@ -8412,6 +14314,148 @@ mkVirtualMachineExtensionHandlerInstanceView =
     { virtualMachineExtensionHandlerInstanceViewType = Nothing
     , virtualMachineExtensionHandlerInstanceViewTypeHandlerVersion = Nothing
     , virtualMachineExtensionHandlerInstanceViewStatus = Nothing
+    }
+
+-- ** VirtualMachineExtensionImage
+
+-- | VirtualMachineExtensionImage
+data VirtualMachineExtensionImage = VirtualMachineExtensionImage
+  { virtualMachineExtensionImageId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , virtualMachineExtensionImageName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  , virtualMachineExtensionImageType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , virtualMachineExtensionImageLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , virtualMachineExtensionImageTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , virtualMachineExtensionImageProperties :: !(Maybe VirtualMachineExtensionImageProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineExtensionImage
+instance A.FromJSON VirtualMachineExtensionImage where
+  parseJSON = A.withObject "VirtualMachineExtensionImage" $ \o ->
+    VirtualMachineExtensionImage
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+
+-- | ToJSON VirtualMachineExtensionImage
+instance A.ToJSON VirtualMachineExtensionImage where
+  toJSON VirtualMachineExtensionImage{..} =
+    _omitNulls
+      [ "id" .= virtualMachineExtensionImageId
+      , "name" .= virtualMachineExtensionImageName
+      , "type" .= virtualMachineExtensionImageType
+      , "location" .= virtualMachineExtensionImageLocation
+      , "tags" .= virtualMachineExtensionImageTags
+      , "properties" .= virtualMachineExtensionImageProperties
+      ]
+
+-- | Construct a value of type 'VirtualMachineExtensionImage' (by applying it's required fields, if any)
+mkVirtualMachineExtensionImage
+  :: Text
+  -- ^ 'virtualMachineExtensionImageLocation': The geo-location where the resource lives
+  -> VirtualMachineExtensionImage
+mkVirtualMachineExtensionImage virtualMachineExtensionImageLocation =
+  VirtualMachineExtensionImage
+    { virtualMachineExtensionImageId = Nothing
+    , virtualMachineExtensionImageName = Nothing
+    , virtualMachineExtensionImageType = Nothing
+    , virtualMachineExtensionImageLocation
+    , virtualMachineExtensionImageTags = Nothing
+    , virtualMachineExtensionImageProperties = Nothing
+    }
+
+-- ** VirtualMachineExtensionImageProperties
+
+-- | VirtualMachineExtensionImageProperties
+-- Describes the properties of a Virtual Machine Extension Image.
+data VirtualMachineExtensionImageProperties = VirtualMachineExtensionImageProperties
+  { virtualMachineExtensionImagePropertiesOperatingSystem :: !(Text)
+  -- ^ /Required/ "operatingSystem" - The operating system this extension supports.
+  , virtualMachineExtensionImagePropertiesComputeRole :: !(Text)
+  -- ^ /Required/ "computeRole" - The type of role (IaaS or PaaS) this extension supports.
+  , virtualMachineExtensionImagePropertiesHandlerSchema :: !(Text)
+  -- ^ /Required/ "handlerSchema" - The schema defined by publisher, where extension consumers should provide settings in a matching schema.
+  , virtualMachineExtensionImagePropertiesVmScaleSetEnabled :: !(Maybe Bool)
+  -- ^ "vmScaleSetEnabled" - Whether the extension can be used on xRP VMScaleSets. By default existing extensions are usable on scalesets, but there might be cases where a publisher wants to explicitly indicate the extension is only enabled for CRP VMs but not VMSS.
+  , virtualMachineExtensionImagePropertiesSupportsMultipleExtensions :: !(Maybe Bool)
+  -- ^ "supportsMultipleExtensions" - Whether the handler can support multiple extensions.
+  , virtualMachineExtensionImagePropertiesReleaseNotes :: !(Maybe Text)
+  -- ^ /ReadOnly/ "releaseNotes" - Summary of changes or updates in this extension version.
+  , virtualMachineExtensionImagePropertiesReleaseCategory :: !(Maybe ReleaseCategory)
+  -- ^ "releaseCategory"
+  , virtualMachineExtensionImagePropertiesUrgencyLevel :: !(Maybe UrgencyLevel)
+  -- ^ "urgencyLevel"
+  , virtualMachineExtensionImagePropertiesRunProfile :: !(Maybe RunProfile)
+  -- ^ "runProfile"
+  , virtualMachineExtensionImagePropertiesExtensionFeatureMetadata
+      :: !(Maybe ExtensionFeatureMetadata)
+  -- ^ "extensionFeatureMetadata"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineExtensionImageProperties
+instance A.FromJSON VirtualMachineExtensionImageProperties where
+  parseJSON = A.withObject "VirtualMachineExtensionImageProperties" $ \o ->
+    VirtualMachineExtensionImageProperties
+      <$> (o .: "operatingSystem")
+      <*> (o .: "computeRole")
+      <*> (o .: "handlerSchema")
+      <*> (o .:? "vmScaleSetEnabled")
+      <*> (o .:? "supportsMultipleExtensions")
+      <*> (o .:? "releaseNotes")
+      <*> (o .:? "releaseCategory")
+      <*> (o .:? "urgencyLevel")
+      <*> (o .:? "runProfile")
+      <*> (o .:? "extensionFeatureMetadata")
+
+-- | ToJSON VirtualMachineExtensionImageProperties
+instance A.ToJSON VirtualMachineExtensionImageProperties where
+  toJSON VirtualMachineExtensionImageProperties{..} =
+    _omitNulls
+      [ "operatingSystem" .= virtualMachineExtensionImagePropertiesOperatingSystem
+      , "computeRole" .= virtualMachineExtensionImagePropertiesComputeRole
+      , "handlerSchema" .= virtualMachineExtensionImagePropertiesHandlerSchema
+      , "vmScaleSetEnabled" .= virtualMachineExtensionImagePropertiesVmScaleSetEnabled
+      , "supportsMultipleExtensions"
+          .= virtualMachineExtensionImagePropertiesSupportsMultipleExtensions
+      , "releaseNotes" .= virtualMachineExtensionImagePropertiesReleaseNotes
+      , "releaseCategory" .= virtualMachineExtensionImagePropertiesReleaseCategory
+      , "urgencyLevel" .= virtualMachineExtensionImagePropertiesUrgencyLevel
+      , "runProfile" .= virtualMachineExtensionImagePropertiesRunProfile
+      , "extensionFeatureMetadata"
+          .= virtualMachineExtensionImagePropertiesExtensionFeatureMetadata
+      ]
+
+-- | Construct a value of type 'VirtualMachineExtensionImageProperties' (by applying it's required fields, if any)
+mkVirtualMachineExtensionImageProperties
+  :: Text
+  -- ^ 'virtualMachineExtensionImagePropertiesOperatingSystem': The operating system this extension supports.
+  -> Text
+  -- ^ 'virtualMachineExtensionImagePropertiesComputeRole': The type of role (IaaS or PaaS) this extension supports.
+  -> Text
+  -- ^ 'virtualMachineExtensionImagePropertiesHandlerSchema': The schema defined by publisher, where extension consumers should provide settings in a matching schema.
+  -> VirtualMachineExtensionImageProperties
+mkVirtualMachineExtensionImageProperties virtualMachineExtensionImagePropertiesOperatingSystem virtualMachineExtensionImagePropertiesComputeRole virtualMachineExtensionImagePropertiesHandlerSchema =
+  VirtualMachineExtensionImageProperties
+    { virtualMachineExtensionImagePropertiesOperatingSystem
+    , virtualMachineExtensionImagePropertiesComputeRole
+    , virtualMachineExtensionImagePropertiesHandlerSchema
+    , virtualMachineExtensionImagePropertiesVmScaleSetEnabled = Nothing
+    , virtualMachineExtensionImagePropertiesSupportsMultipleExtensions = Nothing
+    , virtualMachineExtensionImagePropertiesReleaseNotes = Nothing
+    , virtualMachineExtensionImagePropertiesReleaseCategory = Nothing
+    , virtualMachineExtensionImagePropertiesUrgencyLevel = Nothing
+    , virtualMachineExtensionImagePropertiesRunProfile = Nothing
+    , virtualMachineExtensionImagePropertiesExtensionFeatureMetadata = Nothing
     }
 
 -- ** VirtualMachineExtensionInstanceView
@@ -8559,6 +14603,152 @@ mkVirtualMachineExtensionProperties =
     , virtualMachineExtensionPropertiesProvisionAfterExtensions = Nothing
     }
 
+-- ** VirtualMachineExtensionUpdate
+
+-- | VirtualMachineExtensionUpdate
+data VirtualMachineExtensionUpdate = VirtualMachineExtensionUpdate
+  { virtualMachineExtensionUpdateTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  , virtualMachineExtensionUpdateProperties
+      :: !(Maybe VirtualMachineExtensionUpdateProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineExtensionUpdate
+instance A.FromJSON VirtualMachineExtensionUpdate where
+  parseJSON = A.withObject "VirtualMachineExtensionUpdate" $ \o ->
+    VirtualMachineExtensionUpdate
+      <$> (o .:? "tags")
+      <*> (o .:? "properties")
+
+-- | ToJSON VirtualMachineExtensionUpdate
+instance A.ToJSON VirtualMachineExtensionUpdate where
+  toJSON VirtualMachineExtensionUpdate{..} =
+    _omitNulls
+      [ "tags" .= virtualMachineExtensionUpdateTags
+      , "properties" .= virtualMachineExtensionUpdateProperties
+      ]
+
+-- | Construct a value of type 'VirtualMachineExtensionUpdate' (by applying it's required fields, if any)
+mkVirtualMachineExtensionUpdate
+  :: VirtualMachineExtensionUpdate
+mkVirtualMachineExtensionUpdate =
+  VirtualMachineExtensionUpdate
+    { virtualMachineExtensionUpdateTags = Nothing
+    , virtualMachineExtensionUpdateProperties = Nothing
+    }
+
+-- ** VirtualMachineExtensionUpdateProperties
+
+-- | VirtualMachineExtensionUpdateProperties
+-- Describes the properties of a Virtual Machine Extension.
+data VirtualMachineExtensionUpdateProperties = VirtualMachineExtensionUpdateProperties
+  { virtualMachineExtensionUpdatePropertiesForceUpdateTag :: !(Maybe Text)
+  -- ^ "forceUpdateTag" - How the extension handler should be forced to update even if the extension configuration has not changed.
+  , virtualMachineExtensionUpdatePropertiesPublisher :: !(Maybe Text)
+  -- ^ "publisher" - The name of the extension handler publisher.
+  , virtualMachineExtensionUpdatePropertiesType :: !(Maybe Text)
+  -- ^ "type" - Specifies the type of the extension; an example is \&quot;CustomScriptExtension\&quot;.
+  , virtualMachineExtensionUpdatePropertiesTypeHandlerVersion :: !(Maybe Text)
+  -- ^ "typeHandlerVersion" - Specifies the Major.Minor version of the script handler. Customer is able to specify only the Major.Minor version of an extension, Azure platform will deliver the latest Patch.Hotfix version in the Major.Minor series.
+  , virtualMachineExtensionUpdatePropertiesAutoUpgradeMinorVersion :: !(Maybe Bool)
+  -- ^ "autoUpgradeMinorVersion" - Indicates whether the extension should use a newer minor version if one is available at deployment time. Once deployed, however, the extension will not upgrade minor versions unless redeployed, even with this property set to true.
+  , virtualMachineExtensionUpdatePropertiesEnableAutomaticUpgrade :: !(Maybe Bool)
+  -- ^ "enableAutomaticUpgrade" - Indicates whether the extension should be automatically upgraded by the platform if there is a newer version of the extension available.
+  , virtualMachineExtensionUpdatePropertiesSettings :: !(Maybe A.Value)
+  -- ^ "settings" - Json formatted public settings for the extension.
+  , virtualMachineExtensionUpdatePropertiesProtectedSettings :: !(Maybe A.Value)
+  -- ^ "protectedSettings" - The extension can contain either protectedSettings or protectedSettingsFromKeyVault or no protected settings at all.
+  , virtualMachineExtensionUpdatePropertiesSuppressFailures :: !(Maybe Bool)
+  -- ^ "suppressFailures" - Indicates whether failures stemming from the extension will be suppressed (Operational failures such as not connecting to the VM will not be suppressed regardless of this value). The default is false.
+  , virtualMachineExtensionUpdatePropertiesProtectedSettingsFromKeyVault
+      :: !(Maybe KeyVaultSecretReference)
+  -- ^ "protectedSettingsFromKeyVault"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineExtensionUpdateProperties
+instance A.FromJSON VirtualMachineExtensionUpdateProperties where
+  parseJSON = A.withObject "VirtualMachineExtensionUpdateProperties" $ \o ->
+    VirtualMachineExtensionUpdateProperties
+      <$> (o .:? "forceUpdateTag")
+      <*> (o .:? "publisher")
+      <*> (o .:? "type")
+      <*> (o .:? "typeHandlerVersion")
+      <*> (o .:? "autoUpgradeMinorVersion")
+      <*> (o .:? "enableAutomaticUpgrade")
+      <*> (o .:? "settings")
+      <*> (o .:? "protectedSettings")
+      <*> (o .:? "suppressFailures")
+      <*> (o .:? "protectedSettingsFromKeyVault")
+
+-- | ToJSON VirtualMachineExtensionUpdateProperties
+instance A.ToJSON VirtualMachineExtensionUpdateProperties where
+  toJSON VirtualMachineExtensionUpdateProperties{..} =
+    _omitNulls
+      [ "forceUpdateTag" .= virtualMachineExtensionUpdatePropertiesForceUpdateTag
+      , "publisher" .= virtualMachineExtensionUpdatePropertiesPublisher
+      , "type" .= virtualMachineExtensionUpdatePropertiesType
+      , "typeHandlerVersion" .= virtualMachineExtensionUpdatePropertiesTypeHandlerVersion
+      , "autoUpgradeMinorVersion"
+          .= virtualMachineExtensionUpdatePropertiesAutoUpgradeMinorVersion
+      , "enableAutomaticUpgrade" .= virtualMachineExtensionUpdatePropertiesEnableAutomaticUpgrade
+      , "settings" .= virtualMachineExtensionUpdatePropertiesSettings
+      , "protectedSettings" .= virtualMachineExtensionUpdatePropertiesProtectedSettings
+      , "suppressFailures" .= virtualMachineExtensionUpdatePropertiesSuppressFailures
+      , "protectedSettingsFromKeyVault"
+          .= virtualMachineExtensionUpdatePropertiesProtectedSettingsFromKeyVault
+      ]
+
+-- | Construct a value of type 'VirtualMachineExtensionUpdateProperties' (by applying it's required fields, if any)
+mkVirtualMachineExtensionUpdateProperties
+  :: VirtualMachineExtensionUpdateProperties
+mkVirtualMachineExtensionUpdateProperties =
+  VirtualMachineExtensionUpdateProperties
+    { virtualMachineExtensionUpdatePropertiesForceUpdateTag = Nothing
+    , virtualMachineExtensionUpdatePropertiesPublisher = Nothing
+    , virtualMachineExtensionUpdatePropertiesType = Nothing
+    , virtualMachineExtensionUpdatePropertiesTypeHandlerVersion = Nothing
+    , virtualMachineExtensionUpdatePropertiesAutoUpgradeMinorVersion = Nothing
+    , virtualMachineExtensionUpdatePropertiesEnableAutomaticUpgrade = Nothing
+    , virtualMachineExtensionUpdatePropertiesSettings = Nothing
+    , virtualMachineExtensionUpdatePropertiesProtectedSettings = Nothing
+    , virtualMachineExtensionUpdatePropertiesSuppressFailures = Nothing
+    , virtualMachineExtensionUpdatePropertiesProtectedSettingsFromKeyVault = Nothing
+    }
+
+-- ** VirtualMachineExtensionsListResult
+
+-- | VirtualMachineExtensionsListResult
+-- The List Extension operation response
+data VirtualMachineExtensionsListResult = VirtualMachineExtensionsListResult
+  { virtualMachineExtensionsListResultValue :: !(Maybe [VirtualMachineExtension])
+  -- ^ "value" - The list of extensions
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineExtensionsListResult
+instance A.FromJSON VirtualMachineExtensionsListResult where
+  parseJSON = A.withObject "VirtualMachineExtensionsListResult" $ \o ->
+    VirtualMachineExtensionsListResult
+      <$> (o .:? "value")
+
+-- | ToJSON VirtualMachineExtensionsListResult
+instance A.ToJSON VirtualMachineExtensionsListResult where
+  toJSON VirtualMachineExtensionsListResult{..} =
+    _omitNulls
+      [ "value" .= virtualMachineExtensionsListResultValue
+      ]
+
+-- | Construct a value of type 'VirtualMachineExtensionsListResult' (by applying it's required fields, if any)
+mkVirtualMachineExtensionsListResult
+  :: VirtualMachineExtensionsListResult
+mkVirtualMachineExtensionsListResult =
+  VirtualMachineExtensionsListResult
+    { virtualMachineExtensionsListResultValue = Nothing
+    }
+
 -- ** VirtualMachineHealthStatus
 
 -- | VirtualMachineHealthStatus
@@ -8635,6 +14825,228 @@ mkVirtualMachineIdentity =
     , virtualMachineIdentityTenantId = Nothing
     , virtualMachineIdentityType = Nothing
     , virtualMachineIdentityUserAssignedIdentities = Nothing
+    }
+
+-- ** VirtualMachineImage
+
+-- | VirtualMachineImage
+data VirtualMachineImage = VirtualMachineImage
+  { virtualMachineImageId :: !(Maybe Text)
+  -- ^ "id" - Resource Id
+  , virtualMachineImageName :: !(Text)
+  -- ^ /Required/ "name" - The name of the resource.
+  , virtualMachineImageLocation :: !(Text)
+  -- ^ /Required/ "location" - The supported Azure location of the resource.
+  , virtualMachineImageTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Specifies the tags that are assigned to the virtual machine. For more information about using tags, see [Using tags to organize your Azure resources](https://docs.microsoft.com/azure/azure-resource-manager/resource-group-using-tags.md).
+  , virtualMachineImageExtendedLocation :: !(Maybe ExtendedLocation)
+  -- ^ "extendedLocation"
+  , virtualMachineImageProperties :: !(Maybe VirtualMachineImageProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineImage
+instance A.FromJSON VirtualMachineImage where
+  parseJSON = A.withObject "VirtualMachineImage" $ \o ->
+    VirtualMachineImage
+      <$> (o .:? "id")
+      <*> (o .: "name")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "extendedLocation")
+      <*> (o .:? "properties")
+
+-- | ToJSON VirtualMachineImage
+instance A.ToJSON VirtualMachineImage where
+  toJSON VirtualMachineImage{..} =
+    _omitNulls
+      [ "id" .= virtualMachineImageId
+      , "name" .= virtualMachineImageName
+      , "location" .= virtualMachineImageLocation
+      , "tags" .= virtualMachineImageTags
+      , "extendedLocation" .= virtualMachineImageExtendedLocation
+      , "properties" .= virtualMachineImageProperties
+      ]
+
+-- | Construct a value of type 'VirtualMachineImage' (by applying it's required fields, if any)
+mkVirtualMachineImage
+  :: Text
+  -- ^ 'virtualMachineImageName': The name of the resource.
+  -> Text
+  -- ^ 'virtualMachineImageLocation': The supported Azure location of the resource.
+  -> VirtualMachineImage
+mkVirtualMachineImage virtualMachineImageName virtualMachineImageLocation =
+  VirtualMachineImage
+    { virtualMachineImageId = Nothing
+    , virtualMachineImageName
+    , virtualMachineImageLocation
+    , virtualMachineImageTags = Nothing
+    , virtualMachineImageExtendedLocation = Nothing
+    , virtualMachineImageProperties = Nothing
+    }
+
+-- ** VirtualMachineImageFeature
+
+-- | VirtualMachineImageFeature
+-- Specifies additional capabilities supported by the image
+data VirtualMachineImageFeature = VirtualMachineImageFeature
+  { virtualMachineImageFeatureName :: !(Maybe Text)
+  -- ^ "name" - The name of the feature.
+  , virtualMachineImageFeatureValue :: !(Maybe Text)
+  -- ^ "value" - The corresponding value for the feature.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineImageFeature
+instance A.FromJSON VirtualMachineImageFeature where
+  parseJSON = A.withObject "VirtualMachineImageFeature" $ \o ->
+    VirtualMachineImageFeature
+      <$> (o .:? "name")
+      <*> (o .:? "value")
+
+-- | ToJSON VirtualMachineImageFeature
+instance A.ToJSON VirtualMachineImageFeature where
+  toJSON VirtualMachineImageFeature{..} =
+    _omitNulls
+      [ "name" .= virtualMachineImageFeatureName
+      , "value" .= virtualMachineImageFeatureValue
+      ]
+
+-- | Construct a value of type 'VirtualMachineImageFeature' (by applying it's required fields, if any)
+mkVirtualMachineImageFeature
+  :: VirtualMachineImageFeature
+mkVirtualMachineImageFeature =
+  VirtualMachineImageFeature
+    { virtualMachineImageFeatureName = Nothing
+    , virtualMachineImageFeatureValue = Nothing
+    }
+
+-- ** VirtualMachineImageProperties
+
+-- | VirtualMachineImageProperties
+-- Describes the properties of a Virtual Machine Image.
+data VirtualMachineImageProperties = VirtualMachineImageProperties
+  { virtualMachineImagePropertiesPlan :: !(Maybe PurchasePlan)
+  -- ^ "plan"
+  , virtualMachineImagePropertiesOsDiskImage :: !(Maybe OSDiskImage)
+  -- ^ "osDiskImage"
+  , virtualMachineImagePropertiesDataDiskImages :: !(Maybe [DataDiskImage])
+  -- ^ "dataDiskImages" - The list of data disk images information.
+  , virtualMachineImagePropertiesAutomaticOsUpgradeProperties
+      :: !(Maybe AutomaticOSUpgradeProperties)
+  -- ^ "automaticOSUpgradeProperties"
+  , virtualMachineImagePropertiesHyperVGeneration :: !(Maybe HyperVGenerationTypes)
+  -- ^ "hyperVGeneration"
+  , virtualMachineImagePropertiesDisallowed :: !(Maybe DisallowedConfiguration)
+  -- ^ "disallowed"
+  , virtualMachineImagePropertiesFeatures :: !(Maybe [VirtualMachineImageFeature])
+  -- ^ "features"
+  , virtualMachineImagePropertiesArchitecture :: !(Maybe ArchitectureTypes)
+  -- ^ "architecture"
+  , virtualMachineImagePropertiesImageDeprecationStatus :: !(Maybe ImageDeprecationStatus)
+  -- ^ "imageDeprecationStatus"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineImageProperties
+instance A.FromJSON VirtualMachineImageProperties where
+  parseJSON = A.withObject "VirtualMachineImageProperties" $ \o ->
+    VirtualMachineImageProperties
+      <$> (o .:? "plan")
+      <*> (o .:? "osDiskImage")
+      <*> (o .:? "dataDiskImages")
+      <*> (o .:? "automaticOSUpgradeProperties")
+      <*> (o .:? "hyperVGeneration")
+      <*> (o .:? "disallowed")
+      <*> (o .:? "features")
+      <*> (o .:? "architecture")
+      <*> (o .:? "imageDeprecationStatus")
+
+-- | ToJSON VirtualMachineImageProperties
+instance A.ToJSON VirtualMachineImageProperties where
+  toJSON VirtualMachineImageProperties{..} =
+    _omitNulls
+      [ "plan" .= virtualMachineImagePropertiesPlan
+      , "osDiskImage" .= virtualMachineImagePropertiesOsDiskImage
+      , "dataDiskImages" .= virtualMachineImagePropertiesDataDiskImages
+      , "automaticOSUpgradeProperties"
+          .= virtualMachineImagePropertiesAutomaticOsUpgradeProperties
+      , "hyperVGeneration" .= virtualMachineImagePropertiesHyperVGeneration
+      , "disallowed" .= virtualMachineImagePropertiesDisallowed
+      , "features" .= virtualMachineImagePropertiesFeatures
+      , "architecture" .= virtualMachineImagePropertiesArchitecture
+      , "imageDeprecationStatus" .= virtualMachineImagePropertiesImageDeprecationStatus
+      ]
+
+-- | Construct a value of type 'VirtualMachineImageProperties' (by applying it's required fields, if any)
+mkVirtualMachineImageProperties
+  :: VirtualMachineImageProperties
+mkVirtualMachineImageProperties =
+  VirtualMachineImageProperties
+    { virtualMachineImagePropertiesPlan = Nothing
+    , virtualMachineImagePropertiesOsDiskImage = Nothing
+    , virtualMachineImagePropertiesDataDiskImages = Nothing
+    , virtualMachineImagePropertiesAutomaticOsUpgradeProperties = Nothing
+    , virtualMachineImagePropertiesHyperVGeneration = Nothing
+    , virtualMachineImagePropertiesDisallowed = Nothing
+    , virtualMachineImagePropertiesFeatures = Nothing
+    , virtualMachineImagePropertiesArchitecture = Nothing
+    , virtualMachineImagePropertiesImageDeprecationStatus = Nothing
+    }
+
+-- ** VirtualMachineImageResource
+
+-- | VirtualMachineImageResource
+data VirtualMachineImageResource = VirtualMachineImageResource
+  { virtualMachineImageResourceId :: !(Maybe Text)
+  -- ^ "id" - Resource Id
+  , virtualMachineImageResourceName :: !(Text)
+  -- ^ /Required/ "name" - The name of the resource.
+  , virtualMachineImageResourceLocation :: !(Text)
+  -- ^ /Required/ "location" - The supported Azure location of the resource.
+  , virtualMachineImageResourceTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Specifies the tags that are assigned to the virtual machine. For more information about using tags, see [Using tags to organize your Azure resources](https://docs.microsoft.com/azure/azure-resource-manager/resource-group-using-tags.md).
+  , virtualMachineImageResourceExtendedLocation :: !(Maybe ExtendedLocation)
+  -- ^ "extendedLocation"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineImageResource
+instance A.FromJSON VirtualMachineImageResource where
+  parseJSON = A.withObject "VirtualMachineImageResource" $ \o ->
+    VirtualMachineImageResource
+      <$> (o .:? "id")
+      <*> (o .: "name")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "extendedLocation")
+
+-- | ToJSON VirtualMachineImageResource
+instance A.ToJSON VirtualMachineImageResource where
+  toJSON VirtualMachineImageResource{..} =
+    _omitNulls
+      [ "id" .= virtualMachineImageResourceId
+      , "name" .= virtualMachineImageResourceName
+      , "location" .= virtualMachineImageResourceLocation
+      , "tags" .= virtualMachineImageResourceTags
+      , "extendedLocation" .= virtualMachineImageResourceExtendedLocation
+      ]
+
+-- | Construct a value of type 'VirtualMachineImageResource' (by applying it's required fields, if any)
+mkVirtualMachineImageResource
+  :: Text
+  -- ^ 'virtualMachineImageResourceName': The name of the resource.
+  -> Text
+  -- ^ 'virtualMachineImageResourceLocation': The supported Azure location of the resource.
+  -> VirtualMachineImageResource
+mkVirtualMachineImageResource virtualMachineImageResourceName virtualMachineImageResourceLocation =
+  VirtualMachineImageResource
+    { virtualMachineImageResourceId = Nothing
+    , virtualMachineImageResourceName
+    , virtualMachineImageResourceLocation
+    , virtualMachineImageResourceTags = Nothing
+    , virtualMachineImageResourceExtendedLocation = Nothing
     }
 
 -- ** VirtualMachineInstallPatchesParameters
@@ -9686,6 +16098,360 @@ mkVirtualMachineReimageParameters =
     , virtualMachineReimageParametersOsProfile = Nothing
     }
 
+-- ** VirtualMachineRunCommand
+
+-- | VirtualMachineRunCommand
+data VirtualMachineRunCommand = VirtualMachineRunCommand
+  { virtualMachineRunCommandId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , virtualMachineRunCommandName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  , virtualMachineRunCommandType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , virtualMachineRunCommandLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , virtualMachineRunCommandTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , virtualMachineRunCommandProperties :: !(Maybe VirtualMachineRunCommandProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineRunCommand
+instance A.FromJSON VirtualMachineRunCommand where
+  parseJSON = A.withObject "VirtualMachineRunCommand" $ \o ->
+    VirtualMachineRunCommand
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .: "location")
+      <*> (o .:? "tags")
+      <*> (o .:? "properties")
+
+-- | ToJSON VirtualMachineRunCommand
+instance A.ToJSON VirtualMachineRunCommand where
+  toJSON VirtualMachineRunCommand{..} =
+    _omitNulls
+      [ "id" .= virtualMachineRunCommandId
+      , "name" .= virtualMachineRunCommandName
+      , "type" .= virtualMachineRunCommandType
+      , "location" .= virtualMachineRunCommandLocation
+      , "tags" .= virtualMachineRunCommandTags
+      , "properties" .= virtualMachineRunCommandProperties
+      ]
+
+-- | Construct a value of type 'VirtualMachineRunCommand' (by applying it's required fields, if any)
+mkVirtualMachineRunCommand
+  :: Text
+  -- ^ 'virtualMachineRunCommandLocation': The geo-location where the resource lives
+  -> VirtualMachineRunCommand
+mkVirtualMachineRunCommand virtualMachineRunCommandLocation =
+  VirtualMachineRunCommand
+    { virtualMachineRunCommandId = Nothing
+    , virtualMachineRunCommandName = Nothing
+    , virtualMachineRunCommandType = Nothing
+    , virtualMachineRunCommandLocation
+    , virtualMachineRunCommandTags = Nothing
+    , virtualMachineRunCommandProperties = Nothing
+    }
+
+-- ** VirtualMachineRunCommandInstanceView
+
+-- | VirtualMachineRunCommandInstanceView
+-- The instance view of a virtual machine run command.
+data VirtualMachineRunCommandInstanceView = VirtualMachineRunCommandInstanceView
+  { virtualMachineRunCommandInstanceViewExecutionState :: !(Maybe ExecutionState)
+  -- ^ "executionState"
+  , virtualMachineRunCommandInstanceViewExecutionMessage :: !(Maybe Text)
+  -- ^ "executionMessage" - Communicate script configuration errors or execution messages.
+  , virtualMachineRunCommandInstanceViewExitCode :: !(Maybe Int)
+  -- ^ "exitCode" - Exit code returned from script execution.
+  , virtualMachineRunCommandInstanceViewOutput :: !(Maybe Text)
+  -- ^ "output" - Script output stream.
+  , virtualMachineRunCommandInstanceViewError :: !(Maybe Text)
+  -- ^ "error" - Script error stream.
+  , virtualMachineRunCommandInstanceViewStartTime :: !(Maybe DateTime)
+  -- ^ "startTime" - Script start time.
+  , virtualMachineRunCommandInstanceViewEndTime :: !(Maybe DateTime)
+  -- ^ "endTime" - Script end time.
+  , virtualMachineRunCommandInstanceViewStatuses :: !(Maybe [InstanceViewStatus])
+  -- ^ "statuses" - The resource status information.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineRunCommandInstanceView
+instance A.FromJSON VirtualMachineRunCommandInstanceView where
+  parseJSON = A.withObject "VirtualMachineRunCommandInstanceView" $ \o ->
+    VirtualMachineRunCommandInstanceView
+      <$> (o .:? "executionState")
+      <*> (o .:? "executionMessage")
+      <*> (o .:? "exitCode")
+      <*> (o .:? "output")
+      <*> (o .:? "error")
+      <*> (o .:? "startTime")
+      <*> (o .:? "endTime")
+      <*> (o .:? "statuses")
+
+-- | ToJSON VirtualMachineRunCommandInstanceView
+instance A.ToJSON VirtualMachineRunCommandInstanceView where
+  toJSON VirtualMachineRunCommandInstanceView{..} =
+    _omitNulls
+      [ "executionState" .= virtualMachineRunCommandInstanceViewExecutionState
+      , "executionMessage" .= virtualMachineRunCommandInstanceViewExecutionMessage
+      , "exitCode" .= virtualMachineRunCommandInstanceViewExitCode
+      , "output" .= virtualMachineRunCommandInstanceViewOutput
+      , "error" .= virtualMachineRunCommandInstanceViewError
+      , "startTime" .= virtualMachineRunCommandInstanceViewStartTime
+      , "endTime" .= virtualMachineRunCommandInstanceViewEndTime
+      , "statuses" .= virtualMachineRunCommandInstanceViewStatuses
+      ]
+
+-- | Construct a value of type 'VirtualMachineRunCommandInstanceView' (by applying it's required fields, if any)
+mkVirtualMachineRunCommandInstanceView
+  :: VirtualMachineRunCommandInstanceView
+mkVirtualMachineRunCommandInstanceView =
+  VirtualMachineRunCommandInstanceView
+    { virtualMachineRunCommandInstanceViewExecutionState = Nothing
+    , virtualMachineRunCommandInstanceViewExecutionMessage = Nothing
+    , virtualMachineRunCommandInstanceViewExitCode = Nothing
+    , virtualMachineRunCommandInstanceViewOutput = Nothing
+    , virtualMachineRunCommandInstanceViewError = Nothing
+    , virtualMachineRunCommandInstanceViewStartTime = Nothing
+    , virtualMachineRunCommandInstanceViewEndTime = Nothing
+    , virtualMachineRunCommandInstanceViewStatuses = Nothing
+    }
+
+-- ** VirtualMachineRunCommandProperties
+
+-- | VirtualMachineRunCommandProperties
+-- Describes the properties of a Virtual Machine run command.
+data VirtualMachineRunCommandProperties = VirtualMachineRunCommandProperties
+  { virtualMachineRunCommandPropertiesSource :: !(Maybe VirtualMachineRunCommandScriptSource)
+  -- ^ "source"
+  , virtualMachineRunCommandPropertiesParameters :: !(Maybe [RunCommandInputParameter])
+  -- ^ "parameters" - The parameters used by the script.
+  , virtualMachineRunCommandPropertiesProtectedParameters
+      :: !(Maybe [RunCommandInputParameter])
+  -- ^ "protectedParameters" - The parameters used by the script.
+  , virtualMachineRunCommandPropertiesAsyncExecution :: !(Maybe Bool)
+  -- ^ "asyncExecution" - Optional. If set to true, provisioning will complete as soon as the script starts and will not wait for script to complete.
+  , virtualMachineRunCommandPropertiesRunAsUser :: !(Maybe Text)
+  -- ^ "runAsUser" - Specifies the user account on the VM when executing the run command.
+  , virtualMachineRunCommandPropertiesRunAsPassword :: !(Maybe Text)
+  -- ^ "runAsPassword" - Specifies the user account password on the VM when executing the run command.
+  , virtualMachineRunCommandPropertiesTimeoutInSeconds :: !(Maybe Int)
+  -- ^ "timeoutInSeconds" - The timeout in seconds to execute the run command.
+  , virtualMachineRunCommandPropertiesOutputBlobUri :: !(Maybe Text)
+  -- ^ "outputBlobUri" - Specifies the Azure storage blob where script output stream will be uploaded. Use a SAS URI with read, append, create, write access OR use managed identity to provide the VM access to the blob. Refer outputBlobManagedIdentity parameter.
+  , virtualMachineRunCommandPropertiesErrorBlobUri :: !(Maybe Text)
+  -- ^ "errorBlobUri" - Specifies the Azure storage blob where script error stream will be uploaded. Use a SAS URI with read, append, create, write access OR use managed identity to provide the VM access to the blob. Refer errorBlobManagedIdentity parameter.
+  , virtualMachineRunCommandPropertiesOutputBlobManagedIdentity
+      :: !(Maybe RunCommandManagedIdentity)
+  -- ^ "outputBlobManagedIdentity"
+  , virtualMachineRunCommandPropertiesErrorBlobManagedIdentity
+      :: !(Maybe RunCommandManagedIdentity)
+  -- ^ "errorBlobManagedIdentity"
+  , virtualMachineRunCommandPropertiesProvisioningState :: !(Maybe Text)
+  -- ^ /ReadOnly/ "provisioningState" - The provisioning state, which only appears in the response. If treatFailureAsDeploymentFailure set to true, any failure in the script will fail the deployment and ProvisioningState will be marked as Failed. If treatFailureAsDeploymentFailure set to false, ProvisioningState would only reflect whether the run command was run or not by the extensions platform, it would not indicate whether script failed in case of script failures. See instance view of run command in case of script failures to see executionMessage, output, error: https://aka.ms/runcommandmanaged#get-execution-status-and-results
+  , virtualMachineRunCommandPropertiesInstanceView
+      :: !(Maybe VirtualMachineRunCommandInstanceView)
+  -- ^ "instanceView"
+  , virtualMachineRunCommandPropertiesTreatFailureAsDeploymentFailure :: !(Maybe Bool)
+  -- ^ "treatFailureAsDeploymentFailure" - Optional. If set to true, any failure in the script will fail the deployment and ProvisioningState will be marked as Failed. If set to false, ProvisioningState would only reflect whether the run command was run or not by the extensions platform, it would not indicate whether script failed in case of script failures. See instance view of run command in case of script failures to see executionMessage, output, error: https://aka.ms/runcommandmanaged#get-execution-status-and-results
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineRunCommandProperties
+instance A.FromJSON VirtualMachineRunCommandProperties where
+  parseJSON = A.withObject "VirtualMachineRunCommandProperties" $ \o ->
+    VirtualMachineRunCommandProperties
+      <$> (o .:? "source")
+      <*> (o .:? "parameters")
+      <*> (o .:? "protectedParameters")
+      <*> (o .:? "asyncExecution")
+      <*> (o .:? "runAsUser")
+      <*> (o .:? "runAsPassword")
+      <*> (o .:? "timeoutInSeconds")
+      <*> (o .:? "outputBlobUri")
+      <*> (o .:? "errorBlobUri")
+      <*> (o .:? "outputBlobManagedIdentity")
+      <*> (o .:? "errorBlobManagedIdentity")
+      <*> (o .:? "provisioningState")
+      <*> (o .:? "instanceView")
+      <*> (o .:? "treatFailureAsDeploymentFailure")
+
+-- | ToJSON VirtualMachineRunCommandProperties
+instance A.ToJSON VirtualMachineRunCommandProperties where
+  toJSON VirtualMachineRunCommandProperties{..} =
+    _omitNulls
+      [ "source" .= virtualMachineRunCommandPropertiesSource
+      , "parameters" .= virtualMachineRunCommandPropertiesParameters
+      , "protectedParameters" .= virtualMachineRunCommandPropertiesProtectedParameters
+      , "asyncExecution" .= virtualMachineRunCommandPropertiesAsyncExecution
+      , "runAsUser" .= virtualMachineRunCommandPropertiesRunAsUser
+      , "runAsPassword" .= virtualMachineRunCommandPropertiesRunAsPassword
+      , "timeoutInSeconds" .= virtualMachineRunCommandPropertiesTimeoutInSeconds
+      , "outputBlobUri" .= virtualMachineRunCommandPropertiesOutputBlobUri
+      , "errorBlobUri" .= virtualMachineRunCommandPropertiesErrorBlobUri
+      , "outputBlobManagedIdentity" .= virtualMachineRunCommandPropertiesOutputBlobManagedIdentity
+      , "errorBlobManagedIdentity" .= virtualMachineRunCommandPropertiesErrorBlobManagedIdentity
+      , "provisioningState" .= virtualMachineRunCommandPropertiesProvisioningState
+      , "instanceView" .= virtualMachineRunCommandPropertiesInstanceView
+      , "treatFailureAsDeploymentFailure"
+          .= virtualMachineRunCommandPropertiesTreatFailureAsDeploymentFailure
+      ]
+
+-- | Construct a value of type 'VirtualMachineRunCommandProperties' (by applying it's required fields, if any)
+mkVirtualMachineRunCommandProperties
+  :: VirtualMachineRunCommandProperties
+mkVirtualMachineRunCommandProperties =
+  VirtualMachineRunCommandProperties
+    { virtualMachineRunCommandPropertiesSource = Nothing
+    , virtualMachineRunCommandPropertiesParameters = Nothing
+    , virtualMachineRunCommandPropertiesProtectedParameters = Nothing
+    , virtualMachineRunCommandPropertiesAsyncExecution = Nothing
+    , virtualMachineRunCommandPropertiesRunAsUser = Nothing
+    , virtualMachineRunCommandPropertiesRunAsPassword = Nothing
+    , virtualMachineRunCommandPropertiesTimeoutInSeconds = Nothing
+    , virtualMachineRunCommandPropertiesOutputBlobUri = Nothing
+    , virtualMachineRunCommandPropertiesErrorBlobUri = Nothing
+    , virtualMachineRunCommandPropertiesOutputBlobManagedIdentity = Nothing
+    , virtualMachineRunCommandPropertiesErrorBlobManagedIdentity = Nothing
+    , virtualMachineRunCommandPropertiesProvisioningState = Nothing
+    , virtualMachineRunCommandPropertiesInstanceView = Nothing
+    , virtualMachineRunCommandPropertiesTreatFailureAsDeploymentFailure = Nothing
+    }
+
+-- ** VirtualMachineRunCommandScriptSource
+
+-- | VirtualMachineRunCommandScriptSource
+-- Describes the script sources for run command. Use only one of these script sources: script, scriptUri, commandId, galleryScriptReferenceId.
+data VirtualMachineRunCommandScriptSource = VirtualMachineRunCommandScriptSource
+  { virtualMachineRunCommandScriptSourceScript :: !(Maybe Text)
+  -- ^ "script" - Specifies the script content to be executed on the VM.
+  , virtualMachineRunCommandScriptSourceScriptUri :: !(Maybe Text)
+  -- ^ "scriptUri" - Specifies the script download location. It can be either SAS URI of an Azure storage blob with read access or public URI.
+  , virtualMachineRunCommandScriptSourceCommandId :: !(Maybe Text)
+  -- ^ "commandId" - Specifies a commandId of predefined built-in script. Command IDs available for Linux are listed at https://aka.ms/RunCommandManagedLinux#available-commands, Windows at https://aka.ms/RunCommandManagedWindows#available-commands.
+  , virtualMachineRunCommandScriptSourceScriptUriManagedIdentity
+      :: !(Maybe RunCommandManagedIdentity)
+  -- ^ "scriptUriManagedIdentity"
+  , virtualMachineRunCommandScriptSourceScriptShell :: !(Maybe ScriptShellTypes)
+  -- ^ "scriptShell"
+  , virtualMachineRunCommandScriptSourceGalleryScriptReferenceId :: !(Maybe Text)
+  -- ^ "galleryScriptReferenceId" - The resource ID of a Gallery Script version that needs to be executed. Example ID looks like /subscriptions/{subId}/resourceGroups/{rgName}/providers/Microsoft.Compute/galleries/{galleryName}/scripts/{scriptName}/versions/{version}.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineRunCommandScriptSource
+instance A.FromJSON VirtualMachineRunCommandScriptSource where
+  parseJSON = A.withObject "VirtualMachineRunCommandScriptSource" $ \o ->
+    VirtualMachineRunCommandScriptSource
+      <$> (o .:? "script")
+      <*> (o .:? "scriptUri")
+      <*> (o .:? "commandId")
+      <*> (o .:? "scriptUriManagedIdentity")
+      <*> (o .:? "scriptShell")
+      <*> (o .:? "galleryScriptReferenceId")
+
+-- | ToJSON VirtualMachineRunCommandScriptSource
+instance A.ToJSON VirtualMachineRunCommandScriptSource where
+  toJSON VirtualMachineRunCommandScriptSource{..} =
+    _omitNulls
+      [ "script" .= virtualMachineRunCommandScriptSourceScript
+      , "scriptUri" .= virtualMachineRunCommandScriptSourceScriptUri
+      , "commandId" .= virtualMachineRunCommandScriptSourceCommandId
+      , "scriptUriManagedIdentity" .= virtualMachineRunCommandScriptSourceScriptUriManagedIdentity
+      , "scriptShell" .= virtualMachineRunCommandScriptSourceScriptShell
+      , "galleryScriptReferenceId" .= virtualMachineRunCommandScriptSourceGalleryScriptReferenceId
+      ]
+
+-- | Construct a value of type 'VirtualMachineRunCommandScriptSource' (by applying it's required fields, if any)
+mkVirtualMachineRunCommandScriptSource
+  :: VirtualMachineRunCommandScriptSource
+mkVirtualMachineRunCommandScriptSource =
+  VirtualMachineRunCommandScriptSource
+    { virtualMachineRunCommandScriptSourceScript = Nothing
+    , virtualMachineRunCommandScriptSourceScriptUri = Nothing
+    , virtualMachineRunCommandScriptSourceCommandId = Nothing
+    , virtualMachineRunCommandScriptSourceScriptUriManagedIdentity = Nothing
+    , virtualMachineRunCommandScriptSourceScriptShell = Nothing
+    , virtualMachineRunCommandScriptSourceGalleryScriptReferenceId = Nothing
+    }
+
+-- ** VirtualMachineRunCommandUpdate
+
+-- | VirtualMachineRunCommandUpdate
+data VirtualMachineRunCommandUpdate = VirtualMachineRunCommandUpdate
+  { virtualMachineRunCommandUpdateTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags
+  , virtualMachineRunCommandUpdateProperties :: !(Maybe VirtualMachineRunCommandProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineRunCommandUpdate
+instance A.FromJSON VirtualMachineRunCommandUpdate where
+  parseJSON = A.withObject "VirtualMachineRunCommandUpdate" $ \o ->
+    VirtualMachineRunCommandUpdate
+      <$> (o .:? "tags")
+      <*> (o .:? "properties")
+
+-- | ToJSON VirtualMachineRunCommandUpdate
+instance A.ToJSON VirtualMachineRunCommandUpdate where
+  toJSON VirtualMachineRunCommandUpdate{..} =
+    _omitNulls
+      [ "tags" .= virtualMachineRunCommandUpdateTags
+      , "properties" .= virtualMachineRunCommandUpdateProperties
+      ]
+
+-- | Construct a value of type 'VirtualMachineRunCommandUpdate' (by applying it's required fields, if any)
+mkVirtualMachineRunCommandUpdate
+  :: VirtualMachineRunCommandUpdate
+mkVirtualMachineRunCommandUpdate =
+  VirtualMachineRunCommandUpdate
+    { virtualMachineRunCommandUpdateTags = Nothing
+    , virtualMachineRunCommandUpdateProperties = Nothing
+    }
+
+-- ** VirtualMachineRunCommandsListResult
+
+-- | VirtualMachineRunCommandsListResult
+-- The List run command operation response
+data VirtualMachineRunCommandsListResult = VirtualMachineRunCommandsListResult
+  { virtualMachineRunCommandsListResultValue :: !([VirtualMachineRunCommand])
+  -- ^ /Required/ "value" - The list of run commands.
+  , virtualMachineRunCommandsListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The uri to fetch the next page of run commands.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineRunCommandsListResult
+instance A.FromJSON VirtualMachineRunCommandsListResult where
+  parseJSON = A.withObject "VirtualMachineRunCommandsListResult" $ \o ->
+    VirtualMachineRunCommandsListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON VirtualMachineRunCommandsListResult
+instance A.ToJSON VirtualMachineRunCommandsListResult where
+  toJSON VirtualMachineRunCommandsListResult{..} =
+    _omitNulls
+      [ "value" .= virtualMachineRunCommandsListResultValue
+      , "nextLink" .= virtualMachineRunCommandsListResultNextLink
+      ]
+
+-- | Construct a value of type 'VirtualMachineRunCommandsListResult' (by applying it's required fields, if any)
+mkVirtualMachineRunCommandsListResult
+  :: [VirtualMachineRunCommand]
+  -- ^ 'virtualMachineRunCommandsListResultValue': The list of run commands.
+  -> VirtualMachineRunCommandsListResult
+mkVirtualMachineRunCommandsListResult virtualMachineRunCommandsListResultValue =
+  VirtualMachineRunCommandsListResult
+    { virtualMachineRunCommandsListResultValue
+    , virtualMachineRunCommandsListResultNextLink = Nothing
+    }
+
 -- ** VirtualMachineScaleSet
 
 -- | VirtualMachineScaleSet
@@ -9911,6 +16677,44 @@ mkVirtualMachineScaleSetExtension =
     , virtualMachineScaleSetExtensionProperties = Nothing
     }
 
+-- ** VirtualMachineScaleSetExtensionListResult
+
+-- | VirtualMachineScaleSetExtensionListResult
+-- The List VM scale set extension operation response.
+data VirtualMachineScaleSetExtensionListResult = VirtualMachineScaleSetExtensionListResult
+  { virtualMachineScaleSetExtensionListResultValue :: !([VirtualMachineScaleSetExtension])
+  -- ^ /Required/ "value" - The list of VM scale set extensions.
+  , virtualMachineScaleSetExtensionListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The uri to fetch the next page of VM scale set extensions. Call ListNext() with this to fetch the next page of VM scale set extensions.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetExtensionListResult
+instance A.FromJSON VirtualMachineScaleSetExtensionListResult where
+  parseJSON = A.withObject "VirtualMachineScaleSetExtensionListResult" $ \o ->
+    VirtualMachineScaleSetExtensionListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON VirtualMachineScaleSetExtensionListResult
+instance A.ToJSON VirtualMachineScaleSetExtensionListResult where
+  toJSON VirtualMachineScaleSetExtensionListResult{..} =
+    _omitNulls
+      [ "value" .= virtualMachineScaleSetExtensionListResultValue
+      , "nextLink" .= virtualMachineScaleSetExtensionListResultNextLink
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetExtensionListResult' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetExtensionListResult
+  :: [VirtualMachineScaleSetExtension]
+  -- ^ 'virtualMachineScaleSetExtensionListResultValue': The list of VM scale set extensions.
+  -> VirtualMachineScaleSetExtensionListResult
+mkVirtualMachineScaleSetExtensionListResult virtualMachineScaleSetExtensionListResultValue =
+  VirtualMachineScaleSetExtensionListResult
+    { virtualMachineScaleSetExtensionListResultValue
+    , virtualMachineScaleSetExtensionListResultNextLink = Nothing
+    }
+
 -- ** VirtualMachineScaleSetExtensionProfile
 
 -- | VirtualMachineScaleSetExtensionProfile
@@ -10037,6 +16841,52 @@ mkVirtualMachineScaleSetExtensionProperties =
     , virtualMachineScaleSetExtensionPropertiesProvisionAfterExtensions = Nothing
     , virtualMachineScaleSetExtensionPropertiesSuppressFailures = Nothing
     , virtualMachineScaleSetExtensionPropertiesProtectedSettingsFromKeyVault = Nothing
+    }
+
+-- ** VirtualMachineScaleSetExtensionUpdate
+
+-- | VirtualMachineScaleSetExtensionUpdate
+data VirtualMachineScaleSetExtensionUpdate = VirtualMachineScaleSetExtensionUpdate
+  { virtualMachineScaleSetExtensionUpdateId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , virtualMachineScaleSetExtensionUpdateName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the extension.
+  , virtualMachineScaleSetExtensionUpdateType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , virtualMachineScaleSetExtensionUpdateProperties
+      :: !(Maybe VirtualMachineScaleSetExtensionProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetExtensionUpdate
+instance A.FromJSON VirtualMachineScaleSetExtensionUpdate where
+  parseJSON = A.withObject "VirtualMachineScaleSetExtensionUpdate" $ \o ->
+    VirtualMachineScaleSetExtensionUpdate
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "properties")
+
+-- | ToJSON VirtualMachineScaleSetExtensionUpdate
+instance A.ToJSON VirtualMachineScaleSetExtensionUpdate where
+  toJSON VirtualMachineScaleSetExtensionUpdate{..} =
+    _omitNulls
+      [ "id" .= virtualMachineScaleSetExtensionUpdateId
+      , "name" .= virtualMachineScaleSetExtensionUpdateName
+      , "type" .= virtualMachineScaleSetExtensionUpdateType
+      , "properties" .= virtualMachineScaleSetExtensionUpdateProperties
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetExtensionUpdate' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetExtensionUpdate
+  :: VirtualMachineScaleSetExtensionUpdate
+mkVirtualMachineScaleSetExtensionUpdate =
+  VirtualMachineScaleSetExtensionUpdate
+    { virtualMachineScaleSetExtensionUpdateId = Nothing
+    , virtualMachineScaleSetExtensionUpdateName = Nothing
+    , virtualMachineScaleSetExtensionUpdateType = Nothing
+    , virtualMachineScaleSetExtensionUpdateProperties = Nothing
     }
 
 -- ** VirtualMachineScaleSetHardwareProfile
@@ -12449,6 +19299,134 @@ mkVirtualMachineScaleSetVM virtualMachineScaleSetVMLocation =
     , virtualMachineScaleSetVMEtag = Nothing
     }
 
+-- ** VirtualMachineScaleSetVMExtension
+
+-- | VirtualMachineScaleSetVMExtension
+data VirtualMachineScaleSetVMExtension = VirtualMachineScaleSetVMExtension
+  { virtualMachineScaleSetVMExtensionId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , virtualMachineScaleSetVMExtensionProperties :: !(Maybe VirtualMachineExtensionProperties)
+  -- ^ "properties"
+  , virtualMachineScaleSetVMExtensionLocation :: !(Maybe Text)
+  -- ^ "location" - The location of the extension.
+  , virtualMachineScaleSetVMExtensionType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , virtualMachineScaleSetVMExtensionName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Resource name
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetVMExtension
+instance A.FromJSON VirtualMachineScaleSetVMExtension where
+  parseJSON = A.withObject "VirtualMachineScaleSetVMExtension" $ \o ->
+    VirtualMachineScaleSetVMExtension
+      <$> (o .:? "id")
+      <*> (o .:? "properties")
+      <*> (o .:? "location")
+      <*> (o .:? "type")
+      <*> (o .:? "name")
+
+-- | ToJSON VirtualMachineScaleSetVMExtension
+instance A.ToJSON VirtualMachineScaleSetVMExtension where
+  toJSON VirtualMachineScaleSetVMExtension{..} =
+    _omitNulls
+      [ "id" .= virtualMachineScaleSetVMExtensionId
+      , "properties" .= virtualMachineScaleSetVMExtensionProperties
+      , "location" .= virtualMachineScaleSetVMExtensionLocation
+      , "type" .= virtualMachineScaleSetVMExtensionType
+      , "name" .= virtualMachineScaleSetVMExtensionName
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetVMExtension' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetVMExtension
+  :: VirtualMachineScaleSetVMExtension
+mkVirtualMachineScaleSetVMExtension =
+  VirtualMachineScaleSetVMExtension
+    { virtualMachineScaleSetVMExtensionId = Nothing
+    , virtualMachineScaleSetVMExtensionProperties = Nothing
+    , virtualMachineScaleSetVMExtensionLocation = Nothing
+    , virtualMachineScaleSetVMExtensionType = Nothing
+    , virtualMachineScaleSetVMExtensionName = Nothing
+    }
+
+-- ** VirtualMachineScaleSetVMExtensionUpdate
+
+-- | VirtualMachineScaleSetVMExtensionUpdate
+data VirtualMachineScaleSetVMExtensionUpdate = VirtualMachineScaleSetVMExtensionUpdate
+  { virtualMachineScaleSetVMExtensionUpdateId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Resource Id
+  , virtualMachineScaleSetVMExtensionUpdateName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the extension.
+  , virtualMachineScaleSetVMExtensionUpdateType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - Resource type
+  , virtualMachineScaleSetVMExtensionUpdateProperties
+      :: !(Maybe VirtualMachineExtensionUpdateProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetVMExtensionUpdate
+instance A.FromJSON VirtualMachineScaleSetVMExtensionUpdate where
+  parseJSON = A.withObject "VirtualMachineScaleSetVMExtensionUpdate" $ \o ->
+    VirtualMachineScaleSetVMExtensionUpdate
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "properties")
+
+-- | ToJSON VirtualMachineScaleSetVMExtensionUpdate
+instance A.ToJSON VirtualMachineScaleSetVMExtensionUpdate where
+  toJSON VirtualMachineScaleSetVMExtensionUpdate{..} =
+    _omitNulls
+      [ "id" .= virtualMachineScaleSetVMExtensionUpdateId
+      , "name" .= virtualMachineScaleSetVMExtensionUpdateName
+      , "type" .= virtualMachineScaleSetVMExtensionUpdateType
+      , "properties" .= virtualMachineScaleSetVMExtensionUpdateProperties
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetVMExtensionUpdate' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetVMExtensionUpdate
+  :: VirtualMachineScaleSetVMExtensionUpdate
+mkVirtualMachineScaleSetVMExtensionUpdate =
+  VirtualMachineScaleSetVMExtensionUpdate
+    { virtualMachineScaleSetVMExtensionUpdateId = Nothing
+    , virtualMachineScaleSetVMExtensionUpdateName = Nothing
+    , virtualMachineScaleSetVMExtensionUpdateType = Nothing
+    , virtualMachineScaleSetVMExtensionUpdateProperties = Nothing
+    }
+
+-- ** VirtualMachineScaleSetVMExtensionsListResult
+
+-- | VirtualMachineScaleSetVMExtensionsListResult
+-- The List VMSS VM Extension operation response
+data VirtualMachineScaleSetVMExtensionsListResult = VirtualMachineScaleSetVMExtensionsListResult
+  { virtualMachineScaleSetVMExtensionsListResultValue
+      :: !(Maybe [VirtualMachineScaleSetVMExtension])
+  -- ^ "value" - The list of VMSS VM extensions
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VirtualMachineScaleSetVMExtensionsListResult
+instance A.FromJSON VirtualMachineScaleSetVMExtensionsListResult where
+  parseJSON = A.withObject "VirtualMachineScaleSetVMExtensionsListResult" $ \o ->
+    VirtualMachineScaleSetVMExtensionsListResult
+      <$> (o .:? "value")
+
+-- | ToJSON VirtualMachineScaleSetVMExtensionsListResult
+instance A.ToJSON VirtualMachineScaleSetVMExtensionsListResult where
+  toJSON VirtualMachineScaleSetVMExtensionsListResult{..} =
+    _omitNulls
+      [ "value" .= virtualMachineScaleSetVMExtensionsListResultValue
+      ]
+
+-- | Construct a value of type 'VirtualMachineScaleSetVMExtensionsListResult' (by applying it's required fields, if any)
+mkVirtualMachineScaleSetVMExtensionsListResult
+  :: VirtualMachineScaleSetVMExtensionsListResult
+mkVirtualMachineScaleSetVMExtensionsListResult =
+  VirtualMachineScaleSetVMExtensionsListResult
+    { virtualMachineScaleSetVMExtensionsListResultValue = Nothing
+    }
+
 -- ** VirtualMachineScaleSetVMExtensionsSummary
 
 -- | VirtualMachineScaleSetVMExtensionsSummary
@@ -13361,6 +20339,42 @@ mkVirtualMachineUpdate =
     , virtualMachineUpdateZones = Nothing
     }
 
+-- ** VmImagesInEdgeZoneListResult
+
+-- | VmImagesInEdgeZoneListResult
+-- The List VmImages in EdgeZone operation response.
+data VmImagesInEdgeZoneListResult = VmImagesInEdgeZoneListResult
+  { vmImagesInEdgeZoneListResultValue :: !(Maybe [VirtualMachineImageResource])
+  -- ^ "value" - The list of VMImages in EdgeZone
+  , vmImagesInEdgeZoneListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The URI to fetch the next page of VMImages in EdgeZone. Call ListNext() with this URI to fetch the next page of VmImages.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON VmImagesInEdgeZoneListResult
+instance A.FromJSON VmImagesInEdgeZoneListResult where
+  parseJSON = A.withObject "VmImagesInEdgeZoneListResult" $ \o ->
+    VmImagesInEdgeZoneListResult
+      <$> (o .:? "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON VmImagesInEdgeZoneListResult
+instance A.ToJSON VmImagesInEdgeZoneListResult where
+  toJSON VmImagesInEdgeZoneListResult{..} =
+    _omitNulls
+      [ "value" .= vmImagesInEdgeZoneListResultValue
+      , "nextLink" .= vmImagesInEdgeZoneListResultNextLink
+      ]
+
+-- | Construct a value of type 'VmImagesInEdgeZoneListResult' (by applying it's required fields, if any)
+mkVmImagesInEdgeZoneListResult
+  :: VmImagesInEdgeZoneListResult
+mkVmImagesInEdgeZoneListResult =
+  VmImagesInEdgeZoneListResult
+    { vmImagesInEdgeZoneListResultValue = Nothing
+    , vmImagesInEdgeZoneListResultNextLink = Nothing
+    }
+
 -- ** WinRMConfiguration
 
 -- | WinRMConfiguration
@@ -13743,6 +20757,86 @@ toAllocationStrategy = \case
   "CapacityOptimized" -> P.Right AllocationStrategy'CapacityOptimized
   "Prioritized" -> P.Right AllocationStrategy'Prioritized
   s -> P.Left $ "toAllocationStrategy: enum parse failure: " P.++ P.show s
+
+-- ** AlternativeType
+
+-- | Enum of 'Text' .
+-- Describes the type of the alternative option.
+data AlternativeType
+  = -- | @"None"@
+    AlternativeType'None
+  | -- | @"Offer"@
+    AlternativeType'Offer
+  | -- | @"Plan"@
+    AlternativeType'Plan
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON AlternativeType where toJSON = A.toJSON . fromAlternativeType
+
+instance A.FromJSON AlternativeType where
+  parseJSON o = P.either P.fail (pure . P.id) . toAlternativeType =<< A.parseJSON o
+
+instance WH.ToHttpApiData AlternativeType where
+  toQueryParam = WH.toQueryParam . fromAlternativeType
+
+instance WH.FromHttpApiData AlternativeType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toAlternativeType
+
+instance MimeRender MimeMultipartFormData AlternativeType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'AlternativeType' enum
+fromAlternativeType :: AlternativeType -> Text
+fromAlternativeType = \case
+  AlternativeType'None -> "None"
+  AlternativeType'Offer -> "Offer"
+  AlternativeType'Plan -> "Plan"
+
+-- | parse 'AlternativeType' enum
+toAlternativeType :: Text -> P.Either String AlternativeType
+toAlternativeType = \case
+  "None" -> P.Right AlternativeType'None
+  "Offer" -> P.Right AlternativeType'Offer
+  "Plan" -> P.Right AlternativeType'Plan
+  s -> P.Left $ "toAlternativeType: enum parse failure: " P.++ P.show s
+
+-- ** ArchitectureTypes
+
+-- | Enum of 'Text' .
+-- Specifies the Architecture Type
+data ArchitectureTypes
+  = -- | @"x64"@
+    ArchitectureTypes'X64
+  | -- | @"Arm64"@
+    ArchitectureTypes'Arm64
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON ArchitectureTypes where toJSON = A.toJSON . fromArchitectureTypes
+
+instance A.FromJSON ArchitectureTypes where
+  parseJSON o = P.either P.fail (pure . P.id) . toArchitectureTypes =<< A.parseJSON o
+
+instance WH.ToHttpApiData ArchitectureTypes where
+  toQueryParam = WH.toQueryParam . fromArchitectureTypes
+
+instance WH.FromHttpApiData ArchitectureTypes where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toArchitectureTypes
+
+instance MimeRender MimeMultipartFormData ArchitectureTypes where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'ArchitectureTypes' enum
+fromArchitectureTypes :: ArchitectureTypes -> Text
+fromArchitectureTypes = \case
+  ArchitectureTypes'X64 -> "x64"
+  ArchitectureTypes'Arm64 -> "Arm64"
+
+-- | parse 'ArchitectureTypes' enum
+toArchitectureTypes :: Text -> P.Either String ArchitectureTypes
+toArchitectureTypes = \case
+  "x64" -> P.Right ArchitectureTypes'X64
+  "Arm64" -> P.Right ArchitectureTypes'Arm64
+  s -> P.Left $ "toArchitectureTypes: enum parse failure: " P.++ P.show s
 
 -- ** AvailabilityPolicyDiskDelay
 
@@ -14202,6 +21296,48 @@ toConfidentialVMVersion = \case
   "V2" -> P.Right ConfidentialVMVersion'V2
   s -> P.Left $ "toConfidentialVMVersion: enum parse failure: " P.++ P.show s
 
+-- ** ConsistencyModeTypes
+
+-- | Enum of 'Text' .
+-- ConsistencyMode of the RestorePoint. Can be specified in the input while creating a restore point. For now, only CrashConsistent is accepted as a valid input. Please refer to https://aka.ms/RestorePoints for more details.
+data ConsistencyModeTypes
+  = -- | @"CrashConsistent"@
+    ConsistencyModeTypes'CrashConsistent
+  | -- | @"FileSystemConsistent"@
+    ConsistencyModeTypes'FileSystemConsistent
+  | -- | @"ApplicationConsistent"@
+    ConsistencyModeTypes'ApplicationConsistent
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON ConsistencyModeTypes where toJSON = A.toJSON . fromConsistencyModeTypes
+
+instance A.FromJSON ConsistencyModeTypes where
+  parseJSON o = P.either P.fail (pure . P.id) . toConsistencyModeTypes =<< A.parseJSON o
+
+instance WH.ToHttpApiData ConsistencyModeTypes where
+  toQueryParam = WH.toQueryParam . fromConsistencyModeTypes
+
+instance WH.FromHttpApiData ConsistencyModeTypes where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toConsistencyModeTypes
+
+instance MimeRender MimeMultipartFormData ConsistencyModeTypes where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'ConsistencyModeTypes' enum
+fromConsistencyModeTypes :: ConsistencyModeTypes -> Text
+fromConsistencyModeTypes = \case
+  ConsistencyModeTypes'CrashConsistent -> "CrashConsistent"
+  ConsistencyModeTypes'FileSystemConsistent -> "FileSystemConsistent"
+  ConsistencyModeTypes'ApplicationConsistent -> "ApplicationConsistent"
+
+-- | parse 'ConsistencyModeTypes' enum
+toConsistencyModeTypes :: Text -> P.Either String ConsistencyModeTypes
+toConsistencyModeTypes = \case
+  "CrashConsistent" -> P.Right ConsistencyModeTypes'CrashConsistent
+  "FileSystemConsistent" -> P.Right ConsistencyModeTypes'FileSystemConsistent
+  "ApplicationConsistent" -> P.Right ConsistencyModeTypes'ApplicationConsistent
+  s -> P.Left $ "toConsistencyModeTypes: enum parse failure: " P.++ P.show s
+
 -- ** CopyCompletionErrorReason
 
 -- | Enum of 'Text' .
@@ -14274,6 +21410,49 @@ toDataAccessAuthMode = \case
   "AzureActiveDirectory" -> P.Right DataAccessAuthMode'AzureActiveDirectory
   "None" -> P.Right DataAccessAuthMode'None
   s -> P.Left $ "toDataAccessAuthMode: enum parse failure: " P.++ P.show s
+
+-- ** DedicatedHostLicenseTypes
+
+-- | Enum of 'Text' .
+-- Specifies the software license type that will be applied to the VMs deployed on the dedicated host. Possible values are: **None,** **Windows_Server_Hybrid,** **Windows_Server_Perpetual.** The default value is: **None.**
+data DedicatedHostLicenseTypes
+  = -- | @"None"@
+    DedicatedHostLicenseTypes'None
+  | -- | @"Windows_Server_Hybrid"@
+    DedicatedHostLicenseTypes'Windows_Server_Hybrid
+  | -- | @"Windows_Server_Perpetual"@
+    DedicatedHostLicenseTypes'Windows_Server_Perpetual
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON DedicatedHostLicenseTypes where
+  toJSON = A.toJSON . fromDedicatedHostLicenseTypes
+
+instance A.FromJSON DedicatedHostLicenseTypes where
+  parseJSON o = P.either P.fail (pure . P.id) . toDedicatedHostLicenseTypes =<< A.parseJSON o
+
+instance WH.ToHttpApiData DedicatedHostLicenseTypes where
+  toQueryParam = WH.toQueryParam . fromDedicatedHostLicenseTypes
+
+instance WH.FromHttpApiData DedicatedHostLicenseTypes where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toDedicatedHostLicenseTypes
+
+instance MimeRender MimeMultipartFormData DedicatedHostLicenseTypes where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'DedicatedHostLicenseTypes' enum
+fromDedicatedHostLicenseTypes :: DedicatedHostLicenseTypes -> Text
+fromDedicatedHostLicenseTypes = \case
+  DedicatedHostLicenseTypes'None -> "None"
+  DedicatedHostLicenseTypes'Windows_Server_Hybrid -> "Windows_Server_Hybrid"
+  DedicatedHostLicenseTypes'Windows_Server_Perpetual -> "Windows_Server_Perpetual"
+
+-- | parse 'DedicatedHostLicenseTypes' enum
+toDedicatedHostLicenseTypes :: Text -> P.Either String DedicatedHostLicenseTypes
+toDedicatedHostLicenseTypes = \case
+  "None" -> P.Right DedicatedHostLicenseTypes'None
+  "Windows_Server_Hybrid" -> P.Right DedicatedHostLicenseTypes'Windows_Server_Hybrid
+  "Windows_Server_Perpetual" -> P.Right DedicatedHostLicenseTypes'Windows_Server_Perpetual
+  s -> P.Left $ "toDedicatedHostLicenseTypes: enum parse failure: " P.++ P.show s
 
 -- ** DeleteOptions
 
@@ -14664,6 +21843,96 @@ toDiskDetachOptionTypes = \case
   "ForceDetach" -> P.Right DiskDetachOptionTypes'ForceDetach
   s -> P.Left $ "toDiskDetachOptionTypes: enum parse failure: " P.++ P.show s
 
+-- ** DiskEncryptionSetIdentityType
+
+-- | Enum of 'Text' .
+-- The type of Managed Identity used by the DiskEncryptionSet. Only SystemAssigned is supported for new creations. Disk Encryption Sets can be updated with Identity type None during migration of subscription to a new Azure Active Directory tenant; it will cause the encrypted resources to lose access to the keys.
+data DiskEncryptionSetIdentityType
+  = -- | @"SystemAssigned"@
+    DiskEncryptionSetIdentityType'SystemAssigned
+  | -- | @"UserAssigned"@
+    DiskEncryptionSetIdentityType'UserAssigned
+  | -- | @"SystemAssigned, UserAssigned"@
+    DiskEncryptionSetIdentityType'SystemAssigned_UserAssigned
+  | -- | @"None"@
+    DiskEncryptionSetIdentityType'None
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON DiskEncryptionSetIdentityType where
+  toJSON = A.toJSON . fromDiskEncryptionSetIdentityType
+
+instance A.FromJSON DiskEncryptionSetIdentityType where
+  parseJSON o = P.either P.fail (pure . P.id) . toDiskEncryptionSetIdentityType =<< A.parseJSON o
+
+instance WH.ToHttpApiData DiskEncryptionSetIdentityType where
+  toQueryParam = WH.toQueryParam . fromDiskEncryptionSetIdentityType
+
+instance WH.FromHttpApiData DiskEncryptionSetIdentityType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toDiskEncryptionSetIdentityType
+
+instance MimeRender MimeMultipartFormData DiskEncryptionSetIdentityType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'DiskEncryptionSetIdentityType' enum
+fromDiskEncryptionSetIdentityType :: DiskEncryptionSetIdentityType -> Text
+fromDiskEncryptionSetIdentityType = \case
+  DiskEncryptionSetIdentityType'SystemAssigned -> "SystemAssigned"
+  DiskEncryptionSetIdentityType'UserAssigned -> "UserAssigned"
+  DiskEncryptionSetIdentityType'SystemAssigned_UserAssigned -> "SystemAssigned, UserAssigned"
+  DiskEncryptionSetIdentityType'None -> "None"
+
+-- | parse 'DiskEncryptionSetIdentityType' enum
+toDiskEncryptionSetIdentityType :: Text -> P.Either String DiskEncryptionSetIdentityType
+toDiskEncryptionSetIdentityType = \case
+  "SystemAssigned" -> P.Right DiskEncryptionSetIdentityType'SystemAssigned
+  "UserAssigned" -> P.Right DiskEncryptionSetIdentityType'UserAssigned
+  "SystemAssigned, UserAssigned" -> P.Right DiskEncryptionSetIdentityType'SystemAssigned_UserAssigned
+  "None" -> P.Right DiskEncryptionSetIdentityType'None
+  s -> P.Left $ "toDiskEncryptionSetIdentityType: enum parse failure: " P.++ P.show s
+
+-- ** DiskEncryptionSetType
+
+-- | Enum of 'Text' .
+-- The type of key used to encrypt the data of the disk.
+data DiskEncryptionSetType
+  = -- | @"EncryptionAtRestWithCustomerKey"@
+    DiskEncryptionSetType'EncryptionAtRestWithCustomerKey
+  | -- | @"EncryptionAtRestWithPlatformAndCustomerKeys"@
+    DiskEncryptionSetType'EncryptionAtRestWithPlatformAndCustomerKeys
+  | -- | @"ConfidentialVmEncryptedWithCustomerKey"@
+    DiskEncryptionSetType'ConfidentialVmEncryptedWithCustomerKey
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON DiskEncryptionSetType where
+  toJSON = A.toJSON . fromDiskEncryptionSetType
+
+instance A.FromJSON DiskEncryptionSetType where
+  parseJSON o = P.either P.fail (pure . P.id) . toDiskEncryptionSetType =<< A.parseJSON o
+
+instance WH.ToHttpApiData DiskEncryptionSetType where
+  toQueryParam = WH.toQueryParam . fromDiskEncryptionSetType
+
+instance WH.FromHttpApiData DiskEncryptionSetType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toDiskEncryptionSetType
+
+instance MimeRender MimeMultipartFormData DiskEncryptionSetType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'DiskEncryptionSetType' enum
+fromDiskEncryptionSetType :: DiskEncryptionSetType -> Text
+fromDiskEncryptionSetType = \case
+  DiskEncryptionSetType'EncryptionAtRestWithCustomerKey -> "EncryptionAtRestWithCustomerKey"
+  DiskEncryptionSetType'EncryptionAtRestWithPlatformAndCustomerKeys -> "EncryptionAtRestWithPlatformAndCustomerKeys"
+  DiskEncryptionSetType'ConfidentialVmEncryptedWithCustomerKey -> "ConfidentialVmEncryptedWithCustomerKey"
+
+-- | parse 'DiskEncryptionSetType' enum
+toDiskEncryptionSetType :: Text -> P.Either String DiskEncryptionSetType
+toDiskEncryptionSetType = \case
+  "EncryptionAtRestWithCustomerKey" -> P.Right DiskEncryptionSetType'EncryptionAtRestWithCustomerKey
+  "EncryptionAtRestWithPlatformAndCustomerKeys" -> P.Right DiskEncryptionSetType'EncryptionAtRestWithPlatformAndCustomerKeys
+  "ConfidentialVmEncryptedWithCustomerKey" -> P.Right DiskEncryptionSetType'ConfidentialVmEncryptedWithCustomerKey
+  s -> P.Left $ "toDiskEncryptionSetType: enum parse failure: " P.++ P.show s
+
 -- ** DiskSecurityTypes
 
 -- | Enum of 'Text' .
@@ -14881,12 +22150,48 @@ toDomainNameLabelScopeTypes = \case
   "NoReuse" -> P.Right DomainNameLabelScopeTypes'NoReuse
   s -> P.Left $ "toDomainNameLabelScopeTypes: enum parse failure: " P.++ P.show s
 
+-- ** E'ActionType
+
+-- | Enum of 'Text' .
+-- Enum. Indicates the action type. \"Internal\" refers to actions that are for internal only APIs.
+data E'ActionType
+  = -- | @"Internal"@
+    E'ActionType'Internal
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON E'ActionType where toJSON = A.toJSON . fromE'ActionType
+
+instance A.FromJSON E'ActionType where
+  parseJSON o = P.either P.fail (pure . P.id) . toE'ActionType =<< A.parseJSON o
+
+instance WH.ToHttpApiData E'ActionType where
+  toQueryParam = WH.toQueryParam . fromE'ActionType
+
+instance WH.FromHttpApiData E'ActionType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'ActionType
+
+instance MimeRender MimeMultipartFormData E'ActionType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'ActionType' enum
+fromE'ActionType :: E'ActionType -> Text
+fromE'ActionType = \case
+  E'ActionType'Internal -> "Internal"
+
+-- | parse 'E'ActionType' enum
+toE'ActionType :: Text -> P.Either String E'ActionType
+toE'ActionType = \case
+  "Internal" -> P.Right E'ActionType'Internal
+  s -> P.Left $ "toE'ActionType: enum parse failure: " P.++ P.show s
+
 -- ** E'Expand
 
 -- | Enum of 'Text'
 data E'Expand
-  = -- | @"instanceView"@
-    E'Expand'InstanceView
+  = -- | @"virtualMachineScaleSetVMs/$ref"@
+    E'Expand'VirtualMachineScaleSetVMs_ref
+  | -- | @"virtualMachines/$ref"@
+    E'Expand'VirtualMachines_ref
   deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
 
 instance A.ToJSON E'Expand where toJSON = A.toJSON . fromE'Expand
@@ -14905,20 +22210,22 @@ instance MimeRender MimeMultipartFormData E'Expand where
 -- | unwrap 'E'Expand' enum
 fromE'Expand :: E'Expand -> Text
 fromE'Expand = \case
-  E'Expand'InstanceView -> "instanceView"
+  E'Expand'VirtualMachineScaleSetVMs_ref -> "virtualMachineScaleSetVMs/$ref"
+  E'Expand'VirtualMachines_ref -> "virtualMachines/$ref"
 
 -- | parse 'E'Expand' enum
 toE'Expand :: Text -> P.Either String E'Expand
 toE'Expand = \case
-  "instanceView" -> P.Right E'Expand'InstanceView
+  "virtualMachineScaleSetVMs/$ref" -> P.Right E'Expand'VirtualMachineScaleSetVMs_ref
+  "virtualMachines/$ref" -> P.Right E'Expand'VirtualMachines_ref
   s -> P.Left $ "toE'Expand: enum parse failure: " P.++ P.show s
 
 -- ** E'Expand2
 
 -- | Enum of 'Text'
 data E'Expand2
-  = -- | @"userData"@
-    E'Expand2'UserData
+  = -- | @"properties"@
+    E'Expand2'Properties
   deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
 
 instance A.ToJSON E'Expand2 where toJSON = A.toJSON . fromE'Expand2
@@ -14937,12 +22244,12 @@ instance MimeRender MimeMultipartFormData E'Expand2 where
 -- | unwrap 'E'Expand2' enum
 fromE'Expand2 :: E'Expand2 -> Text
 fromE'Expand2 = \case
-  E'Expand2'UserData -> "userData"
+  E'Expand2'Properties -> "properties"
 
 -- | parse 'E'Expand2' enum
 toE'Expand2 :: Text -> P.Either String E'Expand2
 toE'Expand2 = \case
-  "userData" -> P.Right E'Expand2'UserData
+  "properties" -> P.Right E'Expand2'Properties
   s -> P.Left $ "toE'Expand2: enum parse failure: " P.++ P.show s
 
 -- ** E'Expand3
@@ -14951,10 +22258,6 @@ toE'Expand2 = \case
 data E'Expand3
   = -- | @"instanceView"@
     E'Expand3'InstanceView
-  | -- | @"userData"@
-    E'Expand3'UserData
-  | -- | @"resiliencyView"@
-    E'Expand3'ResiliencyView
   deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
 
 instance A.ToJSON E'Expand3 where toJSON = A.toJSON . fromE'Expand3
@@ -14974,16 +22277,231 @@ instance MimeRender MimeMultipartFormData E'Expand3 where
 fromE'Expand3 :: E'Expand3 -> Text
 fromE'Expand3 = \case
   E'Expand3'InstanceView -> "instanceView"
-  E'Expand3'UserData -> "userData"
-  E'Expand3'ResiliencyView -> "resiliencyView"
 
 -- | parse 'E'Expand3' enum
 toE'Expand3 :: Text -> P.Either String E'Expand3
 toE'Expand3 = \case
   "instanceView" -> P.Right E'Expand3'InstanceView
-  "userData" -> P.Right E'Expand3'UserData
-  "resiliencyView" -> P.Right E'Expand3'ResiliencyView
   s -> P.Left $ "toE'Expand3: enum parse failure: " P.++ P.show s
+
+-- ** E'Expand4
+
+-- | Enum of 'Text'
+data E'Expand4
+  = -- | @"instanceView"@
+    E'Expand4'InstanceView
+  | -- | @"userData"@
+    E'Expand4'UserData
+  | -- | @"resiliencyView"@
+    E'Expand4'ResiliencyView
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON E'Expand4 where toJSON = A.toJSON . fromE'Expand4
+
+instance A.FromJSON E'Expand4 where
+  parseJSON o = P.either P.fail (pure . P.id) . toE'Expand4 =<< A.parseJSON o
+
+instance WH.ToHttpApiData E'Expand4 where toQueryParam = WH.toQueryParam . fromE'Expand4
+
+instance WH.FromHttpApiData E'Expand4 where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'Expand4
+
+instance MimeRender MimeMultipartFormData E'Expand4 where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'Expand4' enum
+fromE'Expand4 :: E'Expand4 -> Text
+fromE'Expand4 = \case
+  E'Expand4'InstanceView -> "instanceView"
+  E'Expand4'UserData -> "userData"
+  E'Expand4'ResiliencyView -> "resiliencyView"
+
+-- | parse 'E'Expand4' enum
+toE'Expand4 :: Text -> P.Either String E'Expand4
+toE'Expand4 = \case
+  "instanceView" -> P.Right E'Expand4'InstanceView
+  "userData" -> P.Right E'Expand4'UserData
+  "resiliencyView" -> P.Right E'Expand4'ResiliencyView
+  s -> P.Left $ "toE'Expand4: enum parse failure: " P.++ P.show s
+
+-- ** E'Expand5
+
+-- | Enum of 'Text'
+data E'Expand5
+  = -- | @"restorePoints"@
+    E'Expand5'RestorePoints
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON E'Expand5 where toJSON = A.toJSON . fromE'Expand5
+
+instance A.FromJSON E'Expand5 where
+  parseJSON o = P.either P.fail (pure . P.id) . toE'Expand5 =<< A.parseJSON o
+
+instance WH.ToHttpApiData E'Expand5 where toQueryParam = WH.toQueryParam . fromE'Expand5
+
+instance WH.FromHttpApiData E'Expand5 where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'Expand5
+
+instance MimeRender MimeMultipartFormData E'Expand5 where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'Expand5' enum
+fromE'Expand5 :: E'Expand5 -> Text
+fromE'Expand5 = \case
+  E'Expand5'RestorePoints -> "restorePoints"
+
+-- | parse 'E'Expand5' enum
+toE'Expand5 :: Text -> P.Either String E'Expand5
+toE'Expand5 = \case
+  "restorePoints" -> P.Right E'Expand5'RestorePoints
+  s -> P.Left $ "toE'Expand5: enum parse failure: " P.++ P.show s
+
+-- ** E'Expand6
+
+-- | Enum of 'Text'
+data E'Expand6
+  = -- | @"userData"@
+    E'Expand6'UserData
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON E'Expand6 where toJSON = A.toJSON . fromE'Expand6
+
+instance A.FromJSON E'Expand6 where
+  parseJSON o = P.either P.fail (pure . P.id) . toE'Expand6 =<< A.parseJSON o
+
+instance WH.ToHttpApiData E'Expand6 where toQueryParam = WH.toQueryParam . fromE'Expand6
+
+instance WH.FromHttpApiData E'Expand6 where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'Expand6
+
+instance MimeRender MimeMultipartFormData E'Expand6 where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'Expand6' enum
+fromE'Expand6 :: E'Expand6 -> Text
+fromE'Expand6 = \case
+  E'Expand6'UserData -> "userData"
+
+-- | parse 'E'Expand6' enum
+toE'Expand6 :: Text -> P.Either String E'Expand6
+toE'Expand6 = \case
+  "userData" -> P.Right E'Expand6'UserData
+  s -> P.Left $ "toE'Expand6: enum parse failure: " P.++ P.show s
+
+-- ** E'Origin
+
+-- | Enum of 'Text' .
+-- The intended executor of the operation; as in Resource Based Access Control (RBAC) and audit logs UX. Default value is \"user,system\"
+data E'Origin
+  = -- | @"user"@
+    E'Origin'User
+  | -- | @"system"@
+    E'Origin'System
+  | -- | @"user,system"@
+    E'Origin'Usersystem
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON E'Origin where toJSON = A.toJSON . fromE'Origin
+
+instance A.FromJSON E'Origin where
+  parseJSON o = P.either P.fail (pure . P.id) . toE'Origin =<< A.parseJSON o
+
+instance WH.ToHttpApiData E'Origin where toQueryParam = WH.toQueryParam . fromE'Origin
+
+instance WH.FromHttpApiData E'Origin where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'Origin
+
+instance MimeRender MimeMultipartFormData E'Origin where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'Origin' enum
+fromE'Origin :: E'Origin -> Text
+fromE'Origin = \case
+  E'Origin'User -> "user"
+  E'Origin'System -> "system"
+  E'Origin'Usersystem -> "user,system"
+
+-- | parse 'E'Origin' enum
+toE'Origin :: Text -> P.Either String E'Origin
+toE'Origin = \case
+  "user" -> P.Right E'Origin'User
+  "system" -> P.Right E'Origin'System
+  "user,system" -> P.Right E'Origin'Usersystem
+  s -> P.Left $ "toE'Origin: enum parse failure: " P.++ P.show s
+
+-- ** E'ResourceIdsOnly
+
+-- | Enum of 'Text'
+data E'ResourceIdsOnly
+  = -- | @"CreatedInSubscription"@
+    E'ResourceIdsOnly'CreatedInSubscription
+  | -- | @"SharedWithSubscription"@
+    E'ResourceIdsOnly'SharedWithSubscription
+  | -- | @"All"@
+    E'ResourceIdsOnly'All
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON E'ResourceIdsOnly where toJSON = A.toJSON . fromE'ResourceIdsOnly
+
+instance A.FromJSON E'ResourceIdsOnly where
+  parseJSON o = P.either P.fail (pure . P.id) . toE'ResourceIdsOnly =<< A.parseJSON o
+
+instance WH.ToHttpApiData E'ResourceIdsOnly where
+  toQueryParam = WH.toQueryParam . fromE'ResourceIdsOnly
+
+instance WH.FromHttpApiData E'ResourceIdsOnly where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'ResourceIdsOnly
+
+instance MimeRender MimeMultipartFormData E'ResourceIdsOnly where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'ResourceIdsOnly' enum
+fromE'ResourceIdsOnly :: E'ResourceIdsOnly -> Text
+fromE'ResourceIdsOnly = \case
+  E'ResourceIdsOnly'CreatedInSubscription -> "CreatedInSubscription"
+  E'ResourceIdsOnly'SharedWithSubscription -> "SharedWithSubscription"
+  E'ResourceIdsOnly'All -> "All"
+
+-- | parse 'E'ResourceIdsOnly' enum
+toE'ResourceIdsOnly :: Text -> P.Either String E'ResourceIdsOnly
+toE'ResourceIdsOnly = \case
+  "CreatedInSubscription" -> P.Right E'ResourceIdsOnly'CreatedInSubscription
+  "SharedWithSubscription" -> P.Right E'ResourceIdsOnly'SharedWithSubscription
+  "All" -> P.Right E'ResourceIdsOnly'All
+  s -> P.Left $ "toE'ResourceIdsOnly: enum parse failure: " P.++ P.show s
+
+-- ** E'Unit
+
+-- | Enum of 'Text' .
+-- An enum describing the unit of usage measurement.
+data E'Unit
+  = -- | @"Count"@
+    E'Unit'Count
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON E'Unit where toJSON = A.toJSON . fromE'Unit
+
+instance A.FromJSON E'Unit where
+  parseJSON o = P.either P.fail (pure . P.id) . toE'Unit =<< A.parseJSON o
+
+instance WH.ToHttpApiData E'Unit where toQueryParam = WH.toQueryParam . fromE'Unit
+
+instance WH.FromHttpApiData E'Unit where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'Unit
+
+instance MimeRender MimeMultipartFormData E'Unit where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'Unit' enum
+fromE'Unit :: E'Unit -> Text
+fromE'Unit = \case
+  E'Unit'Count -> "Count"
+
+-- | parse 'E'Unit' enum
+toE'Unit :: Text -> P.Either String E'Unit
+toE'Unit = \case
+  "Count" -> P.Right E'Unit'Count
+  s -> P.Left $ "toE'Unit: enum parse failure: " P.++ P.show s
 
 -- ** EncryptionType
 
@@ -15026,6 +22544,64 @@ toEncryptionType = \case
   "EncryptionAtRestWithCustomerKey" -> P.Right EncryptionType'EncryptionAtRestWithCustomerKey
   "EncryptionAtRestWithPlatformAndCustomerKeys" -> P.Right EncryptionType'EncryptionAtRestWithPlatformAndCustomerKeys
   s -> P.Left $ "toEncryptionType: enum parse failure: " P.++ P.show s
+
+-- ** ExecutionState
+
+-- | Enum of 'Text' .
+-- Script execution status.
+data ExecutionState
+  = -- | @"Unknown"@
+    ExecutionState'Unknown
+  | -- | @"Pending"@
+    ExecutionState'Pending
+  | -- | @"Running"@
+    ExecutionState'Running
+  | -- | @"Failed"@
+    ExecutionState'Failed
+  | -- | @"Succeeded"@
+    ExecutionState'Succeeded
+  | -- | @"TimedOut"@
+    ExecutionState'TimedOut
+  | -- | @"Canceled"@
+    ExecutionState'Canceled
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON ExecutionState where toJSON = A.toJSON . fromExecutionState
+
+instance A.FromJSON ExecutionState where
+  parseJSON o = P.either P.fail (pure . P.id) . toExecutionState =<< A.parseJSON o
+
+instance WH.ToHttpApiData ExecutionState where
+  toQueryParam = WH.toQueryParam . fromExecutionState
+
+instance WH.FromHttpApiData ExecutionState where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toExecutionState
+
+instance MimeRender MimeMultipartFormData ExecutionState where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'ExecutionState' enum
+fromExecutionState :: ExecutionState -> Text
+fromExecutionState = \case
+  ExecutionState'Unknown -> "Unknown"
+  ExecutionState'Pending -> "Pending"
+  ExecutionState'Running -> "Running"
+  ExecutionState'Failed -> "Failed"
+  ExecutionState'Succeeded -> "Succeeded"
+  ExecutionState'TimedOut -> "TimedOut"
+  ExecutionState'Canceled -> "Canceled"
+
+-- | parse 'ExecutionState' enum
+toExecutionState :: Text -> P.Either String ExecutionState
+toExecutionState = \case
+  "Unknown" -> P.Right ExecutionState'Unknown
+  "Pending" -> P.Right ExecutionState'Pending
+  "Running" -> P.Right ExecutionState'Running
+  "Failed" -> P.Right ExecutionState'Failed
+  "Succeeded" -> P.Right ExecutionState'Succeeded
+  "TimedOut" -> P.Right ExecutionState'TimedOut
+  "Canceled" -> P.Right ExecutionState'Canceled
+  s -> P.Left $ "toExecutionState: enum parse failure: " P.++ P.show s
 
 -- ** ExtendedLocationType
 
@@ -15288,6 +22864,47 @@ toIPVersions = \case
   "IPv6" -> P.Right IPVersions'IPv6
   s -> P.Left $ "toIPVersions: enum parse failure: " P.++ P.show s
 
+-- ** ImageState
+
+-- | Enum of 'Text' .
+-- Describes the state of the image.
+data ImageState
+  = -- | @"Active"@
+    ImageState'Active
+  | -- | @"ScheduledForDeprecation"@
+    ImageState'ScheduledForDeprecation
+  | -- | @"Deprecated"@
+    ImageState'Deprecated
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON ImageState where toJSON = A.toJSON . fromImageState
+
+instance A.FromJSON ImageState where
+  parseJSON o = P.either P.fail (pure . P.id) . toImageState =<< A.parseJSON o
+
+instance WH.ToHttpApiData ImageState where toQueryParam = WH.toQueryParam . fromImageState
+
+instance WH.FromHttpApiData ImageState where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toImageState
+
+instance MimeRender MimeMultipartFormData ImageState where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'ImageState' enum
+fromImageState :: ImageState -> Text
+fromImageState = \case
+  ImageState'Active -> "Active"
+  ImageState'ScheduledForDeprecation -> "ScheduledForDeprecation"
+  ImageState'Deprecated -> "Deprecated"
+
+-- | parse 'ImageState' enum
+toImageState :: Text -> P.Either String ImageState
+toImageState = \case
+  "Active" -> P.Right ImageState'Active
+  "ScheduledForDeprecation" -> P.Right ImageState'ScheduledForDeprecation
+  "Deprecated" -> P.Right ImageState'Deprecated
+  s -> P.Left $ "toImageState: enum parse failure: " P.++ P.show s
+
 -- ** ImmutabilityPolicyType
 
 -- | Enum of 'Text' .
@@ -15327,6 +22944,52 @@ toImmutabilityPolicyType = \case
   "Locked" -> P.Right ImmutabilityPolicyType'Locked
   s -> P.Left $ "toImmutabilityPolicyType: enum parse failure: " P.++ P.show s
 
+-- ** IntervalInMins
+
+-- | Enum of 'Text' .
+-- Interval value in minutes used to create LogAnalytics call rate logs.
+data IntervalInMins
+  = -- | @"ThreeMins"@
+    IntervalInMins'ThreeMins
+  | -- | @"FiveMins"@
+    IntervalInMins'FiveMins
+  | -- | @"ThirtyMins"@
+    IntervalInMins'ThirtyMins
+  | -- | @"SixtyMins"@
+    IntervalInMins'SixtyMins
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON IntervalInMins where toJSON = A.toJSON . fromIntervalInMins
+
+instance A.FromJSON IntervalInMins where
+  parseJSON o = P.either P.fail (pure . P.id) . toIntervalInMins =<< A.parseJSON o
+
+instance WH.ToHttpApiData IntervalInMins where
+  toQueryParam = WH.toQueryParam . fromIntervalInMins
+
+instance WH.FromHttpApiData IntervalInMins where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toIntervalInMins
+
+instance MimeRender MimeMultipartFormData IntervalInMins where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'IntervalInMins' enum
+fromIntervalInMins :: IntervalInMins -> Text
+fromIntervalInMins = \case
+  IntervalInMins'ThreeMins -> "ThreeMins"
+  IntervalInMins'FiveMins -> "FiveMins"
+  IntervalInMins'ThirtyMins -> "ThirtyMins"
+  IntervalInMins'SixtyMins -> "SixtyMins"
+
+-- | parse 'IntervalInMins' enum
+toIntervalInMins :: Text -> P.Either String IntervalInMins
+toIntervalInMins = \case
+  "ThreeMins" -> P.Right IntervalInMins'ThreeMins
+  "FiveMins" -> P.Right IntervalInMins'FiveMins
+  "ThirtyMins" -> P.Right IntervalInMins'ThirtyMins
+  "SixtyMins" -> P.Right IntervalInMins'SixtyMins
+  s -> P.Left $ "toIntervalInMins: enum parse failure: " P.++ P.show s
+
 -- ** LifecycleHookAction
 
 -- | Enum of 'Text' .
@@ -15364,6 +23027,49 @@ toLifecycleHookAction = \case
   "Approve" -> P.Right LifecycleHookAction'Approve
   "Reject" -> P.Right LifecycleHookAction'Reject
   s -> P.Left $ "toLifecycleHookAction: enum parse failure: " P.++ P.show s
+
+-- ** LifecycleHookActionState
+
+-- | Enum of 'Text' .
+-- Approval status of a target resource in a virtual machine scale set lifecycle hook event.
+data LifecycleHookActionState
+  = -- | @"Waiting"@
+    LifecycleHookActionState'Waiting
+  | -- | @"Approved"@
+    LifecycleHookActionState'Approved
+  | -- | @"Rejected"@
+    LifecycleHookActionState'Rejected
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON LifecycleHookActionState where
+  toJSON = A.toJSON . fromLifecycleHookActionState
+
+instance A.FromJSON LifecycleHookActionState where
+  parseJSON o = P.either P.fail (pure . P.id) . toLifecycleHookActionState =<< A.parseJSON o
+
+instance WH.ToHttpApiData LifecycleHookActionState where
+  toQueryParam = WH.toQueryParam . fromLifecycleHookActionState
+
+instance WH.FromHttpApiData LifecycleHookActionState where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toLifecycleHookActionState
+
+instance MimeRender MimeMultipartFormData LifecycleHookActionState where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'LifecycleHookActionState' enum
+fromLifecycleHookActionState :: LifecycleHookActionState -> Text
+fromLifecycleHookActionState = \case
+  LifecycleHookActionState'Waiting -> "Waiting"
+  LifecycleHookActionState'Approved -> "Approved"
+  LifecycleHookActionState'Rejected -> "Rejected"
+
+-- | parse 'LifecycleHookActionState' enum
+toLifecycleHookActionState :: Text -> P.Either String LifecycleHookActionState
+toLifecycleHookActionState = \case
+  "Waiting" -> P.Right LifecycleHookActionState'Waiting
+  "Approved" -> P.Right LifecycleHookActionState'Approved
+  "Rejected" -> P.Right LifecycleHookActionState'Rejected
+  s -> P.Left $ "toLifecycleHookActionState: enum parse failure: " P.++ P.show s
 
 -- ** LinuxPatchAssessmentMode
 
@@ -15798,6 +23504,44 @@ toNetworkInterfaceAuxiliarySku = \case
   "A8" -> P.Right NetworkInterfaceAuxiliarySku'A8
   s -> P.Left $ "toNetworkInterfaceAuxiliarySku: enum parse failure: " P.++ P.show s
 
+-- ** OperatingSystemType
+
+-- | Enum of 'Text' .
+-- Gets the Operating System type.
+data OperatingSystemType
+  = -- | @"Windows"@
+    OperatingSystemType'Windows
+  | -- | @"Linux"@
+    OperatingSystemType'Linux
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON OperatingSystemType where toJSON = A.toJSON . fromOperatingSystemType
+
+instance A.FromJSON OperatingSystemType where
+  parseJSON o = P.either P.fail (pure . P.id) . toOperatingSystemType =<< A.parseJSON o
+
+instance WH.ToHttpApiData OperatingSystemType where
+  toQueryParam = WH.toQueryParam . fromOperatingSystemType
+
+instance WH.FromHttpApiData OperatingSystemType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toOperatingSystemType
+
+instance MimeRender MimeMultipartFormData OperatingSystemType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'OperatingSystemType' enum
+fromOperatingSystemType :: OperatingSystemType -> Text
+fromOperatingSystemType = \case
+  OperatingSystemType'Windows -> "Windows"
+  OperatingSystemType'Linux -> "Linux"
+
+-- | parse 'OperatingSystemType' enum
+toOperatingSystemType :: Text -> P.Either String OperatingSystemType
+toOperatingSystemType = \case
+  "Windows" -> P.Right OperatingSystemType'Windows
+  "Linux" -> P.Right OperatingSystemType'Linux
+  s -> P.Left $ "toOperatingSystemType: enum parse failure: " P.++ P.show s
+
 -- ** OrchestrationMode
 
 -- | Enum of 'Text' .
@@ -16173,6 +23917,106 @@ toPatchOperationStatus = \case
   "CompletedWithWarnings" -> P.Right PatchOperationStatus'CompletedWithWarnings
   s -> P.Left $ "toPatchOperationStatus: enum parse failure: " P.++ P.show s
 
+-- ** PrivateEndpointConnectionProvisioningState
+
+-- | Enum of 'Text' .
+-- The current provisioning state.
+data PrivateEndpointConnectionProvisioningState
+  = -- | @"Succeeded"@
+    PrivateEndpointConnectionProvisioningState'Succeeded
+  | -- | @"Creating"@
+    PrivateEndpointConnectionProvisioningState'Creating
+  | -- | @"Deleting"@
+    PrivateEndpointConnectionProvisioningState'Deleting
+  | -- | @"Failed"@
+    PrivateEndpointConnectionProvisioningState'Failed
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON PrivateEndpointConnectionProvisioningState where
+  toJSON = A.toJSON . fromPrivateEndpointConnectionProvisioningState
+
+instance A.FromJSON PrivateEndpointConnectionProvisioningState where
+  parseJSON o =
+    P.either P.fail (pure . P.id) . toPrivateEndpointConnectionProvisioningState
+      =<< A.parseJSON o
+
+instance WH.ToHttpApiData PrivateEndpointConnectionProvisioningState where
+  toQueryParam = WH.toQueryParam . fromPrivateEndpointConnectionProvisioningState
+
+instance WH.FromHttpApiData PrivateEndpointConnectionProvisioningState where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toPrivateEndpointConnectionProvisioningState
+
+instance MimeRender MimeMultipartFormData PrivateEndpointConnectionProvisioningState where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'PrivateEndpointConnectionProvisioningState' enum
+fromPrivateEndpointConnectionProvisioningState
+  :: PrivateEndpointConnectionProvisioningState -> Text
+fromPrivateEndpointConnectionProvisioningState = \case
+  PrivateEndpointConnectionProvisioningState'Succeeded -> "Succeeded"
+  PrivateEndpointConnectionProvisioningState'Creating -> "Creating"
+  PrivateEndpointConnectionProvisioningState'Deleting -> "Deleting"
+  PrivateEndpointConnectionProvisioningState'Failed -> "Failed"
+
+-- | parse 'PrivateEndpointConnectionProvisioningState' enum
+toPrivateEndpointConnectionProvisioningState
+  :: Text -> P.Either String PrivateEndpointConnectionProvisioningState
+toPrivateEndpointConnectionProvisioningState = \case
+  "Succeeded" -> P.Right PrivateEndpointConnectionProvisioningState'Succeeded
+  "Creating" -> P.Right PrivateEndpointConnectionProvisioningState'Creating
+  "Deleting" -> P.Right PrivateEndpointConnectionProvisioningState'Deleting
+  "Failed" -> P.Right PrivateEndpointConnectionProvisioningState'Failed
+  s ->
+    P.Left $
+      "toPrivateEndpointConnectionProvisioningState: enum parse failure: " P.++ P.show s
+
+-- ** PrivateEndpointServiceConnectionStatus
+
+-- | Enum of 'Text' .
+-- The private endpoint connection status.
+data PrivateEndpointServiceConnectionStatus
+  = -- | @"Pending"@
+    PrivateEndpointServiceConnectionStatus'Pending
+  | -- | @"Approved"@
+    PrivateEndpointServiceConnectionStatus'Approved
+  | -- | @"Rejected"@
+    PrivateEndpointServiceConnectionStatus'Rejected
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON PrivateEndpointServiceConnectionStatus where
+  toJSON = A.toJSON . fromPrivateEndpointServiceConnectionStatus
+
+instance A.FromJSON PrivateEndpointServiceConnectionStatus where
+  parseJSON o =
+    P.either P.fail (pure . P.id) . toPrivateEndpointServiceConnectionStatus =<< A.parseJSON o
+
+instance WH.ToHttpApiData PrivateEndpointServiceConnectionStatus where
+  toQueryParam = WH.toQueryParam . fromPrivateEndpointServiceConnectionStatus
+
+instance WH.FromHttpApiData PrivateEndpointServiceConnectionStatus where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toPrivateEndpointServiceConnectionStatus
+
+instance MimeRender MimeMultipartFormData PrivateEndpointServiceConnectionStatus where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'PrivateEndpointServiceConnectionStatus' enum
+fromPrivateEndpointServiceConnectionStatus
+  :: PrivateEndpointServiceConnectionStatus -> Text
+fromPrivateEndpointServiceConnectionStatus = \case
+  PrivateEndpointServiceConnectionStatus'Pending -> "Pending"
+  PrivateEndpointServiceConnectionStatus'Approved -> "Approved"
+  PrivateEndpointServiceConnectionStatus'Rejected -> "Rejected"
+
+-- | parse 'PrivateEndpointServiceConnectionStatus' enum
+toPrivateEndpointServiceConnectionStatus
+  :: Text -> P.Either String PrivateEndpointServiceConnectionStatus
+toPrivateEndpointServiceConnectionStatus = \case
+  "Pending" -> P.Right PrivateEndpointServiceConnectionStatus'Pending
+  "Approved" -> P.Right PrivateEndpointServiceConnectionStatus'Approved
+  "Rejected" -> P.Right PrivateEndpointServiceConnectionStatus'Rejected
+  s ->
+    P.Left $ "toPrivateEndpointServiceConnectionStatus: enum parse failure: " P.++ P.show s
+
 -- ** ProcessorMode
 
 -- | Enum of 'Text' .
@@ -16287,6 +24131,45 @@ toProvisionedBandwidthCopyOption = \case
   "None" -> P.Right ProvisionedBandwidthCopyOption'None
   "Enhanced" -> P.Right ProvisionedBandwidthCopyOption'Enhanced
   s -> P.Left $ "toProvisionedBandwidthCopyOption: enum parse failure: " P.++ P.show s
+
+-- ** ProximityPlacementGroupType
+
+-- | Enum of 'Text' .
+-- Specifies the type of the proximity placement group. Possible values are: **Standard** : Co-locate resources within an Azure region or Availability Zone. **Ultra** : For future use.
+data ProximityPlacementGroupType
+  = -- | @"Standard"@
+    ProximityPlacementGroupType'Standard
+  | -- | @"Ultra"@
+    ProximityPlacementGroupType'Ultra
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON ProximityPlacementGroupType where
+  toJSON = A.toJSON . fromProximityPlacementGroupType
+
+instance A.FromJSON ProximityPlacementGroupType where
+  parseJSON o = P.either P.fail (pure . P.id) . toProximityPlacementGroupType =<< A.parseJSON o
+
+instance WH.ToHttpApiData ProximityPlacementGroupType where
+  toQueryParam = WH.toQueryParam . fromProximityPlacementGroupType
+
+instance WH.FromHttpApiData ProximityPlacementGroupType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toProximityPlacementGroupType
+
+instance MimeRender MimeMultipartFormData ProximityPlacementGroupType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'ProximityPlacementGroupType' enum
+fromProximityPlacementGroupType :: ProximityPlacementGroupType -> Text
+fromProximityPlacementGroupType = \case
+  ProximityPlacementGroupType'Standard -> "Standard"
+  ProximityPlacementGroupType'Ultra -> "Ultra"
+
+-- | parse 'ProximityPlacementGroupType' enum
+toProximityPlacementGroupType :: Text -> P.Either String ProximityPlacementGroupType
+toProximityPlacementGroupType = \case
+  "Standard" -> P.Right ProximityPlacementGroupType'Standard
+  "Ultra" -> P.Right ProximityPlacementGroupType'Ultra
+  s -> P.Left $ "toProximityPlacementGroupType: enum parse failure: " P.++ P.show s
 
 -- ** PublicIPAddressSkuName
 
@@ -16511,6 +24394,56 @@ toRebalanceStrategy = \case
   "Recreate" -> P.Right RebalanceStrategy'Recreate
   s -> P.Left $ "toRebalanceStrategy: enum parse failure: " P.++ P.show s
 
+-- ** ReleaseCategory
+
+-- | Enum of 'Text' .
+-- Enumerates the type of change introduced in the extension version.
+data ReleaseCategory
+  = -- | @"Other"@
+    ReleaseCategory'Other
+  | -- | @"BugFix"@
+    ReleaseCategory'BugFix
+  | -- | @"SecurityFix"@
+    ReleaseCategory'SecurityFix
+  | -- | @"CompatibilityUpdate"@
+    ReleaseCategory'CompatibilityUpdate
+  | -- | @"NewFeature"@
+    ReleaseCategory'NewFeature
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON ReleaseCategory where toJSON = A.toJSON . fromReleaseCategory
+
+instance A.FromJSON ReleaseCategory where
+  parseJSON o = P.either P.fail (pure . P.id) . toReleaseCategory =<< A.parseJSON o
+
+instance WH.ToHttpApiData ReleaseCategory where
+  toQueryParam = WH.toQueryParam . fromReleaseCategory
+
+instance WH.FromHttpApiData ReleaseCategory where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toReleaseCategory
+
+instance MimeRender MimeMultipartFormData ReleaseCategory where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'ReleaseCategory' enum
+fromReleaseCategory :: ReleaseCategory -> Text
+fromReleaseCategory = \case
+  ReleaseCategory'Other -> "Other"
+  ReleaseCategory'BugFix -> "BugFix"
+  ReleaseCategory'SecurityFix -> "SecurityFix"
+  ReleaseCategory'CompatibilityUpdate -> "CompatibilityUpdate"
+  ReleaseCategory'NewFeature -> "NewFeature"
+
+-- | parse 'ReleaseCategory' enum
+toReleaseCategory :: Text -> P.Either String ReleaseCategory
+toReleaseCategory = \case
+  "Other" -> P.Right ReleaseCategory'Other
+  "BugFix" -> P.Right ReleaseCategory'BugFix
+  "SecurityFix" -> P.Right ReleaseCategory'SecurityFix
+  "CompatibilityUpdate" -> P.Right ReleaseCategory'CompatibilityUpdate
+  "NewFeature" -> P.Right ReleaseCategory'NewFeature
+  s -> P.Left $ "toReleaseCategory: enum parse failure: " P.++ P.show s
+
 -- ** RepairAction
 
 -- | Enum of 'Text' .
@@ -16552,6 +24485,106 @@ toRepairAction = \case
   "Restart" -> P.Right RepairAction'Restart
   "Reimage" -> P.Right RepairAction'Reimage
   s -> P.Left $ "toRepairAction: enum parse failure: " P.++ P.show s
+
+-- ** ReservationState
+
+-- | Enum of 'Text' .
+-- The current state of a Future capacity reservation.
+data ReservationState
+  = -- | @"Pending"@
+    ReservationState'Pending
+  | -- | @"Declined"@
+    ReservationState'Declined
+  | -- | @"Approved"@
+    ReservationState'Approved
+  | -- | @"FulfillmentFailed"@
+    ReservationState'FulfillmentFailed
+  | -- | @"Committed"@
+    ReservationState'Committed
+  | -- | @"Live"@
+    ReservationState'Live
+  | -- | @"PartiallyFulfilled"@
+    ReservationState'PartiallyFulfilled
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON ReservationState where toJSON = A.toJSON . fromReservationState
+
+instance A.FromJSON ReservationState where
+  parseJSON o = P.either P.fail (pure . P.id) . toReservationState =<< A.parseJSON o
+
+instance WH.ToHttpApiData ReservationState where
+  toQueryParam = WH.toQueryParam . fromReservationState
+
+instance WH.FromHttpApiData ReservationState where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toReservationState
+
+instance MimeRender MimeMultipartFormData ReservationState where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'ReservationState' enum
+fromReservationState :: ReservationState -> Text
+fromReservationState = \case
+  ReservationState'Pending -> "Pending"
+  ReservationState'Declined -> "Declined"
+  ReservationState'Approved -> "Approved"
+  ReservationState'FulfillmentFailed -> "FulfillmentFailed"
+  ReservationState'Committed -> "Committed"
+  ReservationState'Live -> "Live"
+  ReservationState'PartiallyFulfilled -> "PartiallyFulfilled"
+
+-- | parse 'ReservationState' enum
+toReservationState :: Text -> P.Either String ReservationState
+toReservationState = \case
+  "Pending" -> P.Right ReservationState'Pending
+  "Declined" -> P.Right ReservationState'Declined
+  "Approved" -> P.Right ReservationState'Approved
+  "FulfillmentFailed" -> P.Right ReservationState'FulfillmentFailed
+  "Committed" -> P.Right ReservationState'Committed
+  "Live" -> P.Right ReservationState'Live
+  "PartiallyFulfilled" -> P.Right ReservationState'PartiallyFulfilled
+  s -> P.Left $ "toReservationState: enum parse failure: " P.++ P.show s
+
+-- ** ReservationType
+
+-- | Enum of 'Text' .
+-- Indicates the type of capacity reservation. Allowed values are 'Block' for block capacity reservations that enable a VM to consume capacity only from this capacity block when it is associated using a capacity reservation group, 'Targeted' for reservations that enable a VM to consume capacity from an explicitly associated capacity reservation group and fall back to the publicly available capacity if the reservation is full, and 'Open' for reservations that a VM consumes when it is eligible from an implicitly associated capacity reservation group with the matching VM size and zone without associating that capacity reservation group and fall back to the publicly available capacity if the reservation is full. Future capacity reservations can be created in 'Targeted' or 'Open' capacity reservation groups. The reservation type is immutable and cannot be changed after the capacity reservation group is created.
+data ReservationType
+  = -- | @"Targeted"@
+    ReservationType'Targeted
+  | -- | @"Block"@
+    ReservationType'Block
+  | -- | @"Open"@
+    ReservationType'Open
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON ReservationType where toJSON = A.toJSON . fromReservationType
+
+instance A.FromJSON ReservationType where
+  parseJSON o = P.either P.fail (pure . P.id) . toReservationType =<< A.parseJSON o
+
+instance WH.ToHttpApiData ReservationType where
+  toQueryParam = WH.toQueryParam . fromReservationType
+
+instance WH.FromHttpApiData ReservationType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toReservationType
+
+instance MimeRender MimeMultipartFormData ReservationType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'ReservationType' enum
+fromReservationType :: ReservationType -> Text
+fromReservationType = \case
+  ReservationType'Targeted -> "Targeted"
+  ReservationType'Block -> "Block"
+  ReservationType'Open -> "Open"
+
+-- | parse 'ReservationType' enum
+toReservationType :: Text -> P.Either String ReservationType
+toReservationType = \case
+  "Targeted" -> P.Right ReservationType'Targeted
+  "Block" -> P.Right ReservationType'Block
+  "Open" -> P.Right ReservationType'Open
+  s -> P.Left $ "toReservationType: enum parse failure: " P.++ P.show s
 
 -- ** ResilientVMDeletionStatus
 
@@ -16599,6 +24632,222 @@ toResilientVMDeletionStatus = \case
   "InProgress" -> P.Right ResilientVMDeletionStatus'InProgress
   "Failed" -> P.Right ResilientVMDeletionStatus'Failed
   s -> P.Left $ "toResilientVMDeletionStatus: enum parse failure: " P.++ P.show s
+
+-- ** RestorePointEncryptionType
+
+-- | Enum of 'Text' .
+-- The type of key used to encrypt the data of the disk restore point.
+data RestorePointEncryptionType
+  = -- | @"EncryptionAtRestWithPlatformKey"@
+    RestorePointEncryptionType'EncryptionAtRestWithPlatformKey
+  | -- | @"EncryptionAtRestWithCustomerKey"@
+    RestorePointEncryptionType'EncryptionAtRestWithCustomerKey
+  | -- | @"EncryptionAtRestWithPlatformAndCustomerKeys"@
+    RestorePointEncryptionType'EncryptionAtRestWithPlatformAndCustomerKeys
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON RestorePointEncryptionType where
+  toJSON = A.toJSON . fromRestorePointEncryptionType
+
+instance A.FromJSON RestorePointEncryptionType where
+  parseJSON o = P.either P.fail (pure . P.id) . toRestorePointEncryptionType =<< A.parseJSON o
+
+instance WH.ToHttpApiData RestorePointEncryptionType where
+  toQueryParam = WH.toQueryParam . fromRestorePointEncryptionType
+
+instance WH.FromHttpApiData RestorePointEncryptionType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toRestorePointEncryptionType
+
+instance MimeRender MimeMultipartFormData RestorePointEncryptionType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'RestorePointEncryptionType' enum
+fromRestorePointEncryptionType :: RestorePointEncryptionType -> Text
+fromRestorePointEncryptionType = \case
+  RestorePointEncryptionType'EncryptionAtRestWithPlatformKey -> "EncryptionAtRestWithPlatformKey"
+  RestorePointEncryptionType'EncryptionAtRestWithCustomerKey -> "EncryptionAtRestWithCustomerKey"
+  RestorePointEncryptionType'EncryptionAtRestWithPlatformAndCustomerKeys -> "EncryptionAtRestWithPlatformAndCustomerKeys"
+
+-- | parse 'RestorePointEncryptionType' enum
+toRestorePointEncryptionType :: Text -> P.Either String RestorePointEncryptionType
+toRestorePointEncryptionType = \case
+  "EncryptionAtRestWithPlatformKey" -> P.Right RestorePointEncryptionType'EncryptionAtRestWithPlatformKey
+  "EncryptionAtRestWithCustomerKey" -> P.Right RestorePointEncryptionType'EncryptionAtRestWithCustomerKey
+  "EncryptionAtRestWithPlatformAndCustomerKeys" -> P.Right RestorePointEncryptionType'EncryptionAtRestWithPlatformAndCustomerKeys
+  s -> P.Left $ "toRestorePointEncryptionType: enum parse failure: " P.++ P.show s
+
+-- ** RollingUpgradeActionType
+
+-- | Enum of 'Text' .
+-- The last action performed on the rolling upgrade.
+data RollingUpgradeActionType
+  = -- | @"Start"@
+    RollingUpgradeActionType'Start
+  | -- | @"Cancel"@
+    RollingUpgradeActionType'Cancel
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON RollingUpgradeActionType where
+  toJSON = A.toJSON . fromRollingUpgradeActionType
+
+instance A.FromJSON RollingUpgradeActionType where
+  parseJSON o = P.either P.fail (pure . P.id) . toRollingUpgradeActionType =<< A.parseJSON o
+
+instance WH.ToHttpApiData RollingUpgradeActionType where
+  toQueryParam = WH.toQueryParam . fromRollingUpgradeActionType
+
+instance WH.FromHttpApiData RollingUpgradeActionType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toRollingUpgradeActionType
+
+instance MimeRender MimeMultipartFormData RollingUpgradeActionType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'RollingUpgradeActionType' enum
+fromRollingUpgradeActionType :: RollingUpgradeActionType -> Text
+fromRollingUpgradeActionType = \case
+  RollingUpgradeActionType'Start -> "Start"
+  RollingUpgradeActionType'Cancel -> "Cancel"
+
+-- | parse 'RollingUpgradeActionType' enum
+toRollingUpgradeActionType :: Text -> P.Either String RollingUpgradeActionType
+toRollingUpgradeActionType = \case
+  "Start" -> P.Right RollingUpgradeActionType'Start
+  "Cancel" -> P.Right RollingUpgradeActionType'Cancel
+  s -> P.Left $ "toRollingUpgradeActionType: enum parse failure: " P.++ P.show s
+
+-- ** RollingUpgradeStatusCode
+
+-- | Enum of 'Text' .
+-- Code indicating the current status of the upgrade.
+data RollingUpgradeStatusCode
+  = -- | @"RollingForward"@
+    RollingUpgradeStatusCode'RollingForward
+  | -- | @"RollingBack"@
+    RollingUpgradeStatusCode'RollingBack
+  | -- | @"Cancelled"@
+    RollingUpgradeStatusCode'Cancelled
+  | -- | @"Completed"@
+    RollingUpgradeStatusCode'Completed
+  | -- | @"Faulted"@
+    RollingUpgradeStatusCode'Faulted
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON RollingUpgradeStatusCode where
+  toJSON = A.toJSON . fromRollingUpgradeStatusCode
+
+instance A.FromJSON RollingUpgradeStatusCode where
+  parseJSON o = P.either P.fail (pure . P.id) . toRollingUpgradeStatusCode =<< A.parseJSON o
+
+instance WH.ToHttpApiData RollingUpgradeStatusCode where
+  toQueryParam = WH.toQueryParam . fromRollingUpgradeStatusCode
+
+instance WH.FromHttpApiData RollingUpgradeStatusCode where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toRollingUpgradeStatusCode
+
+instance MimeRender MimeMultipartFormData RollingUpgradeStatusCode where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'RollingUpgradeStatusCode' enum
+fromRollingUpgradeStatusCode :: RollingUpgradeStatusCode -> Text
+fromRollingUpgradeStatusCode = \case
+  RollingUpgradeStatusCode'RollingForward -> "RollingForward"
+  RollingUpgradeStatusCode'RollingBack -> "RollingBack"
+  RollingUpgradeStatusCode'Cancelled -> "Cancelled"
+  RollingUpgradeStatusCode'Completed -> "Completed"
+  RollingUpgradeStatusCode'Faulted -> "Faulted"
+
+-- | parse 'RollingUpgradeStatusCode' enum
+toRollingUpgradeStatusCode :: Text -> P.Either String RollingUpgradeStatusCode
+toRollingUpgradeStatusCode = \case
+  "RollingForward" -> P.Right RollingUpgradeStatusCode'RollingForward
+  "RollingBack" -> P.Right RollingUpgradeStatusCode'RollingBack
+  "Cancelled" -> P.Right RollingUpgradeStatusCode'Cancelled
+  "Completed" -> P.Right RollingUpgradeStatusCode'Completed
+  "Faulted" -> P.Right RollingUpgradeStatusCode'Faulted
+  s -> P.Left $ "toRollingUpgradeStatusCode: enum parse failure: " P.++ P.show s
+
+-- ** RunProfile
+
+-- | Enum of 'Text' .
+-- Specifies the execution profile for the extension.
+data RunProfile
+  = -- | @"Other"@
+    RunProfile'Other
+  | -- | @"RunOnce"@
+    RunProfile'RunOnce
+  | -- | @"LongRunning"@
+    RunProfile'LongRunning
+  | -- | @"Hybrid"@
+    RunProfile'Hybrid
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON RunProfile where toJSON = A.toJSON . fromRunProfile
+
+instance A.FromJSON RunProfile where
+  parseJSON o = P.either P.fail (pure . P.id) . toRunProfile =<< A.parseJSON o
+
+instance WH.ToHttpApiData RunProfile where toQueryParam = WH.toQueryParam . fromRunProfile
+
+instance WH.FromHttpApiData RunProfile where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toRunProfile
+
+instance MimeRender MimeMultipartFormData RunProfile where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'RunProfile' enum
+fromRunProfile :: RunProfile -> Text
+fromRunProfile = \case
+  RunProfile'Other -> "Other"
+  RunProfile'RunOnce -> "RunOnce"
+  RunProfile'LongRunning -> "LongRunning"
+  RunProfile'Hybrid -> "Hybrid"
+
+-- | parse 'RunProfile' enum
+toRunProfile :: Text -> P.Either String RunProfile
+toRunProfile = \case
+  "Other" -> P.Right RunProfile'Other
+  "RunOnce" -> P.Right RunProfile'RunOnce
+  "LongRunning" -> P.Right RunProfile'LongRunning
+  "Hybrid" -> P.Right RunProfile'Hybrid
+  s -> P.Left $ "toRunProfile: enum parse failure: " P.++ P.show s
+
+-- ** ScriptShellTypes
+
+-- | Enum of 'Text' .
+-- Script shell types.
+data ScriptShellTypes
+  = -- | @"Default"@
+    ScriptShellTypes'Default
+  | -- | @"Powershell7"@
+    ScriptShellTypes'Powershell7
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON ScriptShellTypes where toJSON = A.toJSON . fromScriptShellTypes
+
+instance A.FromJSON ScriptShellTypes where
+  parseJSON o = P.either P.fail (pure . P.id) . toScriptShellTypes =<< A.parseJSON o
+
+instance WH.ToHttpApiData ScriptShellTypes where
+  toQueryParam = WH.toQueryParam . fromScriptShellTypes
+
+instance WH.FromHttpApiData ScriptShellTypes where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toScriptShellTypes
+
+instance MimeRender MimeMultipartFormData ScriptShellTypes where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'ScriptShellTypes' enum
+fromScriptShellTypes :: ScriptShellTypes -> Text
+fromScriptShellTypes = \case
+  ScriptShellTypes'Default -> "Default"
+  ScriptShellTypes'Powershell7 -> "Powershell7"
+
+-- | parse 'ScriptShellTypes' enum
+toScriptShellTypes :: Text -> P.Either String ScriptShellTypes
+toScriptShellTypes = \case
+  "Default" -> P.Right ScriptShellTypes'Default
+  "Powershell7" -> P.Right ScriptShellTypes'Powershell7
+  s -> P.Left $ "toScriptShellTypes: enum parse failure: " P.++ P.show s
 
 -- ** SecurityEncryptionTypes
 
@@ -16765,6 +25014,44 @@ toSnapshotStorageAccountTypes = \case
   "Premium_LRS" -> P.Right SnapshotStorageAccountTypes'Premium_LRS
   "Standard_ZRS" -> P.Right SnapshotStorageAccountTypes'Standard_ZRS
   s -> P.Left $ "toSnapshotStorageAccountTypes: enum parse failure: " P.++ P.show s
+
+-- ** SshEncryptionTypes
+
+-- | Enum of 'Text' .
+-- The encryption type of the SSH keys to be generated. See SshEncryptionTypes for possible set of values. If not provided, will default to RSA
+data SshEncryptionTypes
+  = -- | @"RSA"@
+    SshEncryptionTypes'RSA
+  | -- | @"Ed25519"@
+    SshEncryptionTypes'Ed25519
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON SshEncryptionTypes where toJSON = A.toJSON . fromSshEncryptionTypes
+
+instance A.FromJSON SshEncryptionTypes where
+  parseJSON o = P.either P.fail (pure . P.id) . toSshEncryptionTypes =<< A.parseJSON o
+
+instance WH.ToHttpApiData SshEncryptionTypes where
+  toQueryParam = WH.toQueryParam . fromSshEncryptionTypes
+
+instance WH.FromHttpApiData SshEncryptionTypes where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toSshEncryptionTypes
+
+instance MimeRender MimeMultipartFormData SshEncryptionTypes where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'SshEncryptionTypes' enum
+fromSshEncryptionTypes :: SshEncryptionTypes -> Text
+fromSshEncryptionTypes = \case
+  SshEncryptionTypes'RSA -> "RSA"
+  SshEncryptionTypes'Ed25519 -> "Ed25519"
+
+-- | parse 'SshEncryptionTypes' enum
+toSshEncryptionTypes :: Text -> P.Either String SshEncryptionTypes
+toSshEncryptionTypes = \case
+  "RSA" -> P.Right SshEncryptionTypes'RSA
+  "Ed25519" -> P.Right SshEncryptionTypes'Ed25519
+  s -> P.Left $ "toSshEncryptionTypes: enum parse failure: " P.++ P.show s
 
 -- ** StatusLevelTypes
 
@@ -17119,6 +25406,48 @@ toUpgradeState = \case
   "Faulted" -> P.Right UpgradeState'Faulted
   s -> P.Left $ "toUpgradeState: enum parse failure: " P.++ P.show s
 
+-- ** UrgencyLevel
+
+-- | Enum of 'Text' .
+-- Defines urgency levels for extension updates.
+data UrgencyLevel
+  = -- | @"Regular"@
+    UrgencyLevel'Regular
+  | -- | @"Expedited"@
+    UrgencyLevel'Expedited
+  | -- | @"Emergency"@
+    UrgencyLevel'Emergency
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON UrgencyLevel where toJSON = A.toJSON . fromUrgencyLevel
+
+instance A.FromJSON UrgencyLevel where
+  parseJSON o = P.either P.fail (pure . P.id) . toUrgencyLevel =<< A.parseJSON o
+
+instance WH.ToHttpApiData UrgencyLevel where
+  toQueryParam = WH.toQueryParam . fromUrgencyLevel
+
+instance WH.FromHttpApiData UrgencyLevel where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toUrgencyLevel
+
+instance MimeRender MimeMultipartFormData UrgencyLevel where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'UrgencyLevel' enum
+fromUrgencyLevel :: UrgencyLevel -> Text
+fromUrgencyLevel = \case
+  UrgencyLevel'Regular -> "Regular"
+  UrgencyLevel'Expedited -> "Expedited"
+  UrgencyLevel'Emergency -> "Emergency"
+
+-- | parse 'UrgencyLevel' enum
+toUrgencyLevel :: Text -> P.Either String UrgencyLevel
+toUrgencyLevel = \case
+  "Regular" -> P.Right UrgencyLevel'Regular
+  "Expedited" -> P.Right UrgencyLevel'Expedited
+  "Emergency" -> P.Right UrgencyLevel'Emergency
+  s -> P.Left $ "toUrgencyLevel: enum parse failure: " P.++ P.show s
+
 -- ** VMGuestPatchClassificationLinux
 
 -- | Enum of 'Text'
@@ -17369,6 +25698,46 @@ toVMGuestPatchRebootStatus = \case
   "Failed" -> P.Right VMGuestPatchRebootStatus'Failed
   "Completed" -> P.Right VMGuestPatchRebootStatus'Completed
   s -> P.Left $ "toVMGuestPatchRebootStatus: enum parse failure: " P.++ P.show s
+
+-- ** VMScaleSetLifecycleHookEventState
+
+-- | Enum of 'Text' .
+-- The states that a virtual machine scale set lifecycle hook event can be in. This is not settable by the customer. It is set only by the platform.
+data VMScaleSetLifecycleHookEventState
+  = -- | @"Active"@
+    VMScaleSetLifecycleHookEventState'Active
+  | -- | @"Completed"@
+    VMScaleSetLifecycleHookEventState'Completed
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON VMScaleSetLifecycleHookEventState where
+  toJSON = A.toJSON . fromVMScaleSetLifecycleHookEventState
+
+instance A.FromJSON VMScaleSetLifecycleHookEventState where
+  parseJSON o = P.either P.fail (pure . P.id) . toVMScaleSetLifecycleHookEventState =<< A.parseJSON o
+
+instance WH.ToHttpApiData VMScaleSetLifecycleHookEventState where
+  toQueryParam = WH.toQueryParam . fromVMScaleSetLifecycleHookEventState
+
+instance WH.FromHttpApiData VMScaleSetLifecycleHookEventState where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toVMScaleSetLifecycleHookEventState
+
+instance MimeRender MimeMultipartFormData VMScaleSetLifecycleHookEventState where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'VMScaleSetLifecycleHookEventState' enum
+fromVMScaleSetLifecycleHookEventState :: VMScaleSetLifecycleHookEventState -> Text
+fromVMScaleSetLifecycleHookEventState = \case
+  VMScaleSetLifecycleHookEventState'Active -> "Active"
+  VMScaleSetLifecycleHookEventState'Completed -> "Completed"
+
+-- | parse 'VMScaleSetLifecycleHookEventState' enum
+toVMScaleSetLifecycleHookEventState
+  :: Text -> P.Either String VMScaleSetLifecycleHookEventState
+toVMScaleSetLifecycleHookEventState = \case
+  "Active" -> P.Right VMScaleSetLifecycleHookEventState'Active
+  "Completed" -> P.Right VMScaleSetLifecycleHookEventState'Completed
+  s -> P.Left $ "toVMScaleSetLifecycleHookEventState: enum parse failure: " P.++ P.show s
 
 -- ** VMScaleSetLifecycleHookEventType
 
@@ -18274,6 +26643,44 @@ toVirtualMachineSizeTypes = \case
   "Standard_NV12" -> P.Right VirtualMachineSizeTypes'Standard_NV12
   "Standard_NV24" -> P.Right VirtualMachineSizeTypes'Standard_NV24
   s -> P.Left $ "toVirtualMachineSizeTypes: enum parse failure: " P.++ P.show s
+
+-- ** VmDiskTypes
+
+-- | Enum of 'Text' .
+-- VM disk types which are disallowed.
+data VmDiskTypes
+  = -- | @"None"@
+    VmDiskTypes'None
+  | -- | @"Unmanaged"@
+    VmDiskTypes'Unmanaged
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON VmDiskTypes where toJSON = A.toJSON . fromVmDiskTypes
+
+instance A.FromJSON VmDiskTypes where
+  parseJSON o = P.either P.fail (pure . P.id) . toVmDiskTypes =<< A.parseJSON o
+
+instance WH.ToHttpApiData VmDiskTypes where
+  toQueryParam = WH.toQueryParam . fromVmDiskTypes
+
+instance WH.FromHttpApiData VmDiskTypes where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toVmDiskTypes
+
+instance MimeRender MimeMultipartFormData VmDiskTypes where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'VmDiskTypes' enum
+fromVmDiskTypes :: VmDiskTypes -> Text
+fromVmDiskTypes = \case
+  VmDiskTypes'None -> "None"
+  VmDiskTypes'Unmanaged -> "Unmanaged"
+
+-- | parse 'VmDiskTypes' enum
+toVmDiskTypes :: Text -> P.Either String VmDiskTypes
+toVmDiskTypes = \case
+  "None" -> P.Right VmDiskTypes'None
+  "Unmanaged" -> P.Right VmDiskTypes'Unmanaged
+  s -> P.Left $ "toVmDiskTypes: enum parse failure: " P.++ P.show s
 
 -- ** WindowsPatchAssessmentMode
 

@@ -16,14 +16,18 @@ mkdir -p "$cache_dir"
 # key|spec_files (comma-separated paths under specification/)|ops (regexes over operationIds to keep: only these paths and the
 # schemas they reach are generated, to keep Model.hs small)|module suffix
 services=(
-	'compute|compute/resource-manager/Microsoft.Compute/Compute/stable/2026-04-01/ComputeRP.json,compute/resource-manager/Microsoft.Compute/Compute/stable/2026-03-02/DiskRP.json|["^VirtualMachines_", "^VirtualMachineScaleSets_", "^VirtualMachineScaleSetVMs_", "^Images_", "^AvailabilitySets_", "^Disks_", "^Snapshots_"]|Compute'
-	'containerservice|containerservice/resource-manager/Microsoft.ContainerService/aks/stable/2026-09-01/managedClusters.json|["^ManagedClusters_", "^AgentPools_"]|ContainerService'
-	'sql|sql/resource-manager/Microsoft.Sql/SQL/stable/2025-01-01/servers.json,sql/resource-manager/Microsoft.Sql/SQL/stable/2025-01-01/databases.json,sql/resource-manager/Microsoft.Sql/SQL/stable/2025-01-01/firewallRules.json|["^Servers_", "^Databases_", "^FirewallRules_"]|Sql'
-	'storage|storage/resource-manager/Microsoft.Storage/Storage/stable/2026-09-01/openapi.json|["^StorageAccounts_", "^BlobContainers_", "^BlobServices_"]|Storage'
-	'containerapps|app/resource-manager/Microsoft.App/ContainerApps/stable/2026-07-01/openapi.json|["^ContainerApps_", "^ManagedEnvironments_"]|ContainerApps'
-	'servicebus|servicebus/resource-manager/Microsoft.ServiceBus/ServiceBus/stable/2026-01-01/servicebus.json|["^Namespaces_", "^Queues_", "^Topics_", "^Subscriptions_", "^Rules_"]|ServiceBus'
-	'network|network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/virtualNetwork.json,network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/loadBalancer.json|["^VirtualNetworks_", "^Subnets_", "^NetworkSecurityGroups_", "^SecurityRules_", "^PublicIPAddresses_", "^NetworkInterfaces_", "^LoadBalancers_"]|Network'
-	'resources|resources/resource-manager/Microsoft.Resources/resources/stable/2025-04-01/resources.json,resources/resource-manager/Microsoft.Resources/deployments/stable/2026-06-01/deployments.json|["^ResourceGroups_", "^Resources_", "^Tags_", "^Deployments_"]|Resources'
+	'compute|compute/resource-manager/Microsoft.Compute/Compute/stable/2026-04-01/ComputeRP.json,compute/resource-manager/Microsoft.Compute/Compute/stable/2026-03-02/DiskRP.json|[""]|Compute'
+	'containerservice|containerservice/resource-manager/Microsoft.ContainerService/aks/stable/2026-09-01/managedClusters.json|[""]|ContainerService'
+	'sql|sql/resource-manager/Microsoft.Sql/SQL/stable/2025-01-01/servers.json,sql/resource-manager/Microsoft.Sql/SQL/stable/2025-01-01/databases.json,sql/resource-manager/Microsoft.Sql/SQL/stable/2025-01-01/firewallRules.json|[""]|Sql'
+	'storage|storage/resource-manager/Microsoft.Storage/Storage/stable/2026-09-01/openapi.json|[""]|Storage'
+	'containerapps|app/resource-manager/Microsoft.App/ContainerApps/stable/2026-07-01/openapi.json|[""]|ContainerApps'
+	'servicebus|servicebus/resource-manager/Microsoft.ServiceBus/ServiceBus/stable/2026-01-01/servicebus.json|[""]|ServiceBus'
+	'network|network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/virtualNetwork.json,network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/loadBalancer.json|[""]|Network'
+	'resources|resources/resource-manager/Microsoft.Resources/resources/stable/2025-04-01/resources.json,resources/resource-manager/Microsoft.Resources/deployments/stable/2026-06-01/deployments.json|[""]|Resources'
+	'keyvault|keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-05-15/openapi.json|[""]|KeyVault'
+	'containerregistry|containerregistry/resource-manager/Microsoft.ContainerRegistry/Registry/stable/2026-11-01/containerregistry.json|[""]|ContainerRegistry'
+	'authorization|authorization/resource-manager/Microsoft.Authorization/Authorization/stable/2022-04-01/authorization-RoleAssignmentsCalls.json,authorization/resource-manager/Microsoft.Authorization/Authorization/stable/2022-04-01/authorization-RoleDefinitionsCalls.json|[""]|Authorization'
+	'msi|msi/resource-manager/Microsoft.ManagedIdentity/ManagedIdentity/stable/2024-11-30/ManagedIdentity.json|[""]|Msi'
 )
 
 if test "$#" -eq 0; then
@@ -113,9 +117,18 @@ jq --argjson ops "$ops" --slurpfile ext "$ext_json" '
   (.definitions // {}) as $all |
   ((.paths | refs("definitions")) + (.parameters | refs("definitions")) | unique) as $seed |
   .definitions |= with_entries(select(.key | IN(closure($all; $seed)[]))) |
-  # external params first: their schemas can pull in further external definitions
-  merge("parameters"; ext_refs("parameters")) |
-  merge("definitions"; closure($ext_all.definitions; ext_refs("definitions") + ([.parameters[] | refs("definitions")[]] | unique))) |
+  # external definitions (or their deps) named like a different local one (storage ErrorResponse,
+  # UserAssignedIdentity) are imported as Common<Name>
+  def norm: walk(if type == "object" and has("$ref") then .["$ref"] |= sub("^[^#]*#"; "#") else . end);
+  .definitions as $loc |
+  ext_refs("parameters") as $ep |
+  closure($ext_all.definitions; ext_refs("definitions") + [$ep[] | $ext_all.parameters[.] | refs("definitions")[]] | unique) as $need |
+  [$need[] | select($loc[.] != null and ($loc[.] | norm) != $ext_all.definitions[.])] as $ren |
+  def ren: walk(if type == "object" and has("$ref") and (.["$ref"] | startswith("#/definitions/")) and (.["$ref"] | ltrimstr("#/definitions/") | IN($ren[])) then .["$ref"] |= sub("#/definitions/"; "#/definitions/Common") else . end);
+  walk(if type == "object" and has("$ref") and (.["$ref"] | test("^[^#]+#/definitions/")) and (.["$ref"] | sub("^[^#]*#/definitions/"; "") | IN($ren[])) then .["$ref"] |= sub("^[^#]*#/definitions/"; "#/definitions/Common") else . end) |
+  merge("parameters"; $ep) |
+  .parameters |= with_entries(if .key | IN($ep[]) then .value |= ren else . end) |
+  reduce $need[] as $n (.; if $n | IN($ren[]) then .definitions["Common" + $n] = ($ext_all.definitions[$n] | ren) elif .definitions[$n] == null then .definitions[$n] = ($ext_all.definitions[$n] | ren) else . end) |
   walk(if type == "object" and has("$ref") then .["$ref"] |= sub("^[^#]*#"; "#") else . end) |
   (["LogContext", "LogLevel", "LogExec", "LogExecWithContext"]) as $clash |
   .definitions |= with_entries(if .key | IN($clash[]) then .key = "Azure" + .key else . end) |
@@ -199,7 +212,7 @@ cat >"$client_dir/package.yaml" <<-EOF
 	name: $pkg
 	synopsis: Client for the Azure $svc resource management API
 	description: |
-	  Generated client for the Azure $svc resource management API (a subset of operations),
+	  Generated client for the Azure $svc resource management API,
 	  built on cerulean-core.
 	library:
 	  source-dirs: lib

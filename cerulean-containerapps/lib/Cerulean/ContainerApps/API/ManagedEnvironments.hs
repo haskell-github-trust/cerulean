@@ -75,6 +75,803 @@ import qualified Prelude as P
 
 -- ** ManagedEnvironments
 
+-- *** certificatesCreateOrUpdate0
+
+-- | @PUT \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/managedEnvironments\/{environmentName}\/certificates\/{certificateName}@
+--
+-- Create or Update a Certificate.
+--
+-- Create or Update a Certificate.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+certificatesCreateOrUpdate0
+  :: Consumes CertificatesCreateOrUpdate0 MimeJSON
+  => ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> EnvironmentName
+  -- ^ "environmentName" -  Name of the Managed Environment.
+  -> CertificateName
+  -- ^ "certificateName" -  Name of the Certificate.
+  -> AzureRequest CertificatesCreateOrUpdate0 MimeJSON Certificate MimeJSON
+certificatesCreateOrUpdate0 (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (EnvironmentName environmentName) (CertificateName certificateName) =
+  _mkRequest
+    "PUT"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/managedEnvironments/"
+    , toPath environmentName
+    , "/certificates/"
+    , toPath certificateName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data CertificatesCreateOrUpdate0
+
+-- | /Body Param/ "certificateEnvelope" - Certificate to be created or updated
+instance HasBodyParam CertificatesCreateOrUpdate0 Certificate
+
+-- | @application/json@
+instance Consumes CertificatesCreateOrUpdate0 MimeJSON
+
+-- | @application/json@
+instance Produces CertificatesCreateOrUpdate0 MimeJSON
+
+-- *** certificatesDelete0
+
+-- | @DELETE \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/managedEnvironments\/{environmentName}\/certificates\/{certificateName}@
+--
+-- Deletes the specified Certificate.
+--
+-- Deletes the specified Certificate.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+certificatesDelete0
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> EnvironmentName
+  -- ^ "environmentName" -  Name of the Managed Environment.
+  -> CertificateName
+  -- ^ "certificateName" -  Name of the Certificate.
+  -> AzureRequest CertificatesDelete0 MimeNoContent NoContent MimeNoContent
+certificatesDelete0 (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (EnvironmentName environmentName) (CertificateName certificateName) =
+  _mkRequest
+    "DELETE"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/managedEnvironments/"
+    , toPath environmentName
+    , "/certificates/"
+    , toPath certificateName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data CertificatesDelete0
+
+instance Produces CertificatesDelete0 MimeNoContent
+
+-- *** certificatesGet0
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/managedEnvironments\/{environmentName}\/certificates\/{certificateName}@
+--
+-- Get the specified Certificate.
+--
+-- Get the specified Certificate.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+certificatesGet0
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> EnvironmentName
+  -- ^ "environmentName" -  Name of the Managed Environment.
+  -> CertificateName
+  -- ^ "certificateName" -  Name of the Certificate.
+  -> AzureRequest CertificatesGet0 MimeNoContent Certificate MimeJSON
+certificatesGet0 (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (EnvironmentName environmentName) (CertificateName certificateName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/managedEnvironments/"
+    , toPath environmentName
+    , "/certificates/"
+    , toPath certificateName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data CertificatesGet0
+
+-- | @application/json@
+instance Produces CertificatesGet0 MimeJSON
+
+-- *** certificatesList0
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/managedEnvironments\/{environmentName}\/certificates@
+--
+-- Get the Certificates in a given managed environment.
+--
+-- Get the Certificates in a given managed environment.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+certificatesList0
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> EnvironmentName
+  -- ^ "environmentName" -  Name of the Managed Environment.
+  -> AzureRequest CertificatesList0 MimeNoContent CertificateCollection MimeJSON
+certificatesList0 (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (EnvironmentName environmentName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/managedEnvironments/"
+    , toPath environmentName
+    , "/certificates"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data CertificatesList0
+
+-- | @application/json@
+instance Produces CertificatesList0 MimeJSON
+
+-- *** certificatesUpdate0
+
+-- | @PATCH \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/managedEnvironments\/{environmentName}\/certificates\/{certificateName}@
+--
+-- Update properties of a certificate
+--
+-- Patches a certificate. Currently only patching of tags is supported
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+certificatesUpdate0
+  :: (Consumes CertificatesUpdate0 MimeJSON, MimeRender MimeJSON CertificatePatch)
+  => CertificatePatch
+  -- ^ "certificateEnvelope" -  Properties of a certificate that need to be updated
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> EnvironmentName
+  -- ^ "environmentName" -  Name of the Managed Environment.
+  -> CertificateName
+  -- ^ "certificateName" -  Name of the Certificate.
+  -> AzureRequest CertificatesUpdate0 MimeJSON Certificate MimeJSON
+certificatesUpdate0 certificateEnvelope (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (EnvironmentName environmentName) (CertificateName certificateName) =
+  _mkRequest
+    "PATCH"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/managedEnvironments/"
+    , toPath environmentName
+    , "/certificates/"
+    , toPath certificateName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` certificateEnvelope
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data CertificatesUpdate0
+
+-- | /Body Param/ "certificateEnvelope" - Properties of a certificate that need to be updated
+instance HasBodyParam CertificatesUpdate0 CertificatePatch
+
+-- | @application/json@
+instance Consumes CertificatesUpdate0 MimeJSON
+
+-- | @application/json@
+instance Produces CertificatesUpdate0 MimeJSON
+
+-- *** managedCertificatesCreateOrUpdate
+
+-- | @PUT \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/managedEnvironments\/{environmentName}\/managedCertificates\/{managedCertificateName}@
+--
+-- Create or Update a Managed Certificate.
+--
+-- Create or Update a Managed Certificate.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedCertificatesCreateOrUpdate
+  :: Consumes ManagedCertificatesCreateOrUpdate MimeJSON
+  => ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> EnvironmentName
+  -- ^ "environmentName" -  Name of the Managed Environment.
+  -> ManagedCertificateName
+  -- ^ "managedCertificateName" -  Name of the Managed Certificate.
+  -> AzureRequest ManagedCertificatesCreateOrUpdate MimeJSON ManagedCertificate MimeJSON
+managedCertificatesCreateOrUpdate (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (EnvironmentName environmentName) (ManagedCertificateName managedCertificateName) =
+  _mkRequest
+    "PUT"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/managedEnvironments/"
+    , toPath environmentName
+    , "/managedCertificates/"
+    , toPath managedCertificateName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedCertificatesCreateOrUpdate
+
+-- | /Body Param/ "managedCertificateEnvelope" - Managed Certificate to be created or updated
+instance HasBodyParam ManagedCertificatesCreateOrUpdate ManagedCertificate
+
+-- | @application/json@
+instance Consumes ManagedCertificatesCreateOrUpdate MimeJSON
+
+-- | @application/json@
+instance Produces ManagedCertificatesCreateOrUpdate MimeJSON
+
+-- *** managedCertificatesDelete
+
+-- | @DELETE \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/managedEnvironments\/{environmentName}\/managedCertificates\/{managedCertificateName}@
+--
+-- Deletes the specified Managed Certificate.
+--
+-- Deletes the specified Managed Certificate.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedCertificatesDelete
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> EnvironmentName
+  -- ^ "environmentName" -  Name of the Environment.
+  -> ManagedCertificateName
+  -- ^ "managedCertificateName" -  Name of the Managed Certificate.
+  -> AzureRequest ManagedCertificatesDelete MimeNoContent NoContent MimeNoContent
+managedCertificatesDelete (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (EnvironmentName environmentName) (ManagedCertificateName managedCertificateName) =
+  _mkRequest
+    "DELETE"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/managedEnvironments/"
+    , toPath environmentName
+    , "/managedCertificates/"
+    , toPath managedCertificateName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedCertificatesDelete
+
+instance Produces ManagedCertificatesDelete MimeNoContent
+
+-- *** managedCertificatesGet
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/managedEnvironments\/{environmentName}\/managedCertificates\/{managedCertificateName}@
+--
+-- Get the specified Managed Certificate.
+--
+-- Get the specified Managed Certificate.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedCertificatesGet
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> EnvironmentName
+  -- ^ "environmentName" -  Name of the Environment.
+  -> ManagedCertificateName
+  -- ^ "managedCertificateName" -  Name of the Managed Certificate.
+  -> AzureRequest ManagedCertificatesGet MimeNoContent ManagedCertificate MimeJSON
+managedCertificatesGet (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (EnvironmentName environmentName) (ManagedCertificateName managedCertificateName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/managedEnvironments/"
+    , toPath environmentName
+    , "/managedCertificates/"
+    , toPath managedCertificateName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedCertificatesGet
+
+-- | @application/json@
+instance Produces ManagedCertificatesGet MimeJSON
+
+-- *** managedCertificatesList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/managedEnvironments\/{environmentName}\/managedCertificates@
+--
+-- Get the Managed Certificates in a given managed environment.
+--
+-- Get the Managed Certificates in a given managed environment.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedCertificatesList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> EnvironmentName
+  -- ^ "environmentName" -  Name of the Environment.
+  -> AzureRequest ManagedCertificatesList MimeNoContent ManagedCertificateCollection MimeJSON
+managedCertificatesList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (EnvironmentName environmentName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/managedEnvironments/"
+    , toPath environmentName
+    , "/managedCertificates"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedCertificatesList
+
+-- | @application/json@
+instance Produces ManagedCertificatesList MimeJSON
+
+-- *** managedCertificatesUpdate
+
+-- | @PATCH \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/managedEnvironments\/{environmentName}\/managedCertificates\/{managedCertificateName}@
+--
+-- Update tags of a managed certificate
+--
+-- Patches a managed certificate. Oly patching of tags is supported
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedCertificatesUpdate
+  :: (Consumes ManagedCertificatesUpdate MimeJSON, MimeRender MimeJSON ManagedCertificatePatch)
+  => ManagedCertificatePatch
+  -- ^ "managedCertificateEnvelope" -  Properties of a managed certificate that need to be updated
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> EnvironmentName
+  -- ^ "environmentName" -  Name of the Environment.
+  -> ManagedCertificateName
+  -- ^ "managedCertificateName" -  Name of the Managed Certificate.
+  -> AzureRequest ManagedCertificatesUpdate MimeJSON ManagedCertificate MimeJSON
+managedCertificatesUpdate managedCertificateEnvelope (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (EnvironmentName environmentName) (ManagedCertificateName managedCertificateName) =
+  _mkRequest
+    "PATCH"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/managedEnvironments/"
+    , toPath environmentName
+    , "/managedCertificates/"
+    , toPath managedCertificateName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` managedCertificateEnvelope
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedCertificatesUpdate
+
+-- | /Body Param/ "managedCertificateEnvelope" - Properties of a managed certificate that need to be updated
+instance HasBodyParam ManagedCertificatesUpdate ManagedCertificatePatch
+
+-- | @application/json@
+instance Consumes ManagedCertificatesUpdate MimeJSON
+
+-- | @application/json@
+instance Produces ManagedCertificatesUpdate MimeJSON
+
+-- *** managedEnvironmentDiagnosticsGetDetector
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/managedEnvironments\/{environmentName}\/detectors\/{detectorName}@
+--
+-- Get the diagnostics data for a given Managed Environment.
+--
+-- Get the diagnostics data for a Managed Environment used to host container apps.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedEnvironmentDiagnosticsGetDetector
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> EnvironmentName
+  -- ^ "environmentName" -  Name of the Managed Environment.
+  -> DetectorName
+  -- ^ "detectorName" -  Name of the detector.
+  -> AzureRequest ManagedEnvironmentDiagnosticsGetDetector MimeNoContent Diagnostics MimeJSON
+managedEnvironmentDiagnosticsGetDetector (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (EnvironmentName environmentName) (DetectorName detectorName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/managedEnvironments/"
+    , toPath environmentName
+    , "/detectors/"
+    , toPath detectorName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedEnvironmentDiagnosticsGetDetector
+
+-- | @application/json@
+instance Produces ManagedEnvironmentDiagnosticsGetDetector MimeJSON
+
+-- *** managedEnvironmentDiagnosticsListDetectors
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/managedEnvironments\/{environmentName}\/detectors@
+--
+-- Get the list of diagnostics for a given Managed Environment.
+--
+-- Get the list of diagnostics for a Managed Environment used to host container apps.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedEnvironmentDiagnosticsListDetectors
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> EnvironmentName
+  -- ^ "environmentName" -  Name of the Managed Environment.
+  -> AzureRequest
+       ManagedEnvironmentDiagnosticsListDetectors
+       MimeNoContent
+       DiagnosticsCollection
+       MimeJSON
+managedEnvironmentDiagnosticsListDetectors (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (EnvironmentName environmentName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/managedEnvironments/"
+    , toPath environmentName
+    , "/detectors"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedEnvironmentDiagnosticsListDetectors
+
+-- | @application/json@
+instance Produces ManagedEnvironmentDiagnosticsListDetectors MimeJSON
+
+-- *** managedEnvironmentPrivateEndpointConnectionsCreateOrUpdate
+
+-- | @PUT \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/managedEnvironments\/{environmentName}\/privateEndpointConnections\/{privateEndpointConnectionName}@
+--
+-- Update the state of a private endpoint connection for a given managed environment.
+--
+-- Update the state of a private endpoint connection for a given managed environment.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedEnvironmentPrivateEndpointConnectionsCreateOrUpdate
+  :: ( Consumes ManagedEnvironmentPrivateEndpointConnectionsCreateOrUpdate MimeJSON
+     , MimeRender MimeJSON PrivateEndpointConnection
+     )
+  => PrivateEndpointConnection
+  -- ^ "privateEndpointConnectionEnvelope" -  The resource of private endpoint and its properties
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> EnvironmentName
+  -- ^ "environmentName" -  Name of the managed environment.
+  -> PrivateEndpointConnectionName
+  -- ^ "privateEndpointConnectionName" -  Name of the Private Endpoint Connection.
+  -> AzureRequest
+       ManagedEnvironmentPrivateEndpointConnectionsCreateOrUpdate
+       MimeJSON
+       PrivateEndpointConnection
+       MimeJSON
+managedEnvironmentPrivateEndpointConnectionsCreateOrUpdate privateEndpointConnectionEnvelope (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (EnvironmentName environmentName) (PrivateEndpointConnectionName privateEndpointConnectionName) =
+  _mkRequest
+    "PUT"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/managedEnvironments/"
+    , toPath environmentName
+    , "/privateEndpointConnections/"
+    , toPath privateEndpointConnectionName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` privateEndpointConnectionEnvelope
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedEnvironmentPrivateEndpointConnectionsCreateOrUpdate
+
+-- | /Body Param/ "privateEndpointConnectionEnvelope" - The resource of private endpoint and its properties
+instance
+  HasBodyParam
+    ManagedEnvironmentPrivateEndpointConnectionsCreateOrUpdate
+    PrivateEndpointConnection
+
+-- | @application/json@
+instance Consumes ManagedEnvironmentPrivateEndpointConnectionsCreateOrUpdate MimeJSON
+
+-- | @application/json@
+instance Produces ManagedEnvironmentPrivateEndpointConnectionsCreateOrUpdate MimeJSON
+
+-- *** managedEnvironmentPrivateEndpointConnectionsDelete
+
+-- | @DELETE \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/managedEnvironments\/{environmentName}\/privateEndpointConnections\/{privateEndpointConnectionName}@
+--
+-- Delete a private endpoint connection for a given managed environment.
+--
+-- Delete a private endpoint connection for a given managed environment.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedEnvironmentPrivateEndpointConnectionsDelete
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> EnvironmentName
+  -- ^ "environmentName" -  Name of the managed environment.
+  -> PrivateEndpointConnectionName
+  -- ^ "privateEndpointConnectionName" -  Name of the Private Endpoint Connection.
+  -> AzureRequest
+       ManagedEnvironmentPrivateEndpointConnectionsDelete
+       MimeNoContent
+       NoContent
+       MimeNoContent
+managedEnvironmentPrivateEndpointConnectionsDelete (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (EnvironmentName environmentName) (PrivateEndpointConnectionName privateEndpointConnectionName) =
+  _mkRequest
+    "DELETE"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/managedEnvironments/"
+    , toPath environmentName
+    , "/privateEndpointConnections/"
+    , toPath privateEndpointConnectionName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedEnvironmentPrivateEndpointConnectionsDelete
+
+instance Produces ManagedEnvironmentPrivateEndpointConnectionsDelete MimeNoContent
+
+-- *** managedEnvironmentPrivateEndpointConnectionsGet
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/managedEnvironments\/{environmentName}\/privateEndpointConnections\/{privateEndpointConnectionName}@
+--
+-- Get a private endpoint connection for a given managed environment.
+--
+-- Get a private endpoint connection for a given managed environment.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedEnvironmentPrivateEndpointConnectionsGet
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> EnvironmentName
+  -- ^ "environmentName" -  Name of the managed environment.
+  -> PrivateEndpointConnectionName
+  -- ^ "privateEndpointConnectionName" -  Name of the Private Endpoint Connection.
+  -> AzureRequest
+       ManagedEnvironmentPrivateEndpointConnectionsGet
+       MimeNoContent
+       PrivateEndpointConnection
+       MimeJSON
+managedEnvironmentPrivateEndpointConnectionsGet (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (EnvironmentName environmentName) (PrivateEndpointConnectionName privateEndpointConnectionName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/managedEnvironments/"
+    , toPath environmentName
+    , "/privateEndpointConnections/"
+    , toPath privateEndpointConnectionName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedEnvironmentPrivateEndpointConnectionsGet
+
+-- | @application/json@
+instance Produces ManagedEnvironmentPrivateEndpointConnectionsGet MimeJSON
+
+-- *** managedEnvironmentPrivateEndpointConnectionsList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/managedEnvironments\/{environmentName}\/privateEndpointConnections@
+--
+-- List private endpoint connections for a given managed environment.
+--
+-- List private endpoint connections for a given managed environment.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedEnvironmentPrivateEndpointConnectionsList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> EnvironmentName
+  -- ^ "environmentName" -  Name of the managed environment.
+  -> AzureRequest
+       ManagedEnvironmentPrivateEndpointConnectionsList
+       MimeNoContent
+       PrivateEndpointConnectionListResult
+       MimeJSON
+managedEnvironmentPrivateEndpointConnectionsList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (EnvironmentName environmentName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/managedEnvironments/"
+    , toPath environmentName
+    , "/privateEndpointConnections"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedEnvironmentPrivateEndpointConnectionsList
+
+-- | @application/json@
+instance Produces ManagedEnvironmentPrivateEndpointConnectionsList MimeJSON
+
+-- *** managedEnvironmentPrivateLinkResourcesGet
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/managedEnvironments\/{environmentName}\/privateLinkResources\/{privateLinkResourceName}@
+--
+-- Get a private link resource for a given managed environment.
+--
+-- Gets the details of a private link resource supported by a managed environment.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedEnvironmentPrivateLinkResourcesGet
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> EnvironmentName
+  -- ^ "environmentName" -  Name of the managed environment.
+  -> PrivateLinkResourceName
+  -- ^ "privateLinkResourceName" -  The name of the private link associated with the Azure resource.
+  -> AzureRequest
+       ManagedEnvironmentPrivateLinkResourcesGet
+       MimeNoContent
+       PrivateLinkResource
+       MimeJSON
+managedEnvironmentPrivateLinkResourcesGet (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (EnvironmentName environmentName) (PrivateLinkResourceName privateLinkResourceName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/managedEnvironments/"
+    , toPath environmentName
+    , "/privateLinkResources/"
+    , toPath privateLinkResourceName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedEnvironmentPrivateLinkResourcesGet
+
+-- | @application/json@
+instance Produces ManagedEnvironmentPrivateLinkResourcesGet MimeJSON
+
+-- *** managedEnvironmentPrivateLinkResourcesList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/managedEnvironments\/{environmentName}\/privateLinkResources@
+--
+-- List private link resources for a given managed environment.
+--
+-- List private link resources for a given managed environment.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedEnvironmentPrivateLinkResourcesList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> EnvironmentName
+  -- ^ "environmentName" -  Name of the managed environment.
+  -> AzureRequest
+       ManagedEnvironmentPrivateLinkResourcesList
+       MimeNoContent
+       PrivateLinkResourceListResult
+       MimeJSON
+managedEnvironmentPrivateLinkResourcesList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (EnvironmentName environmentName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/managedEnvironments/"
+    , toPath environmentName
+    , "/privateLinkResources"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedEnvironmentPrivateLinkResourcesList
+
+-- | @application/json@
+instance Produces ManagedEnvironmentPrivateLinkResourcesList MimeJSON
+
 -- *** managedEnvironmentsCheckMigrationEligibility
 
 -- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/managedEnvironments\/{environmentName}\/checkMigrationEligibility@
@@ -213,6 +1010,48 @@ managedEnvironmentsDelete (ApiVersion apiVersion) (SubscriptionId subscriptionId
 data ManagedEnvironmentsDelete
 
 instance Produces ManagedEnvironmentsDelete MimeNoContent
+
+-- *** managedEnvironmentsDiagnosticsGetRoot
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/managedEnvironments\/{environmentName}\/detectorProperties\/rootApi\/@
+--
+-- Get the properties of a Managed Environment.
+--
+-- Get the properties of a Managed Environment used to host container apps.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+managedEnvironmentsDiagnosticsGetRoot
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> EnvironmentName
+  -- ^ "environmentName" -  Name of the Environment.
+  -> AzureRequest
+       ManagedEnvironmentsDiagnosticsGetRoot
+       MimeNoContent
+       ManagedEnvironment
+       MimeJSON
+managedEnvironmentsDiagnosticsGetRoot (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (EnvironmentName environmentName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/managedEnvironments/"
+    , toPath environmentName
+    , "/detectorProperties/rootApi/"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ManagedEnvironmentsDiagnosticsGetRoot
+
+-- | @application/json@
+instance Produces ManagedEnvironmentsDiagnosticsGetRoot MimeJSON
 
 -- *** managedEnvironmentsGet
 
@@ -446,3 +1285,57 @@ instance Consumes ManagedEnvironmentsUpdate MimeJSON
 
 -- | @application/json@
 instance Produces ManagedEnvironmentsUpdate MimeJSON
+
+-- *** namespacesCheckNameAvailability
+
+-- | @POST \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/managedEnvironments\/{environmentName}\/checkNameAvailability@
+--
+-- Checks the resource name availability.
+--
+-- Checks if resource name is available.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+namespacesCheckNameAvailability
+  :: ( Consumes NamespacesCheckNameAvailability MimeJSON
+     , MimeRender MimeJSON CheckNameAvailabilityRequest
+     )
+  => CheckNameAvailabilityRequest
+  -- ^ "checkNameAvailabilityRequest" -  The check name availability request.
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> EnvironmentName
+  -- ^ "environmentName" -  Name of the Environment.
+  -> AzureRequest
+       NamespacesCheckNameAvailability
+       MimeJSON
+       CheckNameAvailabilityResponse
+       MimeJSON
+namespacesCheckNameAvailability checkNameAvailabilityRequest (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (EnvironmentName environmentName) =
+  _mkRequest
+    "POST"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/managedEnvironments/"
+    , toPath environmentName
+    , "/checkNameAvailability"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` checkNameAvailabilityRequest
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data NamespacesCheckNameAvailability
+
+-- | /Body Param/ "checkNameAvailabilityRequest" - The check name availability request.
+instance HasBodyParam NamespacesCheckNameAvailability CheckNameAvailabilityRequest
+
+-- | @application/json@
+instance Consumes NamespacesCheckNameAvailability MimeJSON
+
+-- | @application/json@
+instance Produces NamespacesCheckNameAvailability MimeJSON

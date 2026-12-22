@@ -111,6 +111,10 @@ newtype ForceDeletionTypes = ForceDeletionTypes {unForceDeletionTypes :: Text}
 
 newtype GroupId = GroupId {unGroupId :: Text} deriving (P.Eq, P.Show)
 
+-- ** OperationId
+
+newtype OperationId = OperationId {unOperationId :: Text} deriving (P.Eq, P.Show)
+
 -- ** ParentResourcePath
 
 newtype ParentResourcePath = ParentResourcePath {unParentResourcePath :: Text}
@@ -964,6 +968,161 @@ mkDeploymentListResult deploymentListResultValue =
   DeploymentListResult
     { deploymentListResultValue
     , deploymentListResultNextLink = Nothing
+    }
+
+-- ** DeploymentOperation
+
+-- | DeploymentOperation
+-- Deployment operation information.
+data DeploymentOperation = DeploymentOperation
+  { deploymentOperationId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Full deployment operation ID.
+  , deploymentOperationOperationId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "operationId" - Deployment operation ID.
+  , deploymentOperationProperties :: !(Maybe DeploymentOperationProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DeploymentOperation
+instance A.FromJSON DeploymentOperation where
+  parseJSON = A.withObject "DeploymentOperation" $ \o ->
+    DeploymentOperation
+      <$> (o .:? "id")
+      <*> (o .:? "operationId")
+      <*> (o .:? "properties")
+
+-- | ToJSON DeploymentOperation
+instance A.ToJSON DeploymentOperation where
+  toJSON DeploymentOperation{..} =
+    _omitNulls
+      [ "id" .= deploymentOperationId
+      , "operationId" .= deploymentOperationOperationId
+      , "properties" .= deploymentOperationProperties
+      ]
+
+-- | Construct a value of type 'DeploymentOperation' (by applying it's required fields, if any)
+mkDeploymentOperation
+  :: DeploymentOperation
+mkDeploymentOperation =
+  DeploymentOperation
+    { deploymentOperationId = Nothing
+    , deploymentOperationOperationId = Nothing
+    , deploymentOperationProperties = Nothing
+    }
+
+-- ** DeploymentOperationProperties
+
+-- | DeploymentOperationProperties
+-- Deployment operation properties.
+data DeploymentOperationProperties = DeploymentOperationProperties
+  { deploymentOperationPropertiesProvisioningOperation :: !(Maybe ProvisioningOperation)
+  -- ^ "provisioningOperation"
+  , deploymentOperationPropertiesProvisioningState :: !(Maybe Text)
+  -- ^ /ReadOnly/ "provisioningState" - The state of the provisioning.
+  , deploymentOperationPropertiesTimestamp :: !(Maybe DateTime)
+  -- ^ /ReadOnly/ "timestamp" - The date and time of the operation.
+  , deploymentOperationPropertiesDuration :: !(Maybe Text)
+  -- ^ /ReadOnly/ "duration" - The duration of the operation.
+  , deploymentOperationPropertiesServiceRequestId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "serviceRequestId" - Deployment operation service request id.
+  , deploymentOperationPropertiesStatusCode :: !(Maybe Text)
+  -- ^ /ReadOnly/ "statusCode" - Operation status code from the resource provider. This property may not be set if a response has not yet been received.
+  , deploymentOperationPropertiesStatusMessage :: !(Maybe StatusMessage)
+  -- ^ "statusMessage"
+  , deploymentOperationPropertiesTargetResource :: !(Maybe TargetResource)
+  -- ^ "targetResource"
+  , deploymentOperationPropertiesRequest :: !(Maybe HttpMessage)
+  -- ^ "request"
+  , deploymentOperationPropertiesResponse :: !(Maybe HttpMessage)
+  -- ^ "response"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DeploymentOperationProperties
+instance A.FromJSON DeploymentOperationProperties where
+  parseJSON = A.withObject "DeploymentOperationProperties" $ \o ->
+    DeploymentOperationProperties
+      <$> (o .:? "provisioningOperation")
+      <*> (o .:? "provisioningState")
+      <*> (o .:? "timestamp")
+      <*> (o .:? "duration")
+      <*> (o .:? "serviceRequestId")
+      <*> (o .:? "statusCode")
+      <*> (o .:? "statusMessage")
+      <*> (o .:? "targetResource")
+      <*> (o .:? "request")
+      <*> (o .:? "response")
+
+-- | ToJSON DeploymentOperationProperties
+instance A.ToJSON DeploymentOperationProperties where
+  toJSON DeploymentOperationProperties{..} =
+    _omitNulls
+      [ "provisioningOperation" .= deploymentOperationPropertiesProvisioningOperation
+      , "provisioningState" .= deploymentOperationPropertiesProvisioningState
+      , "timestamp" .= deploymentOperationPropertiesTimestamp
+      , "duration" .= deploymentOperationPropertiesDuration
+      , "serviceRequestId" .= deploymentOperationPropertiesServiceRequestId
+      , "statusCode" .= deploymentOperationPropertiesStatusCode
+      , "statusMessage" .= deploymentOperationPropertiesStatusMessage
+      , "targetResource" .= deploymentOperationPropertiesTargetResource
+      , "request" .= deploymentOperationPropertiesRequest
+      , "response" .= deploymentOperationPropertiesResponse
+      ]
+
+-- | Construct a value of type 'DeploymentOperationProperties' (by applying it's required fields, if any)
+mkDeploymentOperationProperties
+  :: DeploymentOperationProperties
+mkDeploymentOperationProperties =
+  DeploymentOperationProperties
+    { deploymentOperationPropertiesProvisioningOperation = Nothing
+    , deploymentOperationPropertiesProvisioningState = Nothing
+    , deploymentOperationPropertiesTimestamp = Nothing
+    , deploymentOperationPropertiesDuration = Nothing
+    , deploymentOperationPropertiesServiceRequestId = Nothing
+    , deploymentOperationPropertiesStatusCode = Nothing
+    , deploymentOperationPropertiesStatusMessage = Nothing
+    , deploymentOperationPropertiesTargetResource = Nothing
+    , deploymentOperationPropertiesRequest = Nothing
+    , deploymentOperationPropertiesResponse = Nothing
+    }
+
+-- ** DeploymentOperationsListResult
+
+-- | DeploymentOperationsListResult
+-- List of deployment operations.
+data DeploymentOperationsListResult = DeploymentOperationsListResult
+  { deploymentOperationsListResultValue :: !([DeploymentOperation])
+  -- ^ /Required/ "value" - The DeploymentOperation items on this page
+  , deploymentOperationsListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DeploymentOperationsListResult
+instance A.FromJSON DeploymentOperationsListResult where
+  parseJSON = A.withObject "DeploymentOperationsListResult" $ \o ->
+    DeploymentOperationsListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON DeploymentOperationsListResult
+instance A.ToJSON DeploymentOperationsListResult where
+  toJSON DeploymentOperationsListResult{..} =
+    _omitNulls
+      [ "value" .= deploymentOperationsListResultValue
+      , "nextLink" .= deploymentOperationsListResultNextLink
+      ]
+
+-- | Construct a value of type 'DeploymentOperationsListResult' (by applying it's required fields, if any)
+mkDeploymentOperationsListResult
+  :: [DeploymentOperation]
+  -- ^ 'deploymentOperationsListResultValue': The DeploymentOperation items on this page
+  -> DeploymentOperationsListResult
+mkDeploymentOperationsListResult deploymentOperationsListResultValue =
+  DeploymentOperationsListResult
+    { deploymentOperationsListResultValue
+    , deploymentOperationsListResultNextLink = Nothing
     }
 
 -- ** DeploymentParameter
@@ -1944,6 +2103,37 @@ mkGenericResourceExpanded =
     , genericResourceExpandedProvisioningState = Nothing
     }
 
+-- ** HttpMessage
+
+-- | HttpMessage
+-- HTTP message.
+data HttpMessage = HttpMessage
+  { httpMessageContent :: !(Maybe A.Value)
+  -- ^ "content" - HTTP message content.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON HttpMessage
+instance A.FromJSON HttpMessage where
+  parseJSON = A.withObject "HttpMessage" $ \o ->
+    HttpMessage
+      <$> (o .:? "content")
+
+-- | ToJSON HttpMessage
+instance A.ToJSON HttpMessage where
+  toJSON HttpMessage{..} =
+    _omitNulls
+      [ "content" .= httpMessageContent
+      ]
+
+-- | Construct a value of type 'HttpMessage' (by applying it's required fields, if any)
+mkHttpMessage
+  :: HttpMessage
+mkHttpMessage =
+  HttpMessage
+    { httpMessageContent = Nothing
+    }
+
 -- ** Identity
 
 -- | Identity
@@ -2181,6 +2371,141 @@ mkOnErrorDeploymentExtended =
     , onErrorDeploymentExtendedDeploymentName = Nothing
     }
 
+-- ** Operation
+
+-- | Operation
+-- REST API Operation
+--
+-- Details of a REST API operation, returned from the Resource Provider Operations API
+data Operation = Operation
+  { operationName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the operation, as per Resource-Based Access Control (RBAC). Examples: \&quot;Microsoft.Compute/virtualMachines/write\&quot;, \&quot;Microsoft.Compute/virtualMachines/capture/action\&quot;
+  , operationIsDataAction :: !(Maybe Bool)
+  -- ^ /ReadOnly/ "isDataAction" - Whether the operation applies to data-plane. This is \&quot;true\&quot; for data-plane operations and \&quot;false\&quot; for ARM/control-plane operations.
+  , operationDisplay :: !(Maybe OperationDisplay)
+  -- ^ "display"
+  , operationOrigin :: !(Maybe E'Origin)
+  -- ^ /ReadOnly/ "origin" - The intended executor of the operation; as in Resource Based Access Control (RBAC) and audit logs UX. Default value is \&quot;user,system\&quot;
+  , operationActionType :: !(Maybe E'ActionType)
+  -- ^ /ReadOnly/ "actionType" - Enum. Indicates the action type. \&quot;Internal\&quot; refers to actions that are for internal only APIs.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON Operation
+instance A.FromJSON Operation where
+  parseJSON = A.withObject "Operation" $ \o ->
+    Operation
+      <$> (o .:? "name")
+      <*> (o .:? "isDataAction")
+      <*> (o .:? "display")
+      <*> (o .:? "origin")
+      <*> (o .:? "actionType")
+
+-- | ToJSON Operation
+instance A.ToJSON Operation where
+  toJSON Operation{..} =
+    _omitNulls
+      [ "name" .= operationName
+      , "isDataAction" .= operationIsDataAction
+      , "display" .= operationDisplay
+      , "origin" .= operationOrigin
+      , "actionType" .= operationActionType
+      ]
+
+-- | Construct a value of type 'Operation' (by applying it's required fields, if any)
+mkOperation
+  :: Operation
+mkOperation =
+  Operation
+    { operationName = Nothing
+    , operationIsDataAction = Nothing
+    , operationDisplay = Nothing
+    , operationOrigin = Nothing
+    , operationActionType = Nothing
+    }
+
+-- ** OperationDisplay
+
+-- | OperationDisplay
+-- Localized display information for this particular operation.
+data OperationDisplay = OperationDisplay
+  { operationDisplayProvider :: !(Maybe Text)
+  -- ^ /ReadOnly/ "provider" - The localized friendly form of the resource provider name, e.g. \&quot;Microsoft Monitoring Insights\&quot; or \&quot;Microsoft Compute\&quot;.
+  , operationDisplayResource :: !(Maybe Text)
+  -- ^ /ReadOnly/ "resource" - The localized friendly name of the resource type related to this operation. E.g. \&quot;Virtual Machines\&quot; or \&quot;Job Schedule Collections\&quot;.
+  , operationDisplayOperation :: !(Maybe Text)
+  -- ^ /ReadOnly/ "operation" - The concise, localized friendly name for the operation; suitable for dropdowns. E.g. \&quot;Create or Update Virtual Machine\&quot;, \&quot;Restart Virtual Machine\&quot;.
+  , operationDisplayDescription :: !(Maybe Text)
+  -- ^ /ReadOnly/ "description" - The short, localized friendly description of the operation; suitable for tool tips and detailed views.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON OperationDisplay
+instance A.FromJSON OperationDisplay where
+  parseJSON = A.withObject "OperationDisplay" $ \o ->
+    OperationDisplay
+      <$> (o .:? "provider")
+      <*> (o .:? "resource")
+      <*> (o .:? "operation")
+      <*> (o .:? "description")
+
+-- | ToJSON OperationDisplay
+instance A.ToJSON OperationDisplay where
+  toJSON OperationDisplay{..} =
+    _omitNulls
+      [ "provider" .= operationDisplayProvider
+      , "resource" .= operationDisplayResource
+      , "operation" .= operationDisplayOperation
+      , "description" .= operationDisplayDescription
+      ]
+
+-- | Construct a value of type 'OperationDisplay' (by applying it's required fields, if any)
+mkOperationDisplay
+  :: OperationDisplay
+mkOperationDisplay =
+  OperationDisplay
+    { operationDisplayProvider = Nothing
+    , operationDisplayResource = Nothing
+    , operationDisplayOperation = Nothing
+    , operationDisplayDescription = Nothing
+    }
+
+-- ** OperationListResult
+
+-- | OperationListResult
+-- A list of REST API operations supported by an Azure Resource Provider. It contains an URL link to get the next set of results.
+data OperationListResult = OperationListResult
+  { operationListResultValue :: !(Maybe [Operation])
+  -- ^ /ReadOnly/ "value" - List of operations supported by the resource provider
+  , operationListResultNextLink :: !(Maybe Text)
+  -- ^ /ReadOnly/ "nextLink" - URL to get the next set of operation list results (if there are any).
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON OperationListResult
+instance A.FromJSON OperationListResult where
+  parseJSON = A.withObject "OperationListResult" $ \o ->
+    OperationListResult
+      <$> (o .:? "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON OperationListResult
+instance A.ToJSON OperationListResult where
+  toJSON OperationListResult{..} =
+    _omitNulls
+      [ "value" .= operationListResultValue
+      , "nextLink" .= operationListResultNextLink
+      ]
+
+-- | Construct a value of type 'OperationListResult' (by applying it's required fields, if any)
+mkOperationListResult
+  :: OperationListResult
+mkOperationListResult =
+  OperationListResult
+    { operationListResultValue = Nothing
+    , operationListResultNextLink = Nothing
+    }
+
 -- ** ParametersLink
 
 -- | ParametersLink
@@ -2217,6 +2542,52 @@ mkParametersLink parametersLinkUri =
   ParametersLink
     { parametersLinkUri
     , parametersLinkContentVersion = Nothing
+    }
+
+-- ** Permission
+
+-- | Permission
+-- Role definition permissions.
+data Permission = Permission
+  { permissionActions :: !(Maybe [Text])
+  -- ^ "actions" - Allowed actions.
+  , permissionNotActions :: !(Maybe [Text])
+  -- ^ "notActions" - Denied actions.
+  , permissionDataActions :: !(Maybe [Text])
+  -- ^ "dataActions" - Allowed Data actions.
+  , permissionNotDataActions :: !(Maybe [Text])
+  -- ^ "notDataActions" - Denied Data actions.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON Permission
+instance A.FromJSON Permission where
+  parseJSON = A.withObject "Permission" $ \o ->
+    Permission
+      <$> (o .:? "actions")
+      <*> (o .:? "notActions")
+      <*> (o .:? "dataActions")
+      <*> (o .:? "notDataActions")
+
+-- | ToJSON Permission
+instance A.ToJSON Permission where
+  toJSON Permission{..} =
+    _omitNulls
+      [ "actions" .= permissionActions
+      , "notActions" .= permissionNotActions
+      , "dataActions" .= permissionDataActions
+      , "notDataActions" .= permissionNotDataActions
+      ]
+
+-- | Construct a value of type 'Permission' (by applying it's required fields, if any)
+mkPermission
+  :: Permission
+mkPermission =
+  Permission
+    { permissionActions = Nothing
+    , permissionNotActions = Nothing
+    , permissionDataActions = Nothing
+    , permissionNotDataActions = Nothing
     }
 
 -- ** Plan
@@ -2326,6 +2697,37 @@ mkProvider =
     , providerProviderAuthorizationConsentState = Nothing
     }
 
+-- ** ProviderConsentDefinition
+
+-- | ProviderConsentDefinition
+-- The provider consent.
+data ProviderConsentDefinition = ProviderConsentDefinition
+  { providerConsentDefinitionConsentToAuthorization :: !(Maybe Bool)
+  -- ^ "consentToAuthorization" - A value indicating whether authorization is consented or not.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ProviderConsentDefinition
+instance A.FromJSON ProviderConsentDefinition where
+  parseJSON = A.withObject "ProviderConsentDefinition" $ \o ->
+    ProviderConsentDefinition
+      <$> (o .:? "consentToAuthorization")
+
+-- | ToJSON ProviderConsentDefinition
+instance A.ToJSON ProviderConsentDefinition where
+  toJSON ProviderConsentDefinition{..} =
+    _omitNulls
+      [ "consentToAuthorization" .= providerConsentDefinitionConsentToAuthorization
+      ]
+
+-- | Construct a value of type 'ProviderConsentDefinition' (by applying it's required fields, if any)
+mkProviderConsentDefinition
+  :: ProviderConsentDefinition
+mkProviderConsentDefinition =
+  ProviderConsentDefinition
+    { providerConsentDefinitionConsentToAuthorization = Nothing
+    }
+
 -- ** ProviderExtendedLocation
 
 -- | ProviderExtendedLocation
@@ -2365,6 +2767,160 @@ mkProviderExtendedLocation =
     { providerExtendedLocationLocation = Nothing
     , providerExtendedLocationType = Nothing
     , providerExtendedLocationExtendedLocations = Nothing
+    }
+
+-- ** ProviderListResult
+
+-- | ProviderListResult
+-- List of resource providers.
+data ProviderListResult = ProviderListResult
+  { providerListResultValue :: !([Provider])
+  -- ^ /Required/ "value" - The Provider items on this page
+  , providerListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ProviderListResult
+instance A.FromJSON ProviderListResult where
+  parseJSON = A.withObject "ProviderListResult" $ \o ->
+    ProviderListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON ProviderListResult
+instance A.ToJSON ProviderListResult where
+  toJSON ProviderListResult{..} =
+    _omitNulls
+      [ "value" .= providerListResultValue
+      , "nextLink" .= providerListResultNextLink
+      ]
+
+-- | Construct a value of type 'ProviderListResult' (by applying it's required fields, if any)
+mkProviderListResult
+  :: [Provider]
+  -- ^ 'providerListResultValue': The Provider items on this page
+  -> ProviderListResult
+mkProviderListResult providerListResultValue =
+  ProviderListResult
+    { providerListResultValue
+    , providerListResultNextLink = Nothing
+    }
+
+-- ** ProviderPermission
+
+-- | ProviderPermission
+-- The provider permission
+data ProviderPermission = ProviderPermission
+  { providerPermissionApplicationId :: !(Maybe Text)
+  -- ^ "applicationId" - The application id.
+  , providerPermissionRoleDefinition :: !(Maybe RoleDefinition)
+  -- ^ "roleDefinition"
+  , providerPermissionManagedByRoleDefinition :: !(Maybe RoleDefinition)
+  -- ^ "managedByRoleDefinition"
+  , providerPermissionProviderAuthorizationConsentState
+      :: !(Maybe ProviderAuthorizationConsentState)
+  -- ^ "providerAuthorizationConsentState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ProviderPermission
+instance A.FromJSON ProviderPermission where
+  parseJSON = A.withObject "ProviderPermission" $ \o ->
+    ProviderPermission
+      <$> (o .:? "applicationId")
+      <*> (o .:? "roleDefinition")
+      <*> (o .:? "managedByRoleDefinition")
+      <*> (o .:? "providerAuthorizationConsentState")
+
+-- | ToJSON ProviderPermission
+instance A.ToJSON ProviderPermission where
+  toJSON ProviderPermission{..} =
+    _omitNulls
+      [ "applicationId" .= providerPermissionApplicationId
+      , "roleDefinition" .= providerPermissionRoleDefinition
+      , "managedByRoleDefinition" .= providerPermissionManagedByRoleDefinition
+      , "providerAuthorizationConsentState" .= providerPermissionProviderAuthorizationConsentState
+      ]
+
+-- | Construct a value of type 'ProviderPermission' (by applying it's required fields, if any)
+mkProviderPermission
+  :: ProviderPermission
+mkProviderPermission =
+  ProviderPermission
+    { providerPermissionApplicationId = Nothing
+    , providerPermissionRoleDefinition = Nothing
+    , providerPermissionManagedByRoleDefinition = Nothing
+    , providerPermissionProviderAuthorizationConsentState = Nothing
+    }
+
+-- ** ProviderPermissionListResult
+
+-- | ProviderPermissionListResult
+-- List of provider permissions.
+data ProviderPermissionListResult = ProviderPermissionListResult
+  { providerPermissionListResultValue :: !([ProviderPermission])
+  -- ^ /Required/ "value" - The ProviderPermission items on this page
+  , providerPermissionListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ProviderPermissionListResult
+instance A.FromJSON ProviderPermissionListResult where
+  parseJSON = A.withObject "ProviderPermissionListResult" $ \o ->
+    ProviderPermissionListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON ProviderPermissionListResult
+instance A.ToJSON ProviderPermissionListResult where
+  toJSON ProviderPermissionListResult{..} =
+    _omitNulls
+      [ "value" .= providerPermissionListResultValue
+      , "nextLink" .= providerPermissionListResultNextLink
+      ]
+
+-- | Construct a value of type 'ProviderPermissionListResult' (by applying it's required fields, if any)
+mkProviderPermissionListResult
+  :: [ProviderPermission]
+  -- ^ 'providerPermissionListResultValue': The ProviderPermission items on this page
+  -> ProviderPermissionListResult
+mkProviderPermissionListResult providerPermissionListResultValue =
+  ProviderPermissionListResult
+    { providerPermissionListResultValue
+    , providerPermissionListResultNextLink = Nothing
+    }
+
+-- ** ProviderRegistrationRequest
+
+-- | ProviderRegistrationRequest
+-- The provider registration definition.
+data ProviderRegistrationRequest = ProviderRegistrationRequest
+  { providerRegistrationRequestThirdPartyProviderConsent :: !(Maybe ProviderConsentDefinition)
+  -- ^ "thirdPartyProviderConsent"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ProviderRegistrationRequest
+instance A.FromJSON ProviderRegistrationRequest where
+  parseJSON = A.withObject "ProviderRegistrationRequest" $ \o ->
+    ProviderRegistrationRequest
+      <$> (o .:? "thirdPartyProviderConsent")
+
+-- | ToJSON ProviderRegistrationRequest
+instance A.ToJSON ProviderRegistrationRequest where
+  toJSON ProviderRegistrationRequest{..} =
+    _omitNulls
+      [ "thirdPartyProviderConsent" .= providerRegistrationRequestThirdPartyProviderConsent
+      ]
+
+-- | Construct a value of type 'ProviderRegistrationRequest' (by applying it's required fields, if any)
+mkProviderRegistrationRequest
+  :: ProviderRegistrationRequest
+mkProviderRegistrationRequest =
+  ProviderRegistrationRequest
+    { providerRegistrationRequestThirdPartyProviderConsent = Nothing
     }
 
 -- ** ProviderResourceType
@@ -2441,6 +2997,44 @@ mkProviderResourceType =
     , providerResourceTypeApiProfiles = Nothing
     , providerResourceTypeCapabilities = Nothing
     , providerResourceTypeProperties = Nothing
+    }
+
+-- ** ProviderResourceTypeListResult
+
+-- | ProviderResourceTypeListResult
+-- List of resource types of a resource provider.
+data ProviderResourceTypeListResult = ProviderResourceTypeListResult
+  { providerResourceTypeListResultValue :: !([ProviderResourceType])
+  -- ^ /Required/ "value" - The ProviderResourceType items on this page
+  , providerResourceTypeListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ProviderResourceTypeListResult
+instance A.FromJSON ProviderResourceTypeListResult where
+  parseJSON = A.withObject "ProviderResourceTypeListResult" $ \o ->
+    ProviderResourceTypeListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON ProviderResourceTypeListResult
+instance A.ToJSON ProviderResourceTypeListResult where
+  toJSON ProviderResourceTypeListResult{..} =
+    _omitNulls
+      [ "value" .= providerResourceTypeListResultValue
+      , "nextLink" .= providerResourceTypeListResultNextLink
+      ]
+
+-- | Construct a value of type 'ProviderResourceTypeListResult' (by applying it's required fields, if any)
+mkProviderResourceTypeListResult
+  :: [ProviderResourceType]
+  -- ^ 'providerResourceTypeListResultValue': The ProviderResourceType items on this page
+  -> ProviderResourceTypeListResult
+mkProviderResourceTypeListResult providerResourceTypeListResultValue =
+  ProviderResourceTypeListResult
+    { providerResourceTypeListResultValue
+    , providerResourceTypeListResultNextLink = Nothing
     }
 
 -- ** ProxyResource
@@ -2892,6 +3486,57 @@ mkResourcesMoveInfo =
     , resourcesMoveInfoTargetResourceGroup = Nothing
     }
 
+-- ** RoleDefinition
+
+-- | RoleDefinition
+-- Role definition properties.
+data RoleDefinition = RoleDefinition
+  { roleDefinitionId :: !(Maybe Text)
+  -- ^ "id" - The role definition ID.
+  , roleDefinitionName :: !(Maybe Text)
+  -- ^ "name" - The role definition name.
+  , roleDefinitionIsServiceRole :: !(Maybe Bool)
+  -- ^ "isServiceRole" - If this is a service role.
+  , roleDefinitionPermissions :: !(Maybe [Permission])
+  -- ^ "permissions" - Role definition permissions.
+  , roleDefinitionScopes :: !(Maybe [Text])
+  -- ^ "scopes" - Role definition assignable scopes.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RoleDefinition
+instance A.FromJSON RoleDefinition where
+  parseJSON = A.withObject "RoleDefinition" $ \o ->
+    RoleDefinition
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "isServiceRole")
+      <*> (o .:? "permissions")
+      <*> (o .:? "scopes")
+
+-- | ToJSON RoleDefinition
+instance A.ToJSON RoleDefinition where
+  toJSON RoleDefinition{..} =
+    _omitNulls
+      [ "id" .= roleDefinitionId
+      , "name" .= roleDefinitionName
+      , "isServiceRole" .= roleDefinitionIsServiceRole
+      , "permissions" .= roleDefinitionPermissions
+      , "scopes" .= roleDefinitionScopes
+      ]
+
+-- | Construct a value of type 'RoleDefinition' (by applying it's required fields, if any)
+mkRoleDefinition
+  :: RoleDefinition
+mkRoleDefinition =
+  RoleDefinition
+    { roleDefinitionId = Nothing
+    , roleDefinitionName = Nothing
+    , roleDefinitionIsServiceRole = Nothing
+    , roleDefinitionPermissions = Nothing
+    , roleDefinitionScopes = Nothing
+    }
+
 -- ** ScopedDeployment
 
 -- | ScopedDeployment
@@ -3031,6 +3676,42 @@ mkSku =
     , skuFamily = Nothing
     , skuModel = Nothing
     , skuCapacity = Nothing
+    }
+
+-- ** StatusMessage
+
+-- | StatusMessage
+-- Operation status message object.
+data StatusMessage = StatusMessage
+  { statusMessageStatus :: !(Maybe Text)
+  -- ^ "status" - Status of the deployment operation.
+  , statusMessageError :: !(Maybe ErrorResponse)
+  -- ^ "error"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON StatusMessage
+instance A.FromJSON StatusMessage where
+  parseJSON = A.withObject "StatusMessage" $ \o ->
+    StatusMessage
+      <$> (o .:? "status")
+      <*> (o .:? "error")
+
+-- | ToJSON StatusMessage
+instance A.ToJSON StatusMessage where
+  toJSON StatusMessage{..} =
+    _omitNulls
+      [ "status" .= statusMessageStatus
+      , "error" .= statusMessageError
+      ]
+
+-- | Construct a value of type 'StatusMessage' (by applying it's required fields, if any)
+mkStatusMessage
+  :: StatusMessage
+mkStatusMessage =
+  StatusMessage
+    { statusMessageStatus = Nothing
+    , statusMessageError = Nothing
     }
 
 -- ** SystemData
@@ -3367,6 +4048,72 @@ mkTagsResource tagsResourceProperties =
     , tagsResourceType = Nothing
     , tagsResourceSystemData = Nothing
     , tagsResourceProperties
+    }
+
+-- ** TargetResource
+
+-- | TargetResource
+-- Target resource.
+data TargetResource = TargetResource
+  { targetResourceId :: !(Maybe Text)
+  -- ^ "id" - The Azure resource ID of the resource.
+  , targetResourceResourceName :: !(Maybe Text)
+  -- ^ "resourceName" - The name of the resource.
+  , targetResourceResourceType :: !(Maybe Text)
+  -- ^ "resourceType" - The type of the resource.
+  , targetResourceExtension :: !(Maybe DeploymentExtensionDefinition)
+  -- ^ "extension"
+  , targetResourceIdentifiers :: !(Maybe A.Value)
+  -- ^ "identifiers" - The extensible resource identifiers.
+  , targetResourceApiVersion :: !(Maybe Text)
+  -- ^ "apiVersion" - The API version the resource was deployed with.
+  , targetResourceSymbolicName :: !(Maybe Text)
+  -- ^ "symbolicName" - The symbolic name of the resource as defined in the deployment template.
+  , targetResourceSymbolicNamePath :: !(Maybe [Text])
+  -- ^ "symbolicNamePath" - The symbolic name path to the resource in the deployment template, including nested deployment(s) and extension if applicable.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON TargetResource
+instance A.FromJSON TargetResource where
+  parseJSON = A.withObject "TargetResource" $ \o ->
+    TargetResource
+      <$> (o .:? "id")
+      <*> (o .:? "resourceName")
+      <*> (o .:? "resourceType")
+      <*> (o .:? "extension")
+      <*> (o .:? "identifiers")
+      <*> (o .:? "apiVersion")
+      <*> (o .:? "symbolicName")
+      <*> (o .:? "symbolicNamePath")
+
+-- | ToJSON TargetResource
+instance A.ToJSON TargetResource where
+  toJSON TargetResource{..} =
+    _omitNulls
+      [ "id" .= targetResourceId
+      , "resourceName" .= targetResourceResourceName
+      , "resourceType" .= targetResourceResourceType
+      , "extension" .= targetResourceExtension
+      , "identifiers" .= targetResourceIdentifiers
+      , "apiVersion" .= targetResourceApiVersion
+      , "symbolicName" .= targetResourceSymbolicName
+      , "symbolicNamePath" .= targetResourceSymbolicNamePath
+      ]
+
+-- | Construct a value of type 'TargetResource' (by applying it's required fields, if any)
+mkTargetResource
+  :: TargetResource
+mkTargetResource =
+  TargetResource
+    { targetResourceId = Nothing
+    , targetResourceResourceName = Nothing
+    , targetResourceResourceType = Nothing
+    , targetResourceExtension = Nothing
+    , targetResourceIdentifiers = Nothing
+    , targetResourceApiVersion = Nothing
+    , targetResourceSymbolicName = Nothing
+    , targetResourceSymbolicNamePath = Nothing
     }
 
 -- ** TemplateHashResult
@@ -4119,6 +4866,40 @@ toDeploymentMode = \case
   "Complete" -> P.Right DeploymentMode'Complete
   s -> P.Left $ "toDeploymentMode: enum parse failure: " P.++ P.show s
 
+-- ** E'ActionType
+
+-- | Enum of 'Text' .
+-- Enum. Indicates the action type. \"Internal\" refers to actions that are for internal only APIs.
+data E'ActionType
+  = -- | @"Internal"@
+    E'ActionType'Internal
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON E'ActionType where toJSON = A.toJSON . fromE'ActionType
+
+instance A.FromJSON E'ActionType where
+  parseJSON o = P.either P.fail (pure . P.id) . toE'ActionType =<< A.parseJSON o
+
+instance WH.ToHttpApiData E'ActionType where
+  toQueryParam = WH.toQueryParam . fromE'ActionType
+
+instance WH.FromHttpApiData E'ActionType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'ActionType
+
+instance MimeRender MimeMultipartFormData E'ActionType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'ActionType' enum
+fromE'ActionType :: E'ActionType -> Text
+fromE'ActionType = \case
+  E'ActionType'Internal -> "Internal"
+
+-- | parse 'E'ActionType' enum
+toE'ActionType :: Text -> P.Either String E'ActionType
+toE'ActionType = \case
+  "Internal" -> P.Right E'ActionType'Internal
+  s -> P.Left $ "toE'ActionType: enum parse failure: " P.++ P.show s
+
 -- ** E'CreatedByType
 
 -- | Enum of 'Text' .
@@ -4164,6 +4945,47 @@ toE'CreatedByType = \case
   "ManagedIdentity" -> P.Right E'CreatedByType'ManagedIdentity
   "Key" -> P.Right E'CreatedByType'Key
   s -> P.Left $ "toE'CreatedByType: enum parse failure: " P.++ P.show s
+
+-- ** E'Origin
+
+-- | Enum of 'Text' .
+-- The intended executor of the operation; as in Resource Based Access Control (RBAC) and audit logs UX. Default value is \"user,system\"
+data E'Origin
+  = -- | @"user"@
+    E'Origin'User
+  | -- | @"system"@
+    E'Origin'System
+  | -- | @"user,system"@
+    E'Origin'Usersystem
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON E'Origin where toJSON = A.toJSON . fromE'Origin
+
+instance A.FromJSON E'Origin where
+  parseJSON o = P.either P.fail (pure . P.id) . toE'Origin =<< A.parseJSON o
+
+instance WH.ToHttpApiData E'Origin where toQueryParam = WH.toQueryParam . fromE'Origin
+
+instance WH.FromHttpApiData E'Origin where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'Origin
+
+instance MimeRender MimeMultipartFormData E'Origin where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'Origin' enum
+fromE'Origin :: E'Origin -> Text
+fromE'Origin = \case
+  E'Origin'User -> "user"
+  E'Origin'System -> "system"
+  E'Origin'Usersystem -> "user,system"
+
+-- | parse 'E'Origin' enum
+toE'Origin :: Text -> P.Either String E'Origin
+toE'Origin = \case
+  "user" -> P.Right E'Origin'User
+  "system" -> P.Right E'Origin'System
+  "user,system" -> P.Right E'Origin'Usersystem
+  s -> P.Left $ "toE'Origin: enum parse failure: " P.++ P.show s
 
 -- ** ExportTemplateOutputFormat
 
@@ -4460,6 +5282,77 @@ toProviderAuthorizationConsentState = \case
   "NotRequired" -> P.Right ProviderAuthorizationConsentState'NotRequired
   "Consented" -> P.Right ProviderAuthorizationConsentState'Consented
   s -> P.Left $ "toProviderAuthorizationConsentState: enum parse failure: " P.++ P.show s
+
+-- ** ProvisioningOperation
+
+-- | Enum of 'Text' .
+-- The name of the current provisioning operation.
+data ProvisioningOperation
+  = -- | @"NotSpecified"@
+    ProvisioningOperation'NotSpecified
+  | -- | @"Create"@
+    ProvisioningOperation'Create
+  | -- | @"Delete"@
+    ProvisioningOperation'Delete
+  | -- | @"Waiting"@
+    ProvisioningOperation'Waiting
+  | -- | @"AzureAsyncOperationWaiting"@
+    ProvisioningOperation'AzureAsyncOperationWaiting
+  | -- | @"ResourceCacheWaiting"@
+    ProvisioningOperation'ResourceCacheWaiting
+  | -- | @"Action"@
+    ProvisioningOperation'Action
+  | -- | @"Read"@
+    ProvisioningOperation'Read
+  | -- | @"EvaluateDeploymentOutput"@
+    ProvisioningOperation'EvaluateDeploymentOutput
+  | -- | @"DeploymentCleanup"@
+    ProvisioningOperation'DeploymentCleanup
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON ProvisioningOperation where
+  toJSON = A.toJSON . fromProvisioningOperation
+
+instance A.FromJSON ProvisioningOperation where
+  parseJSON o = P.either P.fail (pure . P.id) . toProvisioningOperation =<< A.parseJSON o
+
+instance WH.ToHttpApiData ProvisioningOperation where
+  toQueryParam = WH.toQueryParam . fromProvisioningOperation
+
+instance WH.FromHttpApiData ProvisioningOperation where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toProvisioningOperation
+
+instance MimeRender MimeMultipartFormData ProvisioningOperation where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'ProvisioningOperation' enum
+fromProvisioningOperation :: ProvisioningOperation -> Text
+fromProvisioningOperation = \case
+  ProvisioningOperation'NotSpecified -> "NotSpecified"
+  ProvisioningOperation'Create -> "Create"
+  ProvisioningOperation'Delete -> "Delete"
+  ProvisioningOperation'Waiting -> "Waiting"
+  ProvisioningOperation'AzureAsyncOperationWaiting -> "AzureAsyncOperationWaiting"
+  ProvisioningOperation'ResourceCacheWaiting -> "ResourceCacheWaiting"
+  ProvisioningOperation'Action -> "Action"
+  ProvisioningOperation'Read -> "Read"
+  ProvisioningOperation'EvaluateDeploymentOutput -> "EvaluateDeploymentOutput"
+  ProvisioningOperation'DeploymentCleanup -> "DeploymentCleanup"
+
+-- | parse 'ProvisioningOperation' enum
+toProvisioningOperation :: Text -> P.Either String ProvisioningOperation
+toProvisioningOperation = \case
+  "NotSpecified" -> P.Right ProvisioningOperation'NotSpecified
+  "Create" -> P.Right ProvisioningOperation'Create
+  "Delete" -> P.Right ProvisioningOperation'Delete
+  "Waiting" -> P.Right ProvisioningOperation'Waiting
+  "AzureAsyncOperationWaiting" -> P.Right ProvisioningOperation'AzureAsyncOperationWaiting
+  "ResourceCacheWaiting" -> P.Right ProvisioningOperation'ResourceCacheWaiting
+  "Action" -> P.Right ProvisioningOperation'Action
+  "Read" -> P.Right ProvisioningOperation'Read
+  "EvaluateDeploymentOutput" -> P.Right ProvisioningOperation'EvaluateDeploymentOutput
+  "DeploymentCleanup" -> P.Right ProvisioningOperation'DeploymentCleanup
+  s -> P.Left $ "toProvisioningOperation: enum parse failure: " P.++ P.show s
 
 -- ** ProvisioningState
 

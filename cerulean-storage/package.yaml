@@ -2,7 +2,7 @@
 name: cerulean-storage
 synopsis: Client for the Azure Storage resource management API
 description: |
-  Generated client for the Azure Storage resource management API (a subset of operations),
+  Generated client for the Azure Storage resource management API,
   built on cerulean-core.
 library:
   source-dirs: lib

@@ -11,9 +11,73 @@
 -- |
 -- Module : Cerulean.ContainerApps.API
 module Cerulean.ContainerApps.API (
+  module Cerulean.ContainerApps.API.AvailableEnvironmentModes,
+  module Cerulean.ContainerApps.API.AvailableWorkloadProfiles,
+  module Cerulean.ContainerApps.API.AzureFunctionsOnContainerApps,
+  module Cerulean.ContainerApps.API.BillingMeters,
+  module Cerulean.ContainerApps.API.Certificates,
+  module Cerulean.ContainerApps.API.ConnectedEnvironments,
+  module Cerulean.ContainerApps.API.ConnectedEnvironmentsStorages,
   module Cerulean.ContainerApps.API.ContainerApps,
+  module Cerulean.ContainerApps.API.ContainerAppsAuthConfigs,
+  module Cerulean.ContainerApps.API.ContainerAppsLabelHistory,
+  module Cerulean.ContainerApps.API.ContainerAppsRevisionReplicas,
+  module Cerulean.ContainerApps.API.ContainerAppsRevisions,
+  module Cerulean.ContainerApps.API.ContainerAppsSessionPools,
+  module Cerulean.ContainerApps.API.ContainerAppsSourceControls,
+  module Cerulean.ContainerApps.API.DaprComponentResiliencyPolicies,
+  module Cerulean.ContainerApps.API.DaprComponents,
+  module Cerulean.ContainerApps.API.Diagnostics,
+  module Cerulean.ContainerApps.API.DotNetComponents,
+  module Cerulean.ContainerApps.API.FunctionsExtension,
+  module Cerulean.ContainerApps.API.HttpRouteConfig,
+  module Cerulean.ContainerApps.API.JavaComponents,
+  module Cerulean.ContainerApps.API.Jobs,
+  module Cerulean.ContainerApps.API.LogicApps,
+  module Cerulean.ContainerApps.API.MaintenanceConfigurations,
+  module Cerulean.ContainerApps.API.ManagedCertificates,
   module Cerulean.ContainerApps.API.ManagedEnvironments,
+  module Cerulean.ContainerApps.API.ManagedEnvironmentsStorages,
+  module Cerulean.ContainerApps.API.Operations,
+  module Cerulean.ContainerApps.API.PrivateEndpointConnections,
+  module Cerulean.ContainerApps.API.PrivateLinkResources,
+  module Cerulean.ContainerApps.API.SandboxGroups,
+  module Cerulean.ContainerApps.API.Subscriptions,
+  module Cerulean.ContainerApps.API.Usages,
+  module Cerulean.ContainerApps.API.VnetConnections,
 ) where
 
+import Cerulean.ContainerApps.API.AvailableEnvironmentModes
+import Cerulean.ContainerApps.API.AvailableWorkloadProfiles
+import Cerulean.ContainerApps.API.AzureFunctionsOnContainerApps
+import Cerulean.ContainerApps.API.BillingMeters
+import Cerulean.ContainerApps.API.Certificates
+import Cerulean.ContainerApps.API.ConnectedEnvironments
+import Cerulean.ContainerApps.API.ConnectedEnvironmentsStorages
 import Cerulean.ContainerApps.API.ContainerApps
+import Cerulean.ContainerApps.API.ContainerAppsAuthConfigs
+import Cerulean.ContainerApps.API.ContainerAppsLabelHistory
+import Cerulean.ContainerApps.API.ContainerAppsRevisionReplicas
+import Cerulean.ContainerApps.API.ContainerAppsRevisions
+import Cerulean.ContainerApps.API.ContainerAppsSessionPools
+import Cerulean.ContainerApps.API.ContainerAppsSourceControls
+import Cerulean.ContainerApps.API.DaprComponentResiliencyPolicies
+import Cerulean.ContainerApps.API.DaprComponents
+import Cerulean.ContainerApps.API.Diagnostics
+import Cerulean.ContainerApps.API.DotNetComponents
+import Cerulean.ContainerApps.API.FunctionsExtension
+import Cerulean.ContainerApps.API.HttpRouteConfig
+import Cerulean.ContainerApps.API.JavaComponents
+import Cerulean.ContainerApps.API.Jobs
+import Cerulean.ContainerApps.API.LogicApps
+import Cerulean.ContainerApps.API.MaintenanceConfigurations
+import Cerulean.ContainerApps.API.ManagedCertificates
 import Cerulean.ContainerApps.API.ManagedEnvironments
+import Cerulean.ContainerApps.API.ManagedEnvironmentsStorages
+import Cerulean.ContainerApps.API.Operations
+import Cerulean.ContainerApps.API.PrivateEndpointConnections
+import Cerulean.ContainerApps.API.PrivateLinkResources
+import Cerulean.ContainerApps.API.SandboxGroups
+import Cerulean.ContainerApps.API.Subscriptions
+import Cerulean.ContainerApps.API.Usages
+import Cerulean.ContainerApps.API.VnetConnections

@@ -473,8 +473,8 @@ virtualMachineScaleSetsGet (ApiVersion apiVersion) (SubscriptionId subscriptionI
 data VirtualMachineScaleSetsGet
 
 -- | /Optional Param/ "$expand" - The expand expression to apply on the operation. 'UserData' retrieves the UserData property of the VM scale set that was provided by the user during the VM scale set Create/Update operation
-instance HasOptionalParam VirtualMachineScaleSetsGet Expand3 where
-  applyOptionalParam req (Expand3 xs) =
+instance HasOptionalParam VirtualMachineScaleSetsGet Expand7 where
+  applyOptionalParam req (Expand7 xs) =
     req `addQuery` toQuery ("$expand", Just xs)
 
 -- | @application/json@

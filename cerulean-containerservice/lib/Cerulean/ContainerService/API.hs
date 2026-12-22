@@ -12,8 +12,26 @@
 -- Module : Cerulean.ContainerService.API
 module Cerulean.ContainerService.API (
   module Cerulean.ContainerService.API.AgentPools,
+  module Cerulean.ContainerService.API.IdentityBindings,
+  module Cerulean.ContainerService.API.Machines,
+  module Cerulean.ContainerService.API.MaintenanceConfigurations,
   module Cerulean.ContainerService.API.ManagedClusters,
+  module Cerulean.ContainerService.API.ManagedNamespaces,
+  module Cerulean.ContainerService.API.PrivateEndpointConnections,
+  module Cerulean.ContainerService.API.PrivateLinkResources,
+  module Cerulean.ContainerService.API.ResolvePrivateLinkServiceId,
+  module Cerulean.ContainerService.API.Snapshots,
+  module Cerulean.ContainerService.API.TrustedAccess,
 ) where
 
 import Cerulean.ContainerService.API.AgentPools
+import Cerulean.ContainerService.API.IdentityBindings
+import Cerulean.ContainerService.API.Machines
+import Cerulean.ContainerService.API.MaintenanceConfigurations
 import Cerulean.ContainerService.API.ManagedClusters
+import Cerulean.ContainerService.API.ManagedNamespaces
+import Cerulean.ContainerService.API.PrivateEndpointConnections
+import Cerulean.ContainerService.API.PrivateLinkResources
+import Cerulean.ContainerService.API.ResolvePrivateLinkServiceId
+import Cerulean.ContainerService.API.Snapshots
+import Cerulean.ContainerService.API.TrustedAccess

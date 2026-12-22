@@ -75,6 +75,284 @@ import qualified Prelude as P
 
 -- ** ContainerApps
 
+-- *** containerAppPrivateEndpointConnectionsCreateOrUpdate
+
+-- | @PUT \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/containerApps\/{containerAppName}\/privateEndpointConnections\/{privateEndpointConnectionName}@
+--
+-- Update the state of a private endpoint connection for a given Container App.
+--
+-- Creates a private endpoint connection or updates its connection state for a Container App.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+containerAppPrivateEndpointConnectionsCreateOrUpdate
+  :: ( Consumes ContainerAppPrivateEndpointConnectionsCreateOrUpdate MimeJSON
+     , MimeRender MimeJSON PrivateEndpointConnection
+     )
+  => PrivateEndpointConnection
+  -- ^ "privateEndpointConnectionEnvelope" -  The resource of private endpoint and its properties
+  -> ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ContainerAppName
+  -- ^ "containerAppName" -  Name of the Container App.
+  -> PrivateEndpointConnectionName
+  -- ^ "privateEndpointConnectionName" -  Name of the Private Endpoint Connection.
+  -> AzureRequest
+       ContainerAppPrivateEndpointConnectionsCreateOrUpdate
+       MimeJSON
+       PrivateEndpointConnection
+       MimeJSON
+containerAppPrivateEndpointConnectionsCreateOrUpdate privateEndpointConnectionEnvelope (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ContainerAppName containerAppName) (PrivateEndpointConnectionName privateEndpointConnectionName) =
+  _mkRequest
+    "PUT"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/containerApps/"
+    , toPath containerAppName
+    , "/privateEndpointConnections/"
+    , toPath privateEndpointConnectionName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `setBodyParam` privateEndpointConnectionEnvelope
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ContainerAppPrivateEndpointConnectionsCreateOrUpdate
+
+-- | /Body Param/ "privateEndpointConnectionEnvelope" - The resource of private endpoint and its properties
+instance
+  HasBodyParam
+    ContainerAppPrivateEndpointConnectionsCreateOrUpdate
+    PrivateEndpointConnection
+
+-- | @application/json@
+instance Consumes ContainerAppPrivateEndpointConnectionsCreateOrUpdate MimeJSON
+
+-- | @application/json@
+instance Produces ContainerAppPrivateEndpointConnectionsCreateOrUpdate MimeJSON
+
+-- *** containerAppPrivateEndpointConnectionsDelete
+
+-- | @DELETE \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/containerApps\/{containerAppName}\/privateEndpointConnections\/{privateEndpointConnectionName}@
+--
+-- Delete a private endpoint connection for a given Container App.
+--
+-- Deletes the specified private endpoint connection associated with a Container App.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+containerAppPrivateEndpointConnectionsDelete
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ContainerAppName
+  -- ^ "containerAppName" -  Name of the Container App.
+  -> PrivateEndpointConnectionName
+  -- ^ "privateEndpointConnectionName" -  Name of the Private Endpoint Connection.
+  -> AzureRequest
+       ContainerAppPrivateEndpointConnectionsDelete
+       MimeNoContent
+       NoContent
+       MimeNoContent
+containerAppPrivateEndpointConnectionsDelete (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ContainerAppName containerAppName) (PrivateEndpointConnectionName privateEndpointConnectionName) =
+  _mkRequest
+    "DELETE"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/containerApps/"
+    , toPath containerAppName
+    , "/privateEndpointConnections/"
+    , toPath privateEndpointConnectionName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ContainerAppPrivateEndpointConnectionsDelete
+
+instance Produces ContainerAppPrivateEndpointConnectionsDelete MimeNoContent
+
+-- *** containerAppPrivateEndpointConnectionsGet
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/containerApps\/{containerAppName}\/privateEndpointConnections\/{privateEndpointConnectionName}@
+--
+-- Get a private endpoint connection for a given Container App.
+--
+-- Gets the details of a private endpoint connection associated with a Container App.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+containerAppPrivateEndpointConnectionsGet
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ContainerAppName
+  -- ^ "containerAppName" -  Name of the Container App.
+  -> PrivateEndpointConnectionName
+  -- ^ "privateEndpointConnectionName" -  Name of the Private Endpoint Connection.
+  -> AzureRequest
+       ContainerAppPrivateEndpointConnectionsGet
+       MimeNoContent
+       PrivateEndpointConnection
+       MimeJSON
+containerAppPrivateEndpointConnectionsGet (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ContainerAppName containerAppName) (PrivateEndpointConnectionName privateEndpointConnectionName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/containerApps/"
+    , toPath containerAppName
+    , "/privateEndpointConnections/"
+    , toPath privateEndpointConnectionName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ContainerAppPrivateEndpointConnectionsGet
+
+-- | @application/json@
+instance Produces ContainerAppPrivateEndpointConnectionsGet MimeJSON
+
+-- *** containerAppPrivateEndpointConnectionsList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/containerApps\/{containerAppName}\/privateEndpointConnections@
+--
+-- List private endpoint connections for a given Container App.
+--
+-- Lists all private endpoint connections associated with a Container App.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+containerAppPrivateEndpointConnectionsList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ContainerAppName
+  -- ^ "containerAppName" -  Name of the Container App.
+  -> AzureRequest
+       ContainerAppPrivateEndpointConnectionsList
+       MimeNoContent
+       PrivateEndpointConnectionListResult
+       MimeJSON
+containerAppPrivateEndpointConnectionsList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ContainerAppName containerAppName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/containerApps/"
+    , toPath containerAppName
+    , "/privateEndpointConnections"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ContainerAppPrivateEndpointConnectionsList
+
+-- | @application/json@
+instance Produces ContainerAppPrivateEndpointConnectionsList MimeJSON
+
+-- *** containerAppPrivateLinkResourcesGet
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/containerApps\/{containerAppName}\/privateLinkResources\/{privateLinkResourceName}@
+--
+-- Get a private link resource for a given Container App.
+--
+-- Gets the details of a private link resource supported by a Container App.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+containerAppPrivateLinkResourcesGet
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ContainerAppName
+  -- ^ "containerAppName" -  Name of the Container App.
+  -> PrivateLinkResourceName
+  -- ^ "privateLinkResourceName" -  The name of the private link associated with the Azure resource.
+  -> AzureRequest
+       ContainerAppPrivateLinkResourcesGet
+       MimeNoContent
+       PrivateLinkResource
+       MimeJSON
+containerAppPrivateLinkResourcesGet (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ContainerAppName containerAppName) (PrivateLinkResourceName privateLinkResourceName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/containerApps/"
+    , toPath containerAppName
+    , "/privateLinkResources/"
+    , toPath privateLinkResourceName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ContainerAppPrivateLinkResourcesGet
+
+-- | @application/json@
+instance Produces ContainerAppPrivateLinkResourcesGet MimeJSON
+
+-- *** containerAppPrivateLinkResourcesList
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/containerApps\/{containerAppName}\/privateLinkResources@
+--
+-- List private link resources for a given Container App.
+--
+-- Lists the private link resources supported by a Container App.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+containerAppPrivateLinkResourcesList
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ContainerAppName
+  -- ^ "containerAppName" -  Name of the Container App.
+  -> AzureRequest
+       ContainerAppPrivateLinkResourcesList
+       MimeNoContent
+       PrivateLinkResourceListResult
+       MimeJSON
+containerAppPrivateLinkResourcesList (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ContainerAppName containerAppName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/containerApps/"
+    , toPath containerAppName
+    , "/privateLinkResources"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ContainerAppPrivateLinkResourcesList
+
+-- | @application/json@
+instance Produces ContainerAppPrivateLinkResourcesList MimeJSON
+
 -- *** containerAppsCreateOrUpdate
 
 -- | @PUT \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/containerApps\/{containerAppName}@
@@ -157,6 +435,215 @@ containerAppsDelete (ApiVersion apiVersion) (SubscriptionId subscriptionId) (Res
 data ContainerAppsDelete
 
 instance Produces ContainerAppsDelete MimeNoContent
+
+-- *** containerAppsDiagnosticsGetDetector
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/containerApps\/{containerAppName}\/detectors\/{detectorName}@
+--
+-- Get a diagnostics result of a Container App.
+--
+-- Get a diagnostics result of a Container App.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+containerAppsDiagnosticsGetDetector
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ContainerAppName
+  -- ^ "containerAppName" -  Name of the Container App.
+  -> DetectorName
+  -- ^ "detectorName" -  Name of the detector.
+  -> AzureRequest ContainerAppsDiagnosticsGetDetector MimeNoContent Diagnostics MimeJSON
+containerAppsDiagnosticsGetDetector (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ContainerAppName containerAppName) (DetectorName detectorName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/containerApps/"
+    , toPath containerAppName
+    , "/detectors/"
+    , toPath detectorName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ContainerAppsDiagnosticsGetDetector
+
+-- | @application/json@
+instance Produces ContainerAppsDiagnosticsGetDetector MimeJSON
+
+-- *** containerAppsDiagnosticsGetRevision
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/containerApps\/{containerAppName}\/detectorProperties\/revisionsApi\/revisions\/{revisionName}@
+--
+-- Get a revision of a Container App.
+--
+-- Get a revision of a Container App.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+containerAppsDiagnosticsGetRevision
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ContainerAppName
+  -- ^ "containerAppName" -  Name of the Container App.
+  -> RevisionName
+  -- ^ "revisionName" -  Name of the detector.
+  -> AzureRequest ContainerAppsDiagnosticsGetRevision MimeNoContent Revision MimeJSON
+containerAppsDiagnosticsGetRevision (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ContainerAppName containerAppName) (RevisionName revisionName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/containerApps/"
+    , toPath containerAppName
+    , "/detectorProperties/revisionsApi/revisions/"
+    , toPath revisionName
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ContainerAppsDiagnosticsGetRevision
+
+-- | @application/json@
+instance Produces ContainerAppsDiagnosticsGetRevision MimeJSON
+
+-- *** containerAppsDiagnosticsGetRoot
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/containerApps\/{containerAppName}\/detectorProperties\/rootApi\/@
+--
+-- Get the properties of a Container App.
+--
+-- Get the properties of a Container App.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+containerAppsDiagnosticsGetRoot
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ContainerAppName
+  -- ^ "containerAppName" -  Name of the Container App.
+  -> AzureRequest ContainerAppsDiagnosticsGetRoot MimeNoContent ContainerApp MimeJSON
+containerAppsDiagnosticsGetRoot (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ContainerAppName containerAppName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/containerApps/"
+    , toPath containerAppName
+    , "/detectorProperties/rootApi/"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ContainerAppsDiagnosticsGetRoot
+
+-- | @application/json@
+instance Produces ContainerAppsDiagnosticsGetRoot MimeJSON
+
+-- *** containerAppsDiagnosticsListDetectors
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/containerApps\/{containerAppName}\/detectors@
+--
+-- Get the list of diagnostics for a given Container App.
+--
+-- Get the list of diagnostics for a given Container App.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+containerAppsDiagnosticsListDetectors
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ContainerAppName
+  -- ^ "containerAppName" -  Name of the Container App.
+  -> AzureRequest
+       ContainerAppsDiagnosticsListDetectors
+       MimeNoContent
+       DiagnosticsCollection
+       MimeJSON
+containerAppsDiagnosticsListDetectors (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ContainerAppName containerAppName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/containerApps/"
+    , toPath containerAppName
+    , "/detectors"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ContainerAppsDiagnosticsListDetectors
+
+-- | @application/json@
+instance Produces ContainerAppsDiagnosticsListDetectors MimeJSON
+
+-- *** containerAppsDiagnosticsListRevisions
+
+-- | @GET \/subscriptions\/{subscriptionId}\/resourceGroups\/{resourceGroupName}\/providers\/Microsoft.App\/containerApps\/{containerAppName}\/detectorProperties\/revisionsApi\/revisions\/@
+--
+-- Get the Revisions for a given Container App.
+--
+-- A synchronous resource action.
+--
+-- AuthMethod: 'AuthOAuthAzureAuth'
+containerAppsDiagnosticsListRevisions
+  :: ApiVersion
+  -- ^ "apiVersion" -  The API version to use for this operation.
+  -> SubscriptionId
+  -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
+  -> ResourceGroupName
+  -- ^ "resourceGroupName" -  The name of the resource group. The name is case insensitive.
+  -> ContainerAppName
+  -- ^ "containerAppName" -  Name of the Container App.
+  -> AzureRequest
+       ContainerAppsDiagnosticsListRevisions
+       MimeNoContent
+       RevisionCollection
+       MimeJSON
+containerAppsDiagnosticsListRevisions (ApiVersion apiVersion) (SubscriptionId subscriptionId) (ResourceGroupName resourceGroupName) (ContainerAppName containerAppName) =
+  _mkRequest
+    "GET"
+    [ "/subscriptions/"
+    , toPath subscriptionId
+    , "/resourceGroups/"
+    , toPath resourceGroupName
+    , "/providers/Microsoft.App/containerApps/"
+    , toPath containerAppName
+    , "/detectorProperties/revisionsApi/revisions/"
+    ]
+    `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
+    `addQuery` toQuery ("api-version", Just apiVersion)
+
+data ContainerAppsDiagnosticsListRevisions
+
+-- | /Optional Param/ "$filter" - The filter to apply on the operation.
+instance HasOptionalParam ContainerAppsDiagnosticsListRevisions Filter where
+  applyOptionalParam req (Filter xs) =
+    req `addQuery` toQuery ("$filter", Just xs)
+
+-- | @application/json@
+instance Produces ContainerAppsDiagnosticsListRevisions MimeJSON
 
 -- *** containerAppsGet
 

@@ -11,15 +11,65 @@
 -- |
 -- Module : Cerulean.Storage.API
 module Cerulean.Storage.API (
+  module Cerulean.Storage.API.AdvancedPlatformMetrics,
+  module Cerulean.Storage.API.BlobAccessPointConfigurations,
+  module Cerulean.Storage.API.BlobAccessPointConnectionTests,
   module Cerulean.Storage.API.BlobContainers,
+  module Cerulean.Storage.API.BlobInventoryPolicies,
   module Cerulean.Storage.API.BlobServices,
+  module Cerulean.Storage.API.Connectors,
+  module Cerulean.Storage.API.ContextCacheContainers,
+  module Cerulean.Storage.API.ContextCaches,
+  module Cerulean.Storage.API.DataShares,
+  module Cerulean.Storage.API.ApiDefault,
+  module Cerulean.Storage.API.DeletedAccounts,
+  module Cerulean.Storage.API.EncryptionScopes,
+  module Cerulean.Storage.API.FileServiceUsageOperationGroup,
+  module Cerulean.Storage.API.FileServices,
+  module Cerulean.Storage.API.FileShares,
   module Cerulean.Storage.API.ImmutabilityPolicies,
+  module Cerulean.Storage.API.LocalUserOperationGroup,
+  module Cerulean.Storage.API.ManagementPolicies,
+  module Cerulean.Storage.API.NetworkSecurityPerimeterConfigurations,
+  module Cerulean.Storage.API.ObjectReplicationPolicyOperationGroup,
+  module Cerulean.Storage.API.Operations,
+  module Cerulean.Storage.API.PrivateEndpointConnections,
+  module Cerulean.Storage.API.QueueServices,
   module Cerulean.Storage.API.StorageAccountMigrations,
   module Cerulean.Storage.API.StorageAccounts,
+  module Cerulean.Storage.API.StorageQueues,
+  module Cerulean.Storage.API.StorageTaskAssignments,
+  module Cerulean.Storage.API.TableServices,
+  module Cerulean.Storage.API.Tables,
 ) where
 
+import Cerulean.Storage.API.AdvancedPlatformMetrics
+import Cerulean.Storage.API.ApiDefault
+import Cerulean.Storage.API.BlobAccessPointConfigurations
+import Cerulean.Storage.API.BlobAccessPointConnectionTests
 import Cerulean.Storage.API.BlobContainers
+import Cerulean.Storage.API.BlobInventoryPolicies
 import Cerulean.Storage.API.BlobServices
+import Cerulean.Storage.API.Connectors
+import Cerulean.Storage.API.ContextCacheContainers
+import Cerulean.Storage.API.ContextCaches
+import Cerulean.Storage.API.DataShares
+import Cerulean.Storage.API.DeletedAccounts
+import Cerulean.Storage.API.EncryptionScopes
+import Cerulean.Storage.API.FileServiceUsageOperationGroup
+import Cerulean.Storage.API.FileServices
+import Cerulean.Storage.API.FileShares
 import Cerulean.Storage.API.ImmutabilityPolicies
+import Cerulean.Storage.API.LocalUserOperationGroup
+import Cerulean.Storage.API.ManagementPolicies
+import Cerulean.Storage.API.NetworkSecurityPerimeterConfigurations
+import Cerulean.Storage.API.ObjectReplicationPolicyOperationGroup
+import Cerulean.Storage.API.Operations
+import Cerulean.Storage.API.PrivateEndpointConnections
+import Cerulean.Storage.API.QueueServices
 import Cerulean.Storage.API.StorageAccountMigrations
 import Cerulean.Storage.API.StorageAccounts
+import Cerulean.Storage.API.StorageQueues
+import Cerulean.Storage.API.StorageTaskAssignments
+import Cerulean.Storage.API.TableServices
+import Cerulean.Storage.API.Tables

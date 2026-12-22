@@ -548,6 +548,411 @@
         "x-ms-long-running-operation": true
       }
     },
+    "/providers": {
+      "get": {
+        "operationId": "Providers_ListAtTenantScope",
+        "tags": [
+          "Providers"
+        ],
+        "description": "Gets all resource providers for the tenant.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "The properties to include in the results.",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/ProviderListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/CloudError"
+            }
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/providers/{resourceProviderNamespace}": {
+      "get": {
+        "operationId": "Providers_GetAtTenantScope",
+        "tags": [
+          "Providers"
+        ],
+        "description": "Gets the specified resource provider at the tenant level.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "The $expand query parameter. For example, to include property aliases in response, use $expand=resourceTypes/aliases.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "resourceProviderNamespace",
+            "in": "path",
+            "description": "The namespace of the resource provider.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/Provider"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/CloudError"
+            }
+          }
+        }
+      }
+    },
+    "/providers/Microsoft.Management/managementGroups/{groupId}/providers/{resourceProviderNamespace}/register": {
+      "post": {
+        "operationId": "Providers_RegisterAtManagementGroupScope",
+        "tags": [
+          "Providers"
+        ],
+        "description": "Registers a management group with a resource provider. Use this operation to register a resource provider with resource types that can be deployed at the management group scope. It does not recursively register subscriptions within the management group. Instead, you must register subscriptions individually.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "resourceProviderNamespace",
+            "in": "path",
+            "description": "The management group ID.The namespace of the resource provider to register.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "groupId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 90
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded."
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/CloudError"
+            }
+          }
+        }
+      }
+    },
+    "/providers/Microsoft.Resources/operations": {
+      "get": {
+        "operationId": "Operations_List",
+        "tags": [
+          "Operations"
+        ],
+        "description": "List the operations for the provider",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/OperationListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/CloudError"
+            }
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/providers": {
+      "get": {
+        "operationId": "Providers_List",
+        "tags": [
+          "Providers"
+        ],
+        "description": "Gets all resource providers for a subscription.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "The properties to include in the results. For example, use &$expand=metadata in the query string to retrieve resource provider metadata. To include property aliases in response, use $expand=resourceTypes/aliases.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/ProviderListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/CloudError"
+            }
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}": {
+      "get": {
+        "operationId": "Providers_Get",
+        "tags": [
+          "Providers"
+        ],
+        "description": "Gets the specified resource provider.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "The $expand query parameter. For example, to include property aliases in response, use $expand=resourceTypes/aliases.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "resourceProviderNamespace",
+            "in": "path",
+            "description": "The namespace of the resource provider.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/Provider"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/CloudError"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/providerPermissions": {
+      "get": {
+        "operationId": "Providers_ProviderPermissions",
+        "tags": [
+          "Providers"
+        ],
+        "description": "Get the provider permissions.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "name": "resourceProviderNamespace",
+            "in": "path",
+            "description": "The namespace of the resource provider.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/ProviderPermissionListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/CloudError"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/register": {
+      "post": {
+        "operationId": "Providers_Register",
+        "tags": [
+          "Providers"
+        ],
+        "description": "Registers a subscription with a resource provider.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "name": "resourceProviderNamespace",
+            "in": "path",
+            "description": "The namespace of the resource provider to register.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "properties",
+            "in": "body",
+            "description": "The third party consent for S2S.",
+            "required": false,
+            "schema": {
+              "$ref": "#/definitions/ProviderRegistrationRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/Provider"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/CloudError"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/resourceTypes": {
+      "get": {
+        "operationId": "ProviderResourceTypes_List",
+        "tags": [
+          "Providers"
+        ],
+        "description": "List the resource types for a specified resource provider.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "The $expand query parameter.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "resourceProviderNamespace",
+            "in": "path",
+            "description": "The namespace of the resource provider.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/ProviderResourceTypeListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/CloudError"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/unregister": {
+      "post": {
+        "operationId": "Providers_Unregister",
+        "tags": [
+          "Providers"
+        ],
+        "description": "Unregisters a subscription from a resource provider.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "name": "resourceProviderNamespace",
+            "in": "path",
+            "description": "The namespace of the resource provider to unregister.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/Provider"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/CloudError"
+            }
+          }
+        }
+      }
+    },
     "/subscriptions/{subscriptionId}/resourcegroups": {
       "get": {
         "operationId": "ResourceGroups_List",
@@ -2197,6 +2602,116 @@
         }
       }
     },
+    "/{scope}/providers/Microsoft.Resources/deployments/{deploymentName}/operations": {
+      "get": {
+        "operationId": "DeploymentOperations_ListAtScope",
+        "tags": [
+          "DeploymentOperations"
+        ],
+        "description": "Gets all deployments operations for a deployment.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "scope",
+            "in": "path",
+            "description": "The fully qualified Azure Resource manager identifier of the resource.",
+            "required": true,
+            "type": "string",
+            "x-ms-skip-url-encoding": true
+          },
+          {
+            "name": "deploymentName",
+            "in": "path",
+            "description": "The name of the deployment.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[-\\w\\._\\(\\)]+$"
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "The number of results to return.",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/DeploymentOperationsListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/CloudError"
+            }
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/{scope}/providers/Microsoft.Resources/deployments/{deploymentName}/operations/{operationId}": {
+      "get": {
+        "operationId": "DeploymentOperations_GetAtScope",
+        "tags": [
+          "DeploymentOperations"
+        ],
+        "description": "Gets a deployments operation.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "scope",
+            "in": "path",
+            "description": "The fully qualified Azure Resource manager identifier of the resource.",
+            "required": true,
+            "type": "string",
+            "x-ms-skip-url-encoding": true
+          },
+          {
+            "name": "deploymentName",
+            "in": "path",
+            "description": "The name of the deployment.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[-\\w\\._\\(\\)]+$"
+          },
+          {
+            "name": "operationId",
+            "in": "path",
+            "description": "The ID of the operation to get.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/DeploymentOperation"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/CloudError"
+            }
+          }
+        }
+      }
+    },
     "/{scope}/providers/Microsoft.Resources/deployments/{deploymentName}/validate": {
       "post": {
         "operationId": "Deployments_ValidateAtScope",
@@ -2643,6 +3158,118 @@
             "description": "Azure operation completed successfully.",
             "schema": {
               "$ref": "#/definitions/DeploymentExportResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/CloudError"
+            }
+          }
+        }
+      }
+    },
+    "/providers/Microsoft.Management/managementGroups/{groupId}/providers/Microsoft.Resources/deployments/{deploymentName}/operations": {
+      "get": {
+        "operationId": "DeploymentOperations_ListAtManagementGroupScope",
+        "tags": [
+          "DeploymentOperations"
+        ],
+        "description": "Gets all deployments operations for a deployment.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "groupId",
+            "in": "path",
+            "description": "The management group ID.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 90
+          },
+          {
+            "name": "deploymentName",
+            "in": "path",
+            "description": "The name of the deployment.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[-\\w\\._\\(\\)]+$"
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "The number of results to return.",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/DeploymentOperationsListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/CloudError"
+            }
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/providers/Microsoft.Management/managementGroups/{groupId}/providers/Microsoft.Resources/deployments/{deploymentName}/operations/{operationId}": {
+      "get": {
+        "operationId": "DeploymentOperations_GetAtManagementGroupScope",
+        "tags": [
+          "DeploymentOperations"
+        ],
+        "description": "Gets a deployments operation.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "groupId",
+            "in": "path",
+            "description": "The management group ID.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 90
+          },
+          {
+            "name": "deploymentName",
+            "in": "path",
+            "description": "The name of the deployment.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[-\\w\\._\\(\\)]+$"
+          },
+          {
+            "name": "operationId",
+            "in": "path",
+            "description": "The ID of the operation to get.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/DeploymentOperation"
             }
           },
           "default": {
@@ -3159,6 +3786,100 @@
         }
       }
     },
+    "/providers/Microsoft.Resources/deployments/{deploymentName}/operations": {
+      "get": {
+        "operationId": "DeploymentOperations_ListAtTenantScope",
+        "tags": [
+          "DeploymentOperations"
+        ],
+        "description": "Gets all deployments operations for a deployment.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "deploymentName",
+            "in": "path",
+            "description": "The name of the deployment.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[-\\w\\._\\(\\)]+$"
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "The number of results to return.",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/DeploymentOperationsListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/CloudError"
+            }
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/providers/Microsoft.Resources/deployments/{deploymentName}/operations/{operationId}": {
+      "get": {
+        "operationId": "DeploymentOperations_GetAtTenantScope",
+        "tags": [
+          "DeploymentOperations"
+        ],
+        "description": "Gets a deployments operation.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "deploymentName",
+            "in": "path",
+            "description": "The name of the deployment.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[-\\w\\._\\(\\)]+$"
+          },
+          {
+            "name": "operationId",
+            "in": "path",
+            "description": "The ID of the operation to get.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/DeploymentOperation"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/CloudError"
+            }
+          }
+        }
+      }
+    },
     "/providers/Microsoft.Resources/deployments/{deploymentName}/validate": {
       "post": {
         "operationId": "Deployments_ValidateAtTenantScope",
@@ -3632,6 +4353,106 @@
         }
       }
     },
+    "/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deployments/{deploymentName}/operations": {
+      "get": {
+        "operationId": "DeploymentOperations_ListAtSubscriptionScope",
+        "tags": [
+          "DeploymentOperations"
+        ],
+        "description": "Gets all deployments operations for a deployment.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "name": "deploymentName",
+            "in": "path",
+            "description": "The name of the deployment.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[-\\w\\._\\(\\)]+$"
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "The number of results to return.",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/DeploymentOperationsListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/CloudError"
+            }
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deployments/{deploymentName}/operations/{operationId}": {
+      "get": {
+        "operationId": "DeploymentOperations_GetAtSubscriptionScope",
+        "tags": [
+          "DeploymentOperations"
+        ],
+        "description": "Gets a deployments operation.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "name": "deploymentName",
+            "in": "path",
+            "description": "The name of the deployment.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[-\\w\\._\\(\\)]+$"
+          },
+          {
+            "name": "operationId",
+            "in": "path",
+            "description": "The ID of the operation to get.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/DeploymentOperation"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/CloudError"
+            }
+          }
+        }
+      }
+    },
     "/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deployments/{deploymentName}/validate": {
       "post": {
         "operationId": "Deployments_ValidateAtSubscriptionScope",
@@ -3774,6 +4595,112 @@
           "final-state-schema": "#/definitions/WhatIfOperationResult"
         },
         "x-ms-long-running-operation": true
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/deployments/{deploymentName}/operations": {
+      "get": {
+        "operationId": "DeploymentOperations_List",
+        "tags": [
+          "DeploymentOperations"
+        ],
+        "description": "Gets all deployments operations for a deployment.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "deploymentName",
+            "in": "path",
+            "description": "The name of the deployment.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[-\\w\\._\\(\\)]+$"
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "The number of results to return.",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/DeploymentOperationsListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/CloudError"
+            }
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/deployments/{deploymentName}/operations/{operationId}": {
+      "get": {
+        "operationId": "DeploymentOperations_Get",
+        "tags": [
+          "DeploymentOperations"
+        ],
+        "description": "Gets a deployments operation.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "deploymentName",
+            "in": "path",
+            "description": "The name of the deployment.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[-\\w\\._\\(\\)]+$"
+          },
+          {
+            "name": "operationId",
+            "in": "path",
+            "description": "The ID of the operation to get.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "$ref": "#/parameters/SubscriptionIdParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/DeploymentOperation"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/CloudError"
+            }
+          }
+        }
       }
     },
     "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deployments": {
@@ -4821,6 +5748,40 @@
         }
       }
     },
+    "Permission": {
+      "type": "object",
+      "description": "Role definition permissions.",
+      "properties": {
+        "actions": {
+          "type": "array",
+          "description": "Allowed actions.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notActions": {
+          "type": "array",
+          "description": "Denied actions.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dataActions": {
+          "type": "array",
+          "description": "Allowed Data actions.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notDataActions": {
+          "type": "array",
+          "description": "Denied Data actions.",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
     "Plan": {
       "type": "object",
       "description": "Plan for the resource.",
@@ -4923,6 +5884,16 @@
         ]
       }
     },
+    "ProviderConsentDefinition": {
+      "type": "object",
+      "description": "The provider consent.",
+      "properties": {
+        "consentToAuthorization": {
+          "type": "boolean",
+          "description": "A value indicating whether authorization is consented or not."
+        }
+      }
+    },
     "ProviderExtendedLocation": {
       "type": "object",
       "description": "The provider extended location.",
@@ -4941,6 +5912,80 @@
           "items": {
             "type": "string"
           }
+        }
+      }
+    },
+    "ProviderListResult": {
+      "type": "object",
+      "description": "List of resource providers.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The Provider items on this page",
+          "items": {
+            "$ref": "#/definitions/Provider"
+          }
+        },
+        "nextLink": {
+          "type": "string",
+          "format": "uri",
+          "description": "The link to the next page of items"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "ProviderPermission": {
+      "type": "object",
+      "description": "The provider permission",
+      "properties": {
+        "applicationId": {
+          "type": "string",
+          "description": "The application id."
+        },
+        "roleDefinition": {
+          "$ref": "#/definitions/RoleDefinition",
+          "description": "Role definition properties."
+        },
+        "managedByRoleDefinition": {
+          "$ref": "#/definitions/RoleDefinition",
+          "description": "Role definition properties."
+        },
+        "providerAuthorizationConsentState": {
+          "$ref": "#/definitions/ProviderAuthorizationConsentState",
+          "description": "The provider authorization consent state."
+        }
+      }
+    },
+    "ProviderPermissionListResult": {
+      "type": "object",
+      "description": "List of provider permissions.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The ProviderPermission items on this page",
+          "items": {
+            "$ref": "#/definitions/ProviderPermission"
+          }
+        },
+        "nextLink": {
+          "type": "string",
+          "format": "uri",
+          "description": "The link to the next page of items"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "ProviderRegistrationRequest": {
+      "type": "object",
+      "description": "The provider registration definition.",
+      "properties": {
+        "thirdPartyProviderConsent": {
+          "$ref": "#/definitions/ProviderConsentDefinition",
+          "description": "The provider consent."
         }
       }
     },
@@ -5025,6 +6070,27 @@
           }
         }
       }
+    },
+    "ProviderResourceTypeListResult": {
+      "type": "object",
+      "description": "List of resource types of a resource provider.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The ProviderResourceType items on this page",
+          "items": {
+            "$ref": "#/definitions/ProviderResourceType"
+          }
+        },
+        "nextLink": {
+          "type": "string",
+          "format": "uri",
+          "description": "The link to the next page of items"
+        }
+      },
+      "required": [
+        "value"
+      ]
     },
     "ResourceGroup": {
       "type": "object",
@@ -5190,6 +6256,39 @@
         "targetResourceGroup": {
           "type": "string",
           "description": "The target resource group."
+        }
+      }
+    },
+    "RoleDefinition": {
+      "type": "object",
+      "description": "Role definition properties.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The role definition ID."
+        },
+        "name": {
+          "type": "string",
+          "description": "The role definition name."
+        },
+        "isServiceRole": {
+          "type": "boolean",
+          "description": "If this is a service role."
+        },
+        "permissions": {
+          "type": "array",
+          "description": "Role definition permissions.",
+          "items": {
+            "$ref": "#/definitions/Permission"
+          },
+          "x-ms-identifiers": []
+        },
+        "scopes": {
+          "type": "array",
+          "description": "Role definition assignable scopes.",
+          "items": {
+            "type": "string"
+          }
         }
       }
     },
@@ -5772,6 +6871,104 @@
         ]
       }
     },
+    "DeploymentOperation": {
+      "type": "object",
+      "description": "Deployment operation information.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Full deployment operation ID.",
+          "readOnly": true
+        },
+        "operationId": {
+          "type": "string",
+          "description": "Deployment operation ID.",
+          "readOnly": true
+        },
+        "properties": {
+          "$ref": "#/definitions/DeploymentOperationProperties",
+          "description": "Deployment properties."
+        }
+      }
+    },
+    "DeploymentOperationProperties": {
+      "type": "object",
+      "description": "Deployment operation properties.",
+      "properties": {
+        "provisioningOperation": {
+          "$ref": "#/definitions/ProvisioningOperation",
+          "description": "The name of the current provisioning operation.",
+          "readOnly": true
+        },
+        "provisioningState": {
+          "type": "string",
+          "description": "The state of the provisioning.",
+          "readOnly": true
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The date and time of the operation.",
+          "readOnly": true
+        },
+        "duration": {
+          "type": "string",
+          "description": "The duration of the operation.",
+          "readOnly": true
+        },
+        "serviceRequestId": {
+          "type": "string",
+          "description": "Deployment operation service request id.",
+          "readOnly": true
+        },
+        "statusCode": {
+          "type": "string",
+          "description": "Operation status code from the resource provider. This property may not be set if a response has not yet been received.",
+          "readOnly": true
+        },
+        "statusMessage": {
+          "$ref": "#/definitions/StatusMessage",
+          "description": "Operation status message from the resource provider. This property is optional.  It will only be provided if an error was received from the resource provider.",
+          "readOnly": true
+        },
+        "targetResource": {
+          "$ref": "#/definitions/TargetResource",
+          "description": "The target resource.",
+          "readOnly": true
+        },
+        "request": {
+          "$ref": "#/definitions/HttpMessage",
+          "description": "The HTTP request message.",
+          "readOnly": true
+        },
+        "response": {
+          "$ref": "#/definitions/HttpMessage",
+          "description": "The HTTP response message.",
+          "readOnly": true
+        }
+      }
+    },
+    "DeploymentOperationsListResult": {
+      "type": "object",
+      "description": "List of deployment operations.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The DeploymentOperation items on this page",
+          "items": {
+            "$ref": "#/definitions/DeploymentOperation"
+          }
+        },
+        "nextLink": {
+          "type": "string",
+          "format": "uri",
+          "description": "The link to the next page of items"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
     "DeploymentParameter": {
       "type": "object",
       "description": "Deployment parameter for the template.",
@@ -6149,6 +7346,15 @@
         ]
       }
     },
+    "HttpMessage": {
+      "type": "object",
+      "description": "HTTP message.",
+      "properties": {
+        "content": {
+          "description": "HTTP message content."
+        }
+      }
+    },
     "KeyVaultParameterReference": {
       "type": "object",
       "description": "Azure Key Vault parameter reference.",
@@ -6330,6 +7536,78 @@
         ]
       }
     },
+    "ProvisioningOperation": {
+      "type": "string",
+      "description": "The name of the current provisioning operation.",
+      "enum": [
+        "NotSpecified",
+        "Create",
+        "Delete",
+        "Waiting",
+        "AzureAsyncOperationWaiting",
+        "ResourceCacheWaiting",
+        "Action",
+        "Read",
+        "EvaluateDeploymentOutput",
+        "DeploymentCleanup"
+      ],
+      "x-ms-enum": {
+        "name": "ProvisioningOperation",
+        "modelAsString": false,
+        "values": [
+          {
+            "name": "NotSpecified",
+            "value": "NotSpecified",
+            "description": "The provisioning operation is not specified."
+          },
+          {
+            "name": "Create",
+            "value": "Create",
+            "description": "The provisioning operation is create."
+          },
+          {
+            "name": "Delete",
+            "value": "Delete",
+            "description": "The provisioning operation is delete."
+          },
+          {
+            "name": "Waiting",
+            "value": "Waiting",
+            "description": "The provisioning operation is waiting."
+          },
+          {
+            "name": "AzureAsyncOperationWaiting",
+            "value": "AzureAsyncOperationWaiting",
+            "description": "The provisioning operation is waiting Azure async operation."
+          },
+          {
+            "name": "ResourceCacheWaiting",
+            "value": "ResourceCacheWaiting",
+            "description": "The provisioning operation is waiting for resource cache."
+          },
+          {
+            "name": "Action",
+            "value": "Action",
+            "description": "The provisioning operation is action."
+          },
+          {
+            "name": "Read",
+            "value": "Read",
+            "description": "The provisioning operation is read."
+          },
+          {
+            "name": "EvaluateDeploymentOutput",
+            "value": "EvaluateDeploymentOutput",
+            "description": "The provisioning operation is evaluate output."
+          },
+          {
+            "name": "DeploymentCleanup",
+            "value": "DeploymentCleanup",
+            "description": "The provisioning operation is cleanup. This operation is part of the 'complete' mode deployment."
+          }
+        ]
+      }
+    },
     "ProvisioningState": {
       "type": "string",
       "description": "Denotes the state of provisioning.",
@@ -6493,6 +7771,60 @@
         "location",
         "properties"
       ]
+    },
+    "StatusMessage": {
+      "type": "object",
+      "description": "Operation status message object.",
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "Status of the deployment operation."
+        },
+        "error": {
+          "$ref": "#/definitions/ErrorResponse",
+          "description": "The error reported by the operation."
+        }
+      }
+    },
+    "TargetResource": {
+      "type": "object",
+      "description": "Target resource.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The Azure resource ID of the resource."
+        },
+        "resourceName": {
+          "type": "string",
+          "description": "The name of the resource."
+        },
+        "resourceType": {
+          "type": "string",
+          "description": "The type of the resource."
+        },
+        "extension": {
+          "$ref": "#/definitions/DeploymentExtensionDefinition",
+          "description": "The extension the resource was deployed with."
+        },
+        "identifiers": {
+          "description": "The extensible resource identifiers."
+        },
+        "apiVersion": {
+          "type": "string",
+          "description": "The API version the resource was deployed with."
+        },
+        "symbolicName": {
+          "type": "string",
+          "description": "The symbolic name of the resource as defined in the deployment template."
+        },
+        "symbolicNamePath": {
+          "type": "array",
+          "description": "The symbolic name path to the resource in the deployment template, including nested deployment(s) and extension if applicable.",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
     },
     "TemplateHashResult": {
       "type": "object",
@@ -6783,6 +8115,28 @@
         }
       }
     },
+    "OperationListResult": {
+      "type": "object",
+      "description": "A list of REST API operations supported by an Azure Resource Provider. It contains an URL link to get the next set of results.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "List of operations supported by the resource provider",
+          "items": {
+            "$ref": "#/definitions/Operation"
+          },
+          "readOnly": true,
+          "x-ms-identifiers": [
+            "name"
+          ]
+        },
+        "nextLink": {
+          "type": "string",
+          "description": "URL to get the next set of operation list results (if there are any).",
+          "readOnly": true
+        }
+      }
+    },
     "ProxyResource": {
       "type": "object",
       "title": "Proxy Resource",
@@ -6875,6 +8229,75 @@
         }
       }
     },
+    "Operation": {
+      "type": "object",
+      "title": "REST API Operation",
+      "description": "Details of a REST API operation, returned from the Resource Provider Operations API",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the operation, as per Resource-Based Access Control (RBAC). Examples: \"Microsoft.Compute/virtualMachines/write\", \"Microsoft.Compute/virtualMachines/capture/action\"",
+          "readOnly": true
+        },
+        "isDataAction": {
+          "type": "boolean",
+          "description": "Whether the operation applies to data-plane. This is \"true\" for data-plane operations and \"false\" for ARM/control-plane operations.",
+          "readOnly": true
+        },
+        "display": {
+          "type": "object",
+          "description": "Localized display information for this particular operation.",
+          "properties": {
+            "provider": {
+              "type": "string",
+              "description": "The localized friendly form of the resource provider name, e.g. \"Microsoft Monitoring Insights\" or \"Microsoft Compute\".",
+              "readOnly": true
+            },
+            "resource": {
+              "type": "string",
+              "description": "The localized friendly name of the resource type related to this operation. E.g. \"Virtual Machines\" or \"Job Schedule Collections\".",
+              "readOnly": true
+            },
+            "operation": {
+              "type": "string",
+              "description": "The concise, localized friendly name for the operation; suitable for dropdowns. E.g. \"Create or Update Virtual Machine\", \"Restart Virtual Machine\".",
+              "readOnly": true
+            },
+            "description": {
+              "type": "string",
+              "description": "The short, localized friendly description of the operation; suitable for tool tips and detailed views.",
+              "readOnly": true
+            }
+          }
+        },
+        "origin": {
+          "type": "string",
+          "description": "The intended executor of the operation; as in Resource Based Access Control (RBAC) and audit logs UX. Default value is \"user,system\"",
+          "enum": [
+            "user",
+            "system",
+            "user,system"
+          ],
+          "x-ms-enum": {
+            "name": "Origin",
+            "modelAsString": true
+          },
+          "readOnly": true
+        },
+        "actionType": {
+          "type": "string",
+          "description": "Enum. Indicates the action type. \"Internal\" refers to actions that are for internal only APIs.",
+          "enum": [
+            "Internal"
+          ],
+          "x-ms-enum": {
+            "name": "ActionType",
+            "modelAsString": true
+          },
+          "readOnly": true
+        }
+      }
+    },
     "systemData": {
       "type": "object",
       "description": "Metadata pertaining to creation and last modification of the resource.",
@@ -6937,6 +8360,16 @@
       "required": true,
       "type": "string",
       "minLength": 1
+    },
+    "ResourceGroupNameParameter": {
+      "name": "resourceGroupName",
+      "in": "path",
+      "description": "The name of the resource group. The name is case insensitive.",
+      "required": true,
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 90,
+      "x-ms-parameter-location": "method"
     },
     "SubscriptionIdParameter": {
       "name": "subscriptionId",

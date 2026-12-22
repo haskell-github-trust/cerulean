@@ -97,9 +97,18 @@ newtype ApiVersion = ApiVersion {unApiVersion :: Text} deriving (P.Eq, P.Show)
 
 newtype CommandId = CommandId {unCommandId :: Text} deriving (P.Eq, P.Show)
 
+-- ** ConfigName
+
+newtype ConfigName = ConfigName {unConfigName :: Text} deriving (P.Eq, P.Show)
+
 -- ** Format
 
 newtype Format = Format {unFormat :: E'Format} deriving (P.Eq, P.Show)
+
+-- ** IdentityBindingName
+
+newtype IdentityBindingName = IdentityBindingName {unIdentityBindingName :: Text}
+  deriving (P.Eq, P.Show)
 
 -- ** IfMatch
 
@@ -118,9 +127,23 @@ newtype IgnorePodDisruptionBudget = IgnorePodDisruptionBudget {unIgnorePodDisrup
 
 newtype Location = Location {unLocation :: Text} deriving (P.Eq, P.Show)
 
+-- ** MachineName
+
+newtype MachineName = MachineName {unMachineName :: Text} deriving (P.Eq, P.Show)
+
+-- ** ManagedNamespaceName
+
+newtype ManagedNamespaceName = ManagedNamespaceName {unManagedNamespaceName :: Text}
+  deriving (P.Eq, P.Show)
+
 -- ** Mode
 
 newtype Mode = Mode {unMode :: Text} deriving (P.Eq, P.Show)
+
+-- ** PrivateEndpointConnectionName
+
+newtype PrivateEndpointConnectionName = PrivateEndpointConnectionName {unPrivateEndpointConnectionName :: Text}
+  deriving (P.Eq, P.Show)
 
 -- ** ResourceGroupName
 
@@ -144,7 +167,52 @@ newtype ServerFqdn = ServerFqdn {unServerFqdn :: Text} deriving (P.Eq, P.Show)
 newtype SubscriptionId = SubscriptionId {unSubscriptionId :: Text}
   deriving (P.Eq, P.Show)
 
+-- ** TrustedAccessRoleBindingName
+
+newtype TrustedAccessRoleBindingName = TrustedAccessRoleBindingName {unTrustedAccessRoleBindingName :: Text}
+  deriving (P.Eq, P.Show)
+
 -- * Models
+
+-- ** AbsoluteMonthlySchedule
+
+-- | AbsoluteMonthlySchedule
+-- For schedules like: 'recur every month on the 15th' or 'recur every 3 months on the 20th'.
+data AbsoluteMonthlySchedule = AbsoluteMonthlySchedule
+  { absoluteMonthlyScheduleIntervalMonths :: !(Int)
+  -- ^ /Required/ "intervalMonths" - Specifies the number of months between each set of occurrences.
+  , absoluteMonthlyScheduleDayOfMonth :: !(Int)
+  -- ^ /Required/ "dayOfMonth" - The date of the month.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON AbsoluteMonthlySchedule
+instance A.FromJSON AbsoluteMonthlySchedule where
+  parseJSON = A.withObject "AbsoluteMonthlySchedule" $ \o ->
+    AbsoluteMonthlySchedule
+      <$> (o .: "intervalMonths")
+      <*> (o .: "dayOfMonth")
+
+-- | ToJSON AbsoluteMonthlySchedule
+instance A.ToJSON AbsoluteMonthlySchedule where
+  toJSON AbsoluteMonthlySchedule{..} =
+    _omitNulls
+      [ "intervalMonths" .= absoluteMonthlyScheduleIntervalMonths
+      , "dayOfMonth" .= absoluteMonthlyScheduleDayOfMonth
+      ]
+
+-- | Construct a value of type 'AbsoluteMonthlySchedule' (by applying it's required fields, if any)
+mkAbsoluteMonthlySchedule
+  :: Int
+  -- ^ 'absoluteMonthlyScheduleIntervalMonths': Specifies the number of months between each set of occurrences.
+  -> Int
+  -- ^ 'absoluteMonthlyScheduleDayOfMonth': The date of the month.
+  -> AbsoluteMonthlySchedule
+mkAbsoluteMonthlySchedule absoluteMonthlyScheduleIntervalMonths absoluteMonthlyScheduleDayOfMonth =
+  AbsoluteMonthlySchedule
+    { absoluteMonthlyScheduleIntervalMonths
+    , absoluteMonthlyScheduleDayOfMonth
+    }
 
 -- ** AccessProfile
 
@@ -1609,6 +1677,79 @@ mkDRANETProfile =
     { dRANETProfileMode = Nothing
     }
 
+-- ** DailySchedule
+
+-- | DailySchedule
+-- For schedules like: 'recur every day' or 'recur every 3 days'.
+data DailySchedule = DailySchedule
+  { dailyScheduleIntervalDays :: !(Int)
+  -- ^ /Required/ "intervalDays" - Specifies the number of days between each set of occurrences.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DailySchedule
+instance A.FromJSON DailySchedule where
+  parseJSON = A.withObject "DailySchedule" $ \o ->
+    DailySchedule
+      <$> (o .: "intervalDays")
+
+-- | ToJSON DailySchedule
+instance A.ToJSON DailySchedule where
+  toJSON DailySchedule{..} =
+    _omitNulls
+      [ "intervalDays" .= dailyScheduleIntervalDays
+      ]
+
+-- | Construct a value of type 'DailySchedule' (by applying it's required fields, if any)
+mkDailySchedule
+  :: Int
+  -- ^ 'dailyScheduleIntervalDays': Specifies the number of days between each set of occurrences.
+  -> DailySchedule
+mkDailySchedule dailyScheduleIntervalDays =
+  DailySchedule
+    { dailyScheduleIntervalDays
+    }
+
+-- ** DateSpan
+
+-- | DateSpan
+-- A date range. For example, between '2022-12-23' and '2023-01-05'.
+data DateSpan = DateSpan
+  { dateSpanStart :: !(Date)
+  -- ^ /Required/ "start" - The start date of the date span.
+  , dateSpanEnd :: !(Date)
+  -- ^ /Required/ "end" - The end date of the date span.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON DateSpan
+instance A.FromJSON DateSpan where
+  parseJSON = A.withObject "DateSpan" $ \o ->
+    DateSpan
+      <$> (o .: "start")
+      <*> (o .: "end")
+
+-- | ToJSON DateSpan
+instance A.ToJSON DateSpan where
+  toJSON DateSpan{..} =
+    _omitNulls
+      [ "start" .= dateSpanStart
+      , "end" .= dateSpanEnd
+      ]
+
+-- | Construct a value of type 'DateSpan' (by applying it's required fields, if any)
+mkDateSpan
+  :: Date
+  -- ^ 'dateSpanStart': The start date of the date span.
+  -> Date
+  -- ^ 'dateSpanEnd': The end date of the date span.
+  -> DateSpan
+mkDateSpan dateSpanStart dateSpanEnd =
+  DateSpan
+    { dateSpanStart
+    , dateSpanEnd
+    }
+
 -- ** DelegatedResource
 
 -- | DelegatedResource
@@ -1963,6 +2104,221 @@ mkIPTag =
   IPTag
     { iPTagIpTagType = Nothing
     , iPTagTag = Nothing
+    }
+
+-- ** IdentityBinding
+
+-- | IdentityBinding
+data IdentityBinding = IdentityBinding
+  { identityBindingId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , identityBindingName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , identityBindingType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , identityBindingSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , identityBindingProperties :: !(Maybe IdentityBindingProperties)
+  -- ^ "properties"
+  , identityBindingETag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "eTag" - If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON IdentityBinding
+instance A.FromJSON IdentityBinding where
+  parseJSON = A.withObject "IdentityBinding" $ \o ->
+    IdentityBinding
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "properties")
+      <*> (o .:? "eTag")
+
+-- | ToJSON IdentityBinding
+instance A.ToJSON IdentityBinding where
+  toJSON IdentityBinding{..} =
+    _omitNulls
+      [ "id" .= identityBindingId
+      , "name" .= identityBindingName
+      , "type" .= identityBindingType
+      , "systemData" .= identityBindingSystemData
+      , "properties" .= identityBindingProperties
+      , "eTag" .= identityBindingETag
+      ]
+
+-- | Construct a value of type 'IdentityBinding' (by applying it's required fields, if any)
+mkIdentityBinding
+  :: IdentityBinding
+mkIdentityBinding =
+  IdentityBinding
+    { identityBindingId = Nothing
+    , identityBindingName = Nothing
+    , identityBindingType = Nothing
+    , identityBindingSystemData = Nothing
+    , identityBindingProperties = Nothing
+    , identityBindingETag = Nothing
+    }
+
+-- ** IdentityBindingListResult
+
+-- | IdentityBindingListResult
+-- The response of a IdentityBinding list operation.
+data IdentityBindingListResult = IdentityBindingListResult
+  { identityBindingListResultValue :: !([IdentityBinding])
+  -- ^ /Required/ "value" - The IdentityBinding items on this page
+  , identityBindingListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON IdentityBindingListResult
+instance A.FromJSON IdentityBindingListResult where
+  parseJSON = A.withObject "IdentityBindingListResult" $ \o ->
+    IdentityBindingListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON IdentityBindingListResult
+instance A.ToJSON IdentityBindingListResult where
+  toJSON IdentityBindingListResult{..} =
+    _omitNulls
+      [ "value" .= identityBindingListResultValue
+      , "nextLink" .= identityBindingListResultNextLink
+      ]
+
+-- | Construct a value of type 'IdentityBindingListResult' (by applying it's required fields, if any)
+mkIdentityBindingListResult
+  :: [IdentityBinding]
+  -- ^ 'identityBindingListResultValue': The IdentityBinding items on this page
+  -> IdentityBindingListResult
+mkIdentityBindingListResult identityBindingListResultValue =
+  IdentityBindingListResult
+    { identityBindingListResultValue
+    , identityBindingListResultNextLink = Nothing
+    }
+
+-- ** IdentityBindingManagedIdentityProfile
+
+-- | IdentityBindingManagedIdentityProfile
+-- Managed identity profile for the identity binding.
+data IdentityBindingManagedIdentityProfile = IdentityBindingManagedIdentityProfile
+  { identityBindingManagedIdentityProfileResourceId :: !(Text)
+  -- ^ /Required/ "resourceId" - The resource ID of the managed identity.
+  , identityBindingManagedIdentityProfileObjectId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "objectId" - The object ID of the managed identity.
+  , identityBindingManagedIdentityProfileClientId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "clientId" - The client ID of the managed identity.
+  , identityBindingManagedIdentityProfileTenantId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "tenantId" - The tenant ID of the managed identity.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON IdentityBindingManagedIdentityProfile
+instance A.FromJSON IdentityBindingManagedIdentityProfile where
+  parseJSON = A.withObject "IdentityBindingManagedIdentityProfile" $ \o ->
+    IdentityBindingManagedIdentityProfile
+      <$> (o .: "resourceId")
+      <*> (o .:? "objectId")
+      <*> (o .:? "clientId")
+      <*> (o .:? "tenantId")
+
+-- | ToJSON IdentityBindingManagedIdentityProfile
+instance A.ToJSON IdentityBindingManagedIdentityProfile where
+  toJSON IdentityBindingManagedIdentityProfile{..} =
+    _omitNulls
+      [ "resourceId" .= identityBindingManagedIdentityProfileResourceId
+      , "objectId" .= identityBindingManagedIdentityProfileObjectId
+      , "clientId" .= identityBindingManagedIdentityProfileClientId
+      , "tenantId" .= identityBindingManagedIdentityProfileTenantId
+      ]
+
+-- | Construct a value of type 'IdentityBindingManagedIdentityProfile' (by applying it's required fields, if any)
+mkIdentityBindingManagedIdentityProfile
+  :: Text
+  -- ^ 'identityBindingManagedIdentityProfileResourceId': The resource ID of the managed identity.
+  -> IdentityBindingManagedIdentityProfile
+mkIdentityBindingManagedIdentityProfile identityBindingManagedIdentityProfileResourceId =
+  IdentityBindingManagedIdentityProfile
+    { identityBindingManagedIdentityProfileResourceId
+    , identityBindingManagedIdentityProfileObjectId = Nothing
+    , identityBindingManagedIdentityProfileClientId = Nothing
+    , identityBindingManagedIdentityProfileTenantId = Nothing
+    }
+
+-- ** IdentityBindingOidcIssuerProfile
+
+-- | IdentityBindingOidcIssuerProfile
+-- IdentityBinding OIDC issuer profile.
+data IdentityBindingOidcIssuerProfile = IdentityBindingOidcIssuerProfile
+  { identityBindingOidcIssuerProfileOidcIssuerUrl :: !(Maybe Text)
+  -- ^ /ReadOnly/ "oidcIssuerUrl" - The OIDC issuer URL of the IdentityBinding.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON IdentityBindingOidcIssuerProfile
+instance A.FromJSON IdentityBindingOidcIssuerProfile where
+  parseJSON = A.withObject "IdentityBindingOidcIssuerProfile" $ \o ->
+    IdentityBindingOidcIssuerProfile
+      <$> (o .:? "oidcIssuerUrl")
+
+-- | ToJSON IdentityBindingOidcIssuerProfile
+instance A.ToJSON IdentityBindingOidcIssuerProfile where
+  toJSON IdentityBindingOidcIssuerProfile{..} =
+    _omitNulls
+      [ "oidcIssuerUrl" .= identityBindingOidcIssuerProfileOidcIssuerUrl
+      ]
+
+-- | Construct a value of type 'IdentityBindingOidcIssuerProfile' (by applying it's required fields, if any)
+mkIdentityBindingOidcIssuerProfile
+  :: IdentityBindingOidcIssuerProfile
+mkIdentityBindingOidcIssuerProfile =
+  IdentityBindingOidcIssuerProfile
+    { identityBindingOidcIssuerProfileOidcIssuerUrl = Nothing
+    }
+
+-- ** IdentityBindingProperties
+
+-- | IdentityBindingProperties
+-- IdentityBinding properties.
+data IdentityBindingProperties = IdentityBindingProperties
+  { identityBindingPropertiesManagedIdentity :: !(IdentityBindingManagedIdentityProfile)
+  -- ^ /Required/ "managedIdentity"
+  , identityBindingPropertiesOidcIssuer :: !(Maybe IdentityBindingOidcIssuerProfile)
+  -- ^ "oidcIssuer"
+  , identityBindingPropertiesProvisioningState :: !(Maybe IdentityBindingProvisioningState)
+  -- ^ "provisioningState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON IdentityBindingProperties
+instance A.FromJSON IdentityBindingProperties where
+  parseJSON = A.withObject "IdentityBindingProperties" $ \o ->
+    IdentityBindingProperties
+      <$> (o .: "managedIdentity")
+      <*> (o .:? "oidcIssuer")
+      <*> (o .:? "provisioningState")
+
+-- | ToJSON IdentityBindingProperties
+instance A.ToJSON IdentityBindingProperties where
+  toJSON IdentityBindingProperties{..} =
+    _omitNulls
+      [ "managedIdentity" .= identityBindingPropertiesManagedIdentity
+      , "oidcIssuer" .= identityBindingPropertiesOidcIssuer
+      , "provisioningState" .= identityBindingPropertiesProvisioningState
+      ]
+
+-- | Construct a value of type 'IdentityBindingProperties' (by applying it's required fields, if any)
+mkIdentityBindingProperties
+  :: IdentityBindingManagedIdentityProfile
+  -- ^ 'identityBindingPropertiesManagedIdentity'
+  -> IdentityBindingProperties
+mkIdentityBindingProperties identityBindingPropertiesManagedIdentity =
+  IdentityBindingProperties
+    { identityBindingPropertiesManagedIdentity
+    , identityBindingPropertiesOidcIssuer = Nothing
+    , identityBindingPropertiesProvisioningState = Nothing
     }
 
 -- ** IstioCertificateAuthority
@@ -2633,6 +2989,393 @@ mkLocalDNSProfile =
     , localDNSProfileState = Nothing
     , localDNSProfileVnetDnsOverrides = Nothing
     , localDNSProfileKubeDnsOverrides = Nothing
+    }
+
+-- ** Machine
+
+-- | Machine
+data Machine = Machine
+  { machineId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , machineName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , machineType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , machineSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , machineProperties :: !(Maybe MachineProperties)
+  -- ^ "properties"
+  , machineZones :: !(Maybe [Text])
+  -- ^ /ReadOnly/ "zones" - The Availability zone in which machine is located.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON Machine
+instance A.FromJSON Machine where
+  parseJSON = A.withObject "Machine" $ \o ->
+    Machine
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "properties")
+      <*> (o .:? "zones")
+
+-- | ToJSON Machine
+instance A.ToJSON Machine where
+  toJSON Machine{..} =
+    _omitNulls
+      [ "id" .= machineId
+      , "name" .= machineName
+      , "type" .= machineType
+      , "systemData" .= machineSystemData
+      , "properties" .= machineProperties
+      , "zones" .= machineZones
+      ]
+
+-- | Construct a value of type 'Machine' (by applying it's required fields, if any)
+mkMachine
+  :: Machine
+mkMachine =
+  Machine
+    { machineId = Nothing
+    , machineName = Nothing
+    , machineType = Nothing
+    , machineSystemData = Nothing
+    , machineProperties = Nothing
+    , machineZones = Nothing
+    }
+
+-- ** MachineIpAddress
+
+-- | MachineIpAddress
+-- The machine IP address details.
+data MachineIpAddress = MachineIpAddress
+  { machineIpAddressFamily :: !(Maybe IPFamily)
+  -- ^ "family"
+  , machineIpAddressIp :: !(Maybe Text)
+  -- ^ /ReadOnly/ "ip" - IPv4 or IPv6 address of the machine
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON MachineIpAddress
+instance A.FromJSON MachineIpAddress where
+  parseJSON = A.withObject "MachineIpAddress" $ \o ->
+    MachineIpAddress
+      <$> (o .:? "family")
+      <*> (o .:? "ip")
+
+-- | ToJSON MachineIpAddress
+instance A.ToJSON MachineIpAddress where
+  toJSON MachineIpAddress{..} =
+    _omitNulls
+      [ "family" .= machineIpAddressFamily
+      , "ip" .= machineIpAddressIp
+      ]
+
+-- | Construct a value of type 'MachineIpAddress' (by applying it's required fields, if any)
+mkMachineIpAddress
+  :: MachineIpAddress
+mkMachineIpAddress =
+  MachineIpAddress
+    { machineIpAddressFamily = Nothing
+    , machineIpAddressIp = Nothing
+    }
+
+-- ** MachineListResult
+
+-- | MachineListResult
+-- The response of a Machine list operation.
+data MachineListResult = MachineListResult
+  { machineListResultValue :: !([Machine])
+  -- ^ /Required/ "value" - The Machine items on this page
+  , machineListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON MachineListResult
+instance A.FromJSON MachineListResult where
+  parseJSON = A.withObject "MachineListResult" $ \o ->
+    MachineListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON MachineListResult
+instance A.ToJSON MachineListResult where
+  toJSON MachineListResult{..} =
+    _omitNulls
+      [ "value" .= machineListResultValue
+      , "nextLink" .= machineListResultNextLink
+      ]
+
+-- | Construct a value of type 'MachineListResult' (by applying it's required fields, if any)
+mkMachineListResult
+  :: [Machine]
+  -- ^ 'machineListResultValue': The Machine items on this page
+  -> MachineListResult
+mkMachineListResult machineListResultValue =
+  MachineListResult
+    { machineListResultValue
+    , machineListResultNextLink = Nothing
+    }
+
+-- ** MachineNetworkProperties
+
+-- | MachineNetworkProperties
+-- network properties of the machine
+data MachineNetworkProperties = MachineNetworkProperties
+  { machineNetworkPropertiesIpAddresses :: !(Maybe [MachineIpAddress])
+  -- ^ /ReadOnly/ "ipAddresses" - IPv4, IPv6 addresses of the machine
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON MachineNetworkProperties
+instance A.FromJSON MachineNetworkProperties where
+  parseJSON = A.withObject "MachineNetworkProperties" $ \o ->
+    MachineNetworkProperties
+      <$> (o .:? "ipAddresses")
+
+-- | ToJSON MachineNetworkProperties
+instance A.ToJSON MachineNetworkProperties where
+  toJSON MachineNetworkProperties{..} =
+    _omitNulls
+      [ "ipAddresses" .= machineNetworkPropertiesIpAddresses
+      ]
+
+-- | Construct a value of type 'MachineNetworkProperties' (by applying it's required fields, if any)
+mkMachineNetworkProperties
+  :: MachineNetworkProperties
+mkMachineNetworkProperties =
+  MachineNetworkProperties
+    { machineNetworkPropertiesIpAddresses = Nothing
+    }
+
+-- ** MachineProperties
+
+-- | MachineProperties
+-- The properties of the machine
+data MachineProperties = MachineProperties
+  { machinePropertiesNetwork :: !(Maybe MachineNetworkProperties)
+  -- ^ "network"
+  , machinePropertiesResourceId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "resourceId" - Azure resource id of the machine. It can be used to GET underlying VM Instance
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON MachineProperties
+instance A.FromJSON MachineProperties where
+  parseJSON = A.withObject "MachineProperties" $ \o ->
+    MachineProperties
+      <$> (o .:? "network")
+      <*> (o .:? "resourceId")
+
+-- | ToJSON MachineProperties
+instance A.ToJSON MachineProperties where
+  toJSON MachineProperties{..} =
+    _omitNulls
+      [ "network" .= machinePropertiesNetwork
+      , "resourceId" .= machinePropertiesResourceId
+      ]
+
+-- | Construct a value of type 'MachineProperties' (by applying it's required fields, if any)
+mkMachineProperties
+  :: MachineProperties
+mkMachineProperties =
+  MachineProperties
+    { machinePropertiesNetwork = Nothing
+    , machinePropertiesResourceId = Nothing
+    }
+
+-- ** MaintenanceConfiguration
+
+-- | MaintenanceConfiguration
+data MaintenanceConfiguration = MaintenanceConfiguration
+  { maintenanceConfigurationId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , maintenanceConfigurationName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , maintenanceConfigurationType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , maintenanceConfigurationSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , maintenanceConfigurationProperties :: !(Maybe MaintenanceConfigurationProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON MaintenanceConfiguration
+instance A.FromJSON MaintenanceConfiguration where
+  parseJSON = A.withObject "MaintenanceConfiguration" $ \o ->
+    MaintenanceConfiguration
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "properties")
+
+-- | ToJSON MaintenanceConfiguration
+instance A.ToJSON MaintenanceConfiguration where
+  toJSON MaintenanceConfiguration{..} =
+    _omitNulls
+      [ "id" .= maintenanceConfigurationId
+      , "name" .= maintenanceConfigurationName
+      , "type" .= maintenanceConfigurationType
+      , "systemData" .= maintenanceConfigurationSystemData
+      , "properties" .= maintenanceConfigurationProperties
+      ]
+
+-- | Construct a value of type 'MaintenanceConfiguration' (by applying it's required fields, if any)
+mkMaintenanceConfiguration
+  :: MaintenanceConfiguration
+mkMaintenanceConfiguration =
+  MaintenanceConfiguration
+    { maintenanceConfigurationId = Nothing
+    , maintenanceConfigurationName = Nothing
+    , maintenanceConfigurationType = Nothing
+    , maintenanceConfigurationSystemData = Nothing
+    , maintenanceConfigurationProperties = Nothing
+    }
+
+-- ** MaintenanceConfigurationListResult
+
+-- | MaintenanceConfigurationListResult
+-- The response of a MaintenanceConfiguration list operation.
+data MaintenanceConfigurationListResult = MaintenanceConfigurationListResult
+  { maintenanceConfigurationListResultValue :: !([MaintenanceConfiguration])
+  -- ^ /Required/ "value" - The MaintenanceConfiguration items on this page
+  , maintenanceConfigurationListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON MaintenanceConfigurationListResult
+instance A.FromJSON MaintenanceConfigurationListResult where
+  parseJSON = A.withObject "MaintenanceConfigurationListResult" $ \o ->
+    MaintenanceConfigurationListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON MaintenanceConfigurationListResult
+instance A.ToJSON MaintenanceConfigurationListResult where
+  toJSON MaintenanceConfigurationListResult{..} =
+    _omitNulls
+      [ "value" .= maintenanceConfigurationListResultValue
+      , "nextLink" .= maintenanceConfigurationListResultNextLink
+      ]
+
+-- | Construct a value of type 'MaintenanceConfigurationListResult' (by applying it's required fields, if any)
+mkMaintenanceConfigurationListResult
+  :: [MaintenanceConfiguration]
+  -- ^ 'maintenanceConfigurationListResultValue': The MaintenanceConfiguration items on this page
+  -> MaintenanceConfigurationListResult
+mkMaintenanceConfigurationListResult maintenanceConfigurationListResultValue =
+  MaintenanceConfigurationListResult
+    { maintenanceConfigurationListResultValue
+    , maintenanceConfigurationListResultNextLink = Nothing
+    }
+
+-- ** MaintenanceConfigurationProperties
+
+-- | MaintenanceConfigurationProperties
+-- Properties used to configure planned maintenance for a Managed Cluster.
+data MaintenanceConfigurationProperties = MaintenanceConfigurationProperties
+  { maintenanceConfigurationPropertiesTimeInWeek :: !(Maybe [TimeInWeek])
+  -- ^ "timeInWeek" - Time slots during the week when planned maintenance is allowed to proceed. If two array entries specify the same day of the week, the applied configuration is the union of times in both entries.
+  , maintenanceConfigurationPropertiesNotAllowedTime :: !(Maybe [TimeSpan])
+  -- ^ "notAllowedTime" - Time slots on which upgrade is not allowed.
+  , maintenanceConfigurationPropertiesMaintenanceWindow :: !(Maybe MaintenanceWindow)
+  -- ^ "maintenanceWindow"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON MaintenanceConfigurationProperties
+instance A.FromJSON MaintenanceConfigurationProperties where
+  parseJSON = A.withObject "MaintenanceConfigurationProperties" $ \o ->
+    MaintenanceConfigurationProperties
+      <$> (o .:? "timeInWeek")
+      <*> (o .:? "notAllowedTime")
+      <*> (o .:? "maintenanceWindow")
+
+-- | ToJSON MaintenanceConfigurationProperties
+instance A.ToJSON MaintenanceConfigurationProperties where
+  toJSON MaintenanceConfigurationProperties{..} =
+    _omitNulls
+      [ "timeInWeek" .= maintenanceConfigurationPropertiesTimeInWeek
+      , "notAllowedTime" .= maintenanceConfigurationPropertiesNotAllowedTime
+      , "maintenanceWindow" .= maintenanceConfigurationPropertiesMaintenanceWindow
+      ]
+
+-- | Construct a value of type 'MaintenanceConfigurationProperties' (by applying it's required fields, if any)
+mkMaintenanceConfigurationProperties
+  :: MaintenanceConfigurationProperties
+mkMaintenanceConfigurationProperties =
+  MaintenanceConfigurationProperties
+    { maintenanceConfigurationPropertiesTimeInWeek = Nothing
+    , maintenanceConfigurationPropertiesNotAllowedTime = Nothing
+    , maintenanceConfigurationPropertiesMaintenanceWindow = Nothing
+    }
+
+-- ** MaintenanceWindow
+
+-- | MaintenanceWindow
+-- Maintenance window used to configure scheduled auto-upgrade for a Managed Cluster.
+data MaintenanceWindow = MaintenanceWindow
+  { maintenanceWindowSchedule :: !(Schedule)
+  -- ^ /Required/ "schedule"
+  , maintenanceWindowDurationHours :: !(Int)
+  -- ^ /Required/ "durationHours" - Length of maintenance window range from 4 to 24 hours.
+  , maintenanceWindowUtcOffset :: !(Maybe Text)
+  -- ^ "utcOffset" - The UTC offset in format +/-HH:mm. For example, &#39;+05:30&#39; for IST and &#39;-07:00&#39; for PST. If not specified, the default is &#39;+00:00&#39;.
+  , maintenanceWindowStartDate :: !(Maybe Date)
+  -- ^ "startDate" - The date the maintenance window activates. If the current date is before this date, the maintenance window is inactive and will not be used for upgrades. If not specified, the maintenance window will be active right away.
+  , maintenanceWindowStartTime :: !(Text)
+  -- ^ /Required/ "startTime" - The start time of the maintenance window. Accepted values are from &#39;00:00&#39; to &#39;23:59&#39;. &#39;utcOffset&#39; applies to this field. For example: &#39;02:00&#39; with &#39;utcOffset: +02:00&#39; means UTC time &#39;00:00&#39;.
+  , maintenanceWindowNotAllowedDates :: !(Maybe [DateSpan])
+  -- ^ "notAllowedDates" - Date ranges on which upgrade is not allowed. &#39;utcOffset&#39; applies to this field. For example, with &#39;utcOffset: +02:00&#39; and &#39;dateSpan&#39; being &#39;2022-12-23&#39; to &#39;2023-01-03&#39;, maintenance will be blocked from &#39;2022-12-22 22:00&#39; to &#39;2023-01-03 22:00&#39; in UTC time.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON MaintenanceWindow
+instance A.FromJSON MaintenanceWindow where
+  parseJSON = A.withObject "MaintenanceWindow" $ \o ->
+    MaintenanceWindow
+      <$> (o .: "schedule")
+      <*> (o .: "durationHours")
+      <*> (o .:? "utcOffset")
+      <*> (o .:? "startDate")
+      <*> (o .: "startTime")
+      <*> (o .:? "notAllowedDates")
+
+-- | ToJSON MaintenanceWindow
+instance A.ToJSON MaintenanceWindow where
+  toJSON MaintenanceWindow{..} =
+    _omitNulls
+      [ "schedule" .= maintenanceWindowSchedule
+      , "durationHours" .= maintenanceWindowDurationHours
+      , "utcOffset" .= maintenanceWindowUtcOffset
+      , "startDate" .= maintenanceWindowStartDate
+      , "startTime" .= maintenanceWindowStartTime
+      , "notAllowedDates" .= maintenanceWindowNotAllowedDates
+      ]
+
+-- | Construct a value of type 'MaintenanceWindow' (by applying it's required fields, if any)
+mkMaintenanceWindow
+  :: Schedule
+  -- ^ 'maintenanceWindowSchedule'
+  -> Int
+  -- ^ 'maintenanceWindowDurationHours': Length of maintenance window range from 4 to 24 hours.
+  -> Text
+  -- ^ 'maintenanceWindowStartTime': The start time of the maintenance window. Accepted values are from '00:00' to '23:59'. 'utcOffset' applies to this field. For example: '02:00' with 'utcOffset: +02:00' means UTC time '00:00'.
+  -> MaintenanceWindow
+mkMaintenanceWindow maintenanceWindowSchedule maintenanceWindowDurationHours maintenanceWindowStartTime =
+  MaintenanceWindow
+    { maintenanceWindowSchedule
+    , maintenanceWindowDurationHours
+    , maintenanceWindowUtcOffset = Nothing
+    , maintenanceWindowStartDate = Nothing
+    , maintenanceWindowStartTime
+    , maintenanceWindowNotAllowedDates = Nothing
     }
 
 -- ** ManagedCluster
@@ -6611,6 +7354,111 @@ mkManagedClusterWorkloadAutoScalerProfileVerticalPodAutoscaler managedClusterWor
     { managedClusterWorkloadAutoScalerProfileVerticalPodAutoscalerEnabled
     }
 
+-- ** ManagedNamespace
+
+-- | ManagedNamespace
+data ManagedNamespace = ManagedNamespace
+  { managedNamespaceId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , managedNamespaceName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , managedNamespaceType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , managedNamespaceSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , managedNamespaceTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , managedNamespaceLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , managedNamespaceProperties :: !(Maybe NamespaceProperties)
+  -- ^ "properties"
+  , managedNamespaceETag :: !(Maybe Text)
+  -- ^ /ReadOnly/ "eTag" - If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ManagedNamespace
+instance A.FromJSON ManagedNamespace where
+  parseJSON = A.withObject "ManagedNamespace" $ \o ->
+    ManagedNamespace
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "tags")
+      <*> (o .: "location")
+      <*> (o .:? "properties")
+      <*> (o .:? "eTag")
+
+-- | ToJSON ManagedNamespace
+instance A.ToJSON ManagedNamespace where
+  toJSON ManagedNamespace{..} =
+    _omitNulls
+      [ "id" .= managedNamespaceId
+      , "name" .= managedNamespaceName
+      , "type" .= managedNamespaceType
+      , "systemData" .= managedNamespaceSystemData
+      , "tags" .= managedNamespaceTags
+      , "location" .= managedNamespaceLocation
+      , "properties" .= managedNamespaceProperties
+      , "eTag" .= managedNamespaceETag
+      ]
+
+-- | Construct a value of type 'ManagedNamespace' (by applying it's required fields, if any)
+mkManagedNamespace
+  :: Text
+  -- ^ 'managedNamespaceLocation': The geo-location where the resource lives
+  -> ManagedNamespace
+mkManagedNamespace managedNamespaceLocation =
+  ManagedNamespace
+    { managedNamespaceId = Nothing
+    , managedNamespaceName = Nothing
+    , managedNamespaceType = Nothing
+    , managedNamespaceSystemData = Nothing
+    , managedNamespaceTags = Nothing
+    , managedNamespaceLocation
+    , managedNamespaceProperties = Nothing
+    , managedNamespaceETag = Nothing
+    }
+
+-- ** ManagedNamespaceListResult
+
+-- | ManagedNamespaceListResult
+-- The response of a ManagedNamespace list operation.
+data ManagedNamespaceListResult = ManagedNamespaceListResult
+  { managedNamespaceListResultValue :: !([ManagedNamespace])
+  -- ^ /Required/ "value" - The ManagedNamespace items on this page
+  , managedNamespaceListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ManagedNamespaceListResult
+instance A.FromJSON ManagedNamespaceListResult where
+  parseJSON = A.withObject "ManagedNamespaceListResult" $ \o ->
+    ManagedNamespaceListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON ManagedNamespaceListResult
+instance A.ToJSON ManagedNamespaceListResult where
+  toJSON ManagedNamespaceListResult{..} =
+    _omitNulls
+      [ "value" .= managedNamespaceListResultValue
+      , "nextLink" .= managedNamespaceListResultNextLink
+      ]
+
+-- | Construct a value of type 'ManagedNamespaceListResult' (by applying it's required fields, if any)
+mkManagedNamespaceListResult
+  :: [ManagedNamespace]
+  -- ^ 'managedNamespaceListResultValue': The ManagedNamespace items on this page
+  -> ManagedNamespaceListResult
+mkManagedNamespaceListResult managedNamespaceListResultValue =
+  ManagedNamespaceListResult
+    { managedNamespaceListResultValue
+    , managedNamespaceListResultNextLink = Nothing
+    }
+
 -- ** ManagedServiceIdentityUserAssignedIdentitiesValue
 
 -- | ManagedServiceIdentityUserAssignedIdentitiesValue
@@ -6972,6 +7820,108 @@ mkMeshUpgradeProfileProperties =
     , meshUpgradeProfilePropertiesCompatibleWith = Nothing
     }
 
+-- ** NamespaceProperties
+
+-- | NamespaceProperties
+-- Properties of a namespace managed by ARM
+data NamespaceProperties = NamespaceProperties
+  { namespacePropertiesProvisioningState :: !(Maybe NamespaceProvisioningState)
+  -- ^ "provisioningState"
+  , namespacePropertiesLabels :: !(Maybe (Map.Map String Text))
+  -- ^ "labels" - The labels of managed namespace.
+  , namespacePropertiesAnnotations :: !(Maybe (Map.Map String Text))
+  -- ^ "annotations" - The annotations of managed namespace.
+  , namespacePropertiesPortalFqdn :: !(Maybe Text)
+  -- ^ /ReadOnly/ "portalFqdn" - The special FQDN used by the Azure Portal to access the Managed Cluster. This FQDN is for use only by the Azure Portal and should not be used by other clients. The Azure Portal requires certain Cross-Origin Resource Sharing (CORS) headers to be sent in some responses, which Kubernetes APIServer doesn&#39;t handle by default. This special FQDN supports CORS, allowing the Azure Portal to function properly.
+  , namespacePropertiesDefaultResourceQuota :: !(Maybe ResourceQuota)
+  -- ^ "defaultResourceQuota"
+  , namespacePropertiesDefaultNetworkPolicy :: !(Maybe NetworkPolicies)
+  -- ^ "defaultNetworkPolicy"
+  , namespacePropertiesAdoptionPolicy :: !(Maybe AdoptionPolicy)
+  -- ^ "adoptionPolicy"
+  , namespacePropertiesDeletePolicy :: !(Maybe DeletePolicy)
+  -- ^ "deletePolicy"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NamespaceProperties
+instance A.FromJSON NamespaceProperties where
+  parseJSON = A.withObject "NamespaceProperties" $ \o ->
+    NamespaceProperties
+      <$> (o .:? "provisioningState")
+      <*> (o .:? "labels")
+      <*> (o .:? "annotations")
+      <*> (o .:? "portalFqdn")
+      <*> (o .:? "defaultResourceQuota")
+      <*> (o .:? "defaultNetworkPolicy")
+      <*> (o .:? "adoptionPolicy")
+      <*> (o .:? "deletePolicy")
+
+-- | ToJSON NamespaceProperties
+instance A.ToJSON NamespaceProperties where
+  toJSON NamespaceProperties{..} =
+    _omitNulls
+      [ "provisioningState" .= namespacePropertiesProvisioningState
+      , "labels" .= namespacePropertiesLabels
+      , "annotations" .= namespacePropertiesAnnotations
+      , "portalFqdn" .= namespacePropertiesPortalFqdn
+      , "defaultResourceQuota" .= namespacePropertiesDefaultResourceQuota
+      , "defaultNetworkPolicy" .= namespacePropertiesDefaultNetworkPolicy
+      , "adoptionPolicy" .= namespacePropertiesAdoptionPolicy
+      , "deletePolicy" .= namespacePropertiesDeletePolicy
+      ]
+
+-- | Construct a value of type 'NamespaceProperties' (by applying it's required fields, if any)
+mkNamespaceProperties
+  :: NamespaceProperties
+mkNamespaceProperties =
+  NamespaceProperties
+    { namespacePropertiesProvisioningState = Nothing
+    , namespacePropertiesLabels = Nothing
+    , namespacePropertiesAnnotations = Nothing
+    , namespacePropertiesPortalFqdn = Nothing
+    , namespacePropertiesDefaultResourceQuota = Nothing
+    , namespacePropertiesDefaultNetworkPolicy = Nothing
+    , namespacePropertiesAdoptionPolicy = Nothing
+    , namespacePropertiesDeletePolicy = Nothing
+    }
+
+-- ** NetworkPolicies
+
+-- | NetworkPolicies
+-- Default network policy of the namespace, specifying ingress and egress rules.
+data NetworkPolicies = NetworkPolicies
+  { networkPoliciesIngress :: !(Maybe E'Ingress)
+  -- ^ "ingress" - Enum representing different network policy rules.
+  , networkPoliciesEgress :: !(Maybe E'Ingress)
+  -- ^ "egress" - Enum representing different network policy rules.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON NetworkPolicies
+instance A.FromJSON NetworkPolicies where
+  parseJSON = A.withObject "NetworkPolicies" $ \o ->
+    NetworkPolicies
+      <$> (o .:? "ingress")
+      <*> (o .:? "egress")
+
+-- | ToJSON NetworkPolicies
+instance A.ToJSON NetworkPolicies where
+  toJSON NetworkPolicies{..} =
+    _omitNulls
+      [ "ingress" .= networkPoliciesIngress
+      , "egress" .= networkPoliciesEgress
+      ]
+
+-- | Construct a value of type 'NetworkPolicies' (by applying it's required fields, if any)
+mkNetworkPolicies
+  :: NetworkPolicies
+mkNetworkPolicies =
+  NetworkPolicies
+    { networkPoliciesIngress = Nothing
+    , networkPoliciesEgress = Nothing
+    }
+
 -- ** NvidiaGPUProfile
 
 -- | NvidiaGPUProfile
@@ -7001,6 +7951,131 @@ mkNvidiaGPUProfile
 mkNvidiaGPUProfile =
   NvidiaGPUProfile
     { nvidiaGPUProfileManagementMode = Nothing
+    }
+
+-- ** OperationListResult
+
+-- | OperationListResult
+-- The List Operation response.
+data OperationListResult = OperationListResult
+  { operationListResultValue :: !([OperationValue])
+  -- ^ /Required/ "value" - The list of operations
+  , operationListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON OperationListResult
+instance A.FromJSON OperationListResult where
+  parseJSON = A.withObject "OperationListResult" $ \o ->
+    OperationListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON OperationListResult
+instance A.ToJSON OperationListResult where
+  toJSON OperationListResult{..} =
+    _omitNulls
+      [ "value" .= operationListResultValue
+      , "nextLink" .= operationListResultNextLink
+      ]
+
+-- | Construct a value of type 'OperationListResult' (by applying it's required fields, if any)
+mkOperationListResult
+  :: [OperationValue]
+  -- ^ 'operationListResultValue': The list of operations
+  -> OperationListResult
+mkOperationListResult operationListResultValue =
+  OperationListResult
+    { operationListResultValue
+    , operationListResultNextLink = Nothing
+    }
+
+-- ** OperationValue
+
+-- | OperationValue
+-- Describes the properties of a Operation value.
+data OperationValue = OperationValue
+  { operationValueOrigin :: !(Maybe Text)
+  -- ^ /ReadOnly/ "origin" - The origin of the operation.
+  , operationValueName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the operation.
+  , operationValueDisplay :: !(Maybe OperationValueDisplay)
+  -- ^ "display"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON OperationValue
+instance A.FromJSON OperationValue where
+  parseJSON = A.withObject "OperationValue" $ \o ->
+    OperationValue
+      <$> (o .:? "origin")
+      <*> (o .:? "name")
+      <*> (o .:? "display")
+
+-- | ToJSON OperationValue
+instance A.ToJSON OperationValue where
+  toJSON OperationValue{..} =
+    _omitNulls
+      [ "origin" .= operationValueOrigin
+      , "name" .= operationValueName
+      , "display" .= operationValueDisplay
+      ]
+
+-- | Construct a value of type 'OperationValue' (by applying it's required fields, if any)
+mkOperationValue
+  :: OperationValue
+mkOperationValue =
+  OperationValue
+    { operationValueOrigin = Nothing
+    , operationValueName = Nothing
+    , operationValueDisplay = Nothing
+    }
+
+-- ** OperationValueDisplay
+
+-- | OperationValueDisplay
+-- Describes the properties of a Operation Value Display.
+data OperationValueDisplay = OperationValueDisplay
+  { operationValueDisplayOperation :: !(Maybe Text)
+  -- ^ /ReadOnly/ "operation" - The display name of the operation.
+  , operationValueDisplayResource :: !(Maybe Text)
+  -- ^ /ReadOnly/ "resource" - The display name of the resource the operation applies to.
+  , operationValueDisplayDescription :: !(Maybe Text)
+  -- ^ /ReadOnly/ "description" - The description of the operation.
+  , operationValueDisplayProvider :: !(Maybe Text)
+  -- ^ /ReadOnly/ "provider" - The resource provider for the operation.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON OperationValueDisplay
+instance A.FromJSON OperationValueDisplay where
+  parseJSON = A.withObject "OperationValueDisplay" $ \o ->
+    OperationValueDisplay
+      <$> (o .:? "operation")
+      <*> (o .:? "resource")
+      <*> (o .:? "description")
+      <*> (o .:? "provider")
+
+-- | ToJSON OperationValueDisplay
+instance A.ToJSON OperationValueDisplay where
+  toJSON OperationValueDisplay{..} =
+    _omitNulls
+      [ "operation" .= operationValueDisplayOperation
+      , "resource" .= operationValueDisplayResource
+      , "description" .= operationValueDisplayDescription
+      , "provider" .= operationValueDisplayProvider
+      ]
+
+-- | Construct a value of type 'OperationValueDisplay' (by applying it's required fields, if any)
+mkOperationValueDisplay
+  :: OperationValueDisplay
+mkOperationValueDisplay =
+  OperationValueDisplay
+    { operationValueDisplayOperation = Nothing
+    , operationValueDisplayResource = Nothing
+    , operationValueDisplayDescription = Nothing
+    , operationValueDisplayProvider = Nothing
     }
 
 -- ** OutboundEnvironmentEndpoint
@@ -7149,6 +8224,169 @@ mkPowerState =
     { powerStateCode = Nothing
     }
 
+-- ** PrivateEndpoint
+
+-- | PrivateEndpoint
+-- Private endpoint which a connection belongs to.
+data PrivateEndpoint = PrivateEndpoint
+  { privateEndpointId :: !(Maybe Text)
+  -- ^ "id" - The resource ID of the private endpoint
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateEndpoint
+instance A.FromJSON PrivateEndpoint where
+  parseJSON = A.withObject "PrivateEndpoint" $ \o ->
+    PrivateEndpoint
+      <$> (o .:? "id")
+
+-- | ToJSON PrivateEndpoint
+instance A.ToJSON PrivateEndpoint where
+  toJSON PrivateEndpoint{..} =
+    _omitNulls
+      [ "id" .= privateEndpointId
+      ]
+
+-- | Construct a value of type 'PrivateEndpoint' (by applying it's required fields, if any)
+mkPrivateEndpoint
+  :: PrivateEndpoint
+mkPrivateEndpoint =
+  PrivateEndpoint
+    { privateEndpointId = Nothing
+    }
+
+-- ** PrivateEndpointConnection
+
+-- | PrivateEndpointConnection
+data PrivateEndpointConnection = PrivateEndpointConnection
+  { privateEndpointConnectionId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , privateEndpointConnectionName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , privateEndpointConnectionType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , privateEndpointConnectionSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , privateEndpointConnectionProperties :: !(Maybe PrivateEndpointConnectionProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateEndpointConnection
+instance A.FromJSON PrivateEndpointConnection where
+  parseJSON = A.withObject "PrivateEndpointConnection" $ \o ->
+    PrivateEndpointConnection
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "properties")
+
+-- | ToJSON PrivateEndpointConnection
+instance A.ToJSON PrivateEndpointConnection where
+  toJSON PrivateEndpointConnection{..} =
+    _omitNulls
+      [ "id" .= privateEndpointConnectionId
+      , "name" .= privateEndpointConnectionName
+      , "type" .= privateEndpointConnectionType
+      , "systemData" .= privateEndpointConnectionSystemData
+      , "properties" .= privateEndpointConnectionProperties
+      ]
+
+-- | Construct a value of type 'PrivateEndpointConnection' (by applying it's required fields, if any)
+mkPrivateEndpointConnection
+  :: PrivateEndpointConnection
+mkPrivateEndpointConnection =
+  PrivateEndpointConnection
+    { privateEndpointConnectionId = Nothing
+    , privateEndpointConnectionName = Nothing
+    , privateEndpointConnectionType = Nothing
+    , privateEndpointConnectionSystemData = Nothing
+    , privateEndpointConnectionProperties = Nothing
+    }
+
+-- ** PrivateEndpointConnectionListResult
+
+-- | PrivateEndpointConnectionListResult
+-- A list of private endpoint connections
+data PrivateEndpointConnectionListResult = PrivateEndpointConnectionListResult
+  { privateEndpointConnectionListResultValue :: !(Maybe [PrivateEndpointConnection])
+  -- ^ "value" - The collection value.
+  , privateEndpointConnectionListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page, if any. Omitted when all results are returned in a single response.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateEndpointConnectionListResult
+instance A.FromJSON PrivateEndpointConnectionListResult where
+  parseJSON = A.withObject "PrivateEndpointConnectionListResult" $ \o ->
+    PrivateEndpointConnectionListResult
+      <$> (o .:? "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON PrivateEndpointConnectionListResult
+instance A.ToJSON PrivateEndpointConnectionListResult where
+  toJSON PrivateEndpointConnectionListResult{..} =
+    _omitNulls
+      [ "value" .= privateEndpointConnectionListResultValue
+      , "nextLink" .= privateEndpointConnectionListResultNextLink
+      ]
+
+-- | Construct a value of type 'PrivateEndpointConnectionListResult' (by applying it's required fields, if any)
+mkPrivateEndpointConnectionListResult
+  :: PrivateEndpointConnectionListResult
+mkPrivateEndpointConnectionListResult =
+  PrivateEndpointConnectionListResult
+    { privateEndpointConnectionListResultValue = Nothing
+    , privateEndpointConnectionListResultNextLink = Nothing
+    }
+
+-- ** PrivateEndpointConnectionProperties
+
+-- | PrivateEndpointConnectionProperties
+-- Properties of a private endpoint connection.
+data PrivateEndpointConnectionProperties = PrivateEndpointConnectionProperties
+  { privateEndpointConnectionPropertiesProvisioningState
+      :: !(Maybe PrivateEndpointConnectionProvisioningState)
+  -- ^ "provisioningState"
+  , privateEndpointConnectionPropertiesPrivateEndpoint :: !(Maybe PrivateEndpoint)
+  -- ^ "privateEndpoint"
+  , privateEndpointConnectionPropertiesPrivateLinkServiceConnectionState
+      :: !(PrivateLinkServiceConnectionState)
+  -- ^ /Required/ "privateLinkServiceConnectionState"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateEndpointConnectionProperties
+instance A.FromJSON PrivateEndpointConnectionProperties where
+  parseJSON = A.withObject "PrivateEndpointConnectionProperties" $ \o ->
+    PrivateEndpointConnectionProperties
+      <$> (o .:? "provisioningState")
+      <*> (o .:? "privateEndpoint")
+      <*> (o .: "privateLinkServiceConnectionState")
+
+-- | ToJSON PrivateEndpointConnectionProperties
+instance A.ToJSON PrivateEndpointConnectionProperties where
+  toJSON PrivateEndpointConnectionProperties{..} =
+    _omitNulls
+      [ "provisioningState" .= privateEndpointConnectionPropertiesProvisioningState
+      , "privateEndpoint" .= privateEndpointConnectionPropertiesPrivateEndpoint
+      , "privateLinkServiceConnectionState"
+          .= privateEndpointConnectionPropertiesPrivateLinkServiceConnectionState
+      ]
+
+-- | Construct a value of type 'PrivateEndpointConnectionProperties' (by applying it's required fields, if any)
+mkPrivateEndpointConnectionProperties
+  :: PrivateLinkServiceConnectionState
+  -- ^ 'privateEndpointConnectionPropertiesPrivateLinkServiceConnectionState'
+  -> PrivateEndpointConnectionProperties
+mkPrivateEndpointConnectionProperties privateEndpointConnectionPropertiesPrivateLinkServiceConnectionState =
+  PrivateEndpointConnectionProperties
+    { privateEndpointConnectionPropertiesProvisioningState = Nothing
+    , privateEndpointConnectionPropertiesPrivateEndpoint = Nothing
+    , privateEndpointConnectionPropertiesPrivateLinkServiceConnectionState
+    }
+
 -- ** PrivateLinkResource
 
 -- | PrivateLinkResource
@@ -7205,6 +8443,78 @@ mkPrivateLinkResource =
     , privateLinkResourcePrivateLinkServiceId = Nothing
     }
 
+-- ** PrivateLinkResourcesListResult
+
+-- | PrivateLinkResourcesListResult
+-- A list of private link resources
+data PrivateLinkResourcesListResult = PrivateLinkResourcesListResult
+  { privateLinkResourcesListResultValue :: !(Maybe [PrivateLinkResource])
+  -- ^ "value" - The collection value.
+  , privateLinkResourcesListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page, if any. Omitted when all results are returned in a single response.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateLinkResourcesListResult
+instance A.FromJSON PrivateLinkResourcesListResult where
+  parseJSON = A.withObject "PrivateLinkResourcesListResult" $ \o ->
+    PrivateLinkResourcesListResult
+      <$> (o .:? "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON PrivateLinkResourcesListResult
+instance A.ToJSON PrivateLinkResourcesListResult where
+  toJSON PrivateLinkResourcesListResult{..} =
+    _omitNulls
+      [ "value" .= privateLinkResourcesListResultValue
+      , "nextLink" .= privateLinkResourcesListResultNextLink
+      ]
+
+-- | Construct a value of type 'PrivateLinkResourcesListResult' (by applying it's required fields, if any)
+mkPrivateLinkResourcesListResult
+  :: PrivateLinkResourcesListResult
+mkPrivateLinkResourcesListResult =
+  PrivateLinkResourcesListResult
+    { privateLinkResourcesListResultValue = Nothing
+    , privateLinkResourcesListResultNextLink = Nothing
+    }
+
+-- ** PrivateLinkServiceConnectionState
+
+-- | PrivateLinkServiceConnectionState
+-- The state of a private link service connection.
+data PrivateLinkServiceConnectionState = PrivateLinkServiceConnectionState
+  { privateLinkServiceConnectionStateStatus :: !(Maybe ConnectionStatus)
+  -- ^ "status"
+  , privateLinkServiceConnectionStateDescription :: !(Maybe Text)
+  -- ^ "description" - The private link service connection description.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON PrivateLinkServiceConnectionState
+instance A.FromJSON PrivateLinkServiceConnectionState where
+  parseJSON = A.withObject "PrivateLinkServiceConnectionState" $ \o ->
+    PrivateLinkServiceConnectionState
+      <$> (o .:? "status")
+      <*> (o .:? "description")
+
+-- | ToJSON PrivateLinkServiceConnectionState
+instance A.ToJSON PrivateLinkServiceConnectionState where
+  toJSON PrivateLinkServiceConnectionState{..} =
+    _omitNulls
+      [ "status" .= privateLinkServiceConnectionStateStatus
+      , "description" .= privateLinkServiceConnectionStateDescription
+      ]
+
+-- | Construct a value of type 'PrivateLinkServiceConnectionState' (by applying it's required fields, if any)
+mkPrivateLinkServiceConnectionState
+  :: PrivateLinkServiceConnectionState
+mkPrivateLinkServiceConnectionState =
+  PrivateLinkServiceConnectionState
+    { privateLinkServiceConnectionStateStatus = Nothing
+    , privateLinkServiceConnectionStateDescription = Nothing
+    }
+
 -- ** ProxyResource
 
 -- | ProxyResource
@@ -7253,6 +8563,53 @@ mkProxyResource =
     , proxyResourceSystemData = Nothing
     }
 
+-- ** RelativeMonthlySchedule
+
+-- | RelativeMonthlySchedule
+-- For schedules like: 'recur every month on the first Monday' or 'recur every 3 months on last Friday'.
+data RelativeMonthlySchedule = RelativeMonthlySchedule
+  { relativeMonthlyScheduleIntervalMonths :: !(Int)
+  -- ^ /Required/ "intervalMonths" - Specifies the number of months between each set of occurrences.
+  , relativeMonthlyScheduleWeekIndex :: !(ModelType)
+  -- ^ /Required/ "weekIndex"
+  , relativeMonthlyScheduleDayOfWeek :: !(WeekDay)
+  -- ^ /Required/ "dayOfWeek"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON RelativeMonthlySchedule
+instance A.FromJSON RelativeMonthlySchedule where
+  parseJSON = A.withObject "RelativeMonthlySchedule" $ \o ->
+    RelativeMonthlySchedule
+      <$> (o .: "intervalMonths")
+      <*> (o .: "weekIndex")
+      <*> (o .: "dayOfWeek")
+
+-- | ToJSON RelativeMonthlySchedule
+instance A.ToJSON RelativeMonthlySchedule where
+  toJSON RelativeMonthlySchedule{..} =
+    _omitNulls
+      [ "intervalMonths" .= relativeMonthlyScheduleIntervalMonths
+      , "weekIndex" .= relativeMonthlyScheduleWeekIndex
+      , "dayOfWeek" .= relativeMonthlyScheduleDayOfWeek
+      ]
+
+-- | Construct a value of type 'RelativeMonthlySchedule' (by applying it's required fields, if any)
+mkRelativeMonthlySchedule
+  :: Int
+  -- ^ 'relativeMonthlyScheduleIntervalMonths': Specifies the number of months between each set of occurrences.
+  -> ModelType
+  -- ^ 'relativeMonthlyScheduleWeekIndex'
+  -> WeekDay
+  -- ^ 'relativeMonthlyScheduleDayOfWeek'
+  -> RelativeMonthlySchedule
+mkRelativeMonthlySchedule relativeMonthlyScheduleIntervalMonths relativeMonthlyScheduleWeekIndex relativeMonthlyScheduleDayOfWeek =
+  RelativeMonthlySchedule
+    { relativeMonthlyScheduleIntervalMonths
+    , relativeMonthlyScheduleWeekIndex
+    , relativeMonthlyScheduleDayOfWeek
+    }
+
 -- ** Resource
 
 -- | Resource
@@ -7299,6 +8656,52 @@ mkResource =
     , resourceName = Nothing
     , resourceType = Nothing
     , resourceSystemData = Nothing
+    }
+
+-- ** ResourceQuota
+
+-- | ResourceQuota
+-- Resource quota for the namespace.
+data ResourceQuota = ResourceQuota
+  { resourceQuotaCpuRequest :: !(Maybe Text)
+  -- ^ "cpuRequest" - CPU request of the namespace in one-thousandth CPU form. See [CPU resource units](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-cpu) for more details.
+  , resourceQuotaCpuLimit :: !(Maybe Text)
+  -- ^ "cpuLimit" - CPU limit of the namespace in one-thousandth CPU form. See [CPU resource units](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-cpu) for more details.
+  , resourceQuotaMemoryRequest :: !(Maybe Text)
+  -- ^ "memoryRequest" - Memory request of the namespace in the power-of-two equivalents form: Ei, Pi, Ti, Gi, Mi, Ki. See [Memory resource units](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-memory) for more details.
+  , resourceQuotaMemoryLimit :: !(Maybe Text)
+  -- ^ "memoryLimit" - Memory limit of the namespace in the power-of-two equivalents form: Ei, Pi, Ti, Gi, Mi, Ki. See [Memory resource units](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-memory) for more details.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON ResourceQuota
+instance A.FromJSON ResourceQuota where
+  parseJSON = A.withObject "ResourceQuota" $ \o ->
+    ResourceQuota
+      <$> (o .:? "cpuRequest")
+      <*> (o .:? "cpuLimit")
+      <*> (o .:? "memoryRequest")
+      <*> (o .:? "memoryLimit")
+
+-- | ToJSON ResourceQuota
+instance A.ToJSON ResourceQuota where
+  toJSON ResourceQuota{..} =
+    _omitNulls
+      [ "cpuRequest" .= resourceQuotaCpuRequest
+      , "cpuLimit" .= resourceQuotaCpuLimit
+      , "memoryRequest" .= resourceQuotaMemoryRequest
+      , "memoryLimit" .= resourceQuotaMemoryLimit
+      ]
+
+-- | Construct a value of type 'ResourceQuota' (by applying it's required fields, if any)
+mkResourceQuota
+  :: ResourceQuota
+mkResourceQuota =
+  ResourceQuota
+    { resourceQuotaCpuRequest = Nothing
+    , resourceQuotaCpuLimit = Nothing
+    , resourceQuotaMemoryRequest = Nothing
+    , resourceQuotaMemoryLimit = Nothing
     }
 
 -- ** ResourceReference
@@ -7447,6 +8850,52 @@ mkScaleProfile =
     , scaleProfileAutoscale = Nothing
     }
 
+-- ** Schedule
+
+-- | Schedule
+-- One and only one of the schedule types should be specified. Choose either 'daily', 'weekly', 'absoluteMonthly' or 'relativeMonthly' for your maintenance schedule.
+data Schedule = Schedule
+  { scheduleDaily :: !(Maybe DailySchedule)
+  -- ^ "daily"
+  , scheduleWeekly :: !(Maybe WeeklySchedule)
+  -- ^ "weekly"
+  , scheduleAbsoluteMonthly :: !(Maybe AbsoluteMonthlySchedule)
+  -- ^ "absoluteMonthly"
+  , scheduleRelativeMonthly :: !(Maybe RelativeMonthlySchedule)
+  -- ^ "relativeMonthly"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON Schedule
+instance A.FromJSON Schedule where
+  parseJSON = A.withObject "Schedule" $ \o ->
+    Schedule
+      <$> (o .:? "daily")
+      <*> (o .:? "weekly")
+      <*> (o .:? "absoluteMonthly")
+      <*> (o .:? "relativeMonthly")
+
+-- | ToJSON Schedule
+instance A.ToJSON Schedule where
+  toJSON Schedule{..} =
+    _omitNulls
+      [ "daily" .= scheduleDaily
+      , "weekly" .= scheduleWeekly
+      , "absoluteMonthly" .= scheduleAbsoluteMonthly
+      , "relativeMonthly" .= scheduleRelativeMonthly
+      ]
+
+-- | Construct a value of type 'Schedule' (by applying it's required fields, if any)
+mkSchedule
+  :: Schedule
+mkSchedule =
+  Schedule
+    { scheduleDaily = Nothing
+    , scheduleWeekly = Nothing
+    , scheduleAbsoluteMonthly = Nothing
+    , scheduleRelativeMonthly = Nothing
+    }
+
 -- ** SchedulerInstanceProfile
 
 -- | SchedulerInstanceProfile
@@ -7545,6 +8994,172 @@ mkServiceMeshProfile serviceMeshProfileMode =
   ServiceMeshProfile
     { serviceMeshProfileMode
     , serviceMeshProfileIstio = Nothing
+    }
+
+-- ** Snapshot
+
+-- | Snapshot
+data Snapshot = Snapshot
+  { snapshotId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , snapshotName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , snapshotType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , snapshotSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , snapshotTags :: !(Maybe (Map.Map String Text))
+  -- ^ "tags" - Resource tags.
+  , snapshotLocation :: !(Text)
+  -- ^ /Required/ "location" - The geo-location where the resource lives
+  , snapshotProperties :: !(Maybe SnapshotProperties)
+  -- ^ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON Snapshot
+instance A.FromJSON Snapshot where
+  parseJSON = A.withObject "Snapshot" $ \o ->
+    Snapshot
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .:? "tags")
+      <*> (o .: "location")
+      <*> (o .:? "properties")
+
+-- | ToJSON Snapshot
+instance A.ToJSON Snapshot where
+  toJSON Snapshot{..} =
+    _omitNulls
+      [ "id" .= snapshotId
+      , "name" .= snapshotName
+      , "type" .= snapshotType
+      , "systemData" .= snapshotSystemData
+      , "tags" .= snapshotTags
+      , "location" .= snapshotLocation
+      , "properties" .= snapshotProperties
+      ]
+
+-- | Construct a value of type 'Snapshot' (by applying it's required fields, if any)
+mkSnapshot
+  :: Text
+  -- ^ 'snapshotLocation': The geo-location where the resource lives
+  -> Snapshot
+mkSnapshot snapshotLocation =
+  Snapshot
+    { snapshotId = Nothing
+    , snapshotName = Nothing
+    , snapshotType = Nothing
+    , snapshotSystemData = Nothing
+    , snapshotTags = Nothing
+    , snapshotLocation
+    , snapshotProperties = Nothing
+    }
+
+-- ** SnapshotListResult
+
+-- | SnapshotListResult
+-- The response of a Snapshot list operation.
+data SnapshotListResult = SnapshotListResult
+  { snapshotListResultValue :: !([Snapshot])
+  -- ^ /Required/ "value" - The Snapshot items on this page
+  , snapshotListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SnapshotListResult
+instance A.FromJSON SnapshotListResult where
+  parseJSON = A.withObject "SnapshotListResult" $ \o ->
+    SnapshotListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON SnapshotListResult
+instance A.ToJSON SnapshotListResult where
+  toJSON SnapshotListResult{..} =
+    _omitNulls
+      [ "value" .= snapshotListResultValue
+      , "nextLink" .= snapshotListResultNextLink
+      ]
+
+-- | Construct a value of type 'SnapshotListResult' (by applying it's required fields, if any)
+mkSnapshotListResult
+  :: [Snapshot]
+  -- ^ 'snapshotListResultValue': The Snapshot items on this page
+  -> SnapshotListResult
+mkSnapshotListResult snapshotListResultValue =
+  SnapshotListResult
+    { snapshotListResultValue
+    , snapshotListResultNextLink = Nothing
+    }
+
+-- ** SnapshotProperties
+
+-- | SnapshotProperties
+-- Properties used to configure a node pool snapshot.
+data SnapshotProperties = SnapshotProperties
+  { snapshotPropertiesCreationData :: !(Maybe CreationData)
+  -- ^ "creationData"
+  , snapshotPropertiesSnapshotType :: !(Maybe E'SnapshotType)
+  -- ^ "snapshotType" - The type of a snapshot. The default is NodePool.
+  , snapshotPropertiesKubernetesVersion :: !(Maybe Text)
+  -- ^ /ReadOnly/ "kubernetesVersion" - The version of Kubernetes.
+  , snapshotPropertiesNodeImageVersion :: !(Maybe Text)
+  -- ^ /ReadOnly/ "nodeImageVersion" - The version of node image.
+  , snapshotPropertiesOsType :: !(Maybe E'OsType)
+  -- ^ /ReadOnly/ "osType" - The operating system type. The default is Linux.
+  , snapshotPropertiesOsSku :: !(Maybe OSSKU)
+  -- ^ "osSku"
+  , snapshotPropertiesVmSize :: !(Maybe Text)
+  -- ^ /ReadOnly/ "vmSize" - The size of the VM.
+  , snapshotPropertiesEnableFips :: !(Maybe Bool)
+  -- ^ /ReadOnly/ "enableFIPS" - Whether to use a FIPS-enabled OS.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON SnapshotProperties
+instance A.FromJSON SnapshotProperties where
+  parseJSON = A.withObject "SnapshotProperties" $ \o ->
+    SnapshotProperties
+      <$> (o .:? "creationData")
+      <*> (o .:? "snapshotType")
+      <*> (o .:? "kubernetesVersion")
+      <*> (o .:? "nodeImageVersion")
+      <*> (o .:? "osType")
+      <*> (o .:? "osSku")
+      <*> (o .:? "vmSize")
+      <*> (o .:? "enableFIPS")
+
+-- | ToJSON SnapshotProperties
+instance A.ToJSON SnapshotProperties where
+  toJSON SnapshotProperties{..} =
+    _omitNulls
+      [ "creationData" .= snapshotPropertiesCreationData
+      , "snapshotType" .= snapshotPropertiesSnapshotType
+      , "kubernetesVersion" .= snapshotPropertiesKubernetesVersion
+      , "nodeImageVersion" .= snapshotPropertiesNodeImageVersion
+      , "osType" .= snapshotPropertiesOsType
+      , "osSku" .= snapshotPropertiesOsSku
+      , "vmSize" .= snapshotPropertiesVmSize
+      , "enableFIPS" .= snapshotPropertiesEnableFips
+      ]
+
+-- | Construct a value of type 'SnapshotProperties' (by applying it's required fields, if any)
+mkSnapshotProperties
+  :: SnapshotProperties
+mkSnapshotProperties =
+  SnapshotProperties
+    { snapshotPropertiesCreationData = Nothing
+    , snapshotPropertiesSnapshotType = Nothing
+    , snapshotPropertiesKubernetesVersion = Nothing
+    , snapshotPropertiesNodeImageVersion = Nothing
+    , snapshotPropertiesOsType = Nothing
+    , snapshotPropertiesOsSku = Nothing
+    , snapshotPropertiesVmSize = Nothing
+    , snapshotPropertiesEnableFips = Nothing
     }
 
 -- ** SysctlConfig
@@ -7800,6 +9415,78 @@ mkTagsObject =
     { tagsObjectTags = Nothing
     }
 
+-- ** TimeInWeek
+
+-- | TimeInWeek
+-- Time in a week.
+data TimeInWeek = TimeInWeek
+  { timeInWeekDay :: !(Maybe WeekDay)
+  -- ^ "day"
+  , timeInWeekHourSlots :: !(Maybe [Int])
+  -- ^ "hourSlots" - A list of hours in the day used to identify a time range. Each integer hour represents a time range beginning at 0m after the hour ending at the next hour (non-inclusive). 0 corresponds to 00:00 UTC, 23 corresponds to 23:00 UTC. Specifying [0, 1] means the 00:00 - 02:00 UTC time range.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON TimeInWeek
+instance A.FromJSON TimeInWeek where
+  parseJSON = A.withObject "TimeInWeek" $ \o ->
+    TimeInWeek
+      <$> (o .:? "day")
+      <*> (o .:? "hourSlots")
+
+-- | ToJSON TimeInWeek
+instance A.ToJSON TimeInWeek where
+  toJSON TimeInWeek{..} =
+    _omitNulls
+      [ "day" .= timeInWeekDay
+      , "hourSlots" .= timeInWeekHourSlots
+      ]
+
+-- | Construct a value of type 'TimeInWeek' (by applying it's required fields, if any)
+mkTimeInWeek
+  :: TimeInWeek
+mkTimeInWeek =
+  TimeInWeek
+    { timeInWeekDay = Nothing
+    , timeInWeekHourSlots = Nothing
+    }
+
+-- ** TimeSpan
+
+-- | TimeSpan
+-- A time range. For example, between 2021-05-25T13:00:00Z and 2021-05-25T14:00:00Z.
+data TimeSpan = TimeSpan
+  { timeSpanStart :: !(Maybe DateTime)
+  -- ^ "start" - The start of a time span
+  , timeSpanEnd :: !(Maybe DateTime)
+  -- ^ "end" - The end of a time span
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON TimeSpan
+instance A.FromJSON TimeSpan where
+  parseJSON = A.withObject "TimeSpan" $ \o ->
+    TimeSpan
+      <$> (o .:? "start")
+      <*> (o .:? "end")
+
+-- | ToJSON TimeSpan
+instance A.ToJSON TimeSpan where
+  toJSON TimeSpan{..} =
+    _omitNulls
+      [ "start" .= timeSpanStart
+      , "end" .= timeSpanEnd
+      ]
+
+-- | Construct a value of type 'TimeSpan' (by applying it's required fields, if any)
+mkTimeSpan
+  :: TimeSpan
+mkTimeSpan =
+  TimeSpan
+    { timeSpanStart = Nothing
+    , timeSpanEnd = Nothing
+    }
+
 -- ** TrackedResource
 
 -- | TrackedResource
@@ -7855,6 +9542,272 @@ mkTrackedResource trackedResourceLocation =
     , trackedResourceSystemData = Nothing
     , trackedResourceTags = Nothing
     , trackedResourceLocation
+    }
+
+-- ** TrustedAccessRole
+
+-- | TrustedAccessRole
+-- Trusted access role definition.
+data TrustedAccessRole = TrustedAccessRole
+  { trustedAccessRoleSourceResourceType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "sourceResourceType" - Resource type of Azure resource
+  , trustedAccessRoleName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - Name of role, name is unique under a source resource type
+  , trustedAccessRoleRules :: !(Maybe [TrustedAccessRoleRule])
+  -- ^ /ReadOnly/ "rules" - List of rules for the role. This maps to &#39;rules&#39; property of [Kubernetes Cluster Role](https://kubernetes.io/docs/reference/kubernetes-api/authorization-resources/cluster-role-v1/#ClusterRole).
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON TrustedAccessRole
+instance A.FromJSON TrustedAccessRole where
+  parseJSON = A.withObject "TrustedAccessRole" $ \o ->
+    TrustedAccessRole
+      <$> (o .:? "sourceResourceType")
+      <*> (o .:? "name")
+      <*> (o .:? "rules")
+
+-- | ToJSON TrustedAccessRole
+instance A.ToJSON TrustedAccessRole where
+  toJSON TrustedAccessRole{..} =
+    _omitNulls
+      [ "sourceResourceType" .= trustedAccessRoleSourceResourceType
+      , "name" .= trustedAccessRoleName
+      , "rules" .= trustedAccessRoleRules
+      ]
+
+-- | Construct a value of type 'TrustedAccessRole' (by applying it's required fields, if any)
+mkTrustedAccessRole
+  :: TrustedAccessRole
+mkTrustedAccessRole =
+  TrustedAccessRole
+    { trustedAccessRoleSourceResourceType = Nothing
+    , trustedAccessRoleName = Nothing
+    , trustedAccessRoleRules = Nothing
+    }
+
+-- ** TrustedAccessRoleBinding
+
+-- | TrustedAccessRoleBinding
+data TrustedAccessRoleBinding = TrustedAccessRoleBinding
+  { trustedAccessRoleBindingId :: !(Maybe Text)
+  -- ^ /ReadOnly/ "id" - Fully qualified resource ID for the resource. E.g. \&quot;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\&quot;
+  , trustedAccessRoleBindingName :: !(Maybe Text)
+  -- ^ /ReadOnly/ "name" - The name of the resource
+  , trustedAccessRoleBindingType :: !(Maybe Text)
+  -- ^ /ReadOnly/ "type" - The type of the resource. E.g. \&quot;Microsoft.Compute/virtualMachines\&quot; or \&quot;Microsoft.Storage/storageAccounts\&quot;
+  , trustedAccessRoleBindingSystemData :: !(Maybe SystemData)
+  -- ^ "systemData"
+  , trustedAccessRoleBindingProperties :: !(TrustedAccessRoleBindingProperties)
+  -- ^ /Required/ "properties"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON TrustedAccessRoleBinding
+instance A.FromJSON TrustedAccessRoleBinding where
+  parseJSON = A.withObject "TrustedAccessRoleBinding" $ \o ->
+    TrustedAccessRoleBinding
+      <$> (o .:? "id")
+      <*> (o .:? "name")
+      <*> (o .:? "type")
+      <*> (o .:? "systemData")
+      <*> (o .: "properties")
+
+-- | ToJSON TrustedAccessRoleBinding
+instance A.ToJSON TrustedAccessRoleBinding where
+  toJSON TrustedAccessRoleBinding{..} =
+    _omitNulls
+      [ "id" .= trustedAccessRoleBindingId
+      , "name" .= trustedAccessRoleBindingName
+      , "type" .= trustedAccessRoleBindingType
+      , "systemData" .= trustedAccessRoleBindingSystemData
+      , "properties" .= trustedAccessRoleBindingProperties
+      ]
+
+-- | Construct a value of type 'TrustedAccessRoleBinding' (by applying it's required fields, if any)
+mkTrustedAccessRoleBinding
+  :: TrustedAccessRoleBindingProperties
+  -- ^ 'trustedAccessRoleBindingProperties'
+  -> TrustedAccessRoleBinding
+mkTrustedAccessRoleBinding trustedAccessRoleBindingProperties =
+  TrustedAccessRoleBinding
+    { trustedAccessRoleBindingId = Nothing
+    , trustedAccessRoleBindingName = Nothing
+    , trustedAccessRoleBindingType = Nothing
+    , trustedAccessRoleBindingSystemData = Nothing
+    , trustedAccessRoleBindingProperties
+    }
+
+-- ** TrustedAccessRoleBindingListResult
+
+-- | TrustedAccessRoleBindingListResult
+-- The response of a TrustedAccessRoleBinding list operation.
+data TrustedAccessRoleBindingListResult = TrustedAccessRoleBindingListResult
+  { trustedAccessRoleBindingListResultValue :: !([TrustedAccessRoleBinding])
+  -- ^ /Required/ "value" - The TrustedAccessRoleBinding items on this page
+  , trustedAccessRoleBindingListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON TrustedAccessRoleBindingListResult
+instance A.FromJSON TrustedAccessRoleBindingListResult where
+  parseJSON = A.withObject "TrustedAccessRoleBindingListResult" $ \o ->
+    TrustedAccessRoleBindingListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON TrustedAccessRoleBindingListResult
+instance A.ToJSON TrustedAccessRoleBindingListResult where
+  toJSON TrustedAccessRoleBindingListResult{..} =
+    _omitNulls
+      [ "value" .= trustedAccessRoleBindingListResultValue
+      , "nextLink" .= trustedAccessRoleBindingListResultNextLink
+      ]
+
+-- | Construct a value of type 'TrustedAccessRoleBindingListResult' (by applying it's required fields, if any)
+mkTrustedAccessRoleBindingListResult
+  :: [TrustedAccessRoleBinding]
+  -- ^ 'trustedAccessRoleBindingListResultValue': The TrustedAccessRoleBinding items on this page
+  -> TrustedAccessRoleBindingListResult
+mkTrustedAccessRoleBindingListResult trustedAccessRoleBindingListResultValue =
+  TrustedAccessRoleBindingListResult
+    { trustedAccessRoleBindingListResultValue
+    , trustedAccessRoleBindingListResultNextLink = Nothing
+    }
+
+-- ** TrustedAccessRoleBindingProperties
+
+-- | TrustedAccessRoleBindingProperties
+-- Properties for trusted access role binding
+data TrustedAccessRoleBindingProperties = TrustedAccessRoleBindingProperties
+  { trustedAccessRoleBindingPropertiesProvisioningState
+      :: !(Maybe TrustedAccessRoleBindingProvisioningState)
+  -- ^ "provisioningState"
+  , trustedAccessRoleBindingPropertiesSourceResourceId :: !(Text)
+  -- ^ /Required/ "sourceResourceId" - The ARM resource ID of source resource that trusted access is configured for.
+  , trustedAccessRoleBindingPropertiesRoles :: !([Text])
+  -- ^ /Required/ "roles" - A list of roles to bind, each item is a resource type qualified role name. For example: &#39;Microsoft.MachineLearningServices/workspaces/reader&#39;.
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON TrustedAccessRoleBindingProperties
+instance A.FromJSON TrustedAccessRoleBindingProperties where
+  parseJSON = A.withObject "TrustedAccessRoleBindingProperties" $ \o ->
+    TrustedAccessRoleBindingProperties
+      <$> (o .:? "provisioningState")
+      <*> (o .: "sourceResourceId")
+      <*> (o .: "roles")
+
+-- | ToJSON TrustedAccessRoleBindingProperties
+instance A.ToJSON TrustedAccessRoleBindingProperties where
+  toJSON TrustedAccessRoleBindingProperties{..} =
+    _omitNulls
+      [ "provisioningState" .= trustedAccessRoleBindingPropertiesProvisioningState
+      , "sourceResourceId" .= trustedAccessRoleBindingPropertiesSourceResourceId
+      , "roles" .= trustedAccessRoleBindingPropertiesRoles
+      ]
+
+-- | Construct a value of type 'TrustedAccessRoleBindingProperties' (by applying it's required fields, if any)
+mkTrustedAccessRoleBindingProperties
+  :: Text
+  -- ^ 'trustedAccessRoleBindingPropertiesSourceResourceId': The ARM resource ID of source resource that trusted access is configured for.
+  -> [Text]
+  -- ^ 'trustedAccessRoleBindingPropertiesRoles': A list of roles to bind, each item is a resource type qualified role name. For example: 'Microsoft.MachineLearningServices/workspaces/reader'.
+  -> TrustedAccessRoleBindingProperties
+mkTrustedAccessRoleBindingProperties trustedAccessRoleBindingPropertiesSourceResourceId trustedAccessRoleBindingPropertiesRoles =
+  TrustedAccessRoleBindingProperties
+    { trustedAccessRoleBindingPropertiesProvisioningState = Nothing
+    , trustedAccessRoleBindingPropertiesSourceResourceId
+    , trustedAccessRoleBindingPropertiesRoles
+    }
+
+-- ** TrustedAccessRoleListResult
+
+-- | TrustedAccessRoleListResult
+-- List of trusted access roles
+data TrustedAccessRoleListResult = TrustedAccessRoleListResult
+  { trustedAccessRoleListResultValue :: !([TrustedAccessRole])
+  -- ^ /Required/ "value" - The TrustedAccessRole items on this page
+  , trustedAccessRoleListResultNextLink :: !(Maybe Text)
+  -- ^ "nextLink" - The link to the next page of items
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON TrustedAccessRoleListResult
+instance A.FromJSON TrustedAccessRoleListResult where
+  parseJSON = A.withObject "TrustedAccessRoleListResult" $ \o ->
+    TrustedAccessRoleListResult
+      <$> (o .: "value")
+      <*> (o .:? "nextLink")
+
+-- | ToJSON TrustedAccessRoleListResult
+instance A.ToJSON TrustedAccessRoleListResult where
+  toJSON TrustedAccessRoleListResult{..} =
+    _omitNulls
+      [ "value" .= trustedAccessRoleListResultValue
+      , "nextLink" .= trustedAccessRoleListResultNextLink
+      ]
+
+-- | Construct a value of type 'TrustedAccessRoleListResult' (by applying it's required fields, if any)
+mkTrustedAccessRoleListResult
+  :: [TrustedAccessRole]
+  -- ^ 'trustedAccessRoleListResultValue': The TrustedAccessRole items on this page
+  -> TrustedAccessRoleListResult
+mkTrustedAccessRoleListResult trustedAccessRoleListResultValue =
+  TrustedAccessRoleListResult
+    { trustedAccessRoleListResultValue
+    , trustedAccessRoleListResultNextLink = Nothing
+    }
+
+-- ** TrustedAccessRoleRule
+
+-- | TrustedAccessRoleRule
+-- Rule for trusted access role
+data TrustedAccessRoleRule = TrustedAccessRoleRule
+  { trustedAccessRoleRuleVerbs :: !(Maybe [Text])
+  -- ^ /ReadOnly/ "verbs" - List of allowed verbs
+  , trustedAccessRoleRuleApiGroups :: !(Maybe [Text])
+  -- ^ /ReadOnly/ "apiGroups" - List of allowed apiGroups
+  , trustedAccessRoleRuleResources :: !(Maybe [Text])
+  -- ^ /ReadOnly/ "resources" - List of allowed resources
+  , trustedAccessRoleRuleResourceNames :: !(Maybe [Text])
+  -- ^ /ReadOnly/ "resourceNames" - List of allowed names
+  , trustedAccessRoleRuleNonResourceUrls :: !(Maybe [Text])
+  -- ^ /ReadOnly/ "nonResourceURLs" - List of allowed nonResourceURLs
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON TrustedAccessRoleRule
+instance A.FromJSON TrustedAccessRoleRule where
+  parseJSON = A.withObject "TrustedAccessRoleRule" $ \o ->
+    TrustedAccessRoleRule
+      <$> (o .:? "verbs")
+      <*> (o .:? "apiGroups")
+      <*> (o .:? "resources")
+      <*> (o .:? "resourceNames")
+      <*> (o .:? "nonResourceURLs")
+
+-- | ToJSON TrustedAccessRoleRule
+instance A.ToJSON TrustedAccessRoleRule where
+  toJSON TrustedAccessRoleRule{..} =
+    _omitNulls
+      [ "verbs" .= trustedAccessRoleRuleVerbs
+      , "apiGroups" .= trustedAccessRoleRuleApiGroups
+      , "resources" .= trustedAccessRoleRuleResources
+      , "resourceNames" .= trustedAccessRoleRuleResourceNames
+      , "nonResourceURLs" .= trustedAccessRoleRuleNonResourceUrls
+      ]
+
+-- | Construct a value of type 'TrustedAccessRoleRule' (by applying it's required fields, if any)
+mkTrustedAccessRoleRule
+  :: TrustedAccessRoleRule
+mkTrustedAccessRoleRule =
+  TrustedAccessRoleRule
+    { trustedAccessRoleRuleVerbs = Nothing
+    , trustedAccessRoleRuleApiGroups = Nothing
+    , trustedAccessRoleRuleResources = Nothing
+    , trustedAccessRoleRuleResourceNames = Nothing
+    , trustedAccessRoleRuleNonResourceUrls = Nothing
     }
 
 -- ** UpgradeOverrideSettings
@@ -8001,6 +9954,46 @@ mkVirtualMachinesProfile =
     { virtualMachinesProfileScale = Nothing
     }
 
+-- ** WeeklySchedule
+
+-- | WeeklySchedule
+-- For schedules like: 'recur every Monday' or 'recur every 3 weeks on Wednesday'.
+data WeeklySchedule = WeeklySchedule
+  { weeklyScheduleIntervalWeeks :: !(Int)
+  -- ^ /Required/ "intervalWeeks" - Specifies the number of weeks between each set of occurrences.
+  , weeklyScheduleDayOfWeek :: !(WeekDay)
+  -- ^ /Required/ "dayOfWeek"
+  }
+  deriving (G.Generic, P.Eq, P.Show)
+
+-- | FromJSON WeeklySchedule
+instance A.FromJSON WeeklySchedule where
+  parseJSON = A.withObject "WeeklySchedule" $ \o ->
+    WeeklySchedule
+      <$> (o .: "intervalWeeks")
+      <*> (o .: "dayOfWeek")
+
+-- | ToJSON WeeklySchedule
+instance A.ToJSON WeeklySchedule where
+  toJSON WeeklySchedule{..} =
+    _omitNulls
+      [ "intervalWeeks" .= weeklyScheduleIntervalWeeks
+      , "dayOfWeek" .= weeklyScheduleDayOfWeek
+      ]
+
+-- | Construct a value of type 'WeeklySchedule' (by applying it's required fields, if any)
+mkWeeklySchedule
+  :: Int
+  -- ^ 'weeklyScheduleIntervalWeeks': Specifies the number of weeks between each set of occurrences.
+  -> WeekDay
+  -- ^ 'weeklyScheduleDayOfWeek'
+  -> WeeklySchedule
+mkWeeklySchedule weeklyScheduleIntervalWeeks weeklyScheduleDayOfWeek =
+  WeeklySchedule
+    { weeklyScheduleIntervalWeeks
+    , weeklyScheduleDayOfWeek
+    }
+
 -- ** WindowsGmsaProfile
 
 -- | WindowsGmsaProfile
@@ -8043,6 +10036,48 @@ mkWindowsGmsaProfile =
     }
 
 -- * Enums
+
+-- ** AdoptionPolicy
+
+-- | Enum of 'Text' .
+-- Action if Kubernetes namespace with same name already exists.
+data AdoptionPolicy
+  = -- | @"Never"@
+    AdoptionPolicy'Never
+  | -- | @"IfIdentical"@
+    AdoptionPolicy'IfIdentical
+  | -- | @"Always"@
+    AdoptionPolicy'Always
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON AdoptionPolicy where toJSON = A.toJSON . fromAdoptionPolicy
+
+instance A.FromJSON AdoptionPolicy where
+  parseJSON o = P.either P.fail (pure . P.id) . toAdoptionPolicy =<< A.parseJSON o
+
+instance WH.ToHttpApiData AdoptionPolicy where
+  toQueryParam = WH.toQueryParam . fromAdoptionPolicy
+
+instance WH.FromHttpApiData AdoptionPolicy where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toAdoptionPolicy
+
+instance MimeRender MimeMultipartFormData AdoptionPolicy where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'AdoptionPolicy' enum
+fromAdoptionPolicy :: AdoptionPolicy -> Text
+fromAdoptionPolicy = \case
+  AdoptionPolicy'Never -> "Never"
+  AdoptionPolicy'IfIdentical -> "IfIdentical"
+  AdoptionPolicy'Always -> "Always"
+
+-- | parse 'AdoptionPolicy' enum
+toAdoptionPolicy :: Text -> P.Either String AdoptionPolicy
+toAdoptionPolicy = \case
+  "Never" -> P.Right AdoptionPolicy'Never
+  "IfIdentical" -> P.Right AdoptionPolicy'IfIdentical
+  "Always" -> P.Right AdoptionPolicy'Always
+  s -> P.Left $ "toAdoptionPolicy: enum parse failure: " P.++ P.show s
 
 -- ** AdvancedNetworkPolicies
 
@@ -8250,6 +10285,52 @@ toCode = \case
   "Stopped" -> P.Right Code'Stopped
   s -> P.Left $ "toCode: enum parse failure: " P.++ P.show s
 
+-- ** ConnectionStatus
+
+-- | Enum of 'Text' .
+-- The private link service connection status.
+data ConnectionStatus
+  = -- | @"Pending"@
+    ConnectionStatus'Pending
+  | -- | @"Approved"@
+    ConnectionStatus'Approved
+  | -- | @"Rejected"@
+    ConnectionStatus'Rejected
+  | -- | @"Disconnected"@
+    ConnectionStatus'Disconnected
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON ConnectionStatus where toJSON = A.toJSON . fromConnectionStatus
+
+instance A.FromJSON ConnectionStatus where
+  parseJSON o = P.either P.fail (pure . P.id) . toConnectionStatus =<< A.parseJSON o
+
+instance WH.ToHttpApiData ConnectionStatus where
+  toQueryParam = WH.toQueryParam . fromConnectionStatus
+
+instance WH.FromHttpApiData ConnectionStatus where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toConnectionStatus
+
+instance MimeRender MimeMultipartFormData ConnectionStatus where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'ConnectionStatus' enum
+fromConnectionStatus :: ConnectionStatus -> Text
+fromConnectionStatus = \case
+  ConnectionStatus'Pending -> "Pending"
+  ConnectionStatus'Approved -> "Approved"
+  ConnectionStatus'Rejected -> "Rejected"
+  ConnectionStatus'Disconnected -> "Disconnected"
+
+-- | parse 'ConnectionStatus' enum
+toConnectionStatus :: Text -> P.Either String ConnectionStatus
+toConnectionStatus = \case
+  "Pending" -> P.Right ConnectionStatus'Pending
+  "Approved" -> P.Right ConnectionStatus'Approved
+  "Rejected" -> P.Right ConnectionStatus'Rejected
+  "Disconnected" -> P.Right ConnectionStatus'Disconnected
+  s -> P.Left $ "toConnectionStatus: enum parse failure: " P.++ P.show s
+
 -- ** ContainerNetworkLogs
 
 -- | Enum of 'Text' .
@@ -8324,6 +10405,44 @@ toDRANETMode = \case
   "Unmanaged" -> P.Right DRANETMode'Unmanaged
   "Managed" -> P.Right DRANETMode'Managed
   s -> P.Left $ "toDRANETMode: enum parse failure: " P.++ P.show s
+
+-- ** DeletePolicy
+
+-- | Enum of 'Text' .
+-- Delete options of a namespace.
+data DeletePolicy
+  = -- | @"Keep"@
+    DeletePolicy'Keep
+  | -- | @"Delete"@
+    DeletePolicy'Delete
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON DeletePolicy where toJSON = A.toJSON . fromDeletePolicy
+
+instance A.FromJSON DeletePolicy where
+  parseJSON o = P.either P.fail (pure . P.id) . toDeletePolicy =<< A.parseJSON o
+
+instance WH.ToHttpApiData DeletePolicy where
+  toQueryParam = WH.toQueryParam . fromDeletePolicy
+
+instance WH.FromHttpApiData DeletePolicy where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toDeletePolicy
+
+instance MimeRender MimeMultipartFormData DeletePolicy where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'DeletePolicy' enum
+fromDeletePolicy :: DeletePolicy -> Text
+fromDeletePolicy = \case
+  DeletePolicy'Keep -> "Keep"
+  DeletePolicy'Delete -> "Delete"
+
+-- | parse 'DeletePolicy' enum
+toDeletePolicy :: Text -> P.Either String DeletePolicy
+toDeletePolicy = \case
+  "Keep" -> P.Right DeletePolicy'Keep
+  "Delete" -> P.Right DeletePolicy'Delete
+  s -> P.Left $ "toDeletePolicy: enum parse failure: " P.++ P.show s
 
 -- ** E'AccelerationMode
 
@@ -8638,6 +10757,47 @@ toE'ForwardPolicy = \case
   "RoundRobin" -> P.Right E'ForwardPolicy'RoundRobin
   "Random" -> P.Right E'ForwardPolicy'Random
   s -> P.Left $ "toE'ForwardPolicy: enum parse failure: " P.++ P.show s
+
+-- ** E'Ingress
+
+-- | Enum of 'Text' .
+-- Enum representing different network policy rules.
+data E'Ingress
+  = -- | @"DenyAll"@
+    E'Ingress'DenyAll
+  | -- | @"AllowAll"@
+    E'Ingress'AllowAll
+  | -- | @"AllowSameNamespace"@
+    E'Ingress'AllowSameNamespace
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON E'Ingress where toJSON = A.toJSON . fromE'Ingress
+
+instance A.FromJSON E'Ingress where
+  parseJSON o = P.either P.fail (pure . P.id) . toE'Ingress =<< A.parseJSON o
+
+instance WH.ToHttpApiData E'Ingress where toQueryParam = WH.toQueryParam . fromE'Ingress
+
+instance WH.FromHttpApiData E'Ingress where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'Ingress
+
+instance MimeRender MimeMultipartFormData E'Ingress where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'Ingress' enum
+fromE'Ingress :: E'Ingress -> Text
+fromE'Ingress = \case
+  E'Ingress'DenyAll -> "DenyAll"
+  E'Ingress'AllowAll -> "AllowAll"
+  E'Ingress'AllowSameNamespace -> "AllowSameNamespace"
+
+-- | parse 'E'Ingress' enum
+toE'Ingress :: Text -> P.Either String E'Ingress
+toE'Ingress = \case
+  "DenyAll" -> P.Right E'Ingress'DenyAll
+  "AllowAll" -> P.Right E'Ingress'AllowAll
+  "AllowSameNamespace" -> P.Right E'Ingress'AllowSameNamespace
+  s -> P.Left $ "toE'Ingress: enum parse failure: " P.++ P.show s
 
 -- ** E'KeyVaultNetworkAccess
 
@@ -9000,6 +11160,40 @@ toE'ServeStale = \case
   "Disable" -> P.Right E'ServeStale'Disable
   s -> P.Left $ "toE'ServeStale: enum parse failure: " P.++ P.show s
 
+-- ** E'SnapshotType
+
+-- | Enum of 'Text' .
+-- The type of a snapshot. The default is NodePool.
+data E'SnapshotType
+  = -- | @"NodePool"@
+    E'SnapshotType'NodePool
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON E'SnapshotType where toJSON = A.toJSON . fromE'SnapshotType
+
+instance A.FromJSON E'SnapshotType where
+  parseJSON o = P.either P.fail (pure . P.id) . toE'SnapshotType =<< A.parseJSON o
+
+instance WH.ToHttpApiData E'SnapshotType where
+  toQueryParam = WH.toQueryParam . fromE'SnapshotType
+
+instance WH.FromHttpApiData E'SnapshotType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toE'SnapshotType
+
+instance MimeRender MimeMultipartFormData E'SnapshotType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'E'SnapshotType' enum
+fromE'SnapshotType :: E'SnapshotType -> Text
+fromE'SnapshotType = \case
+  E'SnapshotType'NodePool -> "NodePool"
+
+-- | parse 'E'SnapshotType' enum
+toE'SnapshotType :: Text -> P.Either String E'SnapshotType
+toE'SnapshotType = \case
+  "NodePool" -> P.Right E'SnapshotType'NodePool
+  s -> P.Left $ "toE'SnapshotType: enum parse failure: " P.++ P.show s
+
 -- ** Expander
 
 -- | Enum of 'Text' .
@@ -9242,6 +11436,62 @@ toIPFamily = \case
   "IPv4" -> P.Right IPFamily'IPv4
   "IPv6" -> P.Right IPFamily'IPv6
   s -> P.Left $ "toIPFamily: enum parse failure: " P.++ P.show s
+
+-- ** IdentityBindingProvisioningState
+
+-- | Enum of 'Text' .
+-- The provisioning state of the last accepted operation.
+data IdentityBindingProvisioningState
+  = -- | @"Succeeded"@
+    IdentityBindingProvisioningState'Succeeded
+  | -- | @"Failed"@
+    IdentityBindingProvisioningState'Failed
+  | -- | @"Canceled"@
+    IdentityBindingProvisioningState'Canceled
+  | -- | @"Creating"@
+    IdentityBindingProvisioningState'Creating
+  | -- | @"Updating"@
+    IdentityBindingProvisioningState'Updating
+  | -- | @"Deleting"@
+    IdentityBindingProvisioningState'Deleting
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON IdentityBindingProvisioningState where
+  toJSON = A.toJSON . fromIdentityBindingProvisioningState
+
+instance A.FromJSON IdentityBindingProvisioningState where
+  parseJSON o = P.either P.fail (pure . P.id) . toIdentityBindingProvisioningState =<< A.parseJSON o
+
+instance WH.ToHttpApiData IdentityBindingProvisioningState where
+  toQueryParam = WH.toQueryParam . fromIdentityBindingProvisioningState
+
+instance WH.FromHttpApiData IdentityBindingProvisioningState where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toIdentityBindingProvisioningState
+
+instance MimeRender MimeMultipartFormData IdentityBindingProvisioningState where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'IdentityBindingProvisioningState' enum
+fromIdentityBindingProvisioningState :: IdentityBindingProvisioningState -> Text
+fromIdentityBindingProvisioningState = \case
+  IdentityBindingProvisioningState'Succeeded -> "Succeeded"
+  IdentityBindingProvisioningState'Failed -> "Failed"
+  IdentityBindingProvisioningState'Canceled -> "Canceled"
+  IdentityBindingProvisioningState'Creating -> "Creating"
+  IdentityBindingProvisioningState'Updating -> "Updating"
+  IdentityBindingProvisioningState'Deleting -> "Deleting"
+
+-- | parse 'IdentityBindingProvisioningState' enum
+toIdentityBindingProvisioningState
+  :: Text -> P.Either String IdentityBindingProvisioningState
+toIdentityBindingProvisioningState = \case
+  "Succeeded" -> P.Right IdentityBindingProvisioningState'Succeeded
+  "Failed" -> P.Right IdentityBindingProvisioningState'Failed
+  "Canceled" -> P.Right IdentityBindingProvisioningState'Canceled
+  "Creating" -> P.Right IdentityBindingProvisioningState'Creating
+  "Updating" -> P.Right IdentityBindingProvisioningState'Updating
+  "Deleting" -> P.Right IdentityBindingProvisioningState'Deleting
+  s -> P.Left $ "toIdentityBindingProvisioningState: enum parse failure: " P.++ P.show s
 
 -- ** InfrastructureEncryption
 
@@ -9766,6 +12016,110 @@ toManagementMode = \case
   "Managed" -> P.Right ManagementMode'Managed
   s -> P.Left $ "toManagementMode: enum parse failure: " P.++ P.show s
 
+-- ** ModelType
+
+-- | Enum of 'Text' .
+-- The week index. Specifies on which week of the month the dayOfWeek applies.
+data ModelType
+  = -- | @"First"@
+    ModelType'First
+  | -- | @"Second"@
+    ModelType'Second
+  | -- | @"Third"@
+    ModelType'Third
+  | -- | @"Fourth"@
+    ModelType'Fourth
+  | -- | @"Last"@
+    ModelType'Last
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON ModelType where toJSON = A.toJSON . fromModelType
+
+instance A.FromJSON ModelType where
+  parseJSON o = P.either P.fail (pure . P.id) . toModelType =<< A.parseJSON o
+
+instance WH.ToHttpApiData ModelType where toQueryParam = WH.toQueryParam . fromModelType
+
+instance WH.FromHttpApiData ModelType where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toModelType
+
+instance MimeRender MimeMultipartFormData ModelType where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'ModelType' enum
+fromModelType :: ModelType -> Text
+fromModelType = \case
+  ModelType'First -> "First"
+  ModelType'Second -> "Second"
+  ModelType'Third -> "Third"
+  ModelType'Fourth -> "Fourth"
+  ModelType'Last -> "Last"
+
+-- | parse 'ModelType' enum
+toModelType :: Text -> P.Either String ModelType
+toModelType = \case
+  "First" -> P.Right ModelType'First
+  "Second" -> P.Right ModelType'Second
+  "Third" -> P.Right ModelType'Third
+  "Fourth" -> P.Right ModelType'Fourth
+  "Last" -> P.Right ModelType'Last
+  s -> P.Left $ "toModelType: enum parse failure: " P.++ P.show s
+
+-- ** NamespaceProvisioningState
+
+-- | Enum of 'Text' .
+-- The current provisioning state of the namespace.
+data NamespaceProvisioningState
+  = -- | @"Updating"@
+    NamespaceProvisioningState'Updating
+  | -- | @"Deleting"@
+    NamespaceProvisioningState'Deleting
+  | -- | @"Creating"@
+    NamespaceProvisioningState'Creating
+  | -- | @"Succeeded"@
+    NamespaceProvisioningState'Succeeded
+  | -- | @"Failed"@
+    NamespaceProvisioningState'Failed
+  | -- | @"Canceled"@
+    NamespaceProvisioningState'Canceled
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON NamespaceProvisioningState where
+  toJSON = A.toJSON . fromNamespaceProvisioningState
+
+instance A.FromJSON NamespaceProvisioningState where
+  parseJSON o = P.either P.fail (pure . P.id) . toNamespaceProvisioningState =<< A.parseJSON o
+
+instance WH.ToHttpApiData NamespaceProvisioningState where
+  toQueryParam = WH.toQueryParam . fromNamespaceProvisioningState
+
+instance WH.FromHttpApiData NamespaceProvisioningState where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toNamespaceProvisioningState
+
+instance MimeRender MimeMultipartFormData NamespaceProvisioningState where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'NamespaceProvisioningState' enum
+fromNamespaceProvisioningState :: NamespaceProvisioningState -> Text
+fromNamespaceProvisioningState = \case
+  NamespaceProvisioningState'Updating -> "Updating"
+  NamespaceProvisioningState'Deleting -> "Deleting"
+  NamespaceProvisioningState'Creating -> "Creating"
+  NamespaceProvisioningState'Succeeded -> "Succeeded"
+  NamespaceProvisioningState'Failed -> "Failed"
+  NamespaceProvisioningState'Canceled -> "Canceled"
+
+-- | parse 'NamespaceProvisioningState' enum
+toNamespaceProvisioningState :: Text -> P.Either String NamespaceProvisioningState
+toNamespaceProvisioningState = \case
+  "Updating" -> P.Right NamespaceProvisioningState'Updating
+  "Deleting" -> P.Right NamespaceProvisioningState'Deleting
+  "Creating" -> P.Right NamespaceProvisioningState'Creating
+  "Succeeded" -> P.Right NamespaceProvisioningState'Succeeded
+  "Failed" -> P.Right NamespaceProvisioningState'Failed
+  "Canceled" -> P.Right NamespaceProvisioningState'Canceled
+  s -> P.Left $ "toNamespaceProvisioningState: enum parse failure: " P.++ P.show s
+
 -- ** NetworkDataplane
 
 -- | Enum of 'Text' .
@@ -10239,6 +12593,63 @@ toPodIPAllocationMode = \case
   "StaticBlock" -> P.Right PodIPAllocationMode'StaticBlock
   s -> P.Left $ "toPodIPAllocationMode: enum parse failure: " P.++ P.show s
 
+-- ** PrivateEndpointConnectionProvisioningState
+
+-- | Enum of 'Text' .
+-- The current provisioning state.
+data PrivateEndpointConnectionProvisioningState
+  = -- | @"Canceled"@
+    PrivateEndpointConnectionProvisioningState'Canceled
+  | -- | @"Creating"@
+    PrivateEndpointConnectionProvisioningState'Creating
+  | -- | @"Deleting"@
+    PrivateEndpointConnectionProvisioningState'Deleting
+  | -- | @"Failed"@
+    PrivateEndpointConnectionProvisioningState'Failed
+  | -- | @"Succeeded"@
+    PrivateEndpointConnectionProvisioningState'Succeeded
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON PrivateEndpointConnectionProvisioningState where
+  toJSON = A.toJSON . fromPrivateEndpointConnectionProvisioningState
+
+instance A.FromJSON PrivateEndpointConnectionProvisioningState where
+  parseJSON o =
+    P.either P.fail (pure . P.id) . toPrivateEndpointConnectionProvisioningState
+      =<< A.parseJSON o
+
+instance WH.ToHttpApiData PrivateEndpointConnectionProvisioningState where
+  toQueryParam = WH.toQueryParam . fromPrivateEndpointConnectionProvisioningState
+
+instance WH.FromHttpApiData PrivateEndpointConnectionProvisioningState where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toPrivateEndpointConnectionProvisioningState
+
+instance MimeRender MimeMultipartFormData PrivateEndpointConnectionProvisioningState where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'PrivateEndpointConnectionProvisioningState' enum
+fromPrivateEndpointConnectionProvisioningState
+  :: PrivateEndpointConnectionProvisioningState -> Text
+fromPrivateEndpointConnectionProvisioningState = \case
+  PrivateEndpointConnectionProvisioningState'Canceled -> "Canceled"
+  PrivateEndpointConnectionProvisioningState'Creating -> "Creating"
+  PrivateEndpointConnectionProvisioningState'Deleting -> "Deleting"
+  PrivateEndpointConnectionProvisioningState'Failed -> "Failed"
+  PrivateEndpointConnectionProvisioningState'Succeeded -> "Succeeded"
+
+-- | parse 'PrivateEndpointConnectionProvisioningState' enum
+toPrivateEndpointConnectionProvisioningState
+  :: Text -> P.Either String PrivateEndpointConnectionProvisioningState
+toPrivateEndpointConnectionProvisioningState = \case
+  "Canceled" -> P.Right PrivateEndpointConnectionProvisioningState'Canceled
+  "Creating" -> P.Right PrivateEndpointConnectionProvisioningState'Creating
+  "Deleting" -> P.Right PrivateEndpointConnectionProvisioningState'Deleting
+  "Failed" -> P.Right PrivateEndpointConnectionProvisioningState'Failed
+  "Succeeded" -> P.Right PrivateEndpointConnectionProvisioningState'Succeeded
+  s ->
+    P.Left $
+      "toPrivateEndpointConnectionProvisioningState: enum parse failure: " P.++ P.show s
+
 -- ** Protocol
 
 -- | Enum of 'Text' .
@@ -10586,6 +12997,62 @@ toTransitEncryptionType = \case
   "None" -> P.Right TransitEncryptionType'None
   s -> P.Left $ "toTransitEncryptionType: enum parse failure: " P.++ P.show s
 
+-- ** TrustedAccessRoleBindingProvisioningState
+
+-- | Enum of 'Text' .
+-- The current provisioning state of trusted access role binding.
+data TrustedAccessRoleBindingProvisioningState
+  = -- | @"Canceled"@
+    TrustedAccessRoleBindingProvisioningState'Canceled
+  | -- | @"Deleting"@
+    TrustedAccessRoleBindingProvisioningState'Deleting
+  | -- | @"Failed"@
+    TrustedAccessRoleBindingProvisioningState'Failed
+  | -- | @"Succeeded"@
+    TrustedAccessRoleBindingProvisioningState'Succeeded
+  | -- | @"Updating"@
+    TrustedAccessRoleBindingProvisioningState'Updating
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON TrustedAccessRoleBindingProvisioningState where
+  toJSON = A.toJSON . fromTrustedAccessRoleBindingProvisioningState
+
+instance A.FromJSON TrustedAccessRoleBindingProvisioningState where
+  parseJSON o =
+    P.either P.fail (pure . P.id) . toTrustedAccessRoleBindingProvisioningState
+      =<< A.parseJSON o
+
+instance WH.ToHttpApiData TrustedAccessRoleBindingProvisioningState where
+  toQueryParam = WH.toQueryParam . fromTrustedAccessRoleBindingProvisioningState
+
+instance WH.FromHttpApiData TrustedAccessRoleBindingProvisioningState where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toTrustedAccessRoleBindingProvisioningState
+
+instance MimeRender MimeMultipartFormData TrustedAccessRoleBindingProvisioningState where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'TrustedAccessRoleBindingProvisioningState' enum
+fromTrustedAccessRoleBindingProvisioningState
+  :: TrustedAccessRoleBindingProvisioningState -> Text
+fromTrustedAccessRoleBindingProvisioningState = \case
+  TrustedAccessRoleBindingProvisioningState'Canceled -> "Canceled"
+  TrustedAccessRoleBindingProvisioningState'Deleting -> "Deleting"
+  TrustedAccessRoleBindingProvisioningState'Failed -> "Failed"
+  TrustedAccessRoleBindingProvisioningState'Succeeded -> "Succeeded"
+  TrustedAccessRoleBindingProvisioningState'Updating -> "Updating"
+
+-- | parse 'TrustedAccessRoleBindingProvisioningState' enum
+toTrustedAccessRoleBindingProvisioningState
+  :: Text -> P.Either String TrustedAccessRoleBindingProvisioningState
+toTrustedAccessRoleBindingProvisioningState = \case
+  "Canceled" -> P.Right TrustedAccessRoleBindingProvisioningState'Canceled
+  "Deleting" -> P.Right TrustedAccessRoleBindingProvisioningState'Deleting
+  "Failed" -> P.Right TrustedAccessRoleBindingProvisioningState'Failed
+  "Succeeded" -> P.Right TrustedAccessRoleBindingProvisioningState'Succeeded
+  "Updating" -> P.Right TrustedAccessRoleBindingProvisioningState'Updating
+  s ->
+    P.Left $ "toTrustedAccessRoleBindingProvisioningState: enum parse failure: " P.++ P.show s
+
 -- ** UndrainableNodeBehavior
 
 -- | Enum of 'Text' .
@@ -10674,6 +13141,63 @@ toUpgradeChannel = \case
   "node-image" -> P.Right UpgradeChannel'Node_image
   "none" -> P.Right UpgradeChannel'None
   s -> P.Left $ "toUpgradeChannel: enum parse failure: " P.++ P.show s
+
+-- ** WeekDay
+
+-- | Enum of 'Text' .
+-- The weekday enum.
+data WeekDay
+  = -- | @"Sunday"@
+    WeekDay'Sunday
+  | -- | @"Monday"@
+    WeekDay'Monday
+  | -- | @"Tuesday"@
+    WeekDay'Tuesday
+  | -- | @"Wednesday"@
+    WeekDay'Wednesday
+  | -- | @"Thursday"@
+    WeekDay'Thursday
+  | -- | @"Friday"@
+    WeekDay'Friday
+  | -- | @"Saturday"@
+    WeekDay'Saturday
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON WeekDay where toJSON = A.toJSON . fromWeekDay
+
+instance A.FromJSON WeekDay where
+  parseJSON o = P.either P.fail (pure . P.id) . toWeekDay =<< A.parseJSON o
+
+instance WH.ToHttpApiData WeekDay where toQueryParam = WH.toQueryParam . fromWeekDay
+
+instance WH.FromHttpApiData WeekDay where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toWeekDay
+
+instance MimeRender MimeMultipartFormData WeekDay where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'WeekDay' enum
+fromWeekDay :: WeekDay -> Text
+fromWeekDay = \case
+  WeekDay'Sunday -> "Sunday"
+  WeekDay'Monday -> "Monday"
+  WeekDay'Tuesday -> "Tuesday"
+  WeekDay'Wednesday -> "Wednesday"
+  WeekDay'Thursday -> "Thursday"
+  WeekDay'Friday -> "Friday"
+  WeekDay'Saturday -> "Saturday"
+
+-- | parse 'WeekDay' enum
+toWeekDay :: Text -> P.Either String WeekDay
+toWeekDay = \case
+  "Sunday" -> P.Right WeekDay'Sunday
+  "Monday" -> P.Right WeekDay'Monday
+  "Tuesday" -> P.Right WeekDay'Tuesday
+  "Wednesday" -> P.Right WeekDay'Wednesday
+  "Thursday" -> P.Right WeekDay'Thursday
+  "Friday" -> P.Right WeekDay'Friday
+  "Saturday" -> P.Right WeekDay'Saturday
+  s -> P.Left $ "toWeekDay: enum parse failure: " P.++ P.show s
 
 -- ** WorkloadRuntime
 
