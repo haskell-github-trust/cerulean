@@ -1,5 +1,12 @@
 Changelog
 
+# [1.2.0](https://github.com/haskell-github-trust/cerulean/compare/1.1.0...1.2.0) (2026-12-22)
+
+
+### Features
+
+* add missing nested resource types and params ([19b9235](https://github.com/haskell-github-trust/cerulean/commit/19b9235e33907b84caef263420d52c5758fdd47d85d58c449bd4a7d38856a76d))
+
 # [1.1.0](https://github.com/haskell-github-trust/cerulean/compare/1.0.0...1.1.0) (2026-12-21)
 
 

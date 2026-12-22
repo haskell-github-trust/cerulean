@@ -7,4 +7,4 @@ description: |
 library:
   source-dirs: lib
   dependencies:
-    - cerulean-core == 0.1.1.0
+    - cerulean-core == 0.1.2.0
