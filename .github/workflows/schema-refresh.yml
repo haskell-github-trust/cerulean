@@ -24,7 +24,7 @@ jobs:
           sha="$(gh api repos/Azure/azure-rest-api-specs/commits/main --jq .sha)"
           sed -i "s/^specs_commit=.*/specs_commit=$sha/" schema/refresh.sh
 
-      - uses: extractions/setup-just@v3
+      - uses: extractions/setup-just@v4
 
       - name: Install fourmolu
         run: |
