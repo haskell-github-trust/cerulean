@@ -54,27 +54,112 @@ jobs:
       - id: generate
         uses: freckle/stack-action/generate-matrix@v5
 
-  build:
-    name: ${{ matrix.stack-yaml }} / ${{ matrix.os }}
+  deps:
+    name: deps / ${{ matrix.stack-yaml }} / ${{ matrix.os }}
     needs: generate
-    runs-on: ${{ matrix.os == 'macos' && 'macos-15' || format('{0}-latest', matrix.os) }}
-    strategy:
+    runs-on: &runs-on ${{ matrix.os == 'macos' && 'macos-15' || format('{0}-latest', matrix.os) }}
+    strategy: &strategy
       fail-fast: false
       matrix:
         os: [ubuntu, macos, windows]
         stack-yaml: ${{ fromJSON(needs.generate.outputs.stack-yamls) }}
-    env:
+    env: &env
       STACK_YAML: ${{ matrix.stack-yaml }}
+      BUILD_ARGS: --fast --pedantic --haddock --no-haddock-deps
     steps:
-      - uses: actions/checkout@v7
+      - &checkout
+        uses: actions/checkout@v7
+      - &setup-stack
+        uses: haskell-actions/setup@v2
+        with:
+          enable-stack: true
+          stack-no-global: true
+      # STACK_ROOT also holds GHC on Windows when set
+      - &stack-root
+        shell: bash
+        run: echo "STACK_ROOT=$RUNNER_TEMP/stack-root" >> "$GITHUB_ENV"
 
-      - uses: freckle/stack-action@v5
+      - id: cache
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.STACK_ROOT }}
+          key: &deps-key deps-v1-${{ matrix.os }}-${{ matrix.stack-yaml }}-${{ hashFiles(matrix.stack-yaml, format('{0}.lock', matrix.stack-yaml), '_common.yaml', '*/package.yaml') }}
+          restore-keys: deps-v1-${{ matrix.os }}-${{ matrix.stack-yaml }}-
+
+      - name: Build dependencies
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: stack build ${{ env.BUILD_ARGS }} --only-dependencies
+
+  core:
+    name: core / ${{ matrix.stack-yaml }} / ${{ matrix.os }}
+    needs: [generate, deps]
+    runs-on: *runs-on
+    strategy: *strategy
+    env: *env
+    steps:
+      - *checkout
+      - *setup-stack
+      - *stack-root
+      - &restore-deps
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ env.STACK_ROOT }}
+          key: *deps-key
+          fail-on-cache-miss: true
+
+      - id: cache
+        uses: actions/cache@v6
+        with:
+          path: &core-path |
+            .stack-work
+            cerulean-core/.stack-work
+          key: &core-key core-v1-${{ matrix.os }}-${{ matrix.stack-yaml }}-${{ hashFiles(matrix.stack-yaml, format('{0}.lock', matrix.stack-yaml), '_common.yaml', 'cerulean-core/**') }}
+          restore-keys: core-v1-${{ matrix.os }}-${{ matrix.stack-yaml }}-
+
+      - name: Build cerulean-core
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: stack build ${{ env.BUILD_ARGS }} cerulean-core
+
+  packages:
+    name: packages / ${{ matrix.stack-yaml }} / ${{ matrix.os }}
+    needs: [generate, core]
+    runs-on: *runs-on
+    strategy: *strategy
+    env: *env
+    steps:
+      - *checkout
+      - *setup-stack
+      - *stack-root
+      - *restore-deps
+
+      - id: cache
+        uses: actions/cache/restore@v6
+        with:
+          path: &packages-path |
+            .stack-work
+            cerulean-*/.stack-work
+          key: &packages-key packages-v1-${{ matrix.os }}-${{ matrix.stack-yaml }}-${{ hashFiles(matrix.stack-yaml, format('{0}.lock', matrix.stack-yaml), '_common.yaml', 'cerulean-*/**') }}
+          restore-keys: packages-v1-${{ matrix.os }}-${{ matrix.stack-yaml }}-
+
+      # restored last so a stale packages cache cannot shadow current core
+      - uses: actions/cache/restore@v6
+        with:
+          path: *core-path
+          key: *core-key
+          fail-on-cache-miss: true
+
+      - name: Build packages
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: stack build ${{ env.BUILD_ARGS }}
+
+      - uses: actions/cache/save@v6
+        if: always() && steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: *packages-path
+          key: *packages-key
 
       - name: Check cabal files
         shell: bash
         run: for p in cerulean-*/; do (cd "$p" && stack exec -- cabal check); done
         continue-on-error: true
-
-      - name: Build documentation
-        run: stack haddock --no-haddock-deps
 ...
