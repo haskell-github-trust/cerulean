@@ -1,5 +1,12 @@
 Changelog
 
+## [1.2.1](https://github.com/haskell-github-trust/cerulean/compare/1.2.0...1.2.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* exhaustive methods on current resources ([faaf566](https://github.com/haskell-github-trust/cerulean/commit/faaf566b86f660863ff54bf05ef93de2c47653c07e695b65e026144150827b2d))
+
 # [1.2.0](https://github.com/haskell-github-trust/cerulean/compare/1.1.0...1.2.0) (2026-12-22)
 
 

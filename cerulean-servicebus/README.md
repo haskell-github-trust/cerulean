@@ -1,11 +1,15 @@
 # cerulean
 
-Haskell clients for the [Azure Resource Manager](https://learn.microsoft.com/rest/api/azure/)
-REST API, generated from the
-[azure-rest-api-specs](https://github.com/Azure/azure-rest-api-specs) OpenAPI
-descriptions with [openapi-generator](https://openapi-generator.tech)
-(`haskell-http-client`). Every operation of the selected spec files is generated per service
-(see `schema/refresh.sh`).
+Exhaustive Haskell clients for the [Azure Resource
+Manager](https://learn.microsoft.com/rest/api/azure/) REST API, generated from
+the [azure-rest-api-specs](https://github.com/Azure/azure-rest-api-specs)
+OpenAPI descriptions with [openapi-generator](https://openapi-generator.tech)
+(`haskell-http-client`). Every operation of the selected spec files is generated
+per service (see `schema/refresh.sh`).
+
+Code files are quite large, so make sure you include only what you need to save
+your CI runners from overwork. Lighter packages may be implemented in the future
+for basic usage.
 
 # Packages
 
