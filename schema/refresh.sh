@@ -180,7 +180,7 @@ find "$client_dir/lib" -name '*.hs' -exec sed -i -E \
 	-e "s#Cerulean\.$svc\.Core\b#Cerulean.Core#g" \
 	-e "s#Cerulean\.$svc\.(Client|Logging|MimeTypes)\b#Cerulean.Core.\1#g" {} +
 
-fourmolu -q -i "$stage"
+fourmolu -q -i --config "$script_dir/../fourmolu.yaml" "$stage"
 
 if test "$key" = compute; then
 	rm -rf "$core_dir"
