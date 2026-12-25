@@ -1,5 +1,12 @@
 Changelog
 
+## [1.2.2](https://github.com/haskell-github-trust/cerulean/compare/1.2.1...1.2.2) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps:** update http-api-data to 0.7 ([b8e25a6](https://github.com/haskell-github-trust/cerulean/commit/b8e25a66e43f584a27ed132268ad165af8334b732b07de7f6bac55c50c581916))
+
 ## [1.2.1](https://github.com/haskell-github-trust/cerulean/compare/1.2.0...1.2.1) (2026-12-24)
 
 
