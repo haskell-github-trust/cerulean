@@ -161,7 +161,14 @@ jobs:
 
       - name: Build packages
         if: steps.cache.outputs.cache-hit != 'true'
-        run: stack build ${{ env.BUILD_ARGS }}
+        shell: bash
+        run: |
+          for p in cerulean-*/; do
+            p=${p%/}
+            echo "::group::$p"
+            stack build ${{ env.BUILD_ARGS }} "$p"
+            echo "::endgroup::"
+          done
 
       - uses: actions/cache/save@v6
         if: always() && steps.cache.outputs.cache-hit != 'true'
