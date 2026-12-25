@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   format:
     runs-on: ubuntu-latest
@@ -61,8 +65,15 @@ jobs:
     strategy: &strategy
       fail-fast: false
       matrix:
-        os: [ubuntu, macos, windows]
+        os: [ubuntu]
         stack-yaml: ${{ fromJSON(needs.generate.outputs.stack-yamls) }}
+        include:
+          - os: macos
+            stack-yaml: stack.yaml
+
+          - os: windows
+            stack-yaml: stack.yaml
+
     env: &env
       STACK_YAML: ${{ matrix.stack-yaml }}
       BUILD_ARGS: --fast --pedantic --haddock --no-haddock-deps
