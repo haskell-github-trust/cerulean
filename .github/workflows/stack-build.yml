@@ -124,7 +124,7 @@ jobs:
           path: &core-path |
             .stack-work
             cerulean-core/.stack-work
-          key: &core-key core-v1-${{ matrix.os }}-${{ matrix.stack-yaml }}-${{ hashFiles(matrix.stack-yaml, format('{0}.lock', matrix.stack-yaml), '_common.yaml', 'cerulean-core/**') }}
+          key: &core-key core-v1-${{ matrix.os }}-${{ matrix.stack-yaml }}-${{ hashFiles(matrix.stack-yaml, format('{0}.lock', matrix.stack-yaml), '_common.yaml', 'cerulean-core/**', '!**/.stack-work/**') }}
           restore-keys: core-v1-${{ matrix.os }}-${{ matrix.stack-yaml }}-
 
       - name: Build cerulean-core
@@ -149,7 +149,7 @@ jobs:
           path: &packages-path |
             .stack-work
             cerulean-*/.stack-work
-          key: &packages-key packages-v1-${{ matrix.os }}-${{ matrix.stack-yaml }}-${{ hashFiles(matrix.stack-yaml, format('{0}.lock', matrix.stack-yaml), '_common.yaml', 'cerulean-*/**') }}
+          key: &packages-key packages-v1-${{ matrix.os }}-${{ matrix.stack-yaml }}-${{ hashFiles(matrix.stack-yaml, format('{0}.lock', matrix.stack-yaml), '_common.yaml', 'cerulean-*/**', '!**/.stack-work/**') }}
           restore-keys: packages-v1-${{ matrix.os }}-${{ matrix.stack-yaml }}-
 
       # restored last so a stale packages cache cannot shadow current core
