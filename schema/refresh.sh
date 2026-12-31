@@ -5,7 +5,7 @@ set -euo pipefail
 # renovate: datasource=maven depName=org.openapitools:openapi-generator-cli
 generator_version=7.28.0
 # renovate: datasource=github-tags depName=Azure/azure-rest-api-specs
-specs_commit=6c9cbe1b656158821552dcc822fd366d018680a7
+specs_commit=d3bcbfaa6d922b52f8e7a49268b234e3930c628b
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/openapi-generator-cli"

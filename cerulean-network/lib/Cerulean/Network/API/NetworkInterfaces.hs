@@ -636,10 +636,7 @@ networkInterfacesListAll
 networkInterfacesListAll (ApiVersion apiVersion) (SubscriptionId subscriptionId) =
   _mkRequest
     "GET"
-    [ "/subscriptions/"
-    , toPath subscriptionId
-    , "/providers/Microsoft.Network/networkInterfaces"
-    ]
+    ["/subscriptions/", toPath subscriptionId, "/providers/Microsoft.Network/networkInterfaces"]
     `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
     `addQuery` toQuery ("api-version", Just apiVersion)
 

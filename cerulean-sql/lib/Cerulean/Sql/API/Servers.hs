@@ -96,10 +96,7 @@ serversCheckNameAvailability
 serversCheckNameAvailability parameters (ApiVersion apiVersion) (SubscriptionId subscriptionId) =
   _mkRequest
     "POST"
-    [ "/subscriptions/"
-    , toPath subscriptionId
-    , "/providers/Microsoft.Sql/checkNameAvailability"
-    ]
+    ["/subscriptions/", toPath subscriptionId, "/providers/Microsoft.Sql/checkNameAvailability"]
     `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
     `setBodyParam` parameters
     `addQuery` toQuery ("api-version", Just apiVersion)

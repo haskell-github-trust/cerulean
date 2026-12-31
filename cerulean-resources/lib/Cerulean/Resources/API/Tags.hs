@@ -191,9 +191,7 @@ tagsDelete
   -- ^ "subscriptionId" -  The ID of the target subscription.
   -> AzureRequest TagsDelete MimeNoContent NoContent MimeNoContent
 tagsDelete (ApiVersion apiVersion) (TagName tagName) (SubscriptionId subscriptionId) =
-  _mkRequest
-    "DELETE"
-    ["/subscriptions/", toPath subscriptionId, "/tagNames/", toPath tagName]
+  _mkRequest "DELETE" ["/subscriptions/", toPath subscriptionId, "/tagNames/", toPath tagName]
     `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
     `addQuery` toQuery ("api-version", Just apiVersion)
 
