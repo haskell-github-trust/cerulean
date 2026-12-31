@@ -370,9 +370,7 @@ jobsListBySubscription
   -- ^ "subscriptionId" -  The ID of the target subscription. The value must be an UUID.
   -> AzureRequest JobsListBySubscription MimeNoContent JobsCollection MimeJSON
 jobsListBySubscription (ApiVersion apiVersion) (SubscriptionId subscriptionId) =
-  _mkRequest
-    "GET"
-    ["/subscriptions/", toPath subscriptionId, "/providers/Microsoft.App/jobs"]
+  _mkRequest "GET" ["/subscriptions/", toPath subscriptionId, "/providers/Microsoft.App/jobs"]
     `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
     `addQuery` toQuery ("api-version", Just apiVersion)
 

@@ -537,10 +537,7 @@ connectedEnvironmentsListBySubscription
 connectedEnvironmentsListBySubscription (ApiVersion apiVersion) (SubscriptionId subscriptionId) =
   _mkRequest
     "GET"
-    [ "/subscriptions/"
-    , toPath subscriptionId
-    , "/providers/Microsoft.App/connectedEnvironments"
-    ]
+    ["/subscriptions/", toPath subscriptionId, "/providers/Microsoft.App/connectedEnvironments"]
     `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
     `addQuery` toQuery ("api-version", Just apiVersion)
 

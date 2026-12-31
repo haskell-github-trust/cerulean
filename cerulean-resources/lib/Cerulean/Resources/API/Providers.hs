@@ -134,11 +134,7 @@ providersGet
 providersGet (ApiVersion apiVersion) (ResourceProviderNamespace resourceProviderNamespace) (SubscriptionId subscriptionId) =
   _mkRequest
     "GET"
-    [ "/subscriptions/"
-    , toPath subscriptionId
-    , "/providers/"
-    , toPath resourceProviderNamespace
-    ]
+    ["/subscriptions/", toPath subscriptionId, "/providers/", toPath resourceProviderNamespace]
     `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
     `addQuery` toQuery ("api-version", Just apiVersion)
 

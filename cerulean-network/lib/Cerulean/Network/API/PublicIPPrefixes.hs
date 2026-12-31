@@ -242,10 +242,7 @@ publicIPPrefixesListAll
 publicIPPrefixesListAll (ApiVersion apiVersion) (SubscriptionId subscriptionId) =
   _mkRequest
     "GET"
-    [ "/subscriptions/"
-    , toPath subscriptionId
-    , "/providers/Microsoft.Network/publicIPPrefixes"
-    ]
+    ["/subscriptions/", toPath subscriptionId, "/providers/Microsoft.Network/publicIPPrefixes"]
     `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
     `addQuery` toQuery ("api-version", Just apiVersion)
 

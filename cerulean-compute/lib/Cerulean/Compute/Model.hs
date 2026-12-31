@@ -1597,6 +1597,9 @@ data CapacityReservationGroupProperties = CapacityReservationGroupProperties
   -- ^ "sharingProfile"
   , capacityReservationGroupPropertiesReservationType :: !(Maybe ReservationType)
   -- ^ "reservationType"
+  , capacityReservationGroupPropertiesProvisioningState
+      :: !(Maybe CapacityReservationGroupProvisioningState)
+  -- ^ "provisioningState"
   }
   deriving (G.Generic, P.Eq, P.Show)
 
@@ -1609,6 +1612,7 @@ instance A.FromJSON CapacityReservationGroupProperties where
       <*> (o .:? "instanceView")
       <*> (o .:? "sharingProfile")
       <*> (o .:? "reservationType")
+      <*> (o .:? "provisioningState")
 
 -- | ToJSON CapacityReservationGroupProperties
 instance A.ToJSON CapacityReservationGroupProperties where
@@ -1619,6 +1623,7 @@ instance A.ToJSON CapacityReservationGroupProperties where
       , "instanceView" .= capacityReservationGroupPropertiesInstanceView
       , "sharingProfile" .= capacityReservationGroupPropertiesSharingProfile
       , "reservationType" .= capacityReservationGroupPropertiesReservationType
+      , "provisioningState" .= capacityReservationGroupPropertiesProvisioningState
       ]
 
 -- | Construct a value of type 'CapacityReservationGroupProperties' (by applying it's required fields, if any)
@@ -1631,6 +1636,7 @@ mkCapacityReservationGroupProperties =
     , capacityReservationGroupPropertiesInstanceView = Nothing
     , capacityReservationGroupPropertiesSharingProfile = Nothing
     , capacityReservationGroupPropertiesReservationType = Nothing
+    , capacityReservationGroupPropertiesProvisioningState = Nothing
     }
 
 -- ** CapacityReservationGroupUpdate
@@ -20918,6 +20924,66 @@ toCachingTypes = \case
   "ReadOnly" -> P.Right CachingTypes'ReadOnly
   "ReadWrite" -> P.Right CachingTypes'ReadWrite
   s -> P.Left $ "toCachingTypes: enum parse failure: " P.++ P.show s
+
+-- ** CapacityReservationGroupProvisioningState
+
+-- | Enum of 'Text' .
+-- The provisioning state of the capacity reservation group.
+data CapacityReservationGroupProvisioningState
+  = -- | @"Succeeded"@
+    CapacityReservationGroupProvisioningState'Succeeded
+  | -- | @"Failed"@
+    CapacityReservationGroupProvisioningState'Failed
+  | -- | @"Canceled"@
+    CapacityReservationGroupProvisioningState'Canceled
+  | -- | @"Creating"@
+    CapacityReservationGroupProvisioningState'Creating
+  | -- | @"Updating"@
+    CapacityReservationGroupProvisioningState'Updating
+  | -- | @"Deleting"@
+    CapacityReservationGroupProvisioningState'Deleting
+  deriving (G.Generic, P.Bounded, P.Enum, P.Eq, P.Ord, P.Show)
+
+instance A.ToJSON CapacityReservationGroupProvisioningState where
+  toJSON = A.toJSON . fromCapacityReservationGroupProvisioningState
+
+instance A.FromJSON CapacityReservationGroupProvisioningState where
+  parseJSON o =
+    P.either P.fail (pure . P.id) . toCapacityReservationGroupProvisioningState
+      =<< A.parseJSON o
+
+instance WH.ToHttpApiData CapacityReservationGroupProvisioningState where
+  toQueryParam = WH.toQueryParam . fromCapacityReservationGroupProvisioningState
+
+instance WH.FromHttpApiData CapacityReservationGroupProvisioningState where
+  parseQueryParam o = WH.parseQueryParam o >>= P.left T.pack . toCapacityReservationGroupProvisioningState
+
+instance MimeRender MimeMultipartFormData CapacityReservationGroupProvisioningState where
+  mimeRender _ = mimeRenderDefaultMultipartFormData
+
+-- | unwrap 'CapacityReservationGroupProvisioningState' enum
+fromCapacityReservationGroupProvisioningState
+  :: CapacityReservationGroupProvisioningState -> Text
+fromCapacityReservationGroupProvisioningState = \case
+  CapacityReservationGroupProvisioningState'Succeeded -> "Succeeded"
+  CapacityReservationGroupProvisioningState'Failed -> "Failed"
+  CapacityReservationGroupProvisioningState'Canceled -> "Canceled"
+  CapacityReservationGroupProvisioningState'Creating -> "Creating"
+  CapacityReservationGroupProvisioningState'Updating -> "Updating"
+  CapacityReservationGroupProvisioningState'Deleting -> "Deleting"
+
+-- | parse 'CapacityReservationGroupProvisioningState' enum
+toCapacityReservationGroupProvisioningState
+  :: Text -> P.Either String CapacityReservationGroupProvisioningState
+toCapacityReservationGroupProvisioningState = \case
+  "Succeeded" -> P.Right CapacityReservationGroupProvisioningState'Succeeded
+  "Failed" -> P.Right CapacityReservationGroupProvisioningState'Failed
+  "Canceled" -> P.Right CapacityReservationGroupProvisioningState'Canceled
+  "Creating" -> P.Right CapacityReservationGroupProvisioningState'Creating
+  "Updating" -> P.Right CapacityReservationGroupProvisioningState'Updating
+  "Deleting" -> P.Right CapacityReservationGroupProvisioningState'Deleting
+  s ->
+    P.Left $ "toCapacityReservationGroupProvisioningState: enum parse failure: " P.++ P.show s
 
 -- ** CapacityReservationType
 

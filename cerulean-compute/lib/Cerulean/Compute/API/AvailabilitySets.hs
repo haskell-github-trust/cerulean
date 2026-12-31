@@ -369,10 +369,7 @@ availabilitySetsListBySubscription
 availabilitySetsListBySubscription (ApiVersion apiVersion) (SubscriptionId subscriptionId) =
   _mkRequest
     "GET"
-    [ "/subscriptions/"
-    , toPath subscriptionId
-    , "/providers/Microsoft.Compute/availabilitySets"
-    ]
+    ["/subscriptions/", toPath subscriptionId, "/providers/Microsoft.Compute/availabilitySets"]
     `_hasAuthType` (P.Proxy :: P.Proxy AuthOAuthAzureAuth)
     `addQuery` toQuery ("api-version", Just apiVersion)
 
